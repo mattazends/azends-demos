@@ -115,9 +115,11 @@
     lot:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
     crane:'<path d="M6 21V4h1l13 4H7M6 8H3M17 8v5M15 13h4M4 21h6"/>',
     gym:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',
+    school:'<path d="M3 21h18M5 21V10l7-4 7 4v11"/><path d="M12 6V2.5l3 1.2-3 1.2M10 21v-4h4v4M8 12h.01M16 12h.01"/>',
     more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
   };
-  var TYPES = [['Retail & shopping centers','store'],['Hotels','hotel'],['Hospitals & healthcare','health'],['Warehouses & industrial','warehouse'],['Apartment buildings','apartment'],['Other','more']];
+  var OTHER = 'Other commercial property';
+  var TYPES = [['Hotels & hospitality','hotel'],['Hospitals & healthcare','health'],['Apartments, condos & co-ops','apartment'],['Offices & retail','store'],['Warehouses & industrial sites','warehouse'],['Parking lots & garages','lot'],['Schools & campuses','school'],[OTHER,'office']];
   var LOCS = ['1 location','2–5 locations','6–20 locations','20+ locations'];
   var WHERE = ['Manhattan','Brooklyn','Queens','The Bronx','Staten Island','Outside NYC'];
   var PLANS = {
@@ -125,11 +127,11 @@
     s: ['Seasonal pricing','One fixed price for the whole season, split into five monthly payments.',['Every storm covered, however many there are','A budget you know in November','Crews assigned to your site before the first flake'],[['How you pay','One price for the whole season, paid in five equal monthly payments. A heavy winter costs you the same as a quiet one.'],["What's covered",'Every storm, start to finish: pre-treatment before it, plowing and sidewalks during it, re-treating against refreeze after it.'],['Why we recommend it','Your crew is booked for your site before the season starts, so nothing waits on a call or a sign-off mid-storm.'],['Best for','Hotels, hospitals, retail chains, warehouses and anyone with several sites who needs every storm handled.']]],
     v: ['Per-visit pricing','You sign up for the season and pay for each visit as it snows.',['Same crews and same site plan','Billed per storm, by the visit','Suits sites that only need the big storms'],[['How you pay','You sign up for the season, then each visit is billed as it happens. A quiet winter costs less, a heavy one costs more.'],["What's covered",'The same site plan and the same crews. We go out as it snows, at the depths agreed in your plan.'],['Good to know','You still sign up before the season, so your site is walked, planned and on the route before the first storm.'],['Best for','Sites that only need clearing on the bigger storms, or owners who prefer to pay as they go.']]]
   };
-  var NOUN = {'Retail & shopping centers':'retail and shopping centers','Hotels':'hotels','Hospitals & healthcare':'hospitals and care sites','Warehouses & industrial':'warehouses and industrial sites','Apartment buildings':'apartment buildings'};
+  var NOUN = {'Hotels & hospitality':'hotels','Hospitals & healthcare':'hospitals and care sites','Apartments, condos & co-ops':'apartment buildings','Offices & retail':'offices and retail','Warehouses & industrial sites':'warehouses and industrial sites','Parking lots & garages':'parking lots and garages','Schools & campuses':'schools and campuses'};
   function rec(type, locs) {
     var why = "You open on a schedule. One fixed price means a crew is booked for your site before every storm, not called in after it.";
-    if (['Hotels','Hospitals & healthcare','Apartment buildings'].indexOf(type) > -1) why = "Your site needs clearing at every hour. One fixed price means every storm is covered, with nobody waiting on a sign-off at 3 AM.";
-    if (['Warehouses & industrial','Retail & shopping centers'].indexOf(type) > -1) why = "Big surfaces need plows on every storm. One fixed price keeps the cost the same, even in a heavy winter.";
+    if (['Hotels & hospitality','Hospitals & healthcare','Apartments, condos & co-ops'].indexOf(type) > -1) why = "Your site needs clearing at every hour. One fixed price means every storm is covered, with nobody waiting on a sign-off at 3 AM.";
+    if (['Warehouses & industrial sites','Parking lots & garages','Schools & campuses'].indexOf(type) > -1) why = "Big surfaces need plows on every storm. One fixed price keeps the cost the same, even in a heavy winter.";
     if (locs && !/^1 /.test(locs)) why += ' Across ' + locs.replace(' locations', ' sites') + ', it also keeps every location on one standard and one budget.';
     return { tag: 'Recommended for ' + (NOUN[type] || 'sites like yours'), why: why };
   }
@@ -149,7 +151,8 @@
     h += '<div class="f-prog"><span>Step ' + (st.i + 1) + ' of 5 · ' + s[0] + '</span><span class="f-comm">Commercial properties only</span></div>';
     h += '<div class="f-dots">' + STEPS.map(function (_, k) { return '<i class="' + (k < st.i ? 'done' : k === st.i ? 'on' : '') + '"></i>'; }).join('') + '</div>';
     h += '<div class="fs on"><h3>' + s[1] + '<b>' + s[2] + '</b></h3>' + (s[3] ? '<p class="hint">' + s[3] + '</p>' : '');
-    if (st.i === 0) h += '<div class="tiles">' + TYPES.map(function (t) { return '<button type="button" class="tile' + (st.type === t[0] ? ' on' : '') + '" data-type="' + t[0] + '"><svg ' + SVGP + '>' + ICON[t[1]] + '</svg><span>' + t[0] + '</span></button>'; }).join('') + '</div>';
+    if (st.i === 0 && st.other) h += '<div class="other-box"><label for="' + (hero ? 'h' : 'q') + 'Other">What kind of property is it?</label><input id="' + (hero ? 'h' : 'q') + 'Other" data-f="otherText" placeholder="e.g. church, stadium, car dealership" value="' + esc(st.f.otherText || '') + '"/><button type="button" class="other-back" data-oback="1">← Pick from the list</button></div>';
+    else if (st.i === 0) h += '<div class="tiles">' + TYPES.map(function (t) { return '<button type="button" class="tile' + (st.type === t[0] ? ' on' : '') + '" data-type="' + t[0] + '"><svg ' + SVGP + '>' + ICON[t[1]] + '</svg><span>' + t[0] + '</span></button>'; }).join('') + '</div>';
     if (st.i === 1) h += '<div class="cards">' + LOCS.map(function (o) { return '<button type="button" class="cardopt' + (st.locs === o ? ' on' : '') + '" data-locs="' + o + '">' + o + '<span class="tick">' + TICK + '</span></button>'; }).join('') + '</div>';
     if (st.i === 2) h += '<div class="cards c3">' + WHERE.map(function (o) { return '<button type="button" class="cardopt' + (st.where.indexOf(o) > -1 ? ' on' : '') + '" data-where="' + o + '">' + o + '<span class="tick">' + TICK + '</span></button>'; }).join('') + '</div>';
     if (st.i === 3) {
@@ -166,13 +169,14 @@
       h += '<div class="fld full"><label>Site ' + (st.addrs.length > 1 ? 'addresses' : 'address') + '</label><div class="addrs">' + st.addrs.map(function (a, k) { return '<div class="addr' + (k === 0 && st.err.addr ? ' err' : '') + (a.picked ? ' ok' : '') + '" data-k="' + k + '"><span class="addr-pin">' + (k + 1) + '</span><input data-addr="' + k + '" autocomplete="off" placeholder="' + (k ? 'Next site address' : 'Start typing the site address') + '" value="' + esc(a.label) + '"/>' + (a.picked ? '<span class="addr-ok">' + TICK + '</span>' : '') + (k ? '<button type="button" class="addr-x" data-rm="' + k + '">×</button>' : '') + '</div>'; }).join('') + '</div><button type="button" class="addr-add" data-add="1">+ Add another location</button></div>';
       h += '<div class="fld full"><label for="qNotes">Anything we should know? (optional)</label><textarea id="qNotes" data-f="notes" rows="2" placeholder="e.g. loading bay at the back, opens at 6 AM">' + esc(st.f.notes) + '</textarea></div></div>';
     }
-    h += '</div><div class="f-nav' + (st.i === 0 ? ' f-nav-0' : '') + '"><button type="button" class="f-back' + (st.i > 0 ? ' show' : '') + '" data-back="1">← Back</button>' + (st.i > 0 ? '<button type="button" class="btn btn-ice" data-next="1">' + (st.i === 4 ? 'Get my quote' : 'Continue') + ' <span class="arr">→</span></button>' : '') + '</div>';
+    h += '</div><div class="f-nav' + (st.i === 0 && !st.other ? ' f-nav-0' : '') + '"><button type="button" class="f-back' + (st.i > 0 ? ' show' : '') + '" data-back="1">← Back</button>' + (st.i > 0 || st.other ? '<button type="button" class="btn btn-ice" data-next="1">' + (st.i === 4 ? 'Get my quote' : 'Continue') + ' <span class="arr">→</span></button>' : '') + '</div>';
     var stepChanged = host.getAttribute('data-step') !== String(st.i);
     host.innerHTML = h; host.setAttribute('data-step', st.i);
     if (hero && stepChanged && host.parentElement && host.parentElement.scrollTop) host.parentElement.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function shake() { var f = host.querySelector('.fs'); if (f && f.animate) f.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); }
   function next() {
+    if (st.i === 0 && st.other && (st.f.otherText || '').trim().length < 2) return shake();
     if (st.i === 0 && !st.type || st.i === 1 && !st.locs || st.i === 2 && !st.where.length) return shake();
     if (st.i === 4) {
       st.err = { name: st.f.name.trim().length < 2, email: !/.+@.+\..+/.test(st.f.email.trim()), phone: st.f.phone.replace(/\D/g, '').length < 7, addr: st.addrs[0].label.trim().length < 5 };
@@ -188,7 +192,8 @@
     var pc = e.target.closest('.pcard');
     if (pc) { var k1 = pc.dataset.plan; st.plan = k1; host.querySelectorAll('.pcard').forEach(function (c) { var on = c === pc; c.classList.toggle('on', on); c.setAttribute('aria-checked', on); }); if (!more[k1]) { more[k1] = true; pc.classList.add('open'); var bb = pc.querySelector('.pc-rm'); bb.setAttribute('aria-expanded', true); bb.firstChild.textContent = 'Show less'; } return; }
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.type) { st.type = b.dataset.type; render(); auto(); }
+    if (b.dataset.oback) { st.other = false; st.type = ''; render(); }
+    else if (b.dataset.type) { st.type = b.dataset.type; st.other = st.type === OTHER; render(); if (st.other) { var oi = host.querySelector('[data-f="otherText"]'); if (oi) oi.focus(); } else auto(); }
     else if (b.dataset.locs) { st.locs = b.dataset.locs; render(); auto(); }
     else if (b.dataset.where) { var w = b.dataset.where, k = st.where.indexOf(w); if (k > -1) st.where.splice(k, 1); else st.where.push(w); render(); }
     else if (b.dataset.haul) { st.haul = !st.haul; render(); }
@@ -236,6 +241,7 @@
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length; showDd(e.target.parentNode); }
     if (e.key === 'Enter') { e.preventDefault(); pick(list[hi]); }
   });
+  host.addEventListener('keydown', function (e) { if (e.target.dataset && e.target.dataset.f === 'otherText' && e.key === 'Enter') { e.preventDefault(); next(); } });
   host.addEventListener('keydown', function (e) { var pc = e.target.closest && e.target.closest('.pcard'); if (pc && e.target === pc && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pc.click(); } });
   host.addEventListener('focusout', function (e) { if (e.target.dataset.addr != null) setTimeout(closeDd, 160); });
   /* prefill from the pricing section (bottom form only) */
