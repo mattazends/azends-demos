@@ -602,3 +602,10 @@ a.boro:hover{color:var(--ice)}
 .tile svg{width:24px;height:24px}
 .form-hero .tile{min-height:92px;font-size:13.5px}
 @media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:86px;font-size:13.5px}}
+/* hero card: the 6 tiles fill the card, no gap underneath */
+@media (min-width:641px){
+  .hcard .form-hero .fs.on{flex:1;display:flex;flex-direction:column}
+  .hcard .form-hero .tiles{flex:1;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;margin-bottom:2px}
+  .hcard .form-hero .tile{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:0 14px;font-size:14.5px;line-height:1.25}
+  .hcard .form-hero .tile svg{width:24px;height:24px;flex:none}
+}
