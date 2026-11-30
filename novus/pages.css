@@ -595,3 +595,10 @@ a.boro:hover{color:var(--ice)}
   .form-hero .fs+.f-nav{margin-top:auto}
 }
 .form-hero .f-nav-0{display:none}
+
+/* 6 property types: 3 x 2 */
+.tiles,.form-hero .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{min-height:104px;font-size:14.5px}
+.tile svg{width:24px;height:24px}
+.form-hero .tile{min-height:92px;font-size:13.5px}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:86px;font-size:13.5px}}

@@ -117,7 +117,7 @@
     gym:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',
     more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
   };
-  var TYPES = [['Retail / storefront','store'],['Shopping center','mall'],['Hotel','hotel'],['Hospital / healthcare','health'],['Office / bank','office'],['Warehouse / distribution','warehouse'],['Industrial site','factory'],['Apartment building','apartment'],['Parking lot','lot'],['Construction site','crane'],['Gym / fitness','gym'],['Something else','more']];
+  var TYPES = [['Retail & shopping centers','store'],['Hotels','hotel'],['Hospitals & healthcare','health'],['Warehouses & industrial','warehouse'],['Apartment buildings','apartment'],['Other','more']];
   var LOCS = ['1 location','2–5 locations','6–20 locations','20+ locations'];
   var WHERE = ['Manhattan','Brooklyn','Queens','The Bronx','Staten Island','Outside NYC'];
   var PLANS = {
@@ -125,11 +125,11 @@
     s: ['Seasonal pricing','One fixed price for the whole season, split into five monthly payments.',['Every storm covered, however many there are','A budget you know in November','Crews assigned to your site before the first flake'],[['How you pay','One price for the whole season, paid in five equal monthly payments. A heavy winter costs you the same as a quiet one.'],["What's covered",'Every storm, start to finish: pre-treatment before it, plowing and sidewalks during it, re-treating against refreeze after it.'],['Why we recommend it','Your crew is booked for your site before the season starts, so nothing waits on a call or a sign-off mid-storm.'],['Best for','Hotels, hospitals, retail chains, warehouses and anyone with several sites who needs every storm handled.']]],
     v: ['Per-visit pricing','You sign up for the season and pay for each visit as it snows.',['Same crews and same site plan','Billed per storm, by the visit','Suits sites that only need the big storms'],[['How you pay','You sign up for the season, then each visit is billed as it happens. A quiet winter costs less, a heavy one costs more.'],["What's covered",'The same site plan and the same crews. We go out as it snows, at the depths agreed in your plan.'],['Good to know','You still sign up before the season, so your site is walked, planned and on the route before the first storm.'],['Best for','Sites that only need clearing on the bigger storms, or owners who prefer to pay as they go.']]]
   };
-  var NOUN = {'Retail / storefront':'storefronts','Shopping center':'shopping centers','Hotel':'hotels','Hospital / healthcare':'hospitals and care sites','Office / bank':'offices and banks','Warehouse / distribution':'warehouses','Industrial site':'industrial sites','Apartment building':'apartment buildings','Parking lot':'parking lots','Construction site':'construction sites','Gym / fitness':'gyms and studios'};
+  var NOUN = {'Retail & shopping centers':'retail and shopping centers','Hotels':'hotels','Hospitals & healthcare':'hospitals and care sites','Warehouses & industrial':'warehouses and industrial sites','Apartment buildings':'apartment buildings'};
   function rec(type, locs) {
     var why = "You open on a schedule. One fixed price means a crew is booked for your site before every storm, not called in after it.";
-    if (['Hotel','Hospital / healthcare','Apartment building'].indexOf(type) > -1) why = "Your site needs clearing at every hour. One fixed price means every storm is covered, with nobody waiting on a sign-off at 3 AM.";
-    if (['Warehouse / distribution','Industrial site','Parking lot','Construction site','Shopping center'].indexOf(type) > -1) why = "Big surfaces need plows on every storm. One fixed price keeps the cost the same, even in a heavy winter.";
+    if (['Hotels','Hospitals & healthcare','Apartment buildings'].indexOf(type) > -1) why = "Your site needs clearing at every hour. One fixed price means every storm is covered, with nobody waiting on a sign-off at 3 AM.";
+    if (['Warehouses & industrial','Retail & shopping centers'].indexOf(type) > -1) why = "Big surfaces need plows on every storm. One fixed price keeps the cost the same, even in a heavy winter.";
     if (locs && !/^1 /.test(locs)) why += ' Across ' + locs.replace(' locations', ' sites') + ', it also keeps every location on one standard and one budget.';
     return { tag: 'Recommended for ' + (NOUN[type] || 'sites like yours'), why: why };
   }
