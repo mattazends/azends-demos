@@ -66,8 +66,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* ---------- NAV ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:80;padding:clamp(14px,1.4vw,22px) 0;transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s,transform .5s var(--ease);border-bottom:1px solid transparent}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{height:clamp(44px,3vw,52px);padding:0 clamp(16px,1.2vw,20px);border-radius:14px;background:var(--dk);display:flex;align-items:center;flex:none}
-.logo img{height:clamp(22px,1.5vw,26px);width:auto}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:clamp(34px,2.6vw,48px);width:auto;transition:height .5s var(--ease)}
+.nav.solid .logo img{height:clamp(30px,2.2vw,40px)}
 .links{display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .5s,border-color .5s}
 .links a{padding:clamp(8px,.6vw,10px) clamp(13px,1vw,18px);border-radius:99px;font-size:clamp(13.5px,.9vw,15px);color:#fff;transition:background .3s,color .3s}
 .links a:hover{background:rgba(255,255,255,.14)}
@@ -75,12 +76,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tel{font-size:clamp(13.5px,.9vw,15px);font-weight:500;color:#fff;padding:0 14px;height:clamp(44px,3vw,52px);display:flex;align-items:center;gap:8px;border-radius:99px;transition:color .4s}
 .tel:before{content:"";width:7px;height:7px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 4px rgba(60,207,110,.2)}
 .nav .btn{height:clamp(44px,3vw,52px)}
-.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--dk);color:#fff;place-items:center}
-.nav.solid{background:rgba(244,242,238,.84);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);padding:10px 0;border-color:var(--ln)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;place-items:center}
+.nav.solid{background:rgba(14,15,17,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);padding:10px 0;border-color:rgba(255,255,255,.08)}
 .nav.solid .links{background:transparent;border-color:transparent}
-.nav.solid .links a{color:var(--ink)}
-.nav.solid .links a:hover{background:rgba(18,18,20,.06)}
-.nav.solid .tel{color:var(--ink)}
 .mmenu{position:fixed;inset:0;z-index:90;background:var(--dk);color:#fff;padding:96px var(--g) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .mmenu.open{opacity:1;pointer-events:auto}
 .mmenu a{font-size:34px;font-weight:300;letter-spacing:-.04em;padding:6px 0;border-bottom:1px solid var(--dln)}
@@ -92,13 +90,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:hz 16s var(--slow) forwards}
 .hero .poster{transition:opacity 1s}
 @keyframes hz{to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,8,.5) 0%,rgba(6,7,8,0) 26%,rgba(6,7,8,.12) 52%,rgba(6,7,8,.82) 100%),radial-gradient(ellipse at 20% 100%,rgba(6,7,8,.5),transparent 60%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,8,.55) 0%,rgba(6,7,8,.1) 30%,rgba(6,7,8,.2) 70%,rgba(6,7,8,.8) 100%),radial-gradient(ellipse at center,rgba(6,7,8,.42),transparent 70%)}
 .hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2}
-.hero .row{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,3vw,60px);align-items:end;padding-bottom:clamp(30px,4.4vh,56px)}
+.hero .in>.wrap{display:flex;flex-direction:column;height:100%}
+.hero .row{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(26px,2.6vw,44px);padding-bottom:clamp(40px,7vh,96px)}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(12px);animation:wIn 1.3s var(--slow) forwards}
 @keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
-.hero .ctas{display:flex;flex-direction:column;gap:10px;align-items:stretch;opacity:0;animation:wIn 1.2s 1.1s var(--slow) forwards}
-.hero .ctas .btn{justify-content:space-between}
+.hero .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;opacity:0;animation:wIn 1.2s 1.1s var(--slow) forwards}
+.hero .ctas .btn{justify-content:center}
+.hero .in{top:0;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .in>.wrap{width:100%}
+.hero .row{flex:1;justify-content:center;padding-top:110px}
 .hstrip{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.18);padding:clamp(14px,1.3vw,20px) 0 clamp(18px,1.8vw,28px);font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.66);opacity:0;animation:wIn 1.2s 1.4s var(--slow) forwards}
 .hstrip span b{color:#fff;font-weight:500}
 .hstrip .sc{display:flex;align-items:center;gap:10px}
@@ -151,7 +153,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .panel.open .badge-float{opacity:1;transition-delay:.4s}
 
 /* ---------- QUOTE ---------- */
-.quote{padding:clamp(40px,5vw,90px) 0 clamp(84px,9vw,160px)}
+.quote{padding:clamp(40px,5vw,90px) 0 clamp(20px,3vw,50px)}
 .qbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,110px);background:var(--wh);border:1px solid var(--ln);border-radius:calc(var(--r) + 6px);padding:clamp(22px,3.6vw,64px)}
 .qintro{display:flex;flex-direction:column}
 .qintro .h2{font-size:clamp(34px,3.6vw,68px);margin:clamp(16px,1.6vw,26px) 0 16px}
@@ -450,7 +452,8 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
   .lab{font-size:11px}
   /* hero */
   .hero{min-height:580px}
-  .hero .row{grid-template-columns:1fr;gap:26px;padding-bottom:24px}
+  .hero .row{gap:26px;padding-bottom:32px;padding-top:90px}
+  .hero .ctas{flex-direction:column;align-items:stretch;width:100%;max-width:340px}
   .hero h1{font-size:clamp(46px,13.4vw,64px)}
   .hero .ctas .btn{height:56px;font-size:16px}
   .hstrip{font-size:10.5px}
@@ -482,7 +485,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
   .tags span{font-size:10px;padding:6px 9px}
   .badge-float{font-size:12px}
   /* quote */
-  .quote{padding:8px 0 64px}
+  .quote{padding:20px 0 24px}
   .qbox{padding:22px 16px 20px;border-radius:24px;gap:22px}
   .qintro .h2{font-size:34px;margin:14px 0 10px}
   .qintro .p{display:none}
@@ -601,7 +604,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
   <div class="in">
     <div class="wrap">
       <div class="row">
-        <h1 class="h1"><span class="w" style="animation-delay:.15s">Britain's</span> <span class="w" style="animation-delay:.27s">mastic</span><br><span class="w" style="animation-delay:.39s">specialists.</span> <b><span class="w" style="animation-delay:.6s">Since</span> <span class="w r" style="animation-delay:.75s">1985.</span></b></h1>
+        <h1 class="h1"><span class="w" style="animation-delay:.15s">Mastic</span> <span class="w" style="animation-delay:.27s">&amp;</span> <span class="w" style="animation-delay:.33s">sealant</span><br><span class="w" style="animation-delay:.42s">specialists.</span> <b><span class="w" style="animation-delay:.6s">Since</span> <span class="w r" style="animation-delay:.75s">1985.</span></b></h1>
         <div class="ctas">
           <a class="btn btn-red" href="#quote">Get a free quote <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
           <a class="btn btn-glass" href="tel:+441708523921">Call 01708 523921</a>
@@ -614,75 +617,6 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
         <span class="sc hide-m">Scroll <i></i></span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CLIENT LOGOS -->
-<section class="logos">
-  <div class="wrap">
-    <div class="top">
-      <h2 class="rv">Trusted by the UK's <b>leading main contractors.</b></h2>
-      <span class="lab rv d1">Tier 1 partners</span>
-    </div>
-    <div class="lgrid rv d1"><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Balfour.png" alt="Balfour Beatty logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Bam.png" alt="BAM logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Bouygues.png" alt="Bouygues UK logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/Bovis-logo-new.png" alt="Bovis logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Kier-logo.png" alt="Kier logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Laing-ORourke.png" alt="Laing O'Rourke logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Mace-logo.png" alt="Mace logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/McLaren.png" alt="McLaren logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Morgan-Sindall.png" alt="Morgan Sindall logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/McAlpine-logo.png" alt="Sir Robert McAlpine logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Wates-logo.png" alt="Wates logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/W-Dixon.png" alt="Willmott Dixon logo" loading="lazy"></div></div>
-  </div>
-</section>
-
-<!-- STATEMENT -->
-<section class="sec stmt">
-  <div class="wrap">
-    <span class="lab rv">Who we are</span>
-    <p class="big" id="stmt">From a single shower in Southend to the joints of Wembley and the Emirates, every seal we've laid since 1985 is done the same way. Cut out, primed, applied and tooled by our own accredited teams. <b>Nationwide, and never rushed.</b></p>
-    <div class="pillars">
-      <div class="rv"><span class="n">01</span><h3>Mastic first</h3><p>Sealants are our core trade. Every other service we run supports it.</p></div>
-      <div class="rv d1"><span class="n">02</span><h3>Nationwide, still local</h3><p>Six UK offices, so there's always a Fastglobe team close to your job.</p></div>
-      <div class="rv d2"><span class="n">03</span><h3>Accredited throughout</h3><p>ISO 9001, 14001 and 45001, plus CHAS, SafeContractor and Constructionline.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="sec" id="services" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="lab rv">What we do</span><h2 class="h2 rv">Mastic is what we're known for. <b>The rest backs it up.</b></h2></div>
-      <p class="p rv d1">Sealants have been our core trade for 40 years. Around them we run the specialist works most jobs need, so one team handles the lot.</p>
-    </div>
-    <div class="panels rv">
-      <article class="panel open" data-i="0">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/06/Waterproofing-home-img.png" alt="Fastglobe operative applying mastic sealant on site">
-        <span class="badge-float"><i>★</i>Our core service</span>
-        <span class="vlabel">Mastic &amp; sealants</span>
-        <div class="pc"><h3><b>Mastic</b> &amp; sealant application</h3><p>What we've done since 1985. Perimeter, glazing, cladding, fire, acoustic and movement joints, plus every bath, shower and kitchen. Colour matched to the job.</p><div class="tags"><span>Windows &amp; doors</span><span>Cladding</span><span>Fire &amp; acoustic</span><span>Coloured mastic</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-      <article class="panel" data-i="1">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Waterproofing-home-square.png" alt="Structural waterproofing works to a pool basin">
-        <span class="vlabel">Waterproofing</span>
-        <div class="pc"><h3><b>Structural</b> waterproofing</h3><p>Basements, pools, podiums and below-ground structures kept dry, with approved manufacturer systems.</p><div class="tags"><span>Basements</span><span>Pools</span><span>Podium decks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-      <article class="panel" data-i="2">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Home-services-joints.png" alt="Sealed movement joint in a concrete floor">
-        <span class="vlabel">Movement joints</span>
-        <div class="pc"><h3><b>Mechanical</b> &amp; movement joints</h3><p>Floor, wall and expansion joint systems for car parks, warehouses, hospitals and stadiums.</p><div class="tags"><span>Expansion joints</span><span>Floor joints</span><span>Car parks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-      <article class="panel" data-i="3">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/08/Home-services-squares-abseiling.png" alt="Fastglobe rope access technician abseiling a historic facade">
-        <span class="vlabel">Rope access</span>
-        <div class="pc"><h3><b>Industrial</b> abseiling</h3><p>Rope access sealing and repairs on high facades with no scaffold, so less cost and less disruption.</p><div class="tags"><span>Facade sealing</span><span>High level repairs</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-      <article class="panel" data-i="4">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Concrete-repair-home-square2.png" alt="Concrete repair and grouting in progress">
-        <span class="vlabel">Concrete repair</span>
-        <div class="pc"><h3><b>Concrete</b> repair &amp; grouting</h3><p>Spalling, cracks and voids repaired and grouted to protect the structure and stop water getting in.</p><div class="tags"><span>Spalling</span><span>Crack injection</span><span>Grouting</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-      <article class="panel" data-i="5">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Anti-graffiti-square.png" alt="Concrete wall protected with anti-graffiti coating">
-        <span class="vlabel">Anti-graffiti</span>
-        <div class="pc"><h3><b>Surface</b> &amp; anti-graffiti coatings</h3><p>Coatings and silane treatments that protect masonry and concrete and let graffiti wash straight off.</p><div class="tags"><span>Anti-graffiti</span><span>Silane</span><span>Masonry protection</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
-      </article>
-    </div>
-  
-  
   </div>
 </section>
 
@@ -782,6 +716,75 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
   </div>
 </section>
 
+<!-- CLIENT LOGOS -->
+<section class="logos">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="rv">Working alongside the UK's <b>leading contractors.</b></h2>
+      <span class="lab rv d1">Some of who we work with</span>
+    </div>
+    <div class="lgrid rv d1"><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Balfour.png" alt="Balfour Beatty logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Bam.png" alt="BAM logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Bouygues.png" alt="Bouygues UK logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/Bovis-logo-new.png" alt="Bovis logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Kier-logo.png" alt="Kier logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Laing-ORourke.png" alt="Laing O'Rourke logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Mace-logo.png" alt="Mace logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/McLaren.png" alt="McLaren logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Morgan-Sindall.png" alt="Morgan Sindall logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/McAlpine-logo.png" alt="Sir Robert McAlpine logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/Wates-logo.png" alt="Wates logo" loading="lazy"></div><div><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/03/W-Dixon.png" alt="Willmott Dixon logo" loading="lazy"></div></div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="sec stmt">
+  <div class="wrap">
+    <span class="lab rv">Who we are</span>
+    <p class="big" id="stmt">From a single shower in Southend to the joints of Wembley and the Emirates, every seal we've laid since 1985 is done the same way. Cut out, primed, applied and tooled by our own accredited teams. <b>Nationwide, and never rushed.</b></p>
+    <div class="pillars">
+      <div class="rv"><span class="n">01</span><h3>Mastic first</h3><p>Sealants are our core trade. Every other service we run supports it.</p></div>
+      <div class="rv d1"><span class="n">02</span><h3>Nationwide, still local</h3><p>Six UK offices, so there's always a Fastglobe team close to your job.</p></div>
+      <div class="rv d2"><span class="n">03</span><h3>Accredited throughout</h3><p>ISO 9001, 14001 and 45001, plus CHAS, SafeContractor and Constructionline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab rv">What we do</span><h2 class="h2 rv">Mastic first. <b>Everything around it too.</b></h2></div>
+      <p class="p rv d1">Sealants have been our core trade for 40 years. Around them we run the specialist works most jobs need, so one team handles the lot.</p>
+    </div>
+    <div class="panels rv">
+      <article class="panel open" data-i="0">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/06/Waterproofing-home-img.png" alt="Fastglobe operative applying mastic sealant on site">
+        <span class="badge-float"><i>★</i>Our core service</span>
+        <span class="vlabel">Mastic &amp; sealants</span>
+        <div class="pc"><h3><b>Mastic</b> &amp; sealant application</h3><p>What we've done since 1985. Perimeter, glazing, cladding, fire, acoustic and movement joints, plus every bath, shower and kitchen. Colour matched to the job.</p><div class="tags"><span>Windows &amp; doors</span><span>Cladding</span><span>Fire &amp; acoustic</span><span>Coloured mastic</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+      <article class="panel" data-i="1">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Waterproofing-home-square.png" alt="Structural waterproofing works to a pool basin">
+        <span class="vlabel">Waterproofing</span>
+        <div class="pc"><h3><b>Structural</b> waterproofing</h3><p>Basements, pools, podiums and below-ground structures kept dry, with approved manufacturer systems.</p><div class="tags"><span>Basements</span><span>Pools</span><span>Podium decks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+      <article class="panel" data-i="2">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Home-services-joints.png" alt="Sealed movement joint in a concrete floor">
+        <span class="vlabel">Movement joints</span>
+        <div class="pc"><h3><b>Mechanical</b> &amp; movement joints</h3><p>Floor, wall and expansion joint systems for car parks, warehouses, hospitals and stadiums.</p><div class="tags"><span>Expansion joints</span><span>Floor joints</span><span>Car parks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+      <article class="panel" data-i="3">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/08/Home-services-squares-abseiling.png" alt="Fastglobe rope access technician abseiling a historic facade">
+        <span class="vlabel">Rope access</span>
+        <div class="pc"><h3><b>Industrial</b> abseiling</h3><p>Rope access sealing and repairs on high facades with no scaffold, so less cost and less disruption.</p><div class="tags"><span>Facade sealing</span><span>High level repairs</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+      <article class="panel" data-i="4">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Concrete-repair-home-square2.png" alt="Concrete repair and grouting in progress">
+        <span class="vlabel">Concrete repair</span>
+        <div class="pc"><h3><b>Concrete</b> repair &amp; grouting</h3><p>Spalling, cracks and voids repaired and grouted to protect the structure and stop water getting in.</p><div class="tags"><span>Spalling</span><span>Crack injection</span><span>Grouting</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+      <article class="panel" data-i="5">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Anti-graffiti-square.png" alt="Concrete wall protected with anti-graffiti coating">
+        <span class="vlabel">Anti-graffiti</span>
+        <div class="pc"><h3><b>Surface</b> &amp; anti-graffiti coatings</h3><p>Coatings and silane treatments that protect masonry and concrete and let graffiti wash straight off.</p><div class="tags"><span>Anti-graffiti</span><span>Silane</span><span>Masonry protection</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+      </article>
+    </div>
+  
+  
+  </div>
+</section>
+
 <!-- HOW WE WORK -->
 <section class="sec how" id="process">
   <div class="wrap howg">
@@ -806,14 +809,14 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
 <section class="sec dark stats">
   <div class="wrap">
     <div class="head">
-      <div><span class="lab rv">Fastglobe in numbers</span><h2 class="h2 rv">Four decades. <b>Six offices. One standard.</b></h2></div>
+      <div><span class="lab rv">Fastglobe in numbers</span><h2 class="h2 rv">Four decades in. <b>Still doing it properly.</b></h2></div>
       <p class="p rv d1">Accredited teams that have grown from Essex to the whole of the UK, without changing how a joint gets sealed.</p>
     </div>
     <div class="sgrid" id="sgrid">
       <div class="rv"><span class="k">Established</span><div class="num"><span data-count="1985" data-from="1950">1950</span></div><p class="t"><b>Sealing since day one</b>Mastic specialists from the start.</p><div class="sviz"><div class="tl"><i></i></div><div class="tlk"><span>1985</span><span>Today</span></div></div></div>
       <div class="rv d1"><span class="k">Experience</span><div class="num"><span data-count="40">0</span><sup>+</sup></div><p class="t"><b>Years of joints</b>From homes to high rises, airports and stadiums.</p><div class="sviz"><div class="chips" data-chips><span>Homes</span><span>High rises</span><span>Airports</span><span>Stadiums</span><span>Tunnels</span><span>Hospitals</span></div></div></div>
       <div class="rv d2"><span class="k">UK offices</span><div class="num"><span data-count="6">0</span></div><p class="t"><b>Nationwide cover</b>Head office in Rainham, Essex.</p><div class="sviz"><div class="chips" data-chips><span class="hq">Rainham</span><span>Trowbridge</span><span>Aldridge</span><span>Chorley</span><span>Durham</span><span>Salisbury</span></div></div></div>
-      <div class="rv d3"><span class="k">Accreditations</span><div class="num"><span data-count="8">0</span></div><p class="t"><b>Fully vetted</b>Every framework a Tier 1 asks for.</p><div class="sviz"><div class="alogos" data-chips><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO9001-150x150-1.png" alt="ISO 9001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO14001-150x150-1.png" alt="ISO 14001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO45001-150x150-1.png" alt="ISO 45001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/CHAS-150x150-1.png" alt="CHAS" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Safe-Contractor-150x150-1.png" alt="SafeContractor" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Constructionline-150x150-1.png" alt="Constructionline" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/SMAS-150x150-1.png" alt="SMAS Worksafe" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ASA-150x150-1.png" alt="ASA" loading="lazy"></span></div></div></div>
+      <div class="rv d3"><span class="k">Accreditations</span><div class="num"><span data-count="8">0</span></div><p class="t"><b>Fully vetted</b>Independently checked, every year.</p><div class="sviz"><div class="alogos" data-chips><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO9001-150x150-1.png" alt="ISO 9001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO14001-150x150-1.png" alt="ISO 14001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO45001-150x150-1.png" alt="ISO 45001" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/CHAS-150x150-1.png" alt="CHAS" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Safe-Contractor-150x150-1.png" alt="SafeContractor" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Constructionline-150x150-1.png" alt="Constructionline" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/SMAS-150x150-1.png" alt="SMAS Worksafe" loading="lazy"></span><span><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ASA-150x150-1.png" alt="ASA" loading="lazy"></span></div></div></div>
     </div>
   </div>
 </section>
@@ -828,18 +831,6 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
       <a class="btn btn-wh rv d1" href="#quote">Book a reseal <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     </div>
     <div class="dlist rv d2"><span>Baths &amp; showers</span><span>Kitchens &amp; worktops</span><span>Windows &amp; doors</span><span>Flooring</span><span>Extensions &amp; brickwork</span><span>Expansion joints</span><span>Pools &amp; hot tubs</span><span>Saunas &amp; steam rooms</span></div>
-  </div>
-</section>
-
-<!-- ACCREDITATIONS -->
-<section class="sec" id="accreditations">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="lab rv">Accreditations</span><h2 class="h2 rv">Accredited to the standards <b>Tier 1s ask for.</b></h2></div>
-      <p class="p rv d1">Fully vetted for main contractor frameworks, with the same accredited teams on every domestic job.</p>
-    </div>
-    <div class="agrid"><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO9001-150x150-1.png" alt="ISO 9001 logo" loading="lazy"><div><b>ISO 9001</b><span>Quality management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO14001-150x150-1.png" alt="ISO 14001 logo" loading="lazy"><div><b>ISO 14001</b><span>Environmental management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO45001-150x150-1.png" alt="ISO 45001 logo" loading="lazy"><div><b>ISO 45001</b><span>Health &amp; safety management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/CHAS-150x150-1.png" alt="CHAS logo" loading="lazy"><div><b>CHAS</b><span>Contractor health &amp; safety</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Safe-Contractor-150x150-1.png" alt="SafeContractor logo" loading="lazy"><div><b>SafeContractor</b><span>Approved contractor</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Constructionline-150x150-1.png" alt="Constructionline logo" loading="lazy"><div><b>Constructionline</b><span>Pre-qualified supplier</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/SMAS-150x150-1.png" alt="SMAS Worksafe logo" loading="lazy"><div><b>SMAS Worksafe</b><span>Safety assessed contractor</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ASA-150x150-1.png" alt="ASA logo" loading="lazy"><div><b>ASA</b><span>Association of Sealant Applicators</span></div></div></div>
-    <div class="approved rv">Approved installers for <b>Sika</b><b>Fosroc</b><b>Dow Corning</b></div>
   </div>
 </section>
 
@@ -873,7 +864,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
 <section class="sec" id="coverage">
   <div class="wrap">
     <div class="head">
-      <div><span class="lab rv">Areas we cover</span><h2 class="h2 rv">Nationwide cover. <b>Local teams.</b></h2></div>
+      <div><span class="lab rv">Areas we cover</span><h2 class="h2 rv">Local teams, <b>wherever you are.</b></h2></div>
       <p class="p rv d1">Six offices across the UK means there's always a Fastglobe team nearby, whether it's one bathroom or a whole development.</p>
     </div>
     <div class="olist"><div class="orow rv"><span class="rg">Head office <em>HQ</em></span><h3>Rainham</h3><p>Unit 1H, Barlow Way Business Centre, Rainham, Essex RM13 8BT</p><a href="tel:+441708523921"><span class="num-t">01708 523921</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="orow rv"><span class="rg">South West</span><h3>Trowbridge</h3><p>Unit 1, Old Ushers Yard, River Way, Trowbridge BA14 8LL</p><a href="tel:+441225752211"><span class="num-t">01225 752 211</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="orow rv"><span class="rg">Midlands</span><h3>Aldridge</h3><p>Unit 3, Coppice Lane, Aldridge, Walsall WS9 9AA</p><a href="tel:+441922457707"><span class="num-t">01922 457 707</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="orow rv"><span class="rg">North West</span><h3>Chorley</h3><p>Unit 6, Lower Healey Business Park, Chorley PR6 9AR</p><a href="tel:+441257276758"><span class="num-t">01257 276758</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="orow rv"><span class="rg">North East</span><h3>Durham</h3><p>Stanley, County Durham DH7 6HJ</p><a href="tel:+441132189701"><span class="num-t">0113 2189 701</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="orow rv"><span class="rg">Waterproofing</span><h3>Salisbury</h3><p>Unit 31, Glenmore Business Park, Salisbury SP2 7GL</p><a href="tel:+441722325335"><span class="num-t">01722 325335</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></div>
@@ -882,6 +873,18 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
       <div class="towns"><a href="#">Southend-on-Sea</a><a href="#">Chelmsford</a><a href="#">Colchester</a><a href="#">Basildon</a><a href="#">Romford</a><a href="#">Brentwood</a><a href="#">Canvey Island</a><a href="#">Benfleet</a><a href="#">Rayleigh</a><a href="#">Leigh-on-Sea</a><a href="#">Billericay</a><a href="#">Wickford</a><a href="#">Grays</a><a href="#">Rainham</a><a href="#">Hornchurch</a><a href="#">Upminster</a><a href="#">Harlow</a><a href="#">Loughton</a><a href="#">Epping</a><a href="#">Braintree</a><a href="#">Witham</a><a href="#">Maldon</a><a href="#">Clacton-on-Sea</a><a href="#">Hockley</a><a href="#">South Woodham Ferrers</a><a href="#">Saffron Walden</a><a href="#">Harwich</a><a href="#">Shenfield</a><button type="button" class="more-towns" onclick="this.parentElement.classList.add('all')">+ 18 more towns</button>
     </div>
     </div>
+  </div>
+</section>
+
+<!-- ACCREDITATIONS -->
+<section class="sec" id="accreditations" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab rv">Accreditations</span><h2 class="h2 rv">Properly <b>accredited.</b></h2></div>
+      <p class="p rv d1">The same checks the big contractors ask for, applied to every job we do, including yours.</p>
+    </div>
+    <div class="agrid"><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO9001-150x150-1.png" alt="ISO 9001 logo" loading="lazy"><div><b>ISO 9001</b><span>Quality management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO14001-150x150-1.png" alt="ISO 14001 logo" loading="lazy"><div><b>ISO 14001</b><span>Environmental management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ISO45001-150x150-1.png" alt="ISO 45001 logo" loading="lazy"><div><b>ISO 45001</b><span>Health &amp; safety management</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/CHAS-150x150-1.png" alt="CHAS logo" loading="lazy"><div><b>CHAS</b><span>Contractor health &amp; safety</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Safe-Contractor-150x150-1.png" alt="SafeContractor logo" loading="lazy"><div><b>SafeContractor</b><span>Approved contractor</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/Constructionline-150x150-1.png" alt="Constructionline logo" loading="lazy"><div><b>Constructionline</b><span>Pre-qualified supplier</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/SMAS-150x150-1.png" alt="SMAS Worksafe logo" loading="lazy"><div><b>SMAS Worksafe</b><span>Safety assessed contractor</span></div></div><div class="acard rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2024/12/ASA-150x150-1.png" alt="ASA logo" loading="lazy"><div><b>ASA</b><span>Association of Sealant Applicators</span></div></div></div>
+    <div class="approved rv">Approved installers for <b>Sika</b><b>Fosroc</b><b>Dow Corning</b></div>
   </div>
 </section>
 
