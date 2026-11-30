@@ -561,6 +561,39 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
 }
 .plus{display:none;position:absolute;right:14px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;place-items:center;font-size:18px;line-height:1;transition:opacity .3s}
 .panel.open .plus{opacity:0}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(10px,1vw,16px);margin-top:clamp(56px,6vw,110px)}
+.gal figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.gal .g1{aspect-ratio:auto}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--slow)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,7,8,.72))}
+.gal figcaption{position:absolute;left:clamp(16px,1.6vw,28px);right:16px;bottom:clamp(16px,1.6vw,26px);z-index:2;color:#fff;font-size:clamp(15px,1.1vw,19px);letter-spacing:-.02em}
+.gal figcaption span{display:block;font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:6px}
+/* how-we-work photo */
+.hfig{position:relative;margin-top:clamp(34px,3.6vw,64px);aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--bg2);max-width:560px}
+.hfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--slow),transform 1.4s var(--slow)}
+.hfig img.on{opacity:1;transform:none}
+.hcount{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(14,15,17,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.7);font-family:"Geist Mono",monospace;font-size:12px}
+.hcount b{color:#fff;font-weight:500;font-size:15px}
+/* project filters */
+.pr{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.pfil{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pfil button{font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid rgba(18,18,20,.16);transition:background .3s,color .3s,border-color .3s}
+.pfil button:hover{border-color:var(--ink)}
+.pfil button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:1180px){.hfig{display:none}.phead{flex-direction:column;align-items:stretch}.pr{align-items:flex-start;width:100%;min-width:0}.pfil{justify-content:flex-start}}
+@media (max-width:760px){
+  .gal{grid-template-columns:1fr 1fr;margin-top:40px;gap:8px}
+  .gal .g1{grid-column:1/-1;aspect-ratio:4/3}
+  .gal figure{border-radius:18px}
+  .gal figcaption{font-size:14px;left:14px;bottom:14px}
+  .gal figcaption span{font-size:10px}
+  .pfil{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px;width:calc(100% + 40px);scrollbar-width:none}
+  .pfil::-webkit-scrollbar{display:none}
+  .pfil button{white-space:nowrap;font-size:13.5px;flex:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.hero h1 .w,.hero .ctas,.hstrip{opacity:1}}
 </style>
 </head>
@@ -641,8 +674,8 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
         <div class="qstep on" data-s="start">
           <h3>Who's the work for?</h3>
           <div class="paths">
-            <button type="button" class="path" data-path="dom"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/Luxury-Home1.png" alt=""><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pin"><span class="k">For homeowners</span><b>Domestic</b><small>Baths, showers, kitchens, windows</small></span></button>
-            <button type="button" class="path" data-path="com"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Watford-FC-1.png" alt=""><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pin"><span class="k">Contractors &amp; businesses</span><b>Commercial</b><small>Developers, offices, sites, tenders</small></span></button>
+            <button type="button" class="path" data-path="dom"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/10/Page-header-domestic.png" alt=""><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pin"><span class="k">For homeowners</span><b>Domestic</b><small>Baths, showers, kitchens, windows</small></span></button>
+            <button type="button" class="path" data-path="com"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Tottenham-stadium-mastic.png" alt=""><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pin"><span class="k">Contractors &amp; businesses</span><b>Commercial</b><small>Developers, offices, sites, tenders</small></span></button>
           </div>
         </div>
 
@@ -737,6 +770,11 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
       <div class="rv d1"><span class="n">02</span><h3>Nationwide, still local</h3><p>Six UK offices, so there's always a Fastglobe team close to your job.</p></div>
       <div class="rv d2"><span class="n">03</span><h3>Accredited throughout</h3><p>ISO 9001, 14001 and 45001, plus CHAS, SafeContractor and Constructionline.</p></div>
     </div>
+    <div class="gal">
+      <figure class="g1 rv"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Wembley-mastic-1.png" alt="Fastglobe van inside Wembley Stadium" loading="lazy"><figcaption><span>Wembley Stadium</span>On site, not on a slide</figcaption></figure>
+      <figure class="g2 rv d1"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Lords-cricket.png" alt="Fastglobe operative at Lord's Cricket Ground" loading="lazy"><figcaption><span>Lord's Cricket Ground</span>Seating &amp; hospitality upgrades</figcaption></figure>
+      <figure class="g3 rv d2"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Basildon-mastic-man-1.png" alt="Finished kitchen sealant by Fastglobe in Basildon" loading="lazy"><figcaption><span>Basildon</span>A kitchen reseal, same standard</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -749,7 +787,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
     </div>
     <div class="panels rv">
       <article class="panel open" data-i="0">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/06/Waterproofing-home-img.png" alt="Fastglobe operative applying mastic sealant on site">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Romford-mastic-1.png" alt="Fastglobe sealant specialist applying mastic to a window frame">
         <span class="badge-float"><i>★</i>Our core service</span>
         <span class="vlabel">Mastic &amp; sealants</span>
         <div class="pc"><h3><b>Mastic</b> &amp; sealant application</h3><p>What we've done since 1985. Perimeter, glazing, cladding, fire, acoustic and movement joints, plus every bath, shower and kitchen. Colour matched to the job.</p><div class="tags"><span>Windows &amp; doors</span><span>Cladding</span><span>Fire &amp; acoustic</span><span>Coloured mastic</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
@@ -760,7 +798,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
         <div class="pc"><h3><b>Structural</b> waterproofing</h3><p>Basements, pools, podiums and below-ground structures kept dry, with approved manufacturer systems.</p><div class="tags"><span>Basements</span><span>Pools</span><span>Podium decks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
       </article>
       <article class="panel" data-i="2">
-        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Home-services-joints.png" alt="Sealed movement joint in a concrete floor">
+        <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Mechanical-joints-Everton-FC-1.png" alt="Mechanical joints installed by Fastglobe at the Hill Dickinson Stadium, Everton">
         <span class="vlabel">Movement joints</span>
         <div class="pc"><h3><b>Mechanical</b> &amp; movement joints</h3><p>Floor, wall and expansion joint systems for car parks, warehouses, hospitals and stadiums.</p><div class="tags"><span>Expansion joints</span><span>Floor joints</span><span>Car parks</span></div><a class="btn btn-wh" href="#quote">Get a price <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
       </article>
@@ -792,7 +830,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
       <span class="lab rv">How we work</span>
       <h2 class="h2 rv">Every joint done properly. <b>Every time.</b></h2>
       <p class="p rv d1">Most failed sealant isn't a bad product, it's a rushed joint. The same five steps go into a single shower or a stadium.</p>
-      <div class="big"><b id="hnum">01</b>/ 05</div>
+      <div class="hfig"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Lords-cricket.png" alt="Survey on site" loading="lazy" class="on"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Romford-mastic-2.png" alt="Clean joint, ready for sealant" loading="lazy"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Basildon-mastic-man-3.png" alt="Window and brickwork joint" loading="lazy"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Romford-mastic-1.png" alt="Applying sealant" loading="lazy"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Basildon-mastic-man-2.png" alt="Finished shower and skirting" loading="lazy"><div class="hcount"><b id="hnum">01</b>/ 05</div></div>
       <div class="bar"><i id="hbar"></i></div>
     </div>
     <div class="hsteps" id="hsteps">
@@ -839,24 +877,11 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
   <div class="wrap">
     <div class="phead">
       <div><span class="lab rv">Projects</span><h2 class="h2 rv">From Mayfair homes to <b>national stadiums.</b></h2></div>
-      <div class="parrows"><button aria-label="Previous" onclick="slide(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button aria-label="Next" onclick="slide(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="pr"><div class="pfil" id="pfil"><button class="on" data-f="all">All</button><button data-f="st">Stadiums &amp; arenas</button><button data-f="lm">Landmarks &amp; commercial</button><button data-f="hm">Homes</button></div><div class="parrows"><button aria-label="Previous" onclick="slide(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button aria-label="Next" onclick="slide(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
   </div>
   <div class="prow" id="prow">
-    <article class="pcard"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/One-Carrington-2.png" alt="One Carrington, Mayfair" loading="lazy"><div class="pt"><span>Mayfair, London</span><h3>One Carrington</h3></div></article>
-    <article class="pcard"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Watford-FC-1.png" alt="Watford Football Club stand" loading="lazy"><div class="pt"><span>Watford</span><h3>Watford Football Club</h3></div></article>
-    <article class="pcard"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/Luxury-Home1.png" alt="Luxury home, London" loading="lazy"><div class="pt"><span>London</span><h3>Luxury private residence</h3></div></article>
-    <article class="pcard"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/08/Home-services-squares-abseiling.png" alt="Rope access facade sealing" loading="lazy"><div class="pt"><span>Rope access</span><h3>Heritage facade sealing</h3></div></article>
-    <article class="pcard list"><h3>Also sealed by Fastglobe</h3><ul>
-      <li>Emirates Stadium <span>London</span></li>
-      <li>Wembley Stadium <span>Brent</span></li>
-      <li>Heathrow Airport <span>Hillingdon</span></li>
-      <li>HMP Chelmsford <span>Essex</span></li>
-      <li>Imperial War Museum <span>London</span></li>
-      <li>County Hall <span>London</span></li>
-      <li>Lee Tunnel <span>Newham</span></li>
-      <li>One Pancras Square <span>King's Cross</span></li>
-    </ul></article>
+    <article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Stadium-mastic-Wembley.png" alt="Wembley Stadium by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Wembley</span><h3>Wembley Stadium</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Stadium-mastic-Tottenham.png" alt="Tottenham Hotspur Stadium by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Tottenham</span><h3>Tottenham Hotspur Stadium</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Stadium-mastic-Wimbledon.png" alt="Centre Court, All England Club by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Wimbledon</span><h3>Centre Court, All England Club</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Lords-cricket.png" alt="Lord's Cricket Ground by Fastglobe Mastics" loading="lazy"><div class="pt"><span>St John's Wood</span><h3>Lord's Cricket Ground</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Aquatics-Centre.png" alt="London Aquatics Centre by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Stratford</span><h3>London Aquatics Centre</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Copperbox-Arena.png" alt="Copper Box Arena by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Stratford</span><h3>Copper Box Arena</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Stadium-mastic-Fulham.png" alt="Fulham FC Riverside Stand by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Fulham</span><h3>Fulham FC Riverside Stand</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Mechanical-joints-Everton-FC-1.png" alt="Hill Dickinson Stadium, Everton by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Liverpool</span><h3>Hill Dickinson Stadium, Everton</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/12/Emirates-5.png" alt="Emirates Stadium by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Islington</span><h3>Emirates Stadium</h3></div></article><article class="pcard" data-f="st"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Watford-FC-1.png" alt="Watford Football Club by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Watford</span><h3>Watford Football Club</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/Imperial-War-Museum.png" alt="Imperial War Museum by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Lambeth</span><h3>Imperial War Museum</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/Sea-Containers-House.png" alt="Sea Containers House by Fastglobe Mastics" loading="lazy"><div class="pt"><span>South Bank</span><h3>Sea Containers House</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/One-Pancras-Square1.png" alt="One Pancras Square by Fastglobe Mastics" loading="lazy"><div class="pt"><span>King's Cross</span><h3>One Pancras Square</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/NEO-Bankside.png" alt="NEO Bankside by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Southwark</span><h3>NEO Bankside</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/Lee-Tunnel.png" alt="Lee Tunnel by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Newham</span><h3>Lee Tunnel</h3></div></article><article class="pcard" data-f="lm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/11/Northwick-Park-Hospital.png" alt="Northwick Park Hospital by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Harrow</span><h3>Northwick Park Hospital</h3></div></article><article class="pcard" data-f="hm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/One-Carrington1.png" alt="One Carrington by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Mayfair</span><h3>One Carrington</h3></div></article><article class="pcard" data-f="hm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/09/Luxury-Home3.png" alt="Luxury private residence by Fastglobe Mastics" loading="lazy"><div class="pt"><span>London</span><h3>Luxury private residence</h3></div></article><article class="pcard" data-f="hm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/10/Swimming-pools.png" alt="Pools &amp; wet areas by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Domestic</span><h3>Pools &amp; wet areas</h3></div></article><article class="pcard" data-f="hm"><img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/01/Romford-mastic-3.png" alt="Kitchen worktop reseal by Fastglobe Mastics" loading="lazy"><div class="pt"><span>Romford</span><h3>Kitchen worktop reseal</h3></div></article>
   </div>
 </section>
 
@@ -913,7 +938,7 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
 
 <!-- CTA -->
 <section class="cta" id="contact">
-  <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/07/Watford-FC-1.png" alt="" loading="lazy">
+  <img src="https://fastglobemastics.co.uk/wp-content/uploads/2026/02/Copperbox-Arena.png" alt="" loading="lazy">
   <div class="wrap">
     <span class="lab rv">Get a quote</span>
     <h2 class="h1 rv">Got a joint that needs sealing? <b>Let's sort it.</b></h2>
@@ -997,7 +1022,7 @@ go('start');
 
 /* scroll-linked: nav, statement, steps, parallax */
 const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
-const hs=[...document.querySelectorAll('.hs')],hnum=document.getElementById('hnum'),hbar=document.getElementById('hbar');
+const hfi=[...document.querySelectorAll('.hfig img')],hs=[...document.querySelectorAll('.hs')],hnum=document.getElementById('hnum'),hbar=document.getElementById('hbar');
 const bimg=document.getElementById('bleedimg'),bsec=bimg.parentElement;
 let ticking=false;
 function frame(){
@@ -1006,7 +1031,7 @@ function frame(){
   let r=st.getBoundingClientRect();const sp=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const lit=Math.round(sp*sw.length);
   sw.forEach((w,i)=>w.classList.toggle('on',i<lit));
   let act=0;hs.forEach((h,i)=>{const b=h.getBoundingClientRect();const on=b.top<vh*.62;h.classList.toggle('on',on||innerWidth<=1180);if(on)act=i});
-  hnum.textContent=String(act+1).padStart(2,'0');hbar.style.transform=`scaleX(${(act+1)/hs.length})`;
+  hnum.textContent=String(act+1).padStart(2,'0');hfi.forEach((im,i)=>im.classList.toggle('on',i===act));hbar.style.transform=`scaleX(${(act+1)/hs.length})`;
   r=bsec.getBoundingClientRect();if(r.bottom>0&&r.top<vh)bimg.style.transform=`translate3d(0,${(r.top/vh)*-7}%,0)`;
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
@@ -1026,6 +1051,9 @@ mo.observe(hero);mo.observe(quoteEl);
 
 /* projects */
 function slide(d){const r=document.getElementById('prow');r.scrollBy({left:d*Math.min(580,r.clientWidth*.8),behavior:'smooth'})}
+
+/* project filters */
+document.querySelectorAll('#pfil button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#pfil button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#prow .pcard').forEach(c=>c.style.display=(f==='all'||c.dataset.f===f)?'':'none');document.getElementById('prow').scrollTo({left:0,behavior:'smooth'})}));
 
 /* faq */
 document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.contains('open');document.querySelectorAll('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')}));
