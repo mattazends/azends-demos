@@ -13,7 +13,7 @@
   ],
   "functions": {
     "api/fastglobe-scope.js": {
-      "maxDuration": 60
+      "maxDuration": 300
     }
   }
 }
