@@ -134,7 +134,7 @@ window.initNovus = function initNovus(opts){
 
   /* SERVICES */
   var items=document.querySelectorAll('.svc-item'),imgs=document.querySelectorAll('#svcVis img'),cap=document.getElementById('svcCap');
-  var caps=['Ice stopped <b>before it forms</b>','Lots and roads, <b>pushed clear</b>','Melt that <b>never refreezes</b>','Frontages <b>safe and passable</b>','Stairs, ramps, <b>every doorway</b>','Piles <b>gone, spaces back</b>'];
+  var caps=['Ice stopped <b>before it forms</b>','Lots and roads, <b>pushed clear</b>','Melt that <b>never refreezes</b>','Frontages <b>safe and passable</b>','Sidewalks cleared <b>by machine</b>','Piles <b>gone, spaces back</b>'];
   function setSvc(i){
     items.forEach(function(x,j){x.classList.toggle('on',j===i)});
     imgs.forEach(function(x,j){x.classList.toggle('on',j===i)});
