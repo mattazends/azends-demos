@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fastglobe Scope Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f4;--card:#fff;--ink:#12131a;--mute:#6c6f7c;--line:#e9e9ee;--red:#DB3238;--red-d:#b9262c;--red-soft:#fcecec;--green:#1f9d55;--green-soft:#e8f6ee;--amber:#b7791f;--amber-soft:#fdf4e3;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+.top img{height:30px}
+.top .tag{font-size:13px;color:#b9bac4;font-weight:300;border-left:1px solid #33343f;padding-left:18px}
+.top .sp{flex:1}
+.top .nav{display:flex;gap:6px}
+.top .nav button{background:none;border:0;color:#b9bac4;padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.top .nav button.on{background:#25262f;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.15}
+h1 b{font-weight:600}
+h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mute);font-weight:300;margin-top:8px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1.25fr .75fr}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:500;cursor:pointer;transition:.15s}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+.btn.ghost{background:#fff;border:1px solid var(--line)}.btn.ghost:hover{border-color:#cfd0d8}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.drop{border:1.5px dashed #d6d7de;border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;transition:.15s;background:#fcfcfd}
+.drop.over{border-color:var(--red);background:var(--red-soft)}
+.drop .ic{width:46px;height:46px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 auto 12px}
+.drop p{color:var(--mute);font-size:14px;font-weight:300}
+.drop strong{font-weight:500;color:var(--ink)}
+.files{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.file{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.file .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .s{color:var(--mute);font-size:12px}
+.file button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;line-height:1}
+label.l{font-size:13px;color:var(--mute);display:block;margin:18px 0 6px}
+input.t,textarea.t{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;outline:0;font-weight:400}
+input.t:focus,textarea.t:focus{border-color:#bfc0ca}
+textarea.t{min-height:74px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.steps li{display:flex;gap:12px;font-size:14px;color:#3b3d48;font-weight:300}
+.steps li span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:500}
+.loading{display:none;margin-top:24px;padding:22px;border-radius:14px;background:#fcfcfd;border:1px solid var(--line)}
+.loading.on{display:block}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .6s ease}
+.loading .msg{font-size:14px;color:#3b3d48}
+.err{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--red-soft);color:var(--red-d);font-size:14px}
+.err.on{display:block}
+/* report */
+#report{display:none;margin-top:36px}
+#report.on{display:block}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-weight:500;margin-bottom:10px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:8px}
+.meta b{color:var(--ink);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .v{font-size:30px;font-weight:300;letter-spacing:-.02em}
+.kpi .k{font-size:12px;color:var(--mute);margin-top:2px}
+.kpi.hl{background:var(--ink);border-color:var(--ink);color:#fff}.kpi.hl .k{color:#b9bac4}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .plots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+td .plots span{font-size:11px;padding:2px 7px;border-radius:6px;background:#f1f1f4;color:#4a4c58}
+td .note{font-size:12px;color:var(--mute);margin-top:4px;font-weight:300}
+.null{color:#c3c4cc}
+tfoot td{font-weight:600;border-top:1px solid var(--ink);border-bottom:0}
+.scroll{overflow-x:auto}
+.sec{margin-top:16px}
+.sec h2{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec h2 small{font-size:12px;font-weight:400;color:var(--mute)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.chip.included{background:var(--green-soft);color:var(--green)}
+.chip.excluded{background:#f1f1f4;color:#6c6f7c}
+.chip.check{background:var(--amber-soft);color:var(--amber)}
+.filters{display:flex;gap:6px;margin-left:auto}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qs{list-style:none;display:flex;flex-direction:column;gap:10px}
+.qs li{display:flex;gap:10px;font-size:14px;font-weight:300;color:#2c2e38}
+.qs li::before{content:"?";flex:none;width:22px;height:22px;border-radius:50%;background:var(--amber-soft);color:var(--amber);font-weight:600;font-size:12px;display:grid;place-items:center}
+.qs.a li::before{content:"i";background:#f1f1f4;color:var(--mute)}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 12px;gap:6px}
+.rate span{font-size:12px;color:var(--mute);flex:1}
+.rate input{width:84px;border:0;background:#f6f5f4;border-radius:9px;padding:7px 9px;text-align:right;outline:0}
+.total{margin-top:16px;padding:18px;border-radius:14px;background:var(--ink);color:#fff}
+.total .big{font-size:36px;font-weight:300;letter-spacing:-.02em}
+.total .sm{font-size:13px;color:#b9bac4}
+.total .lines{margin-top:12px;font-size:13px;display:flex;flex-direction:column;gap:4px;color:#d9dae1}
+.total .lines div{display:flex;justify-content:space-between}
+.hint{font-size:12px;color:var(--mute);margin-top:10px;font-weight:300}
+/* jobs */
+#jobs{display:none}
+#jobs.on{display:block}
+.job{display:grid;grid-template-columns:1.4fr .6fr .6fr .8fr .9fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.job:last-child{border-bottom:0}
+.job .nm{font-weight:500}
+.job .dt{font-size:12px;color:var(--mute)}
+.job input{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 9px;outline:0}
+.empty{color:var(--mute);font-weight:300;font-size:14px;padding:20px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:980px){.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.job{grid-template-columns:1fr 1fr}.top .tag{display:none}}
+@media(max-width:560px){h1{font-size:27px}.kpis{grid-template-columns:repeat(2,1fr)}.wrap{padding:24px 16px 60px}.card{padding:18px}.rates{grid-template-columns:1fr}}
+@media print{.top,.no-print,#upload{display:none!important}body{background:#fff}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <img src="https://fastglobemastics.co.uk/wp-content/uploads/2025/05/Fastglobe-logo-400px-white.png" alt="Fastglobe Mastics">
+    <div class="tag">Scope Reader</div>
+    <div class="sp"></div>
+    <nav class="nav">
+      <button class="on" data-view="read">New scope</button>
+      <button data-view="jobs">Saved jobs</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="read">
+    <div id="upload">
+      <h1>Drop the scope in. <b>Get the takeoff back.</b></h1>
+      <p class="sub">Upload the scope of works, spec and drawings schedules. It counts the plots, unit mix, bathrooms, flooring and externals for you, flags what's in or out, and prices it from your rates.</p>
+
+      <div class="grid g2" style="margin-top:26px">
+        <div class="card">
+          <div class="drop" id="drop">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+            <p><strong>Drop files here</strong> or click to choose</p>
+            <p style="margin-top:4px">PDF, Excel, Word or text. Send everything for the block in one go.</p>
+            <input type="file" id="fileIn" multiple accept=".pdf,.xlsx,.xls,.csv,.docx,.txt" hidden>
+          </div>
+          <div class="files" id="files"></div>
+
+          <label class="l" for="jobName">Job name</label>
+          <input class="t" id="jobName" placeholder="e.g. Block P, Harlow">
+
+          <label class="l" for="notes">Anything to tell it (optional)</label>
+          <textarea class="t" id="notes" placeholder="e.g. We only price internals on this one. Ignore fire stopping."></textarea>
+
+          <div class="row">
+            <button class="btn red" id="go" disabled>Read scope</button>
+            <button class="btn ghost" id="sample">See a sample report</button>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="msg" id="loadMsg">Reading documents…</div>
+            <div class="bar"><i id="barFill"></i></div>
+          </div>
+          <div class="err" id="err"></div>
+        </div>
+
+        <div class="card">
+          <h2>What you get back</h2>
+          <ul class="steps">
+            <li><span>1</span>How many plots, and how many 1, 2 and 3 beds, grouped by unit type with the plot numbers.</li>
+            <li><span>2</span>Bathrooms, ensuites, WCs and kitchens per type, so the sanitary sealing is counted for you.</li>
+            <li><span>3</span>Flooring per unit and in total, plus windows and doors.</li>
+            <li><span>4</span>Externals with quantities, worked out once for the whole block, not five times.</li>
+            <li><span>5</span>What's included, excluded or unclear, and the questions to send back to the main contractor.</li>
+            <li><span>6</span>A price from your own rates. Mark the job finished with the real cost and it learns your cost per plot.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="report"></div>
+  </section>
+
+  <section id="jobs">
+    <h1>Saved jobs</h1>
+    <p class="sub">Every scope you read lands here. When a job's done, put in what it actually cost and it works out your real cost per plot for the next tender.</p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:24px" id="jobStats"></div>
+    <div class="card" style="margin-top:16px" id="jobList"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '/api/fastglobe-scope';
+const DOC_BUDGET = 3300000; // base64 chars we can send as native PDF (Vercel body cap is 4.5MB)
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => n == null || isNaN(n) ? '<span class="null">n/a</span>' : (Math.round(n * 10) / 10).toLocaleString('en-GB');
+const gbp = n => '£' + Math.round(n || 0).toLocaleString('en-GB');
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- views ---------- */
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('on', x === b));
+  $('#read').style.display = b.dataset.view === 'read' ? '' : 'none';
+  $('#jobs').classList.toggle('on', b.dataset.view === 'jobs');
+  if (b.dataset.view === 'jobs') renderJobs();
+});
+
+/* ---------- files ---------- */
+let picked = [];
+const drop = $('#drop'), fileIn = $('#fileIn');
+drop.onclick = () => fileIn.click();
+fileIn.onchange = () => addFiles(fileIn.files);
+['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over') }));
+['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over') }));
+drop.addEventListener('drop', ev => addFiles(ev.dataTransfer.files));
+function addFiles(list) { for (const f of list) picked.push(f); fileIn.value = ''; drawFiles(); }
+function drawFiles() {
+  $('#files').innerHTML = picked.map((f, i) => `<div class="file"><span class="n">${esc(f.name)}</span><span class="s">${(f.size / 1048576).toFixed(1)} MB</span><button data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+  $('#files').querySelectorAll('button').forEach(b => b.onclick = () => { picked.splice(+b.dataset.i, 1); drawFiles() });
+  $('#go').disabled = !picked.length;
+  if (picked.length && !$('#jobName').value) $('#jobName').value = picked[0].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+}
+
+/* ---------- lazy libs ---------- */
+const libs = {};
+function loadScript(src) { return libs[src] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) }); }
+async function pdfText(file) {
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  let out = '';
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const tc = await (await pdf.getPage(p)).getTextContent();
+    out += `\n--- Page ${p} ---\n` + tc.items.map(i => i.str + (i.hasEOL ? '\n' : ' ')).join('');
+  }
+  return out;
+}
+async function sheetText(file) {
+  await loadScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');
+  const wb = XLSX.read(await file.arrayBuffer());
+  return wb.SheetNames.map(n => `--- Sheet: ${n} ---\n` + XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n');
+}
+async function docxText(file) {
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+  return (await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
+}
+const toB64 = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file) });
+
+async function prepare() {
+  const out = []; let budget = DOC_BUDGET;
+  // small PDFs go in as real PDFs (tables and drawings read properly), big ones as text
+  const sorted = [...picked].sort((a, b) => a.size - b.size);
+  for (const f of sorted) {
+    const ext = f.name.split('.').pop().toLowerCase();
+    if (ext === 'pdf') {
+      const est = Math.ceil(f.size * 1.37);
+      if (est < budget) { out.push({ name: f.name, kind: 'pdf', data: await toB64(f) }); budget -= est; }
+      else out.push({ name: f.name, kind: 'text', text: await pdfText(f) });
+    } else if (['xlsx', 'xls', 'csv'].includes(ext)) out.push({ name: f.name, kind: 'text', text: await sheetText(f) });
+    else if (ext === 'docx') out.push({ name: f.name, kind: 'text', text: await docxText(f) });
+    else out.push({ name: f.name, kind: 'text', text: await f.text() });
+  }
+  // keep total request under the cap
+  let total = 0;
+  for (const f of out) { const len = (f.data || f.text || '').length; if (total + len > 4100000 && f.text) f.text = f.text.slice(0, Math.max(0, 4100000 - total)); total += (f.data || f.text || '').length; }
+  return out;
+}
+
+/* ---------- run ---------- */
+let timer;
+function progress(on) {
+  $('#loading').classList.toggle('on', on); $('#go').disabled = on; $('#sample').disabled = on;
+  clearInterval(timer);
+  if (!on) return;
+  const msgs = ['Reading documents…', 'Finding the accommodation schedule…', 'Grouping plots by unit type…', 'Counting bathrooms and kitchens…', 'Working out flooring and externals…', 'Checking what is in and out of scope…', 'Writing the questions for the main contractor…'];
+  let i = 0, w = 6; $('#barFill').style.width = w + '%'; $('#loadMsg').textContent = msgs[0];
+  timer = setInterval(() => { w = Math.min(92, w + (92 - w) * .09); $('#barFill').style.width = w + '%'; if (++i % 3 === 0) $('#loadMsg').textContent = msgs[Math.min(msgs.length - 1, i / 3)]; }, 900);
+}
+function showErr(m) { const e = $('#err'); e.textContent = m; e.classList.toggle('on', !!m); }
+
+$('#go').onclick = async () => {
+  showErr(''); progress(true);
+  try {
+    const files = await prepare();
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files, notes: $('#notes').value }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.message || (r.status === 413 ? 'Those files are too big to send in one go. Try the scope and schedules first, drawings after.' : 'Could not read the scope. Try again.'));
+    $('#barFill').style.width = '100%';
+    const job = saveJob(d.report, $('#jobName').value || d.report.job?.name);
+    render(job);
+  } catch (e) { showErr(e.message); }
+  progress(false);
+};
+$('#sample').onclick = () => render({ id: 'sample', name: 'Block P (sample)', date: Date.now(), report: SAMPLE, sample: true });
+
+/* ---------- rates ---------- */
+const DEFAULT_RATES = { b0: 150, b1: 180, b2: 240, b3: 320, b4: 400, bath: 60, kit: 45, lm: 4.5, nr: 12 };
+const rates = () => ({ ...DEFAULT_RATES, ...store.get('fg_rates', {}) });
+
+function totals(rep) {
+  const t = { plots: 0, beds: {}, baths: 0, ens: 0, wcs: 0, kit: 0, floor: 0, win: 0, doors: 0 };
+  for (const u of rep.unit_types || []) {
+    const c = u.count || 0; t.plots += c;
+    const b = u.bedrooms == null ? '?' : u.bedrooms; t.beds[b] = (t.beds[b] || 0) + c;
+    t.baths += (u.bathrooms || 0) * c; t.ens += (u.ensuites || 0) * c; t.wcs += (u.wcs || 0) * c; t.kit += (u.kitchens || 0) * c;
+    t.floor += (u.flooring_m2 || 0) * c; t.win += (u.windows || 0) * c; t.doors += (u.external_doors || 0) * c;
+  }
+  return t;
+}
+function price(rep) {
+  const R = rates(), t = totals(rep); let units = 0, extra = 0, ext = 0;
+  for (const u of rep.unit_types || []) {
+    const b = Math.min(4, u.bedrooms ?? 1);
+    units += (R['b' + b] || 0) * (u.count || 0);
+    const wet = (u.bathrooms || 0) + (u.ensuites || 0);
+    extra += (Math.max(0, wet - 1) * R.bath + (u.kitchens || 0) * R.kit) * (u.count || 0);
+  }
+  for (const x of rep.externals || []) {
+    if (x.qty == null) continue;
+    const mult = /plot/i.test(x.per || '') ? t.plots : 1;
+    const unit = (x.unit || '').toLowerCase();
+    if (/lm|m\b|metre|meter|^m$/.test(unit) && !/m2|m²/.test(unit)) ext += x.qty * mult * R.lm;
+    else if (/nr|no|each|item/.test(unit)) ext += x.qty * mult * R.nr;
+  }
+  const total = units + extra + ext;
+  return { units, extra, ext, total, perPlot: t.plots ? total / t.plots : 0 };
+}
+
+/* ---------- render report ---------- */
+let current;
+function render(job) {
+  current = job;
+  const rep = job.report, J = rep.job || {}, t = totals(rep);
+  const bedLabel = b => b === '?' ? 'Other' : b == 0 ? 'Studios' : b + ' beds';
+  const bedKeys = Object.keys(t.beds).sort();
+  const kpis = [
+    ['Plots', t.plots, 1],
+    ...[1, 2, 3].map(b => [b + ' bed units', t.beds[b] || 0]),
+    ['Bathrooms + ensuites', t.baths + t.ens],
+    ['Flooring m²', Math.round(t.floor)]
+  ];
+  const others = bedKeys.filter(b => !['1', '2', '3'].includes(b)).map(b => `${t.beds[b]} ${bedLabel(b).toLowerCase()}`);
+
+  const ut = (rep.unit_types || []).map(u => `<tr>
+    <td><div style="font-weight:500">${esc(u.type_name)}</div>
+      <div class="plots">${(u.plots || []).map(p => `<span>${esc(p)}</span>`).join('')}</div>
+      ${u.notes ? `<div class="note">${esc(u.notes)}</div>` : ''}</td>
+    <td class="num">${u.bedrooms ?? '<span class="null">n/a</span>'}</td>
+    <td class="num">${u.count}</td>
+    <td class="num">${fmt(u.bathrooms)}</td><td class="num">${fmt(u.ensuites)}</td><td class="num">${fmt(u.wcs)}</td><td class="num">${fmt(u.kitchens)}</td>
+    <td class="num">${fmt(u.flooring_m2)}</td><td class="num">${u.flooring_m2 != null ? fmt(u.flooring_m2 * u.count) : fmt(null)}</td>
+    <td class="num">${fmt(u.windows)}</td><td class="num">${fmt(u.external_doors)}</td></tr>`).join('');
+
+  const ex = (rep.externals || []).map(x => `<tr><td><div style="font-weight:500">${esc(x.item)}</div>${x.notes ? `<div class="note">${esc(x.notes)}</div>` : ''}</td>
+    <td class="num">${fmt(x.qty)}</td><td>${esc(x.unit || '')}</td><td>${esc(x.per || '')}</td></tr>`).join('');
+
+  const sc = (rep.scope_items || []).map(s => `<tr data-st="${s.status}"><td><span class="chip ${s.status}">${s.status === 'check' ? 'Check' : s.status}</span></td>
+    <td style="font-weight:500;white-space:nowrap">${esc(s.area)}</td><td>${esc(s.description)}${s.product_spec ? `<div class="note">Spec: ${esc(s.product_spec)}</div>` : ''}</td></tr>`).join('');
+  const counts = { included: 0, excluded: 0, check: 0 }; (rep.scope_items || []).forEach(s => counts[s.status]++);
+
+  const R = rates();
+  $('#report').innerHTML = `
+  <div class="rhead">
+    <div>
+      ${job.sample ? '<div class="pill">Sample data, upload a real scope to try it</div>' : ''}
+      <h1><b>${esc(job.name || J.name)}</b></h1>
+      <div class="meta">
+        ${J.main_contractor ? `<span>Main contractor <b>${esc(J.main_contractor)}</b></span>` : ''}
+        ${J.site_address ? `<span>Site <b>${esc(J.site_address)}</b></span>` : ''}
+        ${J.tender_return ? `<span>Tender return <b>${esc(J.tender_return)}</b></span>` : ''}
+        ${J.programme ? `<span>Programme <b>${esc(J.programme)}</b></span>` : ''}
+      </div>
+      <p class="sub">${esc(J.summary || '')}</p>
+    </div>
+    <div class="row no-print" style="margin:0">
+      <button class="btn ghost" onclick="window.print()">Save as PDF</button>
+      <button class="btn ghost" id="newScope">New scope</button>
+    </div>
+  </div>
+
+  <div class="kpis">${kpis.map(k => `<div class="kpi ${k[2] ? 'hl' : ''}"><div class="v">${k[1].toLocaleString('en-GB')}</div><div class="k">${k[0]}</div></div>`).join('')}</div>
+  ${others.length ? `<p class="hint" style="margin:-6px 0 14px">Also: ${others.join(', ')}</p>` : ''}
+
+  <div class="grid g2">
+    <div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">Unit types <small style="font-weight:400;color:var(--mute);font-size:12px">per unit, with total flooring</small></h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Type and plots</th><th class="num">Beds</th><th class="num">Qty</th><th class="num">Baths</th><th class="num">Ensuites</th><th class="num">WCs</th><th class="num">Kitchens</th><th class="num">Floor m²</th><th class="num">Total m²</th><th class="num">Windows</th><th class="num">Ext doors</th></tr></thead>
+          <tbody>${ut || '<tr><td colspan="11" class="null">No unit types found</td></tr>'}</tbody>
+          <tfoot><tr><td>Whole job</td><td></td><td class="num">${t.plots}</td><td class="num">${fmt(t.baths)}</td><td class="num">${fmt(t.ens)}</td><td class="num">${fmt(t.wcs)}</td><td class="num">${fmt(t.kit)}</td><td></td><td class="num">${fmt(t.floor)}</td><td class="num">${fmt(t.win)}</td><td class="num">${fmt(t.doors)}</td></tr></tfoot>
+        </table></div>
+      </div>
+
+      <div class="card sec">
+        <h2>Externals <small>worked out once for the whole job</small></h2>
+        <div class="scroll"><table><thead><tr><th>Item</th><th class="num">Qty</th><th>Unit</th><th>Per</th></tr></thead>
+        <tbody>${ex || '<tr><td colspan="4" class="null">No externals in this scope</td></tr>'}</tbody></table></div>
+      </div>
+
+      <div class="card sec">
+        <h2>In or out of scope
+          <div class="filters no-print">
+            <button class="on" data-f="all">All</button>
+            <button data-f="included">Included ${counts.included}</button>
+            <button data-f="excluded">Excluded ${counts.excluded}</button>
+            <button data-f="check">Check ${counts.check}</button>
+          </div></h2>
+        <div class="scroll"><table id="scopeT"><tbody>${sc || '<tr><td class="null">Nothing listed</td></tr>'}</tbody></table></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2 style="margin-bottom:14px">Price it</h2>
+        <div class="rates no-print">
+          ${[['b1', '1 bed, per plot'], ['b2', '2 bed, per plot'], ['b3', '3 bed, per plot'], ['b4', '4 bed+, per plot'], ['b0', 'Studio, per plot'], ['bath', 'Each extra bath/ensuite'], ['kit', 'Kitchen, per plot'], ['lm', 'Externals, per lm'], ['nr', 'Externals, per nr']]
+            .map(([k, l]) => `<label class="rate"><span>${l}</span>£<input type="number" step="0.5" min="0" data-k="${k}" value="${R[k]}"></label>`).join('')}
+        </div>
+        <div class="total" id="total"></div>
+        <p class="hint no-print">Example rates loaded. Put your own in once and they're saved for every job. Mark jobs finished in Saved jobs to see what each plot really costs you.</p>
+      </div>
+
+      <div class="card sec">
+        <h2>Questions for the main contractor <small>${(rep.questions || []).length}</small></h2>
+        <ul class="qs">${(rep.questions || []).map(q => `<li>${esc(q)}</li>`).join('') || '<li>None, the scope covers everything.</li>'}</ul>
+        ${(rep.questions || []).length ? '<div class="row no-print"><button class="btn ghost" id="copyQ">Copy as email</button></div>' : ''}
+      </div>
+
+      ${(rep.assumptions || []).length ? `<div class="card sec"><h2>Assumptions made</h2><ul class="qs a">${rep.assumptions.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+    </div>
+  </div>`;
+
+  $('#report').classList.add('on');
+  $('#upload').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  drawTotal();
+
+  $('#report').querySelectorAll('.rate input').forEach(i => i.oninput = () => { const r = store.get('fg_rates', {}); r[i.dataset.k] = +i.value; store.set('fg_rates', r); drawTotal(); });
+  $('#report').querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+    $('#report').querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    $('#scopeT').querySelectorAll('tr').forEach(r => r.style.display = b.dataset.f === 'all' || r.dataset.st === b.dataset.f ? '' : 'none');
+  });
+  $('#newScope').onclick = () => { $('#report').classList.remove('on'); $('#upload').style.display = ''; picked = []; drawFiles(); $('#jobName').value = ''; $('#notes').value = ''; };
+  const cq = $('#copyQ'); if (cq) cq.onclick = () => {
+    const txt = `Hi,\n\nThanks for sending over the scope for ${job.name || J.name}. Before we price, could you confirm the following:\n\n${rep.questions.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n\nThanks,\nCraig\nFastglobe Mastics`;
+    navigator.clipboard.writeText(txt).then(() => toast('Copied, paste it into your email'));
+  };
+}
+function drawTotal() {
+  const p = price(current.report), t = totals(current.report);
+  $('#total').innerHTML = `<div class="sm">Estimated price</div><div class="big">${gbp(p.total)}</div>
+    <div class="sm">${gbp(p.perPlot)} per plot across ${t.plots} plots</div>
+    <div class="lines"><div><span>Plots by bedroom</span><span>${gbp(p.units)}</span></div><div><span>Extra bathrooms + kitchens</span><span>${gbp(p.extra)}</span></div><div><span>Externals</span><span>${gbp(p.ext)}</span></div></div>`;
+  if (!current.sample) { const jobs = store.get('fg_jobs', []); const j = jobs.find(x => x.id === current.id); if (j) { j.quote = p.total; store.set('fg_jobs', jobs); } }
+}
+
+/* ---------- saved jobs ---------- */
+function saveJob(report, name) {
+  const jobs = store.get('fg_jobs', []);
+  const job = { id: Date.now().toString(36), name: name || report.job?.name || 'Untitled job', date: Date.now(), report, quote: price(report).total, actual: null, days: null };
+  jobs.unshift(job); store.set('fg_jobs', jobs); return job;
+}
+function renderJobs() {
+  const jobs = store.get('fg_jobs', []);
+  const done = jobs.filter(j => j.actual > 0);
+  const plotsDone = done.reduce((s, j) => s + totals(j.report).plots, 0);
+  const cost = done.reduce((s, j) => s + j.actual, 0);
+  const daysDone = done.filter(j => j.days > 0);
+  const dPlots = daysDone.reduce((s, j) => s + totals(j.report).plots, 0);
+  $('#jobStats').innerHTML = [
+    ['Scopes read', jobs.length],
+    ['Real cost per plot', plotsDone ? gbp(cost / plotsDone) : 'n/a'],
+    ['Plots per day', dPlots ? (dPlots / daysDone.reduce((s, j) => s + j.days, 0)).toFixed(1) : 'n/a']
+  ].map(([k, v]) => `<div class="kpi"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+  $('#jobList').innerHTML = jobs.length ? `<div class="job" style="font-size:12px;color:var(--mute);padding-top:0"><span>Job</span><span>Plots</span><span>Quoted</span><span>Actual cost £</span><span>Days on site</span><span></span></div>` + jobs.map(j => `
+    <div class="job" data-id="${j.id}">
+      <div><div class="nm">${esc(j.name)}</div><div class="dt">${new Date(j.date).toLocaleDateString('en-GB')}</div></div>
+      <div>${totals(j.report).plots}</div>
+      <div>${gbp(j.quote)}</div>
+      <input type="number" min="0" placeholder="When finished" data-f="actual" value="${j.actual ?? ''}">
+      <input type="number" min="0" placeholder="Days" data-f="days" value="${j.days ?? ''}">
+      <div style="display:flex;gap:6px"><button class="btn ghost" style="padding:8px 14px" data-open>Open</button><button class="btn ghost" style="padding:8px 12px" data-del aria-label="Delete">×</button></div>
+    </div>`).join('') : '<div class="empty">No scopes yet. Read one and it shows up here.</div>';
+  $('#jobList').querySelectorAll('.job[data-id]').forEach(row => {
+    const id = row.dataset.id;
+    row.querySelectorAll('input').forEach(i => i.onchange = () => { const js = store.get('fg_jobs', []); const j = js.find(x => x.id === id); j[i.dataset.f] = i.value === '' ? null : +i.value; store.set('fg_jobs', js); renderJobs(); });
+    row.querySelector('[data-open]').onclick = () => { document.querySelector('.nav button[data-view=read]').click(); render(store.get('fg_jobs', []).find(x => x.id === id)); };
+    row.querySelector('[data-del]').onclick = () => { if (confirm('Delete this job?')) { store.set('fg_jobs', store.get('fg_jobs', []).filter(x => x.id !== id)); renderJobs(); } };
+  });
+}
+
+/* ---------- sample ---------- */
+const SAMPLE = {
+  job: { name: 'Block P', main_contractor: 'Example Homes Ltd', site_address: 'Plot P, Harlow, Essex', block_or_phase: 'Block P', tender_return: '12 Dec 2026', programme: '6 weeks from Jan 2027',
+    summary: 'Five-plot residential block with 1, 2 and 3 bed units. Fastglobe to price internal sanitary and kitchen sealing, window and door perimeters, and facade movement joints. Fire stopping is by others.' },
+  unit_types: [
+    { type_name: 'Type A, 1 bed flat', bedrooms: 1, count: 2, plots: ['P1', 'P2'], bathrooms: 1, ensuites: 0, wcs: 0, kitchens: 1, flooring_m2: 50, floor_perimeter_m: 38, windows: 4, external_doors: 1, notes: 'Floor area from accommodation schedule.' },
+    { type_name: 'Type B, 2 bed flat', bedrooms: 2, count: 2, plots: ['P3', 'P4'], bathrooms: 1, ensuites: 1, wcs: 0, kitchens: 1, flooring_m2: 70, floor_perimeter_m: 52, windows: 6, external_doors: 1, notes: null },
+    { type_name: 'Type C, 3 bed flat', bedrooms: 3, count: 1, plots: ['P5'], bathrooms: 1, ensuites: 1, wcs: 1, kitchens: 1, flooring_m2: 88, floor_perimeter_m: null, windows: 8, external_doors: 2, notes: 'Second door is the balcony door.' }
+  ],
+  externals: [
+    { item: 'Window and door perimeters, low modulus silicone', qty: 312, unit: 'lm', per: 'whole job', notes: 'Counted from window schedule, 30 openings.' },
+    { item: 'Brick movement joints', qty: 96, unit: 'lm', per: 'whole job', notes: '8 joints at 12 m.' },
+    { item: 'Balcony door thresholds', qty: 3, unit: 'nr', per: 'whole job', notes: null },
+    { item: 'Cladding to brick interface', qty: null, unit: 'lm', per: 'whole job', notes: 'Shown on elevations, no length given.' }
+  ],
+  scope_items: [
+    { area: 'Bathrooms', description: 'Bath, shower tray and basin perimeters, tiling junctions', product_spec: 'Sanitary silicone, white', status: 'included' },
+    { area: 'Kitchens', description: 'Worktop to wall and upstand joints', product_spec: 'Sanitary silicone, clear', status: 'included' },
+    { area: 'Windows', description: 'Internal and external perimeters to all windows and doors', product_spec: 'Low modulus neutral cure silicone', status: 'included' },
+    { area: 'Flooring', description: 'Floor to skirting sealing in wet rooms', product_spec: null, status: 'check' },
+    { area: 'Facade', description: 'Movement joints to brickwork', product_spec: 'Polysulphide, colour TBC', status: 'included' },
+    { area: 'Fire stopping', description: 'Service penetrations and compartment lines', product_spec: null, status: 'excluded' },
+    { area: 'Access', description: 'MEWP or scaffold access for external joints', product_spec: null, status: 'check' }
+  ],
+  questions: [
+    'Please confirm the length of the cladding to brick interface, it is shown on the elevations but not dimensioned.',
+    'Is floor to skirting sealing in the wet rooms part of our package or by the flooring contractor?',
+    'Will scaffold be up for the external joints, or do we need to allow for MEWP hire?',
+    'What colour is required for the facade movement joints?',
+    'Can you send the floor plan for Type C so we can confirm the floor perimeter?'
+  ],
+  assumptions: ['One kitchen per plot.', 'Ensuite counted as a separate wet room for pricing.']
+};
+</script>
+</body>
+</html>
