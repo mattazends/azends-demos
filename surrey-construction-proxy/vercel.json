@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "https://surrey-construction-5bc4b83b.base44.app/$1" }
+  ]
+}
