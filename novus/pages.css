@@ -698,3 +698,12 @@ a.boro:hover{color:var(--ice)}
 .toc-tel{display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.7);margin-top:12px}
 .sub .storm .lead,.sub .plan-sec .lead{color:rgba(255,255,255,.72);font-weight:300}
 .sub .tl-i p{color:rgba(255,255,255,.7)}
+/* hero form: the Back/Continue bar is a solid strip, so nothing shows through it */
+@media (min-width:641px){
+  .form-hero .f-nav{background:#fff;z-index:3;padding:12px 0 24px}
+  .form-hero .f-nav:before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none}
+}
+@media (min-width:641px){
+  /* bar spans the card's full width so a selected plan's blue ring can't peek out at the sides */
+  .form-hero .f-nav{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+}
