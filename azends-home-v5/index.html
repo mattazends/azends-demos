@@ -475,7 +475,8 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!asked){ask(0);o.disc
 return destroy}
 
 /* ---------- desktop engine ---------- */
-if(fine&&!reduce&&window.Lenis&&!/nolenis/.test(location.search)){lenis=new Lenis({lerp:.1});window.__lenis=lenis}
+function startLenis(){if(!alive||lenis||!fine||reduce||!window.Lenis||/nolenis/.test(location.search))return;lenis=new window.Lenis({lerp:.1});window.__lenis=lenis}
+startLenis();window.__azhLenis=startLenis;
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();const y=t.id==='top'?0:t.getBoundingClientRect().top+scrollY+(t.id==='system'?innerHeight*.9:0);lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}));
 
 const who=$('.who'),fig2=$('#fig2'),slot=$('#slot'),tray=$('#tray'),piles=$$('.pile'),rowslot=$('#rowslot'),srcslot=$('#srcslot'),board=$('#channels'),endS=$('#end'),panels=$$('.panel'),shs=$$('.sh'),segs=$$('.segs i'),stepno=$('#stepno'),cnts=$$('[data-cnt]');
