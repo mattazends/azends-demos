@@ -82,7 +82,7 @@ function destroy(){alive=false;ac.abort();io.disconnect();vio.disconnect();if(le
 if(MOB){
 const upd=()=>{const r=system.getBoundingClientRect();system.style.setProperty('--sh',clamp((innerHeight-84-r.top)/(innerHeight*.5)).toFixed(3));navState()};
 addEventListener('scroll',upd,{passive:true,signal:sg});addEventListener('resize',upd,{signal:sg});upd();
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!asked){ask(0);o.disconnect()}},{threshold:.6}).observe($('.ask'));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!asked){ask(0);o.disconnect()}},{threshold:.1,rootMargin:'0px 0px 20% 0px'}).observe($('.ask'));
 return destroy}
 
 /* ---------- desktop engine ---------- */
