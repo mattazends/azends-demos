@@ -7,6 +7,7 @@
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-italic.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans.woff2) format('woff2')}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono.woff2) format('woff2')}
+@font-face{font-family:'Mrs Saint Delafield';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mrs-saint-delafield.woff2) format('woff2')}
 #azh{position:relative;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;--paper:#ECE7DB;--paper2:#F4F0E7;--ink:#131824;--blue:#2B44E6;--amber:#EFAE2B;--green:#22A46A;--coral:#EF5F40;--yellow:#FFE600;--line:rgba(19,24,36,.16);--line-d:rgba(236,231,219,.18);--pad:clamp(20px,3.6vw,56px);--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Instrument Sans',system-ui,-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--hand:'Mrs Saint Delafield',cursive}
 :where(#azh),:where(#azh) *,:where(#azh) *:before,:where(#azh) *:after{box-sizing:border-box;margin:0}
 :where(#azh) a{color:inherit;text-decoration:none}:where(#azh) img,:where(#azh) video{display:block;max-width:100%}:where(#azh) button{font:inherit;color:inherit}
@@ -310,6 +311,48 @@ footer{flex-direction:column;gap:6px;padding-bottom:28px}
 .answer{font-size:6.3vw;line-height:1.2;min-height:5.2em}
 .m-cards .g,#m-src .g{--cw:38vw}
 }
+
+/* v5.3 */
+/* pen: signature and blue ink marks */
+.sig{transform:none;rotate:-4deg}.sig>span{display:inline-block;padding:.3em .5em .34em .14em;margin:-.3em -.5em -.34em -.14em}
+html.js .sig.wr>span{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s .25s cubic-bezier(.65,0,.25,1)}
+html.js .sig.wr.in>span{clip-path:inset(0 0 0 0)}
+.sig.s2{color:#8C9BFF;font-size:64px;margin-top:10px;margin-right:6px}
+.ul path,.circ path,.hw path{vector-effect:non-scaling-stroke}
+#end .ul path{stroke:#8C9BFF}
+.hu svg{bottom:-.1em;height:.2em;left:1%;width:98%}
+.hu path{stroke:var(--blue);stroke-width:2.6;transition:none;animation:draw .8s 1.25s cubic-bezier(.3,.6,.2,1) forwards}
+.hu path+path{stroke-width:2;animation-duration:.55s;animation-delay:1.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.circ{position:relative;display:inline-block}
+.circ svg{position:absolute;left:-16%;top:-26%;width:132%;height:152%;overflow:visible;pointer-events:none}
+.circ path,.hw path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s .7s cubic-bezier(.4,.1,.2,1)}
+.rv.in .circ path,.hw.in path{stroke-dashoffset:0}
+#system h2{position:relative}
+.hw{position:absolute;right:.1em;bottom:100%;margin-bottom:-.1em;font-family:var(--hand);font-style:normal;font-weight:400;font-size:.92em;line-height:1;letter-spacing:0;color:var(--blue);rotate:-7deg;white-space:nowrap}.hw>span{display:inline-block;padding:.16em .26em .2em .1em}
+html.js .hw.wr>span{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s .2s cubic-bezier(.65,0,.25,1)}
+html.js .hw.wr.in>span{clip-path:inset(0 0 0 0)}
+.hw svg{position:absolute;left:8%;bottom:.02em;width:84%;height:.16em;overflow:visible}
+.hw path{transition-delay:1.1s}
+@media (prefers-reduced-motion:reduce){html.js .sig.wr>span,html.js .hw.wr>span{clip-path:none}.hu path,.circ path,.hw path{animation:none;stroke-dashoffset:0}}
+@media (max-width:860px){
+.sig{font-size:72px;margin-top:36px}
+.sig.s2{font-size:60px;margin-top:6px;margin-right:0}
+.hw{font-size:.86em;right:.25em}
+/* hero: layers move at different speeds as the sheet comes up */
+#hero .strap,#hero .sub{translate:0 calc(var(--hp,0)*-3svh);opacity:calc(1 - var(--hp,0)*1.3)}
+#hero .cta{translate:0 calc(var(--hp,0)*-2svh);opacity:calc(1 - var(--hp,0)*1.15)}
+#hero h1{scale:calc(1 - var(--hp,0)*.07);opacity:calc(1 - var(--hp,0)*1.05);transform-origin:50% 60%}
+#hero h1>span:nth-child(1){translate:calc(var(--hp,0)*-10vw) 0}
+#hero h1>span:nth-child(2){translate:calc(var(--hp,0)*10vw) 0}
+.m-fig img{transform:translateX(-52%) translateY(calc(var(--hp,0)*-19svh)) scale(calc(1 + var(--hp,0)*.2));transform-origin:50% 26%;will-change:transform;animation:figin 1.2s cubic-bezier(.2,.75,.2,1) .15s backwards}
+@keyframes figin{from{opacity:0;translate:0 6%}}
+.m-orbit .g{will-change:transform;transition:none;animation:pop .75s cubic-bezier(.3,1.5,.5,1) .95s backwards,bob 6s ease-in-out infinite}
+.m-orbit .g:nth-child(1){transform:translate(calc(var(--hp,0)*-9vw),calc(var(--hp,0)*-34svh)) rotate(calc(var(--hp,0)*-9deg))}
+.m-orbit .g:nth-child(2){transform:translate(calc(var(--hp,0)*8vw),calc(var(--hp,0)*-25svh)) rotate(calc(var(--hp,0)*8deg));animation-delay:1.15s,-2s}
+@keyframes pop{from{opacity:0;scale:.6}}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.m-fig img,.m-orbit .g{animation:none}}
 </style></head><body>
 <div id="azh">
 <canvas id="ink" aria-hidden="true"></canvas><div id="grain" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div><div id="cast" aria-hidden="true"></div>
@@ -323,19 +366,19 @@ footer{flex-direction:column;gap:6px;padding-bottom:28px}
   <div id="stage" aria-hidden="true"><img class="who" src="matt-cut.webp" alt=""></div>
   <section id="hero">
     <div class="mono strap">Websites, ads and systems for trades</div>
-    <h1 class="serif"><span><em>Get found.</em></span><span><em>Get booked.</em></span></h1>
+    <h1 class="serif"><span><em>Get found.</em></span><span><em><span class="ul hu">Get booked.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C52 5 128 3 296 8"/><path pathLength="1" d="M60 17C120 12 190 11 262 14"/></svg></span></em></span></h1>
     <p class="sub">Azends builds the website, the ads and the follow-up that make a trade company the first call in its area.</p>
     <div class="cta"><a class="btn solid" href="https://azendsmarketing.com/start#trade">Apply to work with Matt<i>→</i></a><a class="btn line" href="#system">See the results</a></div>
     <div class="mono pen">60+ companies. £1M+ generated.</div>
     <div class="side l"><div class="nm">Matt</div><div class="mono">Founder, Azends</div><hr><p>The person you speak to when you apply. More than 60 companies so far.</p><span class="lead"></span></div>
     <div class="side r"><div class="mono" style="margin:0;opacity:.6">Fig. 1</div><hr><p>Real results from real accounts, with the names taken off.</p><div class="mono" style="margin-top:8px">↙ Scroll, then click a card</div><span class="lead"></span></div>
     <div class="foot mono"><span>● Names hidden at our clients' request</span><span>Scroll</span></div>
-    <div class="m-fig m-only"><img src="matt-cut.webp" alt="Matt, founder of Azends"><div class="m-orbit" data-cards="ads39,ads24,call"></div></div>
+    <div class="m-fig m-only"><img src="matt-cut.webp" alt="Matt, founder of Azends"><div class="m-orbit" data-cards="ads39,seo19"></div></div>
   </section>
   <section id="system" data-nav="system">
     <div class="col">
       <div class="mono label">01 / Real results</div>
-      <h2 class="serif">Real accounts.<br><i>Real numbers.</i></h2>
+      <h2 class="serif">Real accounts.<br><i>Real numbers.</i><span class="hw wr" aria-hidden="true"><span>all real</span><svg viewBox="0 0 120 14" preserveAspectRatio="none"><path pathLength="1" d="M3 8C30 3 70 3 117 7"/></svg></span></h2>
       <div class="stephd"></div>
       <div id="slot"></div>
       <div class="mono swipe m-only"><span>Swipe for all five</span><span>Names hidden</span></div>
@@ -350,7 +393,8 @@ footer{flex-direction:column;gap:6px;padding-bottom:28px}
     <div class="mono label rv">02 / Founder</div>
     <h2 class="serif rv">Built by Matt.<br><i>Not a sales team.</i></h2>
     <p class="bio rv" style="--d:.1s">Matt started Azends in January 2025. Since then he has worked with more than 60 companies, and the work has generated over £1M for them. When you apply, he is the one you speak to. He also teaches other agency owners how he does it, and posts the builds as he goes.</p>
-    <div class="stats rv" style="--d:.15s"><div><b>60+</b><span class="mono">Companies</span></div><div><b>£1M+</b><span class="mono">Generated for clients</span></div><div><b>2025</b><span class="mono">Started</span></div></div>
+    <div class="stats rv" style="--d:.15s"><div><b>60+</b><span class="mono">Companies</span></div><div><b><span class="circ">£1M+<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 20C76 2 170 4 190 40C206 74 128 98 62 92C14 87 -2 52 22 28C40 11 86 6 124 10"/></svg></span></b><span class="mono">Generated for clients</span></div><div><b>2025</b><span class="mono">Started</span></div></div>
+    <div class="sig wr" aria-label="Signed, Matt"><span>Matt</span></div>
     <div class="mono reelhd rv"><span>Reels, tap for sound</span><a href="https://instagram.com/mattxwebb" target="_blank" rel="noopener">@mattxwebb ↗</a></div>
     <div class="reels rv" id="reels"></div>
   </div>
@@ -415,7 +459,7 @@ footer{flex-direction:column;gap:6px;padding-bottom:28px}
   <div class="egrid">
     <div class="l1 rv"><p>The application takes about two minutes. If it is a fit, you speak to Matt, not a sales rep.</p></div>
     <div class="f2"><img id="fig2" src="matt-cut.webp" alt="" loading="lazy"></div>
-    <div class="r1 rv"><a class="btn light" href="https://azendsmarketing.com/start#trade">Apply as a trade company<i>→</i></a><a class="btn lined" href="https://azendsmarketing.com/start#agency">I run an agency</a><div class="mono">No fixed packages.<br>Matt looks at what you need first.</div></div>
+    <div class="r1 rv"><a class="btn light" href="https://azendsmarketing.com/start#trade">Apply as a trade company<i>→</i></a><a class="btn lined" href="https://azendsmarketing.com/start#agency">I run an agency</a><div class="mono">No fixed packages.<br>Matt looks at what you need first.</div><div class="sig s2 wr" aria-hidden="true"><span>Matt</span></div></div>
   </div>
   <div class="cols">
     <div><span class="mono">Services</span><a href="https://azendsmarketing.com/services/website-design">Website design</a><a href="https://azendsmarketing.com/services/google-ads">Google Ads</a><a href="https://azendsmarketing.com/services/meta-ads">Meta ads</a><a href="https://azendsmarketing.com/services/ai-automations">AI and automations</a></div>
@@ -454,7 +498,7 @@ const CARDS=[
 {id:'site',ic:'ink',icon:'site',k:'Website',t:'Live',s:'in under a week',col:2,val:1},
 {id:'seo7',ic:'blue',icon:'up',k:'Avg. position',big:'3.9',s:'Interiors company',col:1,val:7.84,cs:'seo-7k'},
 {id:'call',dk:1,ic:'paper',icon:'call',k:'Missed call',t:'Texted back',s:'Automatically',col:2,val:1},
-{id:'ads24',ic:'coral',icon:'pound',k:'Cost per lead',big:'£123',s:'General construction',col:0,val:202,cs:'ads-24k'},
+{id:'ads24',ic:'coral',icon:'ads',k:'Leads',big:'202',s:'General construction',col:0,val:202,cs:'ads-24k'},
 {id:'book',ic:'green',icon:'cal',k:'Booking',dash:'Tap to book',col:2,val:1}];
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 function makeCard(c,cls){const el=document.createElement(c.cs?'a':'div');el.className='g'+(c.dk?' dk':'')+(cls?' '+cls:'');if(c.cs){el.href=CASE+c.cs;el.target='_blank';el.rel='noopener';el.title='Open the full breakdown'}
@@ -472,7 +516,7 @@ $$('[data-cards]').forEach(b=>b.dataset.cards.split(',').forEach(id=>b.appendChi
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$$('.rv').forEach(e=>io.observe(e));
+$$('.rv,.wr').forEach(e=>io.observe(e));
 
 /* faq */
 $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentNode,was=q.classList.contains('open');$$('.qa').forEach(x=>x.classList.remove('open'));if(!was)q.classList.add('open')}));
@@ -510,7 +554,8 @@ nav.classList.toggle('dk',darks.some(s=>{const r=s.getBoundingClientRect();retur
 const system=$('#system'),results=$('#results');
 function destroy(){alive=false;ac.abort();io.disconnect();vio.disconnect();if(lenis)lenis.destroy();$$('.g').forEach(e=>e.remove());['#reels','#chips','.stephd','#slot','.segs','#m-src','#answer','#askq'].forEach(q=>{const e=$(q);if(e)e.innerHTML=''})}
 if(MOB){
-const upd=()=>{const r=system.getBoundingClientRect();system.style.setProperty('--sh',clamp((innerHeight-84-r.top)/(innerHeight*.5)).toFixed(3));navState()};
+const heroEl=$('#hero');let hp0=-1;
+const upd=()=>{const r=system.getBoundingClientRect();system.style.setProperty('--sh',clamp((innerHeight-84-r.top)/(innerHeight*.5)).toFixed(3));const hp=reduce?0:+clamp(scrollY/(innerHeight*.82)).toFixed(3);if(hp!==hp0){hp0=hp;heroEl.style.setProperty('--hp',hp)}navState()};
 addEventListener('scroll',upd,{passive:true,signal:sg});addEventListener('resize',upd,{signal:sg});upd();
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!asked){ask(0);o.disconnect()}},{threshold:.1,rootMargin:'0px 0px 20% 0px'}).observe($('.ask'));
 return destroy}

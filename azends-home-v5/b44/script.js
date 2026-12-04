@@ -24,7 +24,7 @@ const CARDS=[
 {id:'site',ic:'ink',icon:'site',k:'Website',t:'Live',s:'in under a week',col:2,val:1},
 {id:'seo7',ic:'blue',icon:'up',k:'Avg. position',big:'3.9',s:'Interiors company',col:1,val:7.84,cs:'seo-7k'},
 {id:'call',dk:1,ic:'paper',icon:'call',k:'Missed call',t:'Texted back',s:'Automatically',col:2,val:1},
-{id:'ads24',ic:'coral',icon:'pound',k:'Cost per lead',big:'£123',s:'General construction',col:0,val:202,cs:'ads-24k'},
+{id:'ads24',ic:'coral',icon:'ads',k:'Leads',big:'202',s:'General construction',col:0,val:202,cs:'ads-24k'},
 {id:'book',ic:'green',icon:'cal',k:'Booking',dash:'Tap to book',col:2,val:1}];
 const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 function makeCard(c,cls){const el=document.createElement(c.cs?'a':'div');el.className='g'+(c.dk?' dk':'')+(cls?' '+cls:'');if(c.cs){el.href=CASE+c.cs;el.target='_blank';el.rel='noopener';el.title='Open the full breakdown'}
@@ -42,7 +42,7 @@ $$('[data-cards]').forEach(b=>b.dataset.cards.split(',').forEach(id=>b.appendChi
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$$('.rv').forEach(e=>io.observe(e));
+$$('.rv,.wr').forEach(e=>io.observe(e));
 
 /* faq */
 $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentNode,was=q.classList.contains('open');$$('.qa').forEach(x=>x.classList.remove('open'));if(!was)q.classList.add('open')}));
@@ -80,7 +80,8 @@ nav.classList.toggle('dk',darks.some(s=>{const r=s.getBoundingClientRect();retur
 const system=$('#system'),results=$('#results');
 function destroy(){alive=false;ac.abort();io.disconnect();vio.disconnect();if(lenis)lenis.destroy();$$('.g').forEach(e=>e.remove());['#reels','#chips','.stephd','#slot','.segs','#m-src','#answer','#askq'].forEach(q=>{const e=$(q);if(e)e.innerHTML=''})}
 if(MOB){
-const upd=()=>{const r=system.getBoundingClientRect();system.style.setProperty('--sh',clamp((innerHeight-84-r.top)/(innerHeight*.5)).toFixed(3));navState()};
+const heroEl=$('#hero');let hp0=-1;
+const upd=()=>{const r=system.getBoundingClientRect();system.style.setProperty('--sh',clamp((innerHeight-84-r.top)/(innerHeight*.5)).toFixed(3));const hp=reduce?0:+clamp(scrollY/(innerHeight*.82)).toFixed(3);if(hp!==hp0){hp0=hp;heroEl.style.setProperty('--hp',hp)}navState()};
 addEventListener('scroll',upd,{passive:true,signal:sg});addEventListener('resize',upd,{signal:sg});upd();
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!asked){ask(0);o.disconnect()}},{threshold:.1,rootMargin:'0px 0px 20% 0px'}).observe($('.ask'));
 return destroy}
