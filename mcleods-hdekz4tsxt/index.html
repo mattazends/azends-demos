@@ -533,6 +533,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
   .f-bot{flex-direction:column;gap:8px}
 }
 @media (min-width:901px){.p-dots{display:none}}
+
+@media (max-width:900px){
+  .hero-thumbs,.hero-count{display:none}
+  .hero-copy{padding-bottom:86px}
+  .viz-stage{width:calc(100% + var(--pad) * 2);margin-inline:calc(var(--pad) * -1)}
+  .vz-spec{display:none}
+  .viz-panel{margin-top:14px}
+}
+.sw:focus{outline:none}.sw:focus-visible i{outline:2px solid var(--ink);outline-offset:3px}
+.vz-toggle button:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -575,7 +585,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
 <section class="hero">
   <div class="hero-copy">
     <div class="hero-top">
-      <span class="eyebrow hero-sub">Garden design &amp; build · Cheshire &amp; the Wirral</span>
       <h1><span class="ln"><span>Luxury gardens,</span></span><span class="ln"><span><b>designed and</b></span></span><span class="ln"><span><b>built by us.</b></span></span></h1>
       <p class="lead hero-sub">From the first sketch to the last stone laid. 2D plans, 3D visuals, then our own team builds it.</p>
       <div class="hero-ctas">
