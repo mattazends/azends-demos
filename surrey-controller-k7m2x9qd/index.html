@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Financial Controller · Surrey Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--ink:#15171A;--mut:#6C717A;--faint:#9A9FA8;--line:#E8E6E0;--line2:#F0EEE9;--acc:#1D4B3A;--accs:#E7F0EB;--good:#1C7A4E;--goods:#E6F3EC;--warn:#A86A12;--warns:#FBF1DD;--bad:#B93A2B;--bads:#FBE9E6;--info:#2B5C9E;--infos:#E8EFF8;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px}
+.mono{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.brand b{font-weight:600;font-size:14.5px;display:block;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--mut)}
+.navg{font-size:11px;color:var(--faint);padding:16px 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;color:#3A3E45;font-size:13.5px;text-align:left}
+.nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.8}
+.nav:hover{background:var(--line2)}
+.nav.on{background:var(--accs);color:var(--acc);font-weight:500}
+.nav .ct{margin-left:auto;font-size:11px;background:var(--bads);color:var(--bad);border-radius:20px;padding:1px 7px;font-weight:500}
+.nav .ct.n{background:var(--line2);color:var(--mut)}
+.sidefoot{margin-top:auto;padding:14px 10px 2px;font-size:11.5px;color:var(--faint);line-height:1.5}
+main{min-width:0}
+header{display:flex;align-items:center;gap:12px;padding:16px 30px;border-bottom:1px solid var(--line);background:rgba(246,245,241,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+header h1{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-right:auto}
+header h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400;letter-spacing:0;margin-top:1px}
+.sel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 30px 8px 12px;font-size:13px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236C717A' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;max-width:100%}
+.demo{font-size:11.5px;color:var(--warn);background:var(--warns);padding:5px 10px;border-radius:20px}
+#burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#view{padding:26px 30px 70px;max-width:1340px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g21{grid-template-columns:1.65fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.card.p0{padding:0;overflow:hidden}
+.card h3{font-size:14px;font-weight:500;letter-spacing:-.01em;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .sub{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.ch{padding:18px 20px 12px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ch>div:first-child{margin-right:auto}
+.kpi .l{font-size:12.5px;color:var(--mut)}
+.kpi .v{font-size:27px;font-weight:400;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--mut)}
+.up{color:var(--good)}.dn{color:var(--bad)}.am{color:var(--warn)}.mut{color:var(--mut)}
+.sec{margin-top:26px}
+.sect{font-size:15px;font-weight:500;letter-spacing:-.01em;margin:28px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lead{font-size:13.5px;color:var(--mut);max-width:760px;margin-bottom:18px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-weight:400;color:var(--mut);font-size:12px;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FCFBF9}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.w{white-space:normal;min-width:200px}
+.r{text-align:right}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#FBFAF7}
+tr.tot td{font-weight:500;background:#FCFBF9;border-top:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--line2);color:#474B52;white-space:nowrap;font-weight:400}
+.pill.g{background:var(--goods);color:var(--good)}.pill.a{background:var(--warns);color:var(--warn)}.pill.b{background:var(--bads);color:var(--bad)}.pill.i{background:var(--infos);color:var(--info)}.pill.k{background:var(--accs);color:var(--acc)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:500;white-space:nowrap}
+.btn:hover{opacity:.88}.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.s:hover{background:#FBFAF7;opacity:1}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.g{background:var(--acc)}
+.bar{height:6px;background:var(--line2);border-radius:6px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.bar i.a{background:#D49A2E}.bar i.b{background:var(--bad)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{margin-left:auto}
+.kv{display:grid;grid-template-columns:1fr auto;gap:9px 16px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mut)}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line2);align-items:start}
+.alert:last-child{border-bottom:0}
+.alert .sv{width:8px;height:8px;border-radius:50%;margin-top:6px}
+.alert b{font-weight:500;font-size:13.5px}
+.alert p{font-size:12.5px;color:var(--mut);margin-top:3px;max-width:720px}
+.alert p em{font-style:normal;color:var(--ink)}
+.alert .imp{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alert .imp small{display:block;color:var(--faint);font-size:11px}
+.tag{font-size:10.5px;color:var(--acc);border:1px solid #C9DCD1;border-radius:20px;padding:1px 8px;font-weight:400;white-space:nowrap}
+input.in,select.in,textarea.in{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;width:100%}
+input.in:focus,select.in:focus,textarea.in:focus,.sel:focus{outline:2px solid #BFD6C9;outline-offset:0;border-color:#BFD6C9}
+input.num{width:104px;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums;background:#fff}
+label.f{display:block;font-size:11.5px;color:var(--mut);margin-bottom:5px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.doc{border-bottom:1px solid var(--line);padding:20px}
+.doc:last-child{border-bottom:0}
+.dico{width:40px;height:48px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--mut);background:#FCFBF9;flex:none;font-weight:500}
+.flag{font-size:12.5px;padding:9px 12px;border-radius:9px;margin:12px 0 0}
+.flag.b{background:var(--bads);color:var(--bad)}.flag.a{background:var(--warns);color:#7A4E0D}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 20px 14px}
+.tab{font-size:12.5px;padding:6px 11px;border-radius:8px;color:var(--mut);border:1px solid transparent}
+.tab:hover{background:var(--line2)}.tab.on{background:#fff;border-color:var(--line);color:var(--ink);font-weight:500}
+.seg{display:inline-flex;background:var(--line2);border-radius:10px;padding:3px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:12.5px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chat{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:340px;max-height:560px;overflow:auto}
+.msg{max-width:720px;font-size:13.5px}
+.msg.u{align-self:flex-end;background:var(--ink);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px}
+.msg.a{background:#FBFAF7;border:1px solid var(--line2);padding:14px 16px;border-radius:14px 14px 14px 4px}
+.msg.a p{margin-bottom:8px}.msg.a p:last-child{margin-bottom:0}
+.msg .src{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.msg .as{font-size:12px;color:var(--mut);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 16px}
+.chip{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;color:#3A3E45;text-align:left}
+.chip:hover{border-color:#BFD6C9;background:var(--accs)}
+.ask{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.steps{display:grid;gap:9px;margin-top:8px}
+.steps div{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--faint)}
+.steps div.ok{color:var(--ink)}
+.steps i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:10px}
+.steps .ok i{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps .go i{border-color:var(--acc);border-top-color:transparent;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rng{width:100%;accent-color:var(--acc)}
+.mail{border:1px solid var(--line);border-radius:12px;padding:18px;font-size:13.5px;background:#FCFBF9}
+.mail p{margin-bottom:10px}.mail ul{margin:0 0 10px 18px}.mail li{margin-bottom:5px}
+.wa{background:#EFEAE2;border-radius:12px;padding:14px;display:grid;gap:8px;font-size:13px}
+.wa div{max-width:88%;padding:8px 11px;border-radius:10px;background:#fff}
+.wa div.me{justify-self:end;background:#D9FDD3}
+.lock{text-align:center;padding:70px 20px;color:var(--mut)}
+.lock b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:6px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.road .card{padding:16px}.road b{font-weight:500;font-size:13.5px;display:block;margin-bottom:4px}.road p{font-size:12.5px;color:var(--mut)}
+.ph{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line2)}
+.ph:last-child{border-bottom:0}.ph .n{width:28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:12.5px;font-weight:500}
+.ph b{font-weight:500}.ph p{font-size:12.5px;color:var(--mut);margin-top:2px;max-width:760px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:60;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#scrim{display:none}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g21,.g3{grid-template-columns:1fr}.road{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;z-index:50;width:270px;transform:translateX(-100%);transition:.25s}aside.open{transform:none}#scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:40}#burger{display:grid;place-items:center}header{padding:12px 16px}header h1{font-size:17px;flex:1 1 calc(100% - 60px)}#view{padding:18px 16px 60px}.g2,.road{grid-template-columns:1fr}.kpi .v{font-size:23px}.alert{grid-template-columns:auto 1fr}.alert .imp{grid-column:2;text-align:left}.demo{display:none}.sel{flex:1;min-width:0}}
+@media(max-width:480px){.g4{grid-template-columns:1fr 1fr;gap:10px}.card{padding:16px}.fg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <div class="brand"><div class="mono">S</div><div><b>Surrey Group</b><span>Financial Controller</span></div></div>
+  <nav id="nav"></nav>
+  <div class="sidefoot">Concept demo. All figures are sample data, not real company records.</div>
+</aside>
+<div id="scrim" onclick="menu(0)"></div>
+<main>
+  <header>
+    <button id="burger" onclick="menu(1)" aria-label="Menu"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 1h16M0 6h16M0 11h16" stroke="#15171A" stroke-width="1.5"/></svg></button>
+    <h1 id="title"></h1>
+    <span class="demo">Sample data</span>
+    <select class="sel" id="coSel" onchange="setCo(this.value)" aria-label="Company"></select>
+    <select class="sel" id="roleSel" onchange="setRole(this.value)" aria-label="View as">
+      <option value="dir">Viewing as Director</option><option value="pm">Viewing as Project manager</option><option value="adm">Viewing as Administrator</option>
+    </select>
+  </header>
+  <div id="view"></div>
+</main>
+</div>
+<div id="toast"></div>
+<script>
+/* ===================== SAMPLE DATA ===================== */
+const TODAY=new Date(2026,11,7);
+const COS=[{id:'sc',n:'Surrey Construction'},{id:'sb',n:'Surrey Building'},{id:'cob',n:'Design & Build Cobham'},{id:'roof',n:'Surrey Roofing Specialists'}];
+const SH={sc:.42,sb:.28,cob:.14,roof:.16};
+const CATS={mat:'Materials',lab:'Labour',sub:'Specialist subcontractors',plant:'Plant & equipment',oth:'Other project costs'};
+const STD=[['Preliminaries & site setup',.07,[.10,.25,.05,.40,.20]],['Substructure & groundworks',.16,[.35,.30,.15,.18,.02]],['Superstructure & envelope',.24,[.48,.34,.10,.06,.02]],['Roof structure & coverings',.11,[.45,.30,.20,.04,.01]],['First fix M&E',.13,[.25,.15,.58,.01,.01]],['Plastering & second fix',.15,[.35,.40,.22,.01,.02]],['Finishes & decoration',.09,[.40,.42,.15,.01,.02]],['External works',.05,[.40,.35,.10,.13,.02]]];
+const ROOF=[['Scaffold & access',.14,[.02,.08,.10,.78,.02]],['Strip & disposal',.12,[.05,.60,.05,.10,.20]],['Battens, felt & insulation',.18,[.60,.36,.0,.02,.02]],['Natural slate covering',.34,[.62,.36,.0,.01,.01]],['Leadwork & flashings',.15,[.45,.30,.23,.01,.01]],['Making good & handover',.07,[.25,.60,.05,.05,.05]]];
+const INTR=[['Design, survey & drawings',.08,[.05,.35,.50,.0,.10]],['Strip-out & protection',.07,[.10,.60,.05,.10,.15]],['First fix M&E',.14,[.25,.15,.58,.01,.01]],['Joinery & cabinetry',.38,[.62,.33,.03,.01,.01]],['Worktops & appliances',.23,[.70,.08,.20,.01,.01]],['Decoration & snagging',.10,[.35,.50,.12,.01,.02]]];
+const PROJECTS=[
+ {id:'P-2401',co:'sb',name:'Fairmile Lane',desc:'Two-storey rear extension and refurbishment',town:'Cobham',pm:'Tom H.',start:'2026-08-17',weeks:26,prog:.62,contract:286000,m0:.24,v:{mat:1.04,lab:1.06,sub:1,plant:.95,oth:1},st:[10,20,20,20,20,10],paid:3,secs:STD},
+ {id:'P-2402',co:'sc',name:'Burwood Road',desc:'New build five-bedroom detached house',town:'Walton-on-Thames',pm:'Dan R.',start:'2026-07-06',weeks:48,prog:.38,contract:1240000,m0:.21,v:{mat:1.03,lab:1.02,sub:1.05,plant:1,oth:1},st:[10,15,15,15,15,15,10,5],paid:4,secs:STD},
+ {id:'P-2403',co:'sb',name:'Oxshott Rise',desc:'Loft conversion and full refurbishment',town:'Oxshott',pm:'Tom H.',start:'2026-06-22',weeks:26,prog:.88,contract:148500,m0:.26,v:{mat:1.08,lab:1.24,sub:1.02,plant:1.05,oth:1},st:[10,25,25,25,15],paid:3,secs:STD},
+ {id:'P-2404',co:'cob',name:'Stoke Road',desc:'Kitchen, interiors and bespoke joinery package',town:'Cobham',pm:'Sam W.',start:'2026-10-12',weeks:14,prog:.45,contract:96000,m0:.32,v:{mat:.98,lab:1,sub:1,plant:1,oth:1},st:[30,30,30,10],paid:2,secs:INTR},
+ {id:'P-2405',co:'roof',name:'Leatherhead Road',desc:'Full re-roof in natural slate with new leadwork',town:'Leatherhead',pm:'Ben T.',start:'2026-11-02',weeks:7,prog:.70,contract:42800,m0:.30,v:{mat:1.12,lab:1,sub:1,plant:1.04,oth:1},st:[25,50,25],paid:1,secs:ROOF},
+ {id:'P-2406',co:'sc',name:'Claygate Lane',desc:'Basement and wraparound extension',town:'Claygate',pm:'Dan R.',start:'2026-11-09',weeks:36,prog:.12,contract:412000,m0:.22,v:{mat:1,lab:1.03,sub:1,plant:1.02,oth:1},st:[10,15,15,20,20,15,5],paid:1,secs:STD}
+];
+PROJECTS.forEach(p=>{p.rOv={};p.extra=0;p.rep=Math.round(p.prog*100)});
+const VARS=[
+ {id:'V-031',p:'P-2401',d:'Upgrade bifolds to slimline sliding doors',lab:600,mat:7400,q:10400,act:7900,ap:1,pr:1,inv:1,paid:1},
+ {id:'V-034',p:'P-2401',d:'Additional steel beam to open kitchen wall',lab:1800,mat:2600,q:5900,act:4650,ap:1,pr:1,inv:0,paid:0},
+ {id:'V-036',p:'P-2401',d:'Underfloor heating to extension',lab:1400,mat:3100,q:6200,act:1200,ap:1,pr:.3,inv:0,paid:0},
+ {id:'V-029',p:'P-2403',d:'Replace rotten joists found on strip-out',lab:2200,mat:1500,q:4800,act:4100,ap:0,pr:1,inv:0,paid:0},
+ {id:'V-033',p:'P-2403',d:'En-suite added to loft bedroom',lab:3800,mat:5200,q:12400,act:9900,ap:1,pr:1,inv:1,paid:0},
+ {id:'V-038',p:'P-2402',d:'Client upgrade to air source heat pump',lab:2500,mat:14500,q:22800,act:0,ap:1,pr:0,inv:0,paid:0},
+ {id:'V-039',p:'P-2402',d:'Additional drainage run and inspection chamber',lab:1900,mat:2300,q:5600,act:3900,ap:0,pr:.6,inv:0,paid:0},
+ {id:'V-040',p:'P-2405',d:'Replace rotten fascia and soffits',lab:650,mat:900,q:2150,act:1480,ap:1,pr:1,inv:0,paid:0},
+ {id:'V-041',p:'P-2404',d:'Bespoke media wall',lab:1600,mat:2900,q:6800,act:0,ap:0,pr:0,inv:0,paid:0}
+];
+const INV=[
+ {sup:'Elmbridge Builders Merchants',date:'2026-11-24',ref:'EBM-20931',desc:'Blocks, cement, lintels',net:6840,cat:'mat',p:'P-2402',due:'2026-12-24'},
+ {sup:'Elmbridge Builders Merchants',date:'2026-11-27',ref:'EBM-20988',desc:'Structural timber, sheet materials',net:9420,cat:'mat',p:'P-2402',due:'2026-12-27'},
+ {sup:'Elmbridge Builders Merchants',date:'2026-12-01',ref:'EBM-21044',desc:'Insulation, plasterboard',net:4180,cat:'mat',p:'P-2401',due:'2026-12-31'},
+ {sup:'Downs Scaffolding',date:'2026-11-28',ref:'INV-4471',desc:'Scaffold hire weeks 5 to 8',net:1840,cat:'plant',p:'P-2405',due:'2027-01-03'},
+ {sup:'Weyside Plant Hire',date:'2026-11-20',ref:'WP-7719',desc:'8t excavator and dumper, 2 weeks',net:3260,cat:'plant',p:'P-2406',due:'2026-12-04'},
+ {sup:'Hersham Timber',date:'2026-11-18',ref:'HT-3302',desc:'Roof trusses',net:11800,cat:'mat',p:'P-2402',due:'2026-12-18'},
+ {sup:'Painshill Plumbing Supplies',date:'2026-12-02',ref:'PPS-1187',desc:'First fix plumbing materials',net:2140,cat:'mat',p:'P-2401',due:'2027-01-01'},
+ {sup:'Mole Valley Electrical',date:'2026-11-30',ref:'MVE-0562',desc:'First fix electrics, stage 1',net:7900,cat:'sub',p:'P-2402',due:'2026-12-14'},
+ {sup:'Brooklands Stone',date:'2026-12-03',ref:'BS-2290',desc:'Quartz worktops, template and supply',net:5650,cat:'mat',p:'P-2404',due:'2026-12-17'},
+ {sup:'Molesey Skip Hire',date:'2026-11-26',ref:'MSH-9034',desc:'8yd skips x4',net:1120,cat:'oth',p:'P-2403',due:'2026-12-10'},
+ {sup:'Welsh Slate Direct',date:'2026-11-12',ref:'WSD-0418',desc:'Natural slate, 2 pallets',net:8260,cat:'mat',p:'P-2405',due:'2026-12-12'},
+ {sup:'Oakfield Accountants',date:'2026-11-30',ref:'OA-1173',desc:'Quarterly accounts and payroll bureau',net:1900,cat:'oh',p:'OH',due:'2026-12-30'}
+];
+let QUEUE=[
+ {id:'D-1',type:'Receipt photo',via:'WhatsApp',by:'Callum B.',sup:'Elmbridge Builders Merchants',date:'2026-12-04',ref:'R-88213',desc:'Plasterboard 12.5mm x40, drywall screws',net:412.5,vat:82.5,cat:'mat',p:'P-2403',pay:'Paid by card',conf:98},
+ {id:'D-2',type:'Invoice PDF',via:'Portal',by:'Ellie S.',sup:'Downs Scaffolding',date:'2026-11-28',ref:'INV-4471',desc:'Scaffold hire weeks 5 to 8',net:1840,vat:368,cat:'plant',p:'P-2405',pay:'Unpaid, due 3 Jan',conf:97,dup:'INV-4471 was approved on 30 Nov for the same supplier, amount and project.'},
+ {id:'D-3',type:'Receipt photo',via:'WhatsApp',by:'Josh A.',sup:'Esher Service Station',date:'2026-12-05',ref:'0042-118',desc:'Diesel 58.2 litres',net:72,vat:14.4,cat:'oh',p:'',pay:'Paid by fuel card',conf:94,miss:'No project or overhead selected. Which vehicle or job was this for?'},
+ {id:'D-4',type:'Invoice PDF',via:'Email forward',by:'Priya N.',sup:'Mole Valley Electrical',date:'2026-12-04',ref:'MVE-0571',desc:'First fix cable, back boxes, consumer unit',net:2960,vat:592,cat:'sub',p:'P-2402',pay:'Unpaid, due 31 Dec',conf:96},
+ {id:'D-5',type:'Scanned invoice',via:'Portal',by:'Ellie S.',sup:'Brooklands Glazing',date:'',ref:'BG-7781',desc:'Sliding door set, 50% deposit',net:3700,vat:740,cat:'mat',p:'P-2401',pay:'Unpaid',conf:71,miss:'Invoice date is not legible on the scan. Please confirm it before approving.'}
+];
+const SAMPLES=[
+ {type:'Receipt photo',sup:'Hersham Timber',date:'2026-12-07',ref:'HT-R-5521',desc:'CLS timber 38x89 x30, fixings',net:286,vat:57.2,cat:'mat',p:'P-2401',pay:'Paid by card',conf:97},
+ {type:'Invoice PDF',sup:'Weyside Plant Hire',date:'2026-12-05',ref:'WP-7760',desc:'Telehandler hire, 1 week',net:940,vat:188,cat:'plant',p:'P-2402',pay:'Unpaid, due 4 Jan',conf:95},
+ {type:'Receipt photo',sup:'Painshill Plumbing Supplies',date:'2026-12-07',ref:'PPS-R-204',desc:'22mm copper tube, fittings',net:164.5,vat:32.9,cat:'mat',p:'P-2403',pay:'Paid by card',conf:96}
+];
+const EMP=[
+ {n:'Tom H.',role:'Site manager',co:'sb',t:'site',g:1150,ot:0,al:{'P-2401':3,'P-2403':2}},
+ {n:'Callum B.',role:'Carpenter',co:'sb',t:'site',g:920,ot:6,al:{'P-2403':5}},
+ {n:'Josh A.',role:'Labourer',co:'sb',t:'site',g:620,ot:0,al:{'P-2401':2,'P-2403':2,'P-2404':1}},
+ {n:'Harry J.',role:'Apprentice carpenter',co:'sb',t:'site',g:380,ot:0,al:{'P-2401':3,'P-2403':2}},
+ {n:'Ryan M.',role:'Bricklayer',co:'sc',t:'site',g:900,ot:0,al:{'P-2402':5}},
+ {n:'Lewis K.',role:'Bricklayer',co:'sc',t:'site',g:900,ot:0,al:{'P-2402':3,'P-2406':2}},
+ {n:'Marek P.',role:'Groundworker',co:'sc',t:'site',g:780,ot:4,al:{'P-2406':5}},
+ {n:'Ben T.',role:'Lead roofer',co:'roof',t:'site',g:880,ot:0,al:{'P-2405':5}},
+ {n:'Kyle D.',role:'Roofer',co:'roof',t:'site',g:820,ot:5,al:{'P-2405':4,'P-2401':1}},
+ {n:'Sam W.',role:'Joiner',co:'cob',t:'site',g:940,ot:0,al:{'P-2404':5}},
+ {n:'Dan R.',role:'Contracts manager',co:'sc',t:'oh',g:1350,ot:0,al:{}},
+ {n:'Ellie S.',role:'Office administrator',co:'sb',t:'oh',g:560,ot:0,al:{}},
+ {n:'Priya N.',role:'Accounts and payroll',co:'sc',t:'oh',g:640,ot:0,al:{}}
+];
+const OH=[['Office rent and utilities',3450,3450,3420],['Administration and management salaries',12480,12480,12300],['Marketing and advertising',5400,5400,5300],['Vehicles, fuel and maintenance',4980,3720,3610],['Insurance',2150,2150,2150],['Software subscriptions',640,610,590],['Tools and equipment',1820,1460,1510],['Professional fees',1900,1250,1400],['Finance costs',1320,1320,1340],['Other general expenditure',760,690,720]];
+const BANK=[{co:'sc',n:'Surrey Construction current',b:138400},{co:'sb',n:'Surrey Building current',b:36250},{co:'cob',n:'Design & Build Cobham current',b:31300},{co:'roof',n:'Surrey Roofing current',b:34900},{co:'sc',n:'Group VAT reserve',b:38000}];
+const MONTHS=['Jun','Jul','Aug','Sep','Oct','Nov'];
+const PL={sc:{rev:[118,142,156,171,188,204],gm:[.21,.21,.21,.215,.21,.21]},sb:{rev:[96,104,112,98,121,117],gm:[.24,.24,.23,.22,.21,.19]},cob:{rev:[22,28,31,36,41,44],gm:[.31,.31,.32,.31,.31,.31]},roof:{rev:[38,41,36,44,47,52],gm:[.29,.29,.28,.29,.28,.28]}};
+const OHH=[31.8,32.1,32.4,32.2,32.53,34.9];
+const SUPSPEND=[['Elmbridge Builders Merchants',38400,21900],['Hersham Timber',14200,12800],['Mole Valley Electrical',10860,9900],['Welsh Slate Direct',8260,7400],['Weyside Plant Hire',6900,6100],['Brooklands Stone',5650,5200]];
+const VATDUE={date:'2027-01-07',amt:64800};
+const S={margin:18,overrun:8,overdue:7,buffer:200000,supplier:40,overhead:15};
+const AUDIT=[
+ ['07 Dec 07:00','System','Monday management report generated and emailed to 2 directors'],
+ ['07 Dec 06:42','System','Bank feeds synced (read-only), 5 accounts'],
+ ['05 Dec 16:18','Tom H.','Updated estimated cost to complete on P-2403, Plastering & second fix'],
+ ['04 Dec 14:02','Priya N.','Approved supplier invoice EBM-21044, £4,180.00 net, P-2401'],
+ ['04 Dec 11:37','Ellie S.','Uploaded weekly timesheets, week commencing 30 Nov'],
+ ['30 Nov 09:12','Priya N.','Approved supplier invoice INV-4471, £1,840.00 net, P-2405'],
+ ['28 Nov 15:44','Jake (Director)','Changed alert threshold: minimum forecast margin 15% to 18%']
+];
+/* ===================== STATE & HELPERS ===================== */
+let CO='all',ROLE='dir',PAGE='dash',PID=null,HIRES=0,RTAB=0,CHAT=[];
+const $=s=>document.querySelector(s);
+const gbp=n=>(n<0?'-':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
+const gbp2=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const k=n=>(n<0?'-':'')+'£'+(Math.abs(n)>=1e6?(Math.abs(n)/1e6).toFixed(2)+'m':Math.abs(n)>=1000?(Math.abs(n)/1000).toFixed(Math.abs(n)>=1e5?0:1)+'k':Math.round(Math.abs(n)));
+const pct=(n,d=1)=>(n*100).toFixed(d)+'%';
+const D=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Math.round(n));return x};
+const fd=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const days=(a,b)=>Math.round((a-b)/864e5);
+const inCo=x=>CO==='all'||x.co===CO;
+const sh=()=>CO==='all'?1:SH[CO];
+const coN=id=>COS.find(c=>c.id===id).n;
+const P=id=>PROJECTS.find(p=>p.id===id);
+const sum=(a,f)=>a.reduce((t,x)=>t+(f?f(x):x),0);
+const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
+const bar=(v,c='')=>`<div class="bar"><i class="${c}" style="width:${Math.max(0,Math.min(100,v*100))}%"></i></div>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function log(who,what){const n=new Date();AUDIT.unshift(['07 Dec '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),who,what])}
+const BUF=()=>S.buffer*sh();
+const who=()=>({dir:'Jake (Director)',pm:'Tom H.',adm:'Ellie S.'}[ROLE]);
+function tbl(h,rows,o={}){return `<div class="tw"><table><thead><tr>${h.map(x=>x[0]==='#'?`<th class="r">${x.slice(1)}</th>`:`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const a=r._a||'';const c=r._c||'';return `<tr class="${c}" ${a}>${r.map((x,i)=>`<td class="${h[i][0]==='#'?'r':''}${o.wrap===i?' w':''}">${x}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`}
+/* ===================== CALCULATION ENGINE (formulas, not AI) ===================== */
+function calc(p){
+  const cost=p.contract*(1-p.m0),ck=Object.keys(CATS);let cum=0;
+  const cat={};ck.forEach(c=>cat[c]={b:0,a:0,r:0});
+  const secs=p.secs.map((s,i)=>{const comp=Math.max(0,Math.min(1,(p.prog-cum)/s[1]));cum+=s[1];let b=0,a=0,r=0;const rows={};
+    ck.forEach((c,j)=>{const bb=cost*s[1]*s[2][j],aa=bb*comp*p.v[c],rr=bb*(1-comp)*(1+(p.v[c]-1)*.5);rows[c]={b:bb,a:aa,r:rr};b+=bb;a+=aa;r+=rr});
+    let f=1;if(p.rOv[i]!=null&&r>0)f=p.rOv[i]/r;else if(p.rOv[i]!=null){r=p.rOv[i];f=1}
+    if(f!==1){r=0;ck.forEach(c=>{rows[c].r*=f;r+=rows[c].r})}
+    ck.forEach(c=>{cat[c].b+=rows[c].b;cat[c].a+=rows[c].a;cat[c].r+=rows[c].r});
+    const com=(comp>0&&comp<1?.45:.1)*(rows.mat.r+rows.sub.r+rows.plant.r);
+    return {n:s[0],b,a,r,comp,com}});
+  cat.mat.a+=p.extra;
+  const vs=VARS.filter(v=>v.p===p.id),av=vs.filter(v=>v.ap);
+  const vQ=sum(av,v=>v.q),vA=sum(vs,v=>v.act),vR=sum(av,v=>v.pr<1?Math.max(0,v.lab+v.mat-v.act):0);
+  const budget=sum(secs,s=>s.b),actual=sum(secs,s=>s.a)+p.extra+vA,etc=sum(secs,s=>s.r)+vR,committed=sum(secs,s=>s.com);
+  const revised=p.contract+vQ,fCost=actual+etc,fProfit=revised-fCost,fMargin=fProfit/revised,oProfit=p.contract-budget;
+  const st=D(p.start);const stages=p.st.map((pc,i)=>{const due=addD(st,p.weeks*7*i/(p.st.length-1));const amt=p.contract*pc/100;const s=i<p.paid?'paid':due<TODAY?'overdue':days(due,TODAY)<=10?'invoiced':'scheduled';return {i,n:i===0?'Deposit':i===p.st.length-1?'Final account':'Stage '+i,pc,amt,due,s}});
+  const received=sum(stages.filter(s=>s.s==='paid'),s=>s.amt)+sum(vs.filter(v=>v.paid),v=>v.q);
+  const overdue=sum(stages.filter(s=>s.s==='overdue'),s=>s.amt);
+  const outstanding=overdue+sum(stages.filter(s=>s.s==='invoiced'),s=>s.amt)+sum(vs.filter(v=>v.inv&&!v.paid),v=>v.q);
+  const supOut=sum(INV.filter(i=>i.p===p.id),i=>i.net*1.2);
+  const end=addD(st,p.weeks*7),wl=Math.max(2,Math.ceil(days(end,TODAY)/7));
+  return {p,cost:budget,cat,secs,vs,vQ,budget,actual,etc,committed,revised,fCost,fProfit,fMargin,oProfit,stages,received,overdue,outstanding,supOut,end,wl};
+}
+const projs=()=>PROJECTS.filter(inCo).map(calc);
+function empCost(e){const gross=e.g+e.ot*(e.g/40*1.5);const ni=Math.max(0,gross-96)*.15;const pen=Math.max(0,Math.min(gross,967)-120)*.03;return {gross,otp:e.ot*(e.g/40*1.5),ni,pen,tot:gross+ni+pen}}
+function labourByProj(){const o={};EMP.filter(e=>e.t==='site').forEach(e=>{const c=empCost(e).tot,d=sum(Object.values(e.al));Object.entries(e.al).forEach(([p,n])=>o[p]=(o[p]||0)+c*n/d)});return o}
+function cash(hires=HIRES){
+  const ps=projs(),wk=[];let bal=sum(BANK.filter(inCo),b=>b.b);
+  const payroll=sum(EMP.filter(inCo),e=>empCost(e).tot)+hires*1055;
+  const oh=(sum(OH,o=>o[1])-12480)/4.33*sh();
+  for(let i=0;i<13;i++)wk.push({i,start:addD(TODAY,i*7),stages:0,vars:0,payroll,sup:0,proj:0,oh,vat:0,items:[]});
+  const wi=d=>Math.floor(days(d,TODAY)/7);
+  ps.forEach(c=>{c.stages.forEach(s=>{if(s.s==='paid')return;const i=s.s==='overdue'?1:wi(s.due);if(i>=0&&i<13){wk[i].stages+=s.amt;wk[i].items.push(c.p.name+' '+s.n.toLowerCase())}});
+    c.vs.forEach(v=>{if(v.paid||!v.ap)return;if(v.inv)wk[1].vars+=v.q;else if(v.pr>=1)wk[3].vars+=v.q});
+    const nl=c.etc-c.cat.lab.r;for(let i=0;i<Math.min(13,c.wl);i++)wk[i].proj+=nl/c.wl});
+  INV.forEach(v=>{const p=v.p==='OH'?null:P(v.p);if(p&&!inCo(p))return;const amt=v.net*1.2*(p?1:sh());const i=Math.max(0,wi(D(v.due)));if(i<13)wk[i].sup+=amt});
+  const vi=wi(D(VATDUE.date));wk[vi].vat=VATDUE.amt*sh();
+  wk.forEach(w=>{w.inn=w.stages+w.vars;w.out=w.payroll+w.sup+w.proj+w.oh+w.vat;w.net=w.inn-w.out;bal+=w.net;w.close=bal});
+  return {wk,open:sum(BANK.filter(inCo),b=>b.b),payroll,min:wk.reduce((m,w)=>w.close<m.close?w:m,wk[0])};
+}
+function plNow(){const ids=CO==='all'?Object.keys(PL):[CO];const rev=MONTHS.map((m,i)=>sum(ids,c=>PL[c].rev[i]*1000));const gp=MONTHS.map((m,i)=>sum(ids,c=>PL[c].rev[i]*1000*PL[c].gm[i]));const oh=OHH.map(o=>o*1000*sh());return {rev,gp,oh,net:gp.map((g,i)=>g-oh[i])}}
+function forecast3m(){const ps=projs();const gp=sum(ps,c=>c.fProfit*(1-c.p.prog)*Math.min(1,13/c.wl));const oh=sum(OH,o=>o[1])*3*sh();return {gp,oh,net:gp-oh}}
+function alerts(){
+  const A=[],ps=projs(),add=(sv,t,why,imp,act,pg,il)=>A.push({sv,t,why,imp,act,pg,il});
+  ps.forEach(c=>{const p=c.p;
+    if(c.fMargin*100<S.margin)add(c.fMargin<p.m0-.06?3:2,`${p.name}: forecast margin ${pct(c.fMargin)} is below the ${S.margin}% target`,`Original margin was ${pct(p.m0,0)}. Forecast final cost is ${gbp(c.fCost)} against a revised contract of ${gbp(c.revised)}.`,c.fProfit-c.oProfit-(c.vQ-sum(c.vs.filter(v=>v.ap),v=>v.lab+v.mat)),`Review remaining labour plan with ${p.pm} and price any unapproved extras before further work.`,'proj:'+p.id,'Profit vs original');
+    ['lab','mat'].forEach(ct=>{const x=c.cat[ct],f=x.a+x.r,ov=f/x.b-1;if(ov*100>S.overrun)add(ov>.15?3:2,`${p.name}: ${CATS[ct].toLowerCase()} forecast ${pct(ov,0)} over QS allowance`,`Allowance ${gbp(x.b)}, spent ${gbp(x.a)}, forecast ${gbp(f)}.`,-(f-x.b),ct==='lab'?'Check timesheet allocation and consider whether overtime on this job is still needed.':'Compare recent supplier prices against the QS rates and re-quote where possible.','proj:'+p.id,'Over budget')});
+    c.stages.filter(s=>s.s==='overdue'&&days(TODAY,s.due)>=S.overdue).forEach(s=>add(days(TODAY,s.due)>21?3:2,`${p.name}: ${s.n.toLowerCase()} payment is ${days(TODAY,s.due)} days overdue`,`${gbp(s.amt)} was due on ${fd(s.due)} under the agreed stage payment schedule.`,-s.amt,'Send the payment reminder today and confirm a date with the client before the next stage starts.','proj:'+p.id,'Owed'));
+    c.vs.filter(v=>!v.ap&&v.pr>0).forEach(v=>add(3,`${p.name}: ${v.id} is ${v.pr>=1?'complete':'underway'} without client approval`,`"${v.d}". ${gbp(v.act)} spent so far against a quote of ${gbp(v.q)} that the client has not signed off.`,-v.q,'Get written approval now. Until then this cost is unrecovered and is not in the revised contract value.','vars','At risk'));
+    c.vs.filter(v=>v.ap&&v.pr>=1&&!v.inv).forEach(v=>add(2,`${p.name}: ${v.id} is complete but not invoiced`,`"${v.d}" was approved and finished. ${gbp(v.q)} has not been billed.`,-v.q,'Raise the invoice this week.','vars','Unbilled'));
+  });
+  QUEUE.filter(q=>q.dup).forEach(q=>add(2,`Possible duplicate invoice from ${q.sup}`,q.dup,-(q.net+q.vat),'Reject the duplicate in the document queue so it is not paid twice.','docs','Double payment'));
+  const ms=QUEUE.filter(q=>q.miss).length;if(ms)add(1,`${ms} document${ms>1?'s':''} waiting on missing information`,'These cannot be committed to the financial records until the gaps are filled.',null,'Open the document queue and complete the flagged fields.','docs','');
+  SUPSPEND.forEach(s=>{const up=s[1]/s[2]-1;if(up*100>S.supplier)add(1,`Spend with ${s[0]} is ${pct(up,0)} above its 3-month average`,`${gbp(s[1]*sh())} this month against a typical ${gbp(s[2]*sh())}.`,-(s[1]-s[2])*sh(),'Check whether this is programme timing (Burwood Road superstructure) or a price increase.','over','Above normal')});
+  OH.forEach(o=>{const up=o[1]/o[3]-1;if(up*100>S.overhead&&o[1]-o[3]>400)add(1,`Overhead rising: ${o[0].toLowerCase()} up ${pct(up,0)}`,`${gbp(o[1]*sh())} this month against a 3-month average of ${gbp(o[3]*sh())}.`,-(o[1]-o[3])*sh(),'Review the transactions behind the increase.','over','Per month')});
+  const cf=cash(),low=cf.wk.filter(w=>w.close<BUF());
+  if(low.length)add(cf.min.close<0?3:2,`Cash forecast dips below your ${gbp(BUF())} buffer in ${low.length} week${low.length>1?'s':''}`,`Lowest point is ${gbp(cf.min.close)} in the week commencing ${fd(cf.min.start)}, when payroll, supplier bills and project spend land ahead of the next large stage payment.`,cf.min.close-BUF(),'The forecast already assumes overdue client payments arrive next week, so protect those first. Then time large material orders to follow the next stage payment.','cash','Below buffer');
+  add(0,`VAT payment of ${gbp(VATDUE.amt*sh())} due ${fd(D(VATDUE.date))}`,'Based on the quarter to 30 Nov. Included in the cash flow forecast.',-VATDUE.amt*sh(),'No action needed if the VAT reserve stays untouched.','cash','Upcoming');
+  add(0,`Weekly payroll of ${gbp(cf.payroll)} leaves on Friday`,'Includes gross pay, overtime, employer National Insurance and pension.',-cf.payroll,'Timesheets for this week are due by Thursday 5pm.','pay','Upcoming');
+  return A.sort((a,b)=>b.sv-a.sv);
+}
+/* ===================== CHARTS ===================== */
+function lineChart(vals,labels,o={}){const W=o.w||720,H=o.h||230,pl=52,pr=12,pt=14,pb=26;const mx=Math.max(...vals,o.ref||0)*1.08,mn=Math.min(0,...vals)*1.1;const x=i=>pl+(W-pl-pr)*i/(vals.length-1),y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  const path=vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');let g='';
+  for(let t=0;t<=4;t++){const v=mn+(mx-mn)*t/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#F0EEE9"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#9A9FA8">${k(v)}</text>`}
+  const lb=labels.map((l,i)=>i%(o.every||1)===0?`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#9A9FA8">${l}</text>`:'').join('');
+  const ref=o.ref!=null?`<line x1="${pl}" x2="${W-pr}" y1="${y(o.ref)}" y2="${y(o.ref)}" stroke="#B93A2B" stroke-dasharray="4 4" stroke-width="1"/><text x="${W-pr}" y="${y(o.ref)-6}" text-anchor="end" font-size="10.5" fill="#B93A2B">Minimum buffer ${k(o.ref)}</text>`:'';
+  const dots=vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${o.ref!=null&&v<o.ref?4:2.5}" fill="${o.ref!=null&&v<o.ref?'#B93A2B':'#1D4B3A'}"><title>${labels[i]}: ${gbp(v)}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}<path d="${path} L${x(vals.length-1)} ${y(mn)} L${x(0)} ${y(mn)}Z" fill="#1D4B3A" opacity=".06"/><path d="${path}" fill="none" stroke="#1D4B3A" stroke-width="2" stroke-linejoin="round"/>${ref}${dots}${lb}</svg>`}
+function barChart(series,labels,names,cols){const W=720,H=220,pl=52,pr=12,pt=14,pb=26,n=labels.length,mx=Math.max(...series.flat())*1.1,gw=(W-pl-pr)/n,bw=Math.min(22,gw/(series.length+1));const y=v=>pt+(H-pt-pb)*(1-v/mx);let g='';
+  for(let t=0;t<=4;t++){const v=mx*t/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#F0EEE9"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#9A9FA8">${k(v)}</text>`}
+  labels.forEach((l,i)=>{const cx=pl+gw*i+gw/2;series.forEach((s,j)=>{const xx=cx-(series.length*bw+ (series.length-1)*3)/2+j*(bw+3);g+=`<rect x="${xx}" y="${y(s[i])}" width="${bw}" height="${Math.max(0,H-pb-y(s[i]))}" rx="3" fill="${cols[j]}"><title>${names[j]} ${l}: ${gbp(s[i])}</title></rect>`});g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#9A9FA8">${l}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg><div class="row" style="margin-top:8px;font-size:12px;color:var(--mut)">${names.map((nm,j)=>`<span class="row" style="gap:6px"><i style="width:9px;height:9px;border-radius:3px;background:${cols[j]};display:inline-block"></i>${nm}</span>`).join('')}</div>`}
+/* ===================== NAVIGATION ===================== */
+const IC={dash:'<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>',alerts:'<path d="M6 9a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"/>',ai:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',projects:'<path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/>',vars:'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',pay:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14c2 .7 3.2 2.6 3.5 6"/>',over:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',cash:'<path d="M3 17l5-5 4 3 8-9M15 6h5v5"/>',docs:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>',report:'<path d="M4 5h16v14H4zM4 9h16M9 9v10"/>',sec:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',road:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>'};
+const NAV=[['Overview'],['dash','Dashboard','dir pm'],['alerts','Alerts','dir pm'],['ai','AI assistant','dir'],['Money in and out'],['projects','Projects','dir pm'],['vars','Variations','dir pm adm'],['pay','Payroll and labour','dir'],['over','Overheads and profit','dir'],['cash','Cash flow','dir'],['Workflow'],['docs','Documents','dir pm adm'],['report','Monday report','dir'],['System'],['sec','Controls and security','dir adm'],['road','Roadmap','dir pm adm']];
+const TITLES={dash:['Dashboard','Week commencing 7 December 2026'],alerts:['Alerts','What needs attention, why, and what to do'],ai:['AI assistant','Ask anything about the company finances'],projects:['Projects','Every job with its own financial profile'],vars:['Variations','Additional works outside the original contract'],pay:['Payroll and labour','True cost of the workforce, job by job'],over:['Overheads and profit','Company profitability after overheads'],cash:['Cash flow','Live position and rolling 13-week forecast'],docs:['Documents','Upload, AI extraction and approval'],report:['Monday report','Sent to directors every Monday at 7am'],sec:['Controls and security','Permissions, audit trail and safeguards'],road:['Roadmap','How it is built, and where it goes next']};
+function renderNav(){const ac=alerts().filter(a=>a.sv>=2).length;$('#nav').innerHTML=NAV.map(n=>n.length===1?`<div class="navg">${n[0]}</div>`:!n[2].includes(ROLE)?'':`<button class="nav ${PAGE===n[0]||(PAGE==='proj'&&n[0]==='projects')?'on':''}" onclick="go('${n[0]}')"><svg viewBox="0 0 24 24">${IC[n[0]]}</svg>${n[1]}${n[0]==='alerts'?`<span class="ct">${ac}</span>`:n[0]==='docs'?`<span class="ct n">${QUEUE.length}</span>`:''}</button>`).join('')}
+function go(p){if(p.startsWith('proj:')){PID=p.slice(5);PAGE='proj'}else PAGE=p;menu(0);render();window.scrollTo(0,0)}
+function menu(o){$('#side').classList.toggle('open',!!o);$('#scrim').classList.toggle('on',!!o)}
+function setCo(v){CO=v;if(PAGE==='proj'&&!inCo(P(PID)))PAGE='projects';render()}
+function setRole(v){ROLE=v;const ok=NAV.find(n=>n[0]===(PAGE==='proj'?'projects':PAGE));if(!ok[2].includes(ROLE))PAGE=ROLE==='adm'?'docs':'dash';render();toast('Now viewing as '+{dir:'Director: full access',pm:'Project manager: own projects, no payroll or company accounts',adm:'Administrator: uploads and records, no financial dashboards'}[v])}
+function render(){renderNav();const t=PAGE==='proj'?[P(PID).name,P(PID).desc+', '+P(PID).town]:TITLES[PAGE];$('#title').innerHTML=`${PAGE==='proj'?`<a href="#" onclick="go('projects');return false" style="color:var(--mut);text-decoration:none;font-weight:400">Projects /</a> `:''}${t[0]}<small>${t[1]}</small>`;$('#view').innerHTML=VIEWS[PAGE]()}
+/* ===================== VIEWS ===================== */
+const VIEWS={};
+const stat=(c)=>c.fMargin*100<S.margin?(c.fMargin<c.p.m0-.06?pill('At risk','b'):pill('Watch','a')):pill('On track','g');
+function kpi(l,v,d){return `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`}
+function alertRow(a){return `<div class="alert"><span class="sv" style="background:${['#9A9FA8','#2B5C9E','#D49A2E','#B93A2B'][a.sv]}"></span><div><b>${a.t}</b><p><em>Why:</em> ${a.why}</p><p><em>Recommended:</em> ${a.act} <a href="#" onclick="go('${a.pg}');return false" style="color:var(--acc)">Open</a></p></div><div class="imp">${a.imp!=null?gbp(a.imp):''}<small>${a.il||''}</small></div></div>`}
+VIEWS.dash=()=>{const ps=projs(),cf=cash(),A=alerts(),pl=plNow();
+  const rev=sum(ps,c=>c.revised),fp=sum(ps,c=>c.fProfit),owed=sum(ps,c=>c.outstanding),ovd=sum(ps,c=>c.overdue);
+  return `<div class="grid g4">
+  ${kpi('Cash in bank',gbp(cf.open),`<span class="mut">Read-only bank feed, synced 06:42</span>`)}
+  ${kpi('Forecast profit, live projects',gbp(fp),`<span class="${fp/rev<.2?'dn':'up'}">${pct(fp/rev)} margin</span> <span class="mut">on ${k(rev)} revised contracts</span>`)}
+  ${kpi('Owed by clients',gbp(owed),ovd?`<span class="dn">${gbp(ovd)} overdue</span>`:'<span class="up">Nothing overdue</span>')}
+  ${kpi('Net profit after overheads, Nov',gbp(pl.net[5]),`<span class="${pl.net[5]>=pl.net[4]?'up':'dn'}">${pl.net[5]>=pl.net[4]?'Up':'Down'} ${gbp(Math.abs(pl.net[5]-pl.net[4]))}</span> <span class="mut">vs October</span>`)}
+  </div>
+  <div class="grid g21 sec">
+   <div class="card p0"><div class="ch"><div><h3>Needs attention</h3><div class="sub" style="margin:0">${A.filter(a=>a.sv>=2).length} issues found this morning, most urgent first</div></div><button class="btn s sm" onclick="go('alerts')">All alerts</button></div>${A.filter(a=>a.sv>=2).slice(0,4).map(alertRow).join('')}</div>
+   <div class="card"><h3>13-week cash position</h3><div class="sub">Lowest point ${gbp(cf.min.close)}, week of ${fd(cf.min.start)}</div>${lineChart(cf.wk.map(w=>w.close),cf.wk.map(w=>fd(w.start)),{ref:BUF(),every:4,h:300,w:440})}<div class="kv" style="margin:16px 0"><span>Expected in, 13 weeks</span><span>${gbp(sum(cf.wk,x=>x.inn))}</span><span>Expected out, 13 weeks</span><span>${gbp(sum(cf.wk,x=>x.out))}</span><span>Weeks below buffer</span><span class="${cf.wk.some(x=>x.close<BUF())?'dn':'up'}">${cf.wk.filter(x=>x.close<BUF()).length}</span><span>Next VAT payment</span><span>${gbp(VATDUE.amt*sh())} · ${fd(D(VATDUE.date))}</span></div><button class="btn s sm" onclick="go('cash')">Open forecast</button></div>
+  </div>
+  <div class="sect">Live projects <span class="tag">Margin fade tracker</span></div>
+  <div class="card p0">${tbl(['Project','Company','Progress','#Revised contract','#Margin, original to forecast','#Forecast profit','Status'],ps.map(c=>Object.assign([`<b style="font-weight:500">${c.p.name}</b><br><span class="mut" style="font-size:12px">${c.p.desc}</span>`,coN(c.p.co),`<div class="row" style="gap:8px;flex-wrap:nowrap">${bar(c.p.rep/100)}<span class="mut">${c.p.rep}%</span></div>`,gbp(c.revised),`<span class="mut">${pct(c.p.m0,0)} to</span> <span class="${c.fMargin<c.p.m0-.03?'dn':c.fMargin<c.p.m0?'am':'up'}">${pct(c.fMargin)}</span>`,gbp(c.fProfit),stat(c)],{_c:'clk',_a:`onclick="go('proj:${c.p.id}')"`})))}</div>
+  <div class="grid g2 sec">
+   <div class="card"><h3>Revenue, gross profit and overheads</h3><div class="sub">Last six months</div>${barChart([pl.rev,pl.gp,pl.oh],MONTHS,['Revenue','Gross profit','Overheads'],['#C9D8CF','#1D4B3A','#D49A2E'])}</div>
+   <div class="card"><h3>Top suppliers this month</h3><div class="sub">Compared with each supplier's 3-month average</div>${tbl(['Supplier','#This month','#Average','Change'],SUPSPEND.map(s=>[s[0],gbp(s[1]*sh()),gbp(s[2]*sh()),s[1]/s[2]-1>S.supplier/100?pill('+'+pct(s[1]/s[2]-1,0),'a'):`<span class="mut">+${pct(s[1]/s[2]-1,0)}</span>`]))}</div>
+  </div>`};
+VIEWS.alerts=()=>{const A=alerts();const th=(key,l,min,max,step,u)=>`<div><label class="f">${l}</label><div class="row" style="flex-wrap:nowrap"><input type="range" class="rng" min="${min}" max="${max}" step="${step}" value="${S[key]}" ${ROLE!=='dir'?'disabled':''} oninput="S.${key}=+this.value;this.nextElementSibling.textContent='${u==='£'?'':''}'+(${u==='£'}?gbp(+this.value):this.value+'${u}')" onchange="log(who(),'Changed alert threshold: ${l.toLowerCase()} to '+this.value);render()"><b style="font-weight:500;min-width:70px;text-align:right">${u==='£'?gbp(S[key]):S[key]+u}</b></div></div>`;
+  return `<p class="lead">The system checks every record each morning and after every approval. Each alert explains why it was raised, puts a number on it where it can, and recommends the next step.</p>
+  <div class="card"><h3>Thresholds ${ROLE!=='dir'?pill('Directors only'):''}</h3><div class="sub">Drag a threshold and the alerts below recalculate straight away.</div><div class="grid g3">
+  ${th('margin','Minimum forecast margin',5,35,1,'%')}${th('overrun','Budget overrun tolerance',0,30,1,'%')}${th('overdue','Client payment overdue after',1,30,1,' days')}${th('buffer','Minimum cash buffer, group',0,300000,5000,'£')}${th('supplier','Supplier spend above average',10,150,5,'%')}${th('overhead','Overhead increase',5,60,1,'%')}</div></div>
+  <div class="sect">${A.length} alerts ${pill(A.filter(a=>a.sv===3).length+' critical','b')} ${pill(A.filter(a=>a.sv===2).length+' warning','a')} ${pill(A.filter(a=>a.sv<2).length+' for information')}</div>
+  <div class="card p0">${A.map(alertRow).join('')}</div>`};
+VIEWS.projects=()=>{const ps=projs();return `<div class="row" style="margin-bottom:16px"><p class="lead" style="margin:0">Upload the QS quotation, cost breakdown, contract and stage payment schedule. The system sets the budget and tracks every pound against it.</p><button class="btn sp" onclick="newProject()">New project</button></div>
+  <div class="grid g3">${ps.map(c=>`<div class="card" style="cursor:pointer" onclick="go('proj:${c.p.id}')"><div class="row"><span class="mut" style="font-size:12px">${c.p.id} · ${coN(c.p.co)}</span><span class="sp">${stat(c)}</span></div><h3 style="font-size:17px;margin-top:10px">${c.p.name}</h3><div class="sub">${c.p.desc}</div>
+  <div class="kv"><span>Revised contract</span><span>${gbp(c.revised)}</span><span>Spent to date</span><span>${gbp(c.actual)}</span><span>Estimated cost to complete</span><span>${gbp(c.etc)}</span><span>Forecast profit</span><span><b style="font-weight:500">${gbp(c.fProfit)}</b> · <span class="${c.fMargin<c.p.m0-.03?'dn':'up'}">${pct(c.fMargin)}</span></span></div>
+  <div class="row" style="margin-top:14px;flex-wrap:nowrap">${bar(c.p.rep/100)}<span class="mut" style="font-size:12px;white-space:nowrap">${c.p.rep}% complete</span></div></div>`).join('')}</div>`};
+VIEWS.proj=()=>{const c=calc(P(PID)),p=c.p,can=ROLE!=='adm';const ck=Object.keys(CATS);
+  return `<div class="grid g4">
+  ${kpi('Original contract value',gbp(p.contract),`<span class="mut">Revised ${gbp(c.revised)} with approved extras</span>`)}
+  ${kpi('Original anticipated profit',gbp(c.oProfit),`<span class="mut">${pct(p.m0,0)} margin</span>`)}
+  ${kpi('Forecast final profit',gbp(c.fProfit),`<span class="${c.fMargin<p.m0-.03?'dn':'up'}">${pct(c.fMargin)} margin</span> ${stat(c)}`)}
+  ${kpi('Client payments received',gbp(c.received),c.overdue?`<span class="dn">${gbp(c.overdue)} overdue</span>`:`<span class="mut">${gbp(c.outstanding)} outstanding</span>`)}
+  </div>
+  <div class="grid g21 sec">
+  <div class="card"><h3>Where the money stands</h3><div class="sub">Current expenditure is kept separate from forecast final expenditure, so you can see the outcome before the job finishes.</div>
+   <div class="kv"><span>Actual expenditure to date</span><span>${gbp(c.actual)}</span><span>Outstanding supplier invoices</span><span>${gbp(c.supOut)}</span><span>Committed future expenditure (orders placed)</span><span>${gbp(c.committed)}</span><span>Estimated cost to complete</span><span>${gbp(c.etc)}</span><span><b style="font-weight:500;color:var(--ink)">Forecast final cost</b></span><span><b style="font-weight:500">${gbp(c.fCost)}</b></span><span>Original budget</span><span>${gbp(c.budget)}</span><span>Performance against original budget, excluding extras</span><span class="${sum(ck,x=>c.cat[x].a+c.cat[x].r)>c.budget?'dn':'up'}">${gbp(Math.abs(sum(ck,x=>c.cat[x].a+c.cat[x].r)-c.budget))} ${sum(ck,x=>c.cat[x].a+c.cat[x].r)>c.budget?'over':'under'}</span></div></div>
+  <div class="card"><h3>Programme</h3><div class="sub">${fd(D(p.start))} to ${fd(c.end)} · ${p.weeks} weeks · PM ${p.pm}</div>
+   <label class="f">Reported progress: <b id="prv" style="color:var(--ink)">${p.rep}%</b></label><input type="range" class="rng" min="0" max="100" value="${p.rep}" ${can?'':'disabled'} oninput="$('#prv').textContent=this.value+'%'" onchange="P('${p.id}').rep=+this.value;log(who(),'Updated reported progress on ${p.id} to '+this.value+'%');render();toast('Progress updated')">
+   <div class="kv" style="margin-top:14px"><span>Cost spent vs forecast</span><span>${pct(c.actual/c.fCost,0)}</span><span>Work complete</span><span>${p.rep}%</span></div>
+   ${c.actual/c.fCost>p.rep/100+.06?`<div class="flag a">Spend is running ahead of progress by ${Math.round((c.actual/c.fCost-p.rep/100)*100)} points. Worth a look at the cost to complete.</div>`:''}</div>
+  </div>
+  <div class="sect">Budget against actual, by cost type</div>
+  <div class="card p0">${tbl(['Cost type','#QS allowance','#Actual to date','#To complete','#Forecast final','#Variance','Used'],ck.map(x=>{const t=c.cat[x],f=t.a+t.r,v=f-t.b;return [CATS[x],gbp(t.b),gbp(t.a),gbp(t.r),gbp(f),`<span class="${v>t.b*.02?'dn':v<0?'up':'mut'}">${v>0?'+':''}${gbp(v)}</span>`,bar(f/t.b/1.3,f/t.b>1+S.overrun/100?'b':f/t.b>1?'a':'')]}).concat([Object.assign(['Total, original scope',gbp(c.budget),gbp(c.actual-sum(c.vs,v=>v.act)),gbp(c.etc-sum(c.vs.filter(v=>v.ap),v=>v.pr<1?Math.max(0,v.lab+v.mat-v.act):0)),gbp(sum(ck,x=>c.cat[x].a+c.cat[x].r)),'',''],{_c:'tot'})]))}</div>
+  <div class="sect">QS breakdown, section by section ${can?'<span class="tag">Project managers can edit cost to complete</span>':''}</div>
+  <div class="card p0">${tbl(['Section','Complete','#Budget','#Actual','#Est. cost to complete','#Forecast','#Variance'],c.secs.map((s,i)=>{const v=s.a+s.r-s.b;return [s.n,`<div class="row" style="gap:8px;flex-wrap:nowrap">${bar(s.comp)}<span class="mut">${Math.round(s.comp*100)}%</span></div>`,gbp(s.b),gbp(s.a),can?`<input class="num" type="number" value="${Math.round(s.r)}" onchange="setEtc('${p.id}',${i},this.value)">`:gbp(s.r),gbp(s.a+s.r),`<span class="${v>s.b*.03?'dn':v<0?'up':'mut'}">${v>0?'+':''}${gbp(v)}</span>`]}))}</div>
+  <div class="grid g2 sec">
+  <div class="card p0"><div class="ch"><div><h3>Stage payment schedule</h3></div></div>${tbl(['Stage','#Amount','Due','Status'],c.stages.map(s=>[`${s.n} <span class="mut">${s.pc}%</span>`,gbp(s.amt),fd(s.due),s.s==='paid'?pill('Paid','g'):s.s==='overdue'?pill(days(TODAY,s.due)+' days overdue','b'):s.s==='invoiced'?pill('Invoiced','i'):pill('Scheduled')]))}</div>
+  <div class="card p0"><div class="ch"><div><h3>Variations on this job</h3></div><button class="btn s sm" onclick="go('vars')">All variations</button></div>${c.vs.length?tbl(['Ref','Description','#Quoted','Status'],c.vs.map(v=>[v.id,v.d,gbp(v.q),vstat(v)]),{wrap:1}):'<div class="lock" style="padding:30px">No variations yet</div>'}</div>
+  </div>
+  <div class="sect">Project documents</div>
+  <div class="card"><div class="row">${['QS quotation.pdf','Cost breakdown.xlsx','Construction contract.pdf','Stage payment schedule.pdf'].map(d=>`<span class="row" style="gap:8px"><span class="dico" style="width:30px;height:36px;font-size:8.5px">${d.split('.')[1].toUpperCase()}</span><span>${d}<br><span class="mut" style="font-size:11.5px">Budget extracted and approved</span></span></span>`).join('<span style="width:14px"></span>')}</div></div>`};
+function setEtc(id,i,v){P(id).rOv[i]=Math.max(0,+v||0);log(who(),`Updated estimated cost to complete on ${id}, ${P(id).secs[i][0]}, to ${gbp(+v)}`);render();toast('Forecast recalculated')}
+function newProject(){toast('In the live system this opens the new project form: upload the QS, contract and payment schedule and the budget is built for approval.')}
+const vstat=v=>!v.ap?(v.pr>0?pill('Not approved, work '+(v.pr>=1?'done':'started'),'b'):pill('Awaiting client')):v.paid?pill('Paid','g'):v.inv?pill('Invoiced','i'):v.pr>=1?pill('Complete, not invoiced','a'):v.pr>0?pill('In progress','k'):pill('Approved');
+VIEWS.vars=()=>{const vs=VARS.filter(v=>inCo(P(v.p)));const risk=vs.filter(v=>!v.ap&&v.pr>0),unb=vs.filter(v=>v.ap&&v.pr>=1&&!v.inv),unp=vs.filter(v=>v.inv&&!v.paid);
+  return `<div class="grid g4">${kpi('Approved extras',gbp(sum(vs.filter(v=>v.ap),v=>v.q)),'<span class="mut">Added to revised contract values</span>')}${kpi('Done without approval',gbp(sum(risk,v=>v.q)),`<span class="${risk.length?'dn':'up'}">${risk.length} variation${risk.length===1?'':'s'}</span>`)}${kpi('Complete, not invoiced',gbp(sum(unb,v=>v.q)),`<span class="${unb.length?'am':'up'}">${unb.length} to bill</span>`)}${kpi('Invoiced, not paid',gbp(sum(unp,v=>v.q)),`<span class="mut">${unp.length} awaiting payment</span>`)}</div>
+  <div class="row" style="margin:22px 0 12px"><div class="sect" style="margin:0">All variations</div><button class="btn sp" onclick="toast('In the live system this opens the variation form. Site teams can also submit one from their phone with photos.')">Submit variation</button></div>
+  <div class="card p0">${tbl(['Ref','Project','Description','#Est. labour','#Est. materials','#Quoted','#Margin','#Actual spend','Client approval','Completion','Invoice','Payment',''],vs.map(v=>{const m=(v.q-v.lab-v.mat)/v.q;return [v.id,P(v.p).name,v.d,gbp(v.lab),gbp(v.mat),gbp(v.q),pct(m,0),gbp(v.act),v.ap?pill('Approved','g'):pill('Pending',v.pr>0?'b':''),`<div class="row" style="gap:8px;flex-wrap:nowrap">${bar(v.pr)}<span class="mut">${Math.round(v.pr*100)}%</span></div>`,v.inv?pill('Invoiced','g'):v.pr>=1&&v.ap?pill('Not invoiced','a'):pill('Not yet'),v.paid?pill('Paid','g'):v.inv?pill('Unpaid','a'):pill('Not yet'),ROLE==='adm'?'':(!v.ap?`<button class="btn s sm" onclick="vAct('${v.id}','ap')">Mark approved</button>`:v.pr>=1&&!v.inv?`<button class="btn s sm" onclick="vAct('${v.id}','inv')">Mark invoiced</button>`:v.inv&&!v.paid?`<button class="btn s sm" onclick="vAct('${v.id}','paid')">Mark paid</button>`:'')]}),{wrap:2})}</div>
+  <p class="lead" style="margin-top:14px">Approved variations flow into the revised contract value and the project's profit forecast automatically. Unapproved work is counted as cost but never as income.</p>`};
+function vAct(id,f){const v=VARS.find(x=>x.id===id);v[f]=1;log(who(),`${id} marked as ${{ap:'approved by client',inv:'invoiced',paid:'paid'}[f]}`);render();toast(id+' updated. Project figures recalculated.')}
+VIEWS.pay=()=>{const es=EMP.filter(inCo),lp=labourByProj(),site=es.filter(e=>e.t==='site'),oh=es.filter(e=>e.t==='oh');const tot=sum(es,e=>empCost(e).tot),prod=sum(site,e=>empCost(e).tot),ot=sum(es,e=>empCost(e).otp);
+  const ps=projs();
+  return `<div class="grid g4">${kpi('Weekly payroll, true cost',gbp(tot),'<span class="mut">Gross, overtime, employer NI and pension</span>')}${kpi('Monthly payroll',gbp(tot*4.33),'<span class="mut">At the current weekly run rate</span>')}${kpi('Productive site labour',pct(prod/tot,0),`<span class="mut">${gbp(prod)} on jobs, ${gbp(tot-prod)} overhead</span>`)}${kpi('Overtime this week',gbp(ot),`<span class="mut">${sum(es,e=>e.ot)} hours across ${es.filter(e=>e.ot).length} people</span>`)}</div>
+  <div class="row" style="margin:24px 0 12px"><div class="sect" style="margin:0">Week commencing 30 November · timesheets</div><button class="btn s sp" onclick="go('docs')">Upload payroll or timesheets</button></div>
+  <div class="card p0">${tbl(['Employee','Role','Type','Days by project','#Gross pay','#Overtime','#Employer NI','#Pension','#True weekly cost'],es.map(e=>{const c=empCost(e);return [`<b style="font-weight:500">${e.n}</b>`,e.role,e.t==='site'?pill('Site labour','k'):pill('Overhead'),Object.keys(e.al).length?Object.entries(e.al).map(([p,d])=>pill(P(p).name+' · '+d+'d')).join(' '):'<span class="mut">Not allocated to jobs</span>',gbp(e.g),e.ot?gbp(c.otp)+` <span class="mut">${e.ot}h</span>`:'<span class="mut">0</span>',gbp(c.ni),gbp(c.pen),`<b style="font-weight:500">${gbp(c.tot)}</b>`]}).concat([Object.assign(['Total','','','',gbp(sum(es,e=>e.g)),gbp(ot),gbp(sum(es,e=>empCost(e).ni)),gbp(sum(es,e=>empCost(e).pen)),gbp(tot)],{_c:'tot'})]))}</div>
+  <div class="sect">Labour against QS allowance, by project</div>
+  <div class="card p0">${tbl(['Project','#This week','#QS labour allowance','#Labour to date','#Forecast final','#Over or under','Status'],ps.map(c=>{const l=c.cat.lab,f=l.a+l.r,ov=f/l.b-1;return Object.assign([c.p.name,gbp(lp[c.p.id]||0),gbp(l.b),gbp(l.a),gbp(f),`<span class="${ov>.02?'dn':'up'}">${ov>0?'+':''}${gbp(f-l.b)}</span>`,ov*100>S.overrun?pill(pct(ov,0)+' over budget','b'):ov>0?pill('Slightly over','a'):pill('Within allowance','g')],{_c:'clk',_a:`onclick="go('proj:${c.p.id}')"`})}))}</div>
+  <p class="lead" style="margin-top:14px">People who split their week across sites are costed by the day. On-cost rates for employer National Insurance and pension are set once in settings and applied by formula.</p>`};
+VIEWS.over=()=>{const pl=plNow(),s=sh();const tot=sum(OH,o=>o[1])*s,last=sum(OH,o=>o[2])*s;
+  return `<div class="grid g4">${kpi('Revenue, November',gbp(pl.rev[5]),`<span class="mut">October ${gbp(pl.rev[4])}</span>`)}${kpi('Gross profit from projects',gbp(pl.gp[5]),`<span class="mut">${pct(pl.gp[5]/pl.rev[5])} gross margin</span>`)}${kpi('Company overheads',gbp(tot),`<span class="${tot>last?'dn':'up'}">${tot>last?'Up':'Down'} ${gbp(Math.abs(tot-last))}</span> <span class="mut">vs October</span>`)}${kpi('Net profit after overheads',gbp(pl.net[5]),`<span class="mut">${pct(pl.net[5]/pl.rev[5])} net margin</span>`)}</div>
+  <div class="grid g2 sec"><div class="card"><h3>Net profit after overheads</h3><div class="sub">The number that matters, month by month</div>${lineChart(pl.net,MONTHS,{h:220})}</div>
+  <div class="card"><h3>Project costs against company overheads</h3><div class="sub">Every cost is tagged as one or the other at approval</div>${barChart([pl.rev.map((r,i)=>r-pl.gp[i]),pl.oh],MONTHS,['Project-specific costs','General overheads'],['#1D4B3A','#D49A2E'])}</div></div>
+  <div class="sect">Overheads by category</div>
+  <div class="card p0">${tbl(['Category','#November','#October','#3-month average','Trend'],OH.map(o=>{const up=o[1]/o[3]-1;return [o[0],gbp(o[1]*s),gbp(o[2]*s),gbp(o[3]*s),up*100>S.overhead&&o[1]-o[3]>400?pill('Up '+pct(up,0),'a'):up<-.02?pill('Down '+pct(-up,0),'g'):'<span class="mut">Steady</span>']}).concat([Object.assign(['Total overheads',gbp(tot),gbp(last),gbp(sum(OH,o=>o[3])*s),''],{_c:'tot'})]))}</div>
+  <div class="sect">Company profit and loss</div>
+  <div class="card p0">${tbl(['',...MONTHS.map(m=>'#'+m)],[['Revenue',...pl.rev.map(gbp)],['Project costs',...pl.rev.map((r,i)=>gbp(r-pl.gp[i]))],['Gross profit',...pl.gp.map(gbp)],['Overheads',...pl.oh.map(gbp)],Object.assign(['Net profit',...pl.net.map(gbp)],{_c:'tot'}),['Net margin',...pl.net.map((n,i)=>pct(n/pl.rev[i]))]])}</div>`};
+VIEWS.cash=()=>{const cf=cash(),base=cash(0),w=cf.wk,low=w.filter(x=>x.close<BUF());
+  return `<div class="grid g4">${kpi('Bank balance today',gbp(cf.open),'<span class="mut">Read-only feed, synced 06:42</span>')}${kpi('Expected in, 13 weeks',gbp(sum(w,x=>x.inn)),'<span class="mut">Stage payments and invoiced extras</span>')}${kpi('Expected out, 13 weeks',gbp(sum(w,x=>x.out)),'<span class="mut">Payroll, suppliers, projects, VAT, overheads</span>')}${kpi('Lowest point',gbp(cf.min.close),`<span class="${cf.min.close<BUF()?'dn':'up'}">${cf.min.close<BUF()?'Below':'Above'} buffer</span> <span class="mut">week of ${fd(cf.min.start)}</span>`)}</div>
+  <div class="grid g21 sec" style="align-items:start"><div class="card"><h3>Rolling 13-week forecast</h3><div class="sub">Closing bank balance each week. Red points fall below the minimum buffer set by the directors.</div>${lineChart(w.map(x=>x.close),w.map(x=>fd(x.start)),{ref:BUF(),every:2,h:270})}
+  ${low.length?`<div class="flag b">Shortfall warning: ${low.length} week${low.length>1?'s':''} below the ${gbp(BUF())} buffer, starting week of ${fd(low[0].start)}. The forecast assumes the ${gbp(sum(projs(),c=>c.overdue))} of overdue stage payments arrives next week. If it slips, the gap grows by that amount.</div>`:`<div class="flag" style="background:var(--goods);color:var(--good)">No week falls below the ${gbp(BUF())} buffer.</div>`}</div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <div class="card"><h3>Can we afford to hire? <span class="tag">What-if</span></h3><div class="sub">Add site staff and watch the forecast move. Nothing here changes the real records.</div><label class="f">Additional employees: <b style="color:var(--ink)">${HIRES}</b></label><input type="range" class="rng" min="0" max="6" value="${HIRES}" onchange="HIRES=+this.value;render()">
+   <div class="kv" style="margin-top:12px"><span>Extra weekly cost, with on-costs</span><span>${gbp(HIRES*1055)}</span><span>Lowest point without hires</span><span>${gbp(base.min.close)}</span><span>Lowest point with hires</span><span class="${cf.min.close<BUF()?'dn':'up'}">${gbp(cf.min.close)}</span></div></div>
+   <div class="card p0"><div class="ch"><div><h3>Bank accounts</h3><div class="sub" style="margin:0">Connected read-only. The system can see balances, never move money.</div></div></div>${tbl(['Account','#Balance'],BANK.filter(inCo).map(b=>[b.n,gbp(b.b)]))}</div>
+  </div></div>
+  <div class="sect">Week by week</div>
+  <div class="card p0">${tbl(['Week commencing','#Client stage payments','#Variations','#Payroll','#Supplier invoices','#Project spend','#Overheads','#VAT and tax','#Net','#Closing balance'],w.map(x=>[`${fd(x.start)}${x.items.length?`<br><span class="mut" style="font-size:11.5px">${x.items.slice(0,2).join(', ')}</span>`:''}`,x.stages?gbp(x.stages):'<span class="mut">0</span>',x.vars?gbp(x.vars):'<span class="mut">0</span>',gbp(-x.payroll),x.sup?gbp(-x.sup):'<span class="mut">0</span>',gbp(-x.proj),gbp(-x.oh),x.vat?gbp(-x.vat):'<span class="mut">0</span>',`<span class="${x.net<0?'dn':'up'}">${gbp(x.net)}</span>`,`<b style="font-weight:500" class="${x.close<BUF()?'dn':''}">${gbp(x.close)}</b>`]))}</div>
+  <p class="lead" style="margin-top:14px">Assumptions shown openly: overdue client payments are assumed to land next week, future stages on their due date, supplier invoices on their due date, and remaining project spend spread evenly over each job's remaining weeks.</p>`};
+VIEWS.docs=()=>{const canAp=ROLE!=='adm';
+  return `<div class="grid g21"><div class="card"><h3>Upload</h3><div class="sub">Photos, PDFs, spreadsheets and scans. No technical knowledge needed: choose the file, pick the project, done.</div>
+  <div class="fg" style="grid-template-columns:1fr 1fr 1fr"><div><label class="f">Document type</label><select class="in" id="upType"><option>Receipt or supplier invoice</option><option>Payroll or timesheets</option><option>QS quotation or contract</option><option>Client payment record</option><option>Overhead or expense</option></select></div><div><label class="f">Project</label><select class="in" id="upProj"><option value="">Let the AI suggest</option>${PROJECTS.filter(inCo).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}<option value="OH">Company overhead</option></select></div><div><label class="f">File</label><input type="file" class="in" style="padding:6px" onchange="upload()"></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn" onclick="upload()">Try with a sample receipt</button><span class="mut" style="font-size:12.5px">The demo shows sample extracted values rather than reading your file.</span></div><div id="upBox"></div></div>
+  <div class="card"><h3>Straight from site <span class="tag">Beyond the brief</span></h3><div class="sub">The team texts a photo of a receipt to the company WhatsApp number. It lands in the same approval queue.</div><div class="wa"><div class="me">Photo · receipt<br><span class="mut" style="font-size:11.5px">Callum, 16:04</span></div><div>Got it. Elmbridge Builders Merchants, £495.00 including VAT, plasterboard and screws. Is this for Oxshott Rise?</div><div class="me">Yes</div><div>Logged against Oxshott Rise, materials. Sent to the office for approval.</div></div></div></div>
+  <div class="sect">Approval queue ${pill(QUEUE.length+' waiting')} ${canAp?'':pill('You can prepare documents. A director or project manager approves them.','a')}</div>
+  <div class="card p0">${QUEUE.length?QUEUE.map(q=>`<div class="doc"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="dico">${q.type.includes('PDF')?'PDF':q.type.includes('Scan')?'SCAN':'IMG'}</div><div style="flex:1;min-width:0"><div class="row"><b style="font-weight:500">${q.sup}</b>${pill(q.type)}${pill('Via '+q.via)}<span class="mut" style="font-size:12px">Uploaded by ${q.by}</span><span class="sp">${pill('AI confidence '+q.conf+'%',q.conf>=90?'g':'a')}</span></div>
+   <div class="fg" style="margin-top:14px"><div><label class="f">Supplier</label><input class="in" value="${esc(q.sup)}"></div><div><label class="f">Transaction date</label><input class="in" type="date" value="${q.date}" onchange="qSet('${q.id}','date',this.value)" ${q.date?'':'style="border-color:#D49A2E"'}></div><div><label class="f">Invoice or receipt reference</label><input class="in" value="${esc(q.ref)}"></div><div><label class="f">Payment status</label><input class="in" value="${esc(q.pay)}"></div>
+   <div style="grid-column:span 2"><label class="f">Description</label><input class="in" value="${esc(q.desc)}"></div><div><label class="f">Expenditure category</label><select class="in" onchange="qSet('${q.id}','cat',this.value)">${Object.entries(CATS).map(([a,b])=>`<option value="${a}" ${q.cat===a?'selected':''}>${b}</option>`).join('')}<option value="oh" ${q.cat==='oh'?'selected':''}>Company overhead</option></select></div><div><label class="f">Project</label><select class="in" onchange="qSet('${q.id}','p',this.value)" ${q.p?'':'style="border-color:#D49A2E"'}><option value="">Select</option>${PROJECTS.map(p=>`<option value="${p.id}" ${q.p===p.id?'selected':''}>${p.name}</option>`).join('')}<option value="OH" ${q.p==='OH'?'selected':''}>Company overhead</option></select></div>
+   <div><label class="f">Net</label><input class="in" value="${gbp2(q.net)}"></div><div><label class="f">VAT</label><input class="in" value="${gbp2(q.vat)}"></div><div><label class="f">Gross</label><input class="in" value="${gbp2(q.net+q.vat)}"></div><div style="display:flex;align-items:flex-end;gap:8px"><button class="btn g" ${canAp&&!q.dup&&q.p&&q.date?'':'disabled'} onclick="qDo('${q.id}',1)">Approve</button><button class="btn s" onclick="qDo('${q.id}',0)">${q.dup?'Reject duplicate':'Reject'}</button></div></div>
+   ${q.dup?`<div class="flag b">Duplicate detected. ${q.dup}</div>`:''}${q.miss&&(!q.p||!q.date)?`<div class="flag a">Clarification needed. ${q.miss}</div>`:''}</div></div></div>`).join(''):'<div class="lock"><b>Queue clear</b>Every uploaded document has been reviewed.</div>'}</div>
+  <div class="sect">Committed records, supplier invoices</div>
+  <div class="card p0">${tbl(['Supplier','Date','Reference','Description','Category','Project','#Net','#VAT','#Gross','Due'],INV.filter(i=>i.p==='OH'||inCo(P(i.p))).map(i=>[i.sup,fd(D(i.date)),i.ref,i.desc,i.cat==='oh'?'Overhead':CATS[i.cat],i.p==='OH'?'Company overhead':P(i.p).name,gbp2(i.net),gbp2(i.net*.2),gbp2(i.net*1.2),D(i.due)<TODAY?pill('Overdue '+fd(D(i.due)),'b'):pill('Due '+fd(D(i.due)))]),{wrap:3})}</div>`};
+function qSet(id,f,v){QUEUE.find(q=>q.id===id)[f]=v;render()}
+function qDo(id,ok){const q=QUEUE.find(x=>x.id===id);QUEUE=QUEUE.filter(x=>x.id!==id);if(ok){if(q.p&&q.p!=='OH'){P(q.p).extra+=q.net;INV.unshift({sup:q.sup,date:q.date,ref:q.ref,desc:q.desc,net:q.net,cat:q.cat==='oh'?'oth':q.cat,p:q.p,due:'2027-01-04'})}log(who(),`Approved ${q.type.toLowerCase()} ${q.ref} from ${q.sup}, ${gbp2(q.net)} net${q.p&&q.p!=='OH'?', '+q.p:''}`);toast('Approved and committed. Project figures updated.')}else{log(who(),`Rejected ${q.ref} from ${q.sup}${q.dup?' as a duplicate':''}`);toast(q.dup?'Duplicate rejected. Nothing was added to the records.':'Document rejected.')}render()}
+let upN=0;
+function upload(){const box=$('#upBox'),st=['Reading the document','Extracting supplier, date, reference and values','Checking for duplicates','Matching to a project and category'];let i=0;const draw=()=>box.innerHTML=`<div class="steps" style="margin-top:16px">${st.map((s,j)=>`<div class="${j<i?'ok':j===i?'go ok':''}"><i>${j<i?'✓':''}</i>${s}</div>`).join('')}</div>`;draw();const t=setInterval(()=>{i++;if(i>=st.length){clearInterval(t);const s=Object.assign({},SAMPLES[upN%SAMPLES.length],{id:'D-N'+(++upN),via:'Portal',by:who().split(' (')[0]});const pr=$('#upProj').value;if(pr)s.p=pr;QUEUE.unshift(s);log(who(),`Uploaded ${s.type.toLowerCase()} ${s.ref}`);render();toast('Extracted and added to the approval queue')}else draw()},650)}
+/* ---------- Monday report ---------- */
+function reportTabs(){const ps=projs(),cf=cash(),pl=plNow(),A=alerts(),es=EMP.filter(inCo),ck=Object.keys(CATS),R=Math.round;
+  const rev=sum(ps,c=>c.revised),fp=sum(ps,c=>c.fProfit);
+  return [
+  ['Executive dashboard',[['Measure','This week','Last week','Change'],['Cash in bank',R(cf.open),R(cf.open*1.062),R(-cf.open*.062)],['Revised contract value, live projects',R(rev),R(rev-5900),5900],['Forecast profit, live projects',R(fp),R(fp*1.021),R(-fp*.021)],['Forecast margin %',+(fp/rev*100).toFixed(1),+(fp/rev*100+.5).toFixed(1),-.5],['Owed by clients',R(sum(ps,c=>c.outstanding)),R(sum(ps,c=>c.outstanding)*.71),R(sum(ps,c=>c.outstanding)*.29)],['Overdue client payments',R(sum(ps,c=>c.overdue)),R(sum(ps,c=>c.overdue)*.5),R(sum(ps,c=>c.overdue)*.5)],['Net profit after overheads, last month',R(pl.net[5]),R(pl.net[4]),R(pl.net[5]-pl.net[4])],['Lowest forecast cash, 13 weeks',R(cf.min.close),R(cf.min.close*1.11),R(-cf.min.close*.11)],['Open alerts, warning or critical',A.filter(a=>a.sv>=2).length,A.filter(a=>a.sv>=2).length-2,2]]],
+  ['Project profitability',[['Project','Company','Original contract','Revised contract','Original profit','Original margin %','Actual to date','Cost to complete','Forecast final cost','Forecast profit','Forecast margin %','Status'],...ps.map(c=>[c.p.name,coN(c.p.co),c.p.contract,R(c.revised),R(c.oProfit),c.p.m0*100,R(c.actual),R(c.etc),R(c.fCost),R(c.fProfit),+(c.fMargin*100).toFixed(1),c.fMargin*100<S.margin?'Below target':'On track'])]],
+  ['Budget vs actual',[['Project','Cost type','QS allowance','Actual to date','To complete','Forecast final','Variance','Variance %'],...ps.flatMap(c=>ck.map(x=>{const t=c.cat[x],f=t.a+t.r;return [c.p.name,CATS[x],R(t.b),R(t.a),R(t.r),R(f),R(f-t.b),+((f/t.b-1)*100).toFixed(1)]}))]],
+  ['Weekly & monthly spend',[['Cost type','This week','Last week','Month to date','Last month'],...ck.map(x=>{const w=sum(ps,c=>c.cat[x].a/Math.max(1,days(TODAY,D(c.p.start))/7));return [CATS[x],R(w),R(w*.94),R(w*1.1),R(w*4.1)]}),['Company overheads',R(sum(OH,o=>o[1])*sh()/4.33),R(sum(OH,o=>o[2])*sh()/4.33),R(sum(OH,o=>o[1])*sh()*.23),R(sum(OH,o=>o[1])*sh())]]],
+  ['Labour & payroll',[['Employee','Role','Type','Allocation','Gross','Overtime','Employer NI','Pension','True weekly cost'],...es.map(e=>{const c=empCost(e);return [e.n,e.role,e.t==='site'?'Site labour':'Overhead',Object.entries(e.al).map(([p,d])=>P(p).name+' '+d+'d').join(', '),e.g,R(c.otp),R(c.ni),R(c.pen),R(c.tot)]})]],
+  ['Variations',[['Ref','Project','Description','Est. labour','Est. materials','Quoted','Margin %','Actual spend','Client approval','Completion %','Invoiced','Paid'],...VARS.filter(v=>inCo(P(v.p))).map(v=>[v.id,P(v.p).name,v.d,v.lab,v.mat,v.q,R((v.q-v.lab-v.mat)/v.q*100),v.act,v.ap?'Approved':'Pending',v.pr*100,v.inv?'Yes':'No',v.paid?'Yes':'No'])]],
+  ['Outstanding client payments',[['Project','Item','Amount','Due','Days overdue','Status'],...ps.flatMap(c=>c.stages.filter(s=>s.s==='overdue'||s.s==='invoiced').map(s=>[c.p.name,s.n,R(s.amt),fd(s.due),Math.max(0,days(TODAY,s.due)),s.s==='overdue'?'Overdue':'Invoiced']).concat(c.vs.filter(v=>v.inv&&!v.paid).map(v=>[c.p.name,v.id+' '+v.d,v.q,'','','Invoiced'])))]],
+  ['Outstanding supplier payments',[['Supplier','Reference','Project','Net','VAT','Gross','Due'],...INV.filter(i=>i.p==='OH'||inCo(P(i.p))).map(i=>[i.sup,i.ref,i.p==='OH'?'Overhead':P(i.p).name,i.net,R(i.net*.2),R(i.net*1.2),fd(D(i.due))])]],
+  ['Company overheads',[['Category','This month','Last month','3-month average','Change vs average %'],...OH.map(o=>[o[0],R(o[1]*sh()),R(o[2]*sh()),R(o[3]*sh()),+((o[1]/o[3]-1)*100).toFixed(1)])]],
+  ['Company profitability',[['Month','Revenue','Project costs','Gross profit','Overheads','Net profit','Net margin %'],...MONTHS.map((m,i)=>[m,R(pl.rev[i]),R(pl.rev[i]-pl.gp[i]),R(pl.gp[i]),R(pl.oh[i]),R(pl.net[i]),+(pl.net[i]/pl.rev[i]*100).toFixed(1)])]],
+  ['13-week cash flow',[['Week commencing','Stage payments','Variations','Payroll','Supplier invoices','Project spend','Overheads','VAT and tax','Net','Closing balance','Below buffer'],...cf.wk.map(w=>[fd(w.start),R(w.stages),R(w.vars),R(-w.payroll),R(-w.sup),R(-w.proj),R(-w.oh),R(-w.vat),R(w.net),R(w.close),w.close<BUF()?'YES':''])]],
+  ['Risks & actions',[['Severity','Issue','Why it was raised','Financial impact','Recommended action'],...A.map(a=>[['Info','Info','Warning','Critical'][a.sv],a.t,a.why,a.imp==null?'':R(a.imp),a.act])]]
+  ]}
+function summary(){const ps=projs(),cf=cash(),A=alerts().filter(a=>a.sv>=2),w=ps.slice().sort((a,b)=>a.fMargin-a.p.m0-(b.fMargin-b.p.m0))[0],b=ps.slice().sort((a,b)=>b.fMargin-a.fMargin)[0];
+  return `<p>Good morning. Here is where the business stands at 7am on Monday 7 December.</p><ul><li><b style="font-weight:500">Cash:</b> ${gbp(cf.open)} in the bank. The forecast ${cf.min.close<BUF()?`dips to ${gbp(cf.min.close)} in the week of ${fd(cf.min.start)}, below your ${gbp(BUF())} buffer`:`stays above your ${gbp(BUF())} buffer for all 13 weeks`}.</li><li><b style="font-weight:500">Owed to you:</b> ${gbp(sum(ps,c=>c.outstanding))}, of which ${gbp(sum(ps,c=>c.overdue))} is overdue across ${ps.filter(c=>c.overdue).length} jobs.</li><li><b style="font-weight:500">Best performer:</b> ${b.p.name} at a ${pct(b.fMargin)} forecast margin.</li><li><b style="font-weight:500">Biggest concern:</b> ${w.p.name}. Margin has moved from ${pct(w.p.m0,0)} to ${pct(w.fMargin)}, mainly labour.</li><li><b style="font-weight:500">Unbilled work:</b> ${gbp(sum(VARS.filter(v=>inCo(P(v.p))&&v.ap&&v.pr>=1&&!v.inv),v=>v.q))} of completed extras have not been invoiced.</li></ul><p><b style="font-weight:500">Three things to do this week:</b> ${A.slice(0,3).map((a,i)=>`${i+1}) ${a.act}`).join(' ')}</p><p class="mut" style="font-size:12.5px;margin:0">Every figure comes from approved records. Full detail is in the attached workbook.</p>`}
+VIEWS.report=()=>{const T=reportTabs(),t=T[RTAB],num=v=>typeof v==='number'?(Math.abs(v)>=1000||Number.isInteger(v)&&Math.abs(v)>100?gbp(v):v):esc(v);
+  const hist=[['30 Nov',.221,7],['23 Nov',.226,6],['16 Nov',.229,5],['9 Nov',.231,5],['2 Nov',.234,4],['26 Oct',.236,4]];
+  return `<div class="grid g21"><div class="card"><div class="row" style="margin-bottom:12px"><h3 style="margin:0">Executive summary email</h3><span class="sp">${pill('Sent 07:00 today','g')}</span></div><div class="mut" style="font-size:12.5px;margin-bottom:12px">To: Directors · Subject: Monday management report, week commencing 7 December · Attachment: Management-report-2026-12-07.xlsx</div><div class="mail">${summary()}</div></div>
+  <div class="card p0"><div class="ch"><div><h3>Report archive</h3><div class="sub" style="margin:0">Every report is kept, so trends are visible over time.</div></div></div>${tbl(['Week','#Forecast margin','#Alerts',''],[['7 Dec (today)',pct(sum(projs(),c=>c.fProfit)/sum(projs(),c=>c.revised)),alerts().filter(a=>a.sv>=2).length,pill('Current','k')],...hist.map(h=>[h[0],pct(h[1]),h[2],`<a href="#" onclick="toast('Archived reports open here in the live system');return false" style="color:var(--acc)">Open</a>`])])}</div></div>
+  <div class="row" style="margin:24px 0 12px"><div class="sect" style="margin:0">This week's workbook · 12 tabs</div><button class="btn sp" onclick="xlsx()">Download Excel workbook</button></div>
+  <div class="card p0"><div class="tabs" style="padding-top:16px">${T.map((x,i)=>`<button class="tab ${i===RTAB?'on':''}" onclick="RTAB=${i};render()">${i+1}. ${x[0]}</button>`).join('')}</div>${tbl(t[1][0].map((h,i)=>typeof (t[1][1]||[])[i]==='number'?'#'+h:h),t[1].slice(1).map(r=>r.map(num)),{wrap:t[0]==='Risks & actions'?2:-1})}</div>
+  <p class="lead" style="margin-top:14px">The download is a real 12-tab Excel file built from the figures on screen. The production version adds the charts, colour-coded indicators and week-on-week comparison columns inside the workbook itself.</p>`};
+function xlsx(){const go=()=>{const wb=XLSX.utils.book_new();reportTabs().forEach(t=>{const ws=XLSX.utils.aoa_to_sheet(t[1]);ws['!cols']=t[1][0].map((h,i)=>({wch:Math.min(60,Math.max(String(h).length+2,...t[1].slice(1).map(r=>String(r[i]==null?'':r[i]).length+2)))}));XLSX.utils.book_append_sheet(wb,ws,t[0].replace(/[&]/g,'and').slice(0,31))});XLSX.writeFile(wb,'Management-report-2026-12-07.xlsx');log(who(),'Downloaded Monday management report workbook');toast('Workbook downloaded')};
+  if(window.XLSX)return go();toast('Building workbook');const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=go;s.onerror=()=>toast('Could not load the Excel builder. Check your connection.');document.head.appendChild(s)}
+/* ---------- AI assistant ---------- */
+const QS=[
+ ['Which of our current projects is the most profitable?',()=>{const ps=projs().sort((a,b)=>b.fMargin-a.fMargin),a=ps[0],v=ps.slice().sort((x,y)=>y.fProfit-x.fProfit)[0];return {h:`<p><b style="font-weight:500">${a.p.name}</b> has the best forecast margin at ${pct(a.fMargin)}, worth ${gbp(a.fProfit)}.</p><p>In pounds, <b style="font-weight:500">${v.p.name}</b> contributes the most: ${gbp(v.fProfit)} forecast profit at ${pct(v.fMargin)}.</p>`,s:ps.map(c=>c.p.id),a:'Forecast uses actual spend to date plus each project manager\'s latest cost to complete.'}}],
+ ['Which projects are exceeding their original budgets?',()=>{const ps=projs().filter(c=>sum(Object.values(c.cat),t=>t.a+t.r)>c.budget*1.005);return {h:ps.length?`<p>${ps.length} of ${projs().length} live projects are forecast to finish over their original QS budget:</p>`+ps.map(c=>{const f=sum(Object.values(c.cat),t=>t.a+t.r);const worst=Object.entries(c.cat).sort((a,b)=>(b[1].a+b[1].r-b[1].b)-(a[1].a+a[1].r-a[1].b))[0];return `<p><b style="font-weight:500">${c.p.name}</b>: ${gbp(f-c.budget)} over (${pct(f/c.budget-1)}). Biggest driver is ${CATS[worst[0]].toLowerCase()}, ${gbp(worst[1].a+worst[1].r-worst[1].b)} over allowance.</p>`}).join(''):'<p>None. Every live project is forecast within its original budget.</p>',s:ps.map(c=>c.p.id),a:'Variation costs are excluded here because they sit outside the original budget.'}}],
+ ['How much have we spent on materials this month?',()=>{const m=sum(SUPSPEND,s=>s[1])*sh()*.86;return {h:`<p>Approved materials spend for November was <b style="font-weight:500">${gbp(m)}</b>. The largest share went to Elmbridge Builders Merchants (${gbp(38400*sh())}), which is 75% above its usual level because of the Burwood Road superstructure.</p>`,s:['Supplier invoices, Nov','Receipts, Nov'],a:`${QUEUE.filter(q=>q.cat==='mat').length} materials documents are still in the approval queue and are not included.`}}],
+ ['How much labour has been allocated to Oxshott Rise?',()=>{const c=calc(P('P-2403')),l=c.cat.lab,lp=labourByProj();return {h:`<p>Labour allocated to <b style="font-weight:500">Oxshott Rise</b> so far is ${gbp(l.a)}, against a QS allowance of ${gbp(l.b)} for the whole job.</p><p>Last week's timesheets put ${gbp(lp['P-2403'])} against it across 4 people, including 6 hours of overtime. Forecast final labour is ${gbp(l.a+l.r)}, which is ${pct((l.a+l.r)/l.b-1,0)} over.</p>`,s:['P-2403','Timesheets w/c 30 Nov'],a:'Includes employer National Insurance and pension, not just gross pay.'}}],
+ ['How much money are we currently owed by clients?',()=>{const ps=projs().filter(c=>c.outstanding>0);return {h:`<p>Clients owe <b style="font-weight:500">${gbp(sum(ps,c=>c.outstanding))}</b> in total. ${gbp(sum(ps,c=>c.overdue))} of that is overdue.</p>`+ps.map(c=>`<p>${c.p.name}: ${gbp(c.outstanding)}${c.overdue?`, <span class="dn">${gbp(c.overdue)} overdue</span>`:''}</p>`).join(''),s:ps.map(c=>c.p.id),a:'Counts invoiced stage payments and invoiced variations. Work done but not yet invoiced is separate.'}}],
+ ['What additional works have not yet been invoiced?',()=>{const a=VARS.filter(v=>inCo(P(v.p))&&v.ap&&v.pr>=1&&!v.inv),b=VARS.filter(v=>inCo(P(v.p))&&!v.ap&&v.pr>0);return {h:`<p><b style="font-weight:500">${gbp(sum(a,v=>v.q))}</b> of approved, completed extras are ready to invoice now:</p>${a.map(v=>`<p>${v.id}, ${P(v.p).name}: ${v.d}, ${gbp(v.q)}</p>`).join('')}<p>A further ${gbp(sum(b,v=>v.q))} of work has been done without client approval, so it cannot be invoiced yet:</p>${b.map(v=>`<p>${v.id}, ${P(v.p).name}: ${v.d}, ${gbp(v.q)}</p>`).join('')}`,s:a.concat(b).map(v=>v.id),a:''}}],
+ ['What is our forecast company profit for the next three months?',()=>{const f=forecast3m();return {h:`<p>Forecast net profit for December to February is <b style="font-weight:500">${gbp(f.net)}</b>.</p><p>That is ${gbp(f.gp)} of gross profit from work scheduled on live projects, less ${gbp(f.oh)} of overheads.</p>`,s:['Live project forecasts','Overheads, Nov'],a:'Only includes projects already under contract. No new work is assumed, overheads are held at the November level, and the Christmas shutdown is not modelled.'}}],
+ ['Can the business comfortably accommodate additional employees?',()=>{const b=cash(0),o=cash(1),t=cash(2);return {h:`<p>One more site employee costs about ${gbp(1055)} a week with on-costs, roughly ${gbp(1055*13)} over the forecast period.</p><p>Lowest cash point today: ${gbp(b.min.close)}. With one hire: ${gbp(o.min.close)}. With two: ${gbp(t.min.close)}. Your buffer is ${gbp(BUF())}.</p><p>${o.min.close>=BUF()?'One hire fits within the buffer.':'The forecast is already below your buffer in the tightest weeks, so the safer move is to hold the hire until the next large stage payment has landed.'} Profit-wise, labour is running over allowance on Oxshott Rise, so the case for a hire depends on whether it replaces overtime.</p>`,s:['13-week cash flow','Payroll w/c 30 Nov'],a:'Assumes a site wage of £900 a week. You can test other numbers on the cash flow page.'}}],
+ ['What is our anticipated cash position in six weeks?',()=>{const cf=cash(),w=cf.wk[5];return {h:`<p>At the end of the week commencing ${fd(w.start)}, the forecast bank balance is <b style="font-weight:500">${gbp(w.close)}</b>, compared with ${gbp(cf.open)} today.</p><p>Between now and then the forecast expects ${gbp(sum(cf.wk.slice(0,6),x=>x.inn))} in and ${gbp(sum(cf.wk.slice(0,6),x=>x.out))} out, including the ${gbp(VATDUE.amt*sh())} VAT payment on ${fd(D(VATDUE.date))}.</p>`,s:['13-week cash flow','Bank feed'],a:'Assumes overdue client payments arrive next week. If they slip a further two weeks, the position is lower by the overdue amount until they land.'}}],
+ ['How does our financial performance compare with last month?',()=>{const p=plNow();return {h:`<p>November against October:</p><p>Revenue ${gbp(p.rev[5])}, ${p.rev[5]>=p.rev[4]?'up':'down'} ${gbp(Math.abs(p.rev[5]-p.rev[4]))}.</p><p>Gross profit ${gbp(p.gp[5])} at ${pct(p.gp[5]/p.rev[5])}, against ${pct(p.gp[4]/p.rev[4])}.</p><p>Overheads ${gbp(p.oh[5])}, up ${gbp(p.oh[5]-p.oh[4])}, mostly vehicles and fuel.</p><p>Net profit ${gbp(p.net[5])}, ${p.net[5]>=p.net[4]?'up':'down'} ${gbp(Math.abs(p.net[5]-p.net[4]))}.</p>`,s:['Company P&L, Oct','Company P&L, Nov'],a:''}}],
+ ['Where could we improve profitability across the business?',()=>{const ps=projs(),lab=sum(ps,c=>Math.max(0,c.cat.lab.a+c.cat.lab.r-c.cat.lab.b)),unb=sum(VARS.filter(v=>inCo(P(v.p))&&v.ap&&v.pr>=1&&!v.inv),v=>v.q),una=sum(VARS.filter(v=>inCo(P(v.p))&&!v.ap&&v.pr>0),v=>v.q);return {h:`<p>Four places, in order of size:</p><p>1. <b style="font-weight:500">Labour overruns, ${gbp(lab)}.</b> Concentrated on Oxshott Rise. Overtime there is the first thing to stop.</p><p>2. <b style="font-weight:500">Unapproved extras, ${gbp(una)}.</b> Work done with no signed variation. Get approvals before starting.</p><p>3. <b style="font-weight:500">Unbilled extras, ${gbp(unb)}.</b> Finished and approved, just not invoiced.</p><p>4. <b style="font-weight:500">Materials pricing.</b> Slate on Leatherhead Road is running 12% over the QS rate. Worth re-quoting before the next roofing job is priced.</p>`,s:ps.map(c=>c.p.id),a:'These are observations from the records. Decisions stay with the directors.'}}]
+];
+function ask(i){const q=QS[i],r=q[1]();CHAT.push({u:q[0]},{a:r});render();setTimeout(()=>{const c=$('.chat');if(c)c.scrollTop=c.scrollHeight},30)}
+function askFree(){const v=$('#askIn').value.trim().toLowerCase();if(!v)return;const keys=[['most profit','best'],['exceed','over budget','budget'],['material'],['labour','labor'],['owed','debtor'],['invoic','variation','extra'],['three month','next 3','forecast profit','quarter'],['hire','employee','staff','afford'],['six week','6 week','cash'],['last month','compare'],['improve','where could']];const i=keys.findIndex(k=>k.some(x=>v.includes(x)));if(i>=0)return ask(i);CHAT.push({u:$('#askIn').value},{a:{h:'<p>This demo answers the eleven example questions from the brief using the sample records. In the live system the assistant queries the full company database for any question, and says so plainly when the records do not contain the answer.</p>',s:[],a:''}});render()}
+VIEWS.ai=()=>`<p class="lead">Ask in plain English. Answers come from approved company records, show which records were used, and state any assumptions or gaps.</p>
+ <div class="card p0"><div class="chat">${CHAT.length?CHAT.map(m=>m.u?`<div class="msg u">${esc(m.u)}</div>`:`<div class="msg a">${m.a.h}${m.a.s.length?`<div class="src"><span class="mut" style="font-size:12px">Records used:</span>${m.a.s.map(s=>pill(s)).join('')}</div>`:''}${m.a.a?`<div class="as">Assumption: ${m.a.a}</div>`:''}</div>`).join(''):`<div class="lock" style="margin:auto"><b>What would you like to know?</b>Pick a question below or type your own.</div>`}</div>
+ <div class="chips">${QS.map((q,i)=>`<button class="chip" onclick="ask(${i})">${q[0]}</button>`).join('')}</div>
+ <div class="ask"><input class="in" id="askIn" placeholder="Ask about projects, cash, labour, clients" onkeydown="if(event.key==='Enter')askFree()"><button class="btn" onclick="askFree()">Ask</button></div></div>
+ <div class="grid g3 sec"><div class="card"><h3>Never invents figures</h3><div class="sub" style="margin:0">If information is missing, the assistant says what is missing instead of estimating.</div></div><div class="card"><h3>Never moves money</h3><div class="sub" style="margin:0">It cannot authorise payments. Bank connections are read-only.</div></div><div class="card"><h3>Never edits approved records</h3><div class="sub" style="margin:0">Maths is done by fixed formulas. The AI reads, explains and reports.</div></div></div>`;
+/* ---------- Controls ---------- */
+VIEWS.sec=()=>{const y=pill('Yes','g'),n='<span class="mut">No</span>',v=pill('Own projects','i');
+  return `<div class="grid g2"><div class="card p0"><div class="ch"><div><h3>Users</h3><div class="sub" style="margin:0">Individual accounts with two-step sign in</div></div></div>${tbl(['User','Role','Companies','Last active'],[['Jake','Director','All','Today 07:12'],['Director 2','Director','All','Today 06:58'],['Dan R.','Project manager','Surrey Construction','Fri 17:20'],['Tom H.','Project manager','Surrey Building','Fri 16:18'],['Priya N.','Accounts','All','Fri 14:02'],['Ellie S.','Administrator','All','Fri 11:37']])}</div>
+  <div class="card p0"><div class="ch"><div><h3>Who can see what</h3><div class="sub" style="margin:0">Switch the view at the top of the page to try each role</div></div></div>${tbl(['Area','Director','Project manager','Administrator'],[['Upload documents',y,y,y],['Approve extracted data',y,v,n],['Project financials',y,v,n],['Update cost to complete',y,v,n],['Payroll and pay rates',y,n,n],['Company profit and cash flow',y,n,n],['Alert thresholds',y,n,n],['Export all data',y,n,n]])}</div></div>
+  <div class="sect">Safeguards</div>
+  <div class="road">${[['Human approval','Nothing the AI extracts reaches the financial records until a person approves it.'],['Formulas do the maths','Totals, margins and forecasts are calculated by fixed database logic. The AI handles reading, analysis and reporting.'],['Reconciled to your accounts','Records are matched against the accounting software. Any difference is flagged, not hidden.'],['Read-only banking','Bank feeds show balances and transactions. The system cannot make or approve a payment.'],['UK GDPR','Data is stored in the UK, encrypted, with payroll access restricted and logged.'],['Backups and export','Automatic daily backups. All company data can be exported at any time, independent of the platform.']].map(x=>`<div class="card"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>
+  <div class="sect">Connections</div>
+  <div class="card p0">${tbl(['System','Purpose','Access','Status'],[['Accounting software','Invoices, bills and reconciliation','Read and reconcile',pill('Connected','g')],['Business banking','Balances and transactions','Read-only',pill('Connected · synced 06:42','g')],['Payroll','Weekly pay runs and on-costs','Read-only',pill('Connected','g')],['Email','Monday report and alert delivery','Send only',pill('Connected','g')],['WhatsApp','Receipt capture from site','Receive and reply',pill('Connected','g')]])}</div>
+  <div class="row" style="margin:24px 0 12px"><div class="sect" style="margin:0">Audit trail</div>${ROLE==='dir'?'<button class="btn s sp" onclick="exportAll()">Export all company data</button>':''}</div>
+  <div class="card p0">${tbl(['When','Who','What changed'],AUDIT.map(a=>a),{wrap:2})}</div>
+  <p class="lead" style="margin-top:14px">Try it: approve a document or edit a cost to complete, then come back here. Every entry and amendment is recorded and cannot be deleted.</p>`};
+function exportAll(){const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),note:'Sample data',projects:PROJECTS.map(p=>({id:p.id,name:p.name,company:coN(p.co),contract:p.contract})),variations:VARS,supplierInvoices:INV,employees:EMP,overheads:OH,audit:AUDIT},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='surrey-group-data-export.json';a.click();log(who(),'Exported all company data');toast('Export downloaded')}
+/* ---------- Roadmap ---------- */
+VIEWS.road=()=>`<p class="lead">Built once for the whole group. Every company, every project and every employee sits in one place, and new modules plug into the same records.</p>
+ <div class="sect">Added on top of the brief <span class="tag">Azends recommendations</span></div>
+ <div class="road">${[['Group view from day one','Switch between Surrey Construction, Surrey Building, Design & Build Cobham and Surrey Roofing, or see all four combined. Try the company menu at the top.'],['Receipts by WhatsApp','Site teams text a photo. No app to install and no logins for the trades.'],['Margin fade tracker','Shows original margin against forecast margin on every job, so a slipping project is caught in week 6, not at final account.'],['Hiring what-if','Test a new hire against the 13-week cash forecast before committing.'],['Show your working','Every AI answer lists the records it used and the assumptions it made.'],['Friday cost-to-complete nudge','Project managers get a two-minute prompt each Friday so Monday\'s forecast is never stale.'],['Retention and CIS tracking','Client retentions held and subcontractor CIS deductions tracked alongside each job.'],['Monday summary on your phone','The executive summary can also arrive as a short message, with the workbook by email.']].map(x=>`<div class="card"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>
+ <div class="sect">Recommended phases</div>
+ <div class="card p0">${[['Foundation','Portal, user roles, project setup from QS and contract, document upload with AI extraction and approval, audit trail.'],['Financial engine','Budget against actual, variations, payroll and labour allocation, overheads, company profit, accounting and read-only bank connections.'],['Intelligence','13-week cash flow, alerts with configurable thresholds, Monday 7am Excel report and executive summary, AI assistant.'],['Parallel run and handover','Four weeks running alongside your current process, reconciled line by line to the accounts before anyone relies on it. Staff training and go-live.']].map((x,i)=>`<div class="ph"><div class="n">${i+1}</div><div><b>${x[0]}</b><p>${x[1]}</p></div></div>`).join('')}</div>
+ <div class="sect">Ready for later</div>
+ <div class="road">${['Multiple company and divisional management','Sales pipeline and tender tracking','Project scheduling and programme monitoring','Workforce allocation','Procurement and material ordering','Supplier price comparisons','Historical cost analysis for better quotations','Employee productivity monitoring','Automated client progress reports','Property development financial management'].map((x,i)=>`<div class="card"><div class="row"><b style="margin:0">${x}</b><span class="sp">${i===0?pill('Included now','g'):pill('Future module')}</span></div></div>`).join('')}</div>`;
+/* ===================== INIT ===================== */
+$('#coSel').innerHTML=`<option value="all">All companies</option>`+COS.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+render();
+</script>
+</body>
+</html>
