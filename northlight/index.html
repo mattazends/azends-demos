@@ -313,7 +313,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .pj .pb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease)}
 .pj.open .pb{grid-template-rows:1fr}
 .pj .pb>div{overflow:hidden}
-.pin{padding:18px}
+.pbi{padding:18px}
 .ba{position:relative;height:200px;border-radius:18px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .af{clip-path:inset(0 0 0 var(--x,50%))}
@@ -817,7 +817,7 @@ const PJ=[{t:['The Pinner','Dormer'],ty:'Rear dormer',l:'Bedroom & ensuite · Pi
 {t:['Wembley','Rooflight'],ty:'Rooflight',l:'Playroom & office · Wembley',b:17475107,a:1743229,g:1454806,s:[['On site','5 wks'],['Added','24 m²'],['Cost','£41k']],d:'No change to the roofline at all. Four roof windows, a new staircase and a bright space the kids took over in a week.',q:['"Forgot they were up there until week five."','Aisha K.']}];
 const DRAG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>';
 $('#acc').innerHTML=PJ.map((p,i)=>`<article class="pj${i===0?' open':''}" data-r style="--d:${i*70}ms"><button class="ph"><img src="${IMG(p.a,1000)}" alt="${p.t.join(' ')}" loading="lazy"><span class="ty">${p.ty}</span><span class="ptx"><span><h3><span class="thin">${p.t[0]}</span><br><b>${p.t[1]}</b></h3><p>${p.l}</p></span><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
-<div class="pb"><div><div class="pin"><div class="ba"><img src="${IMG(p.b,800)}" alt="Outside" loading="lazy"><img class="af" src="${IMG(p.g,800)}" alt="Inside" loading="lazy"><span class="t l">Outside</span><span class="t r">Inside</span><span class="hd"><i>${DRAG}</i></span></div><div class="specs">${p.s.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div><p class="story">${p.d}</p><div class="pq">${p.q[0]}<span>${S5} ${p.q[1]} · Google review</span></div><a href="#quote" class="btn bd pcta">Plan a loft like this ${ARW}</a></div></div></div></article>`).join('');
+<div class="pb"><div><div class="pbi"><div class="ba"><img src="${IMG(p.b,800)}" alt="Outside" loading="lazy"><img class="af" src="${IMG(p.g,800)}" alt="Inside" loading="lazy"><span class="t l">Outside</span><span class="t r">Inside</span><span class="hd"><i>${DRAG}</i></span></div><div class="specs">${p.s.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div><p class="story">${p.d}</p><div class="pq">${p.q[0]}<span>${S5} ${p.q[1]} · Google review</span></div><a href="#quote" class="btn bd pcta">Plan a loft like this ${ARW}</a></div></div></div></article>`).join('');
 const pjs=$$('.pj');
 pjs.forEach(pj=>$('.ph',pj).addEventListener('click',()=>{const o=!pj.classList.contains('open');pjs.forEach(x=>x!==pj&&x.classList.remove('open'));pj.classList.toggle('open',o);
   if(o)setTimeout(()=>{const r=pj.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.5)scrollTo({top:r.top+scrollY-70,behavior:'smooth'})},350);navigator.vibrate&&navigator.vibrate(8)}));
