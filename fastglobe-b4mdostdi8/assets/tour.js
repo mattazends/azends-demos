@@ -8,14 +8,18 @@
   function layout(){
     var w=stage.clientWidth,h=stage.clientHeight;
     scenes.forEach(function(sc){
-      var iw=+sc.dataset.w,ih=+sc.dataset.h,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;
-      // crop so the pins sit as central as possible
-      var pins=[].slice.call(sc.querySelectorAll('.tpin')),xs=pins.map(function(p){return +p.dataset.x/100*dw}),ys=pins.map(function(p){return +p.dataset.y/100*dh});
-      var cx=xs.length?(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2:dw/2,cy=ys.length?(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2:dh/2;
-      var ox=clamp(w/2-cx,w-dw,0),oy=clamp(h/2-cy,h-dh,0);
-      var im=sc.querySelector('img');im.style.objectPosition=ox+'px '+oy+'px';
-      sc._map=function(px,py){return [ox+px/100*dw,oy+py/100*dh]};
-      pins.forEach(function(p){var xy=sc._map(+p.dataset.x,+p.dataset.y);p.style.left=xy[0]+'px';p.style.top=xy[1]+'px';p.classList.toggle('l',xy[0]>w*.6);p.style.display=(xy[0]<16||xy[0]>w-16||xy[1]<16||xy[1]>h-16)?'none':''});
+      var iw=+sc.dataset.w,ih=+sc.dataset.h,s=Math.max(w/iw,h/ih);
+      var pins=[].slice.call(sc.querySelectorAll('.tpin')),px=pins.map(function(p){return +p.dataset.x/100}),py=pins.map(function(p){return +p.dataset.y/100});
+      var spanX=px.length?Math.max.apply(0,px)-Math.min.apply(0,px):0,spanY=py.length?Math.max.apply(0,py)-Math.min.apply(0,py):0,m=44;
+      // shrink (instead of cropping) when the pins would not all fit
+      if(spanX*iw*s>w-2*m)s=Math.min(s,(w-2*m)/(spanX*iw));
+      if(spanY*ih*s>h-2*m)s=Math.min(s,(h-2*m)/(spanY*ih));
+      var dw=iw*s,dh=ih*s;
+      var cx=px.length?(Math.min.apply(0,px)+Math.max.apply(0,px))/2*dw:dw/2,cy=py.length?(Math.min.apply(0,py)+Math.max.apply(0,py))/2*dh:dh/2;
+      var ox=dw>w?clamp(w/2-cx,w-dw,0):(w-dw)/2,oy=dh>h?clamp(h/2-cy,h-dh,0):(h-dh)/2;
+      var im=sc.querySelector('img.main');im.style.width=dw+'px';im.style.height=dh+'px';im.style.left=ox+'px';im.style.top=oy+'px';
+      sc._map=function(x,y){return [ox+x/100*dw,oy+y/100*dh]};
+      pins.forEach(function(p){var xy=sc._map(+p.dataset.x,+p.dataset.y);p.style.left=xy[0]+'px';p.style.top=xy[1]+'px';p.classList.toggle('l',xy[0]>w*.6)});
       if(sc.dataset.zx){var z=sc._map(+sc.dataset.zx,+sc.dataset.zy);sc.style.transformOrigin=z[0]+'px '+z[1]+'px'}
     });
     frame();
