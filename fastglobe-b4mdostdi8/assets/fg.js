@@ -9,6 +9,12 @@
     qq.addEventListener('submit',function(ev){ev.preventDefault();var ok=true,first=null;
       qq.querySelectorAll('[required]').forEach(function(f){var bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.classList.toggle('err',bad);if(bad&&!first)first=f;if(bad)ok=false});
       if(!ok){first.focus();return}
+      var v=function(n){var x=qq.querySelector('[name='+n+']');return x?x.value.trim():''};
+      var com=!!qq.querySelector('[name=company]');
+      var jobs=[].map.call(qq.querySelectorAll('.chip.on'),function(c){return c.textContent}).join(', ');
+      var data=com?{'Type':'Commercial','Name':v('name'),'Company':v('company'),'Email':v('email'),'Phone':v('phone'),'Site location':v('site'),'The work':v('work')}
+        :{'Type':'Domestic','Job':jobs||'Not picked','Name':v('name'),'Phone':v('phone'),'Email':v('email'),'Postcode':v('postcode')};
+      if(window.fgSend)fgSend((com?'Commercial enquiry: ':'Quote request: ')+data.Name+(com?' ('+data.Company+')':' '+data.Postcode),data,[].slice.call(qq.querySelectorAll('input[type=file]')));
       qq.classList.add('sent')});
     qq.querySelectorAll('input,textarea').forEach(function(f){f.addEventListener('input',function(){f.classList.remove('err')})});
   }

@@ -715,8 +715,8 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(64px,7vw,120px) 0 30px}
           <div class="fields">
             <input name="d_name" placeholder="Your name" autocomplete="name" required>
             <input name="d_phone" placeholder="Contact number" type="tel" autocomplete="tel" required>
-            <input name="d_email" placeholder="Email address" type="email" autocomplete="email">
-            <input name="d_post" placeholder="Postcode" autocomplete="postal-code">
+            <input name="d_email" placeholder="Email address" type="email" autocomplete="email" required>
+            <input name="d_post" placeholder="Postcode" autocomplete="postal-code" required>
             <textarea class="full" name="d_note" placeholder="Anything we should know? (optional)"></textarea>
             <label class="drop full"><input type="file" accept="image/*,.pdf" multiple><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12131a" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="fname">Add photos (optional)</span></label>
           </div>
@@ -1011,7 +1011,7 @@ form.querySelectorAll('.path').forEach(b=>b.addEventListener('click',()=>{path=P
 form.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{const s=t.closest('.qstep');s.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');ans[s.dataset.s]=t.dataset.v;setTimeout(()=>go(path[path.indexOf(s.dataset.s)+1]),380)}));
 form.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>go(path[Math.max(0,path.indexOf(cur)-1)])));
 form.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(valid(b.closest('.qstep')))go(b.dataset.next)}));
-form.querySelectorAll('[data-send]').forEach(b=>b.addEventListener('click',()=>{if(!valid(b.closest('.qstep')))return;document.getElementById('donemsg').textContent=b.dataset.send==='c'?'Our estimating team will review the details and come back to you shortly. Need us now? Call 01708 523921.':'One of the team will be in touch shortly. Need us now? Call 01708 523921.';go('done')}));
+form.querySelectorAll('[data-send]').forEach(b=>b.addEventListener('click',()=>{if(!valid(b.closest('.qstep')))return;const st=b.closest('.qstep'),v=n=>(form.querySelector('[name='+n+']')||{}).value||'',fl=[...st.querySelectorAll('input[type=file]')];if(window.fgSend){if(b.dataset.send==='c')fgSend('Commercial enquiry: '+v('c_name')+' ('+v('c_company')+')',{'Type':'Commercial','Name':v('c_name'),'Company':v('c_company'),'Property':v('c_type'),'Site':v('c_addr'),'Email':v('c_email'),'Phone':v('c_phone'),'The work':v('c_work')},fl);else fgSend('Quote request: '+v('d_name')+' '+v('d_post'),{'Type':'Domestic','Job':ans.d1||'','When':ans.d2||'','Name':v('d_name'),'Phone':v('d_phone'),'Email':v('d_email'),'Postcode':v('d_post'),'Notes':v('d_note')},fl)}document.getElementById('donemsg').textContent=b.dataset.send==='c'?'Our estimating team will review the details and come back to you shortly. Need us now? Call 01708 523921.':'One of the team will be in touch shortly. Need us now? Call 01708 523921.';go('done')}));
 form.querySelectorAll('input,textarea,select').forEach(f=>f.addEventListener('input',()=>f.classList.remove('err')));
 form.querySelectorAll('input[type=file]').forEach(inp=>{const lab=inp.parentElement.querySelector('.fname'),orig=lab.textContent;inp.addEventListener('change',()=>{const n=inp.files.length;lab.textContent=n?n+' file'+(n>1?'s':'')+' attached':orig})});
 go('start');
@@ -1065,6 +1065,7 @@ document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()
 <script>
 window.fgPick=function(picks){path=PATHS.dom;ans.type='Domestic';ans.d1=picks.join(', ');go('d2');document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'})};
 </script>
+<script src="/fastglobe-b4mdostdi8/assets/send.js?v=1" defer></script>
 <script src="/fastglobe-b4mdostdi8/assets/tour.js?v=3" defer></script>
 </body>
 </html>
