@@ -300,3 +300,5 @@ footer{background:var(--dk);color:#F4F2EE;padding:clamp(56px,6vw,100px) 0 28px}
   .mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.jrow{display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap;margin-bottom:clamp(10px,1vw,16px)}
+.sheet>.tour:first-child{border-radius:0}
