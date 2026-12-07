@@ -12,7 +12,7 @@
 .tsteps button i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--t-red);transform:scaleX(0);transform-origin:left}
 .tsteps button.on{color:var(--t-ink);border-color:var(--t-ink)}
 .tsteps button span{font-family:"Geist Mono",monospace;font-size:11px;margin-right:8px;color:var(--t-red)}
-.tour-body{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(18px,3vw,60px);align-items:stretch;flex:1;min-height:0;max-height:760px}
+.tour-body{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(18px,3vw,60px);align-items:stretch;flex:1;min-height:0;max-height:760px}
 .tstage{position:relative;border-radius:clamp(18px,1.6vw,28px);overflow:hidden;background:#1a1b1e;min-height:0}
 .tscene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
 .tscene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
@@ -49,7 +49,7 @@
 .tcta span{font-size:13.5px;color:var(--t-mu)}
 .thint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:8px 14px;border-radius:99px;background:rgba(14,15,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s}
 @media (max-width:1100px){
-  .tour-body{grid-template-columns:1fr 1fr}
+  .tour-body{grid-template-columns:1.6fr 1fr}
 }
 @media (max-width:860px){
   .tour{height:400vh}
