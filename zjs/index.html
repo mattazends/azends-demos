@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZJS Architectural Design | New homes, extensions and country houses · Odiham, Hampshire</title>
-<meta name="description" content="Award-winning architectural design studio near Odiham, Hampshire. Bespoke new builds, extensions, renovations and country houses across Hampshire, Surrey, Berkshire and beyond.">
+<title>ZJS | An independent design &amp; build studio · Odiham, Hampshire</title>
+<meta name="description" content="Award-winning architectural design, coordinated design and build, and land promotion. Three divisions, one vision. Based near Odiham, Hampshire.">
 <meta name="theme-color" content="#13201A">
-<link rel="icon" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/c8443a52-e27e-41d3-aa02-652ece223dc8.png">
+<link rel="icon" href="/zjs/img/logo-zjs-forest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"/zjs/js/three.module.min.js"}}</script>
@@ -628,28 +628,366 @@ a.pc{color:inherit}
 @media (max-width:1180px){.ddm{display:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v5: Dec 2026 feedback ===== */
+/* transparent top bar */
+.nav{top:0;left:0;right:0;transform:none;width:auto;max-width:none;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:16px clamp(16px,3vw,44px);justify-content:space-between;color:var(--cream);transition:transform .5s var(--ease),color .35s}
+.nav.hide{transform:translateY(-115%)}
+.nav.lt{color:var(--forest)}
+.nav:not(.lt) .links,.nav:not(.lt) .brand{filter:drop-shadow(0 1px 10px rgba(0,0,0,.35))}
+.nav .brand{margin:0;padding:0}
+.nav .brand img{height:46px;width:auto}
+.nav .brand .lgd{display:none}.nav.lt .brand .lgl{display:none}.nav.lt .brand .lgd{display:block}
+.nav .links{gap:6px}
+.nav .links a{color:inherit;opacity:.9;font-weight:400;font-size:14.5px;padding:10px 14px}
+.nav .links a:hover{background:none;color:inherit;opacity:1}
+.nav .links a.on{background:none;color:inherit;opacity:1;box-shadow:inset 0 -1px 0 currentColor;border-radius:0}
+.nav .cta{margin-left:0}
+.nav .ddm a{color:#D8D5C8;opacity:1;box-shadow:none!important}
+.nav .ddm a:hover{background:rgba(239,233,220,.08);color:#fff}
+.burger{background:none;border:1px solid currentColor;opacity:.9}
+.burger i{background:currentColor;box-shadow:0 5px 0 currentColor}
+.mnav a{font-size:clamp(24px,6.4vw,34px);padding:7px 0}
+.mnav a.sub{font-size:18px;font-weight:300;color:#B9BEAD;padding-left:18px;border-bottom:0}
+.ldlogo{width:min(190px,42vw)}
+.flogo{width:clamp(130px,15vw,210px)}
+
+/* hero on off-white */
+.hero{background:var(--paper)}
+.hero h1{max-width:22ch}
+.hero h1 br+b{display:inline}
+
+/* five tiles + credentials */
+.ecl{display:inline-block;margin-top:14px;font-size:14px;font-weight:500;color:var(--cream)}
+.ecc{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ecc span{font-size:12px;padding:6px 11px;border-radius:99px;background:rgba(239,233,220,.16);backdrop-filter:blur(8px)}
+.stats.five{grid-template-columns:repeat(5,1fr)}
+.stats.five b{font-size:clamp(22px,2.1vw,32px)}
+
+/* division cards */
+.pc .dlogo{height:74px;width:auto;align-self:flex-start;margin-bottom:6px}
+.pc h3{font-size:24px}
+.pc .im{height:300px}
+.top2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:46px}
+.sec{padding:110px 0}
+.sec.tight{padding:80px 0}
+.sec.dk{background:var(--forest);color:var(--cream)}
+.sec.stone{background:var(--stone)}
+
+/* designer on home */
+.hdes{padding:110px 0 110px}
+.hdes .top2 .p a{color:var(--oak2);border-bottom:1px solid rgba(217,185,140,.4)}
+.seg.c5{grid-template-columns:repeat(3,1fr)}
+
+/* before / after */
+.bas{position:relative;height:min(74vh,720px);min-height:380px;border-radius:var(--r);overflow:hidden;background:var(--forest2);--p:50%;user-select:none;touch-action:pan-y}
+.bas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bas .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.bas .tag{position:absolute;top:18px;padding:9px 14px;border-radius:99px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(19,32,26,.72);color:var(--cream);backdrop-filter:blur(8px)}
+.bas .tag.b{left:18px}.bas .tag.a{right:18px}
+.bas .hd{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--cream);transform:translateX(-1px);pointer-events:none}
+.bas .hd i{position:absolute;top:50%;left:50%;width:52px;height:52px;border-radius:50%;background:var(--cream);color:var(--forest);transform:translate(-50%,-50%);display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.bas input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;background:none}
+
+/* reviews */
+.rvl{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.rvg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+.rvc .st{color:var(--oak);letter-spacing:3px;font-size:16px}
+.rvc p{font-size:15.5px;color:var(--ink2)}
+.rvc .who{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.rvc .who small{display:block;font-weight:300;color:var(--mute)}
+.rvc .gg{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;color:#4285F4;font-size:14px}
+.rvc.ph i{display:block;height:11px;border-radius:6px;background:rgba(22,32,26,.08)}
+.rvc.ph i+i{margin-top:9px}
+.rvnote{margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* instagram */
+.igg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.igg a{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;display:block;background:var(--forest2)}
+.igg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.igg a:hover img{transform:scale(1.07)}
+.igg a:after{content:"";position:absolute;inset:0;background:rgba(19,32,26,.0);transition:background .4s}
+.igg a:hover:after{background:rgba(19,32,26,.35)}
+.igg svg{position:absolute;top:12px;right:12px;width:20px;height:20px;z-index:2;fill:none;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+
+/* consultation band + booking */
+.band .fr{min-height:0}
+.band .bkr{background:var(--cream);color:var(--ink);padding:clamp(22px,3vw,40px);min-height:0}
+.meta3{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#E4E1D4}
+.meta3 i{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;position:relative;flex:none}
+.meta3 i:after{content:"";position:absolute;left:6px;top:3px;width:1.5px;height:5px;background:currentColor;box-shadow:2px 4px 0 -.2px currentColor}
+.zbk{max-width:560px;margin:0 auto}
+.zbk-h b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.zbk-h span{display:block;color:var(--ink2);margin-top:6px;font-size:15px}
+.zbk .hd{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.zbk .hd b{font-size:17px;font-weight:500}
+.zbk .hd button{width:38px;height:38px;border-radius:50%;font-size:16px}
+.zbk .hd button:hover{background:rgba(22,32,26,.07)}
+.zbk .hd button:disabled{opacity:.2}
+.zbk .dow,.zbk .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.zbk .dow span{font-size:12px;color:var(--mute);padding-bottom:6px}
+.zbk .days button{height:42px;border-radius:12px;font-size:15px;color:#B4B6AA;cursor:default}
+.zbk .days button.av{color:var(--ink);font-weight:400;cursor:pointer;background:rgba(22,32,26,.05)}
+.zbk .days button.av:hover{background:rgba(22,32,26,.12)}
+.zbk .days button.sel{background:var(--forest);color:var(--cream)}
+.zbk-s{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.zbk-l{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-bottom:12px}
+.zbk-l em{font-style:normal;color:var(--mute);font-size:13px}
+.zbk-t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.zbk-t button{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;transition:all .25s;line-height:1.1}
+.zbk-t button small{display:block;font-size:10.5px;color:var(--mute)}
+.zbk-t button:hover{border-color:var(--forest)}
+.zbk-t button.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.zbk-t button.on small{color:#AEB5A4}
+.zbk-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.zbk-f .full{grid-column:1/-1}
+.zbk-f input,.zbk-f textarea,.lf input,.lf textarea,.lf select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px 14px;font-size:15px;font-weight:300;outline:none;resize:vertical;color:var(--ink)}
+.zbk-f input:focus,.zbk-f textarea:focus,.lf input:focus,.lf textarea:focus,.lf select:focus{border-color:var(--forest)}
+.zbk-f button{grid-column:1/-1;height:52px;border-radius:99px;background:var(--forest);color:var(--cream);font-size:15px;font-weight:500}
+.zbk-d{text-align:center;padding:26px 6px}
+.zbk-d .ok{width:58px;height:58px;border-radius:50%;background:var(--forest);color:var(--oak2);display:grid;place-items:center;margin:0 auto 16px;font-size:24px}
+.zbk-d p{color:var(--ink2);font-size:15px;margin:8px auto 16px;max-width:40ch}
+.zbk-d .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.zbk-d .acts a,.zbk-d .acts button{height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center}
+.zbk-d .acts a.p{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.zbk-n{font-size:12px;color:var(--mute);margin-top:12px}
+[hidden]{display:none!important}
+
+/* dark cards, flows, diagrams */
+.gcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gcs.c2{grid-template-columns:1fr 1fr}.gcs.c4{grid-template-columns:repeat(4,1fr)}
+.gc{background:#24382D;color:var(--cream);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:6px}
+.gc b{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.gc span{font-size:14.5px;color:#C4CAB9}
+.gc small{font-size:12px;letter-spacing:.14em;color:var(--oak2)}
+.gc.lt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.gc.lt span{color:var(--ink2)}.gc.lt small{color:var(--oak)}
+.dk .gc{background:rgba(239,233,220,.07);border:1px solid var(--lineL)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;counter-reset:f}
+.flow.c3{grid-template-columns:repeat(3,1fr)}.flow.c4{grid-template-columns:repeat(4,1fr)}
+.flow .gc{position:relative;text-align:center;align-items:center;padding:22px 12px}
+.flow .gc:not(:last-child):after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--sage);font-size:15px}
+.cap{font-size:14px;color:var(--mute);margin-top:16px;max-width:70ch}
+.dk .cap{color:#9FA696}
+.org{display:flex;flex-direction:column;align-items:center}
+.org .o1{background:#DCD8C8;border-radius:16px;padding:14px 46px;font-weight:500;font-size:17px;color:var(--ink)}
+.org .ln{width:2px;height:22px;background:var(--sage)}
+.org .o2{background:#24382D;color:var(--cream);border-radius:18px;padding:18px 34px;text-align:center;min-width:min(460px,100%)}
+.org .o2 b{display:block;font-size:20px;font-weight:500}.org .o2 span{font-size:14.5px;color:#C4CAB9}
+.org .o3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;position:relative;padding-top:22px}
+.org .o3:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:2px;background:var(--sage)}
+.org .o3 div{position:relative;background:#DFE3D6;border:1px solid #B9C4AE;border-radius:16px;padding:18px 14px;text-align:center;color:var(--ink)}
+.org .o3 div:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--sage)}
+.org .o3 b{display:block;font-weight:500;font-size:17px}.org .o3 span{font-size:14px;color:var(--ink2)}
+.venn{max-width:760px;margin:0 auto;display:block;width:100%;height:auto}
+.venn text{font-family:Inter,sans-serif;fill:#16201A}
+.pgd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pgc{position:relative;height:270px;border-radius:20px;overflow:hidden;color:var(--cream);isolation:isolate;display:block}
+.pgc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.3s var(--ease)}
+.pgc:hover img{transform:scale(1.06)}
+.pgc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,17,.05) 30%,rgba(13,22,17,.86));z-index:-1}
+.pgc .in{position:absolute;left:20px;right:20px;bottom:18px}
+.pgc b{display:block;font-size:20px;font-weight:500;letter-spacing:-.015em}
+.pgc span{font-size:14px;color:#D4D5C7}
+.pgc.tall{height:420px}
+.pgc .pl{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pgc .pl i{font-style:normal;font-size:12px;padding:5px 9px;border-radius:99px;background:rgba(239,233,220,.16);backdrop-filter:blur(8px)}
+.pgc .enq{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(19,32,26,.6);backdrop-filter:blur(8px)}
+.dvh .dlg{height:92px;width:auto;margin-bottom:26px}
+.sv-hero{min-height:84vh}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:start}
+.two.mid{align-items:center}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--ink2)}
+.cmp thead th{background:#24382D;color:var(--cream);font-weight:500;font-size:16px}
+.cmp thead th small{display:block;font-weight:300;font-size:12.5px;color:#C4CAB9;margin-top:3px}
+.cmp td.y{color:var(--moss);font-weight:600}.cmp td.n{color:#C3C6BA}
+.cmp tbody tr:hover td{background:rgba(22,32,26,.03)}
+.cmp .hl{background:rgba(185,138,85,.1)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.tier{border-radius:22px;padding:26px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .35s var(--ease);text-align:left}
+.tier small{font-size:12px;letter-spacing:.14em;color:var(--oak)}
+.tier b{display:block;font-size:26px;font-weight:300;letter-spacing:-.03em;margin:8px 0}
+.tier p{font-size:15px;color:var(--ink2)}
+.tier.on{background:#24382D;border-color:#24382D;color:var(--cream)}.tier.on p{color:#C4CAB9}.tier.on small{color:var(--oak2)}
+.chk{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.chk li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.chk li:before{content:"✓";width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px;opacity:.85}
+.acb{background:#E8E8DE;border-radius:var(--r);display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:clamp(22px,3vw,40px);align-items:center}
+.acb h3{font-size:clamp(28px,3vw,42px);font-weight:200;letter-spacing:-.035em;line-height:1.1;margin:14px 0 14px}
+.acb h3 b{display:block;font-weight:500}
+.acb img{width:100%;height:340px;object-fit:cover;border-radius:20px}
+.acb .tc{font-size:14px;color:var(--mute);margin:10px 0 20px}
+.thm{background:#24382D;color:var(--cream);border-radius:var(--r);padding:clamp(18px,2.4vw,34px)}
+.thm .g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
+.thm .ph{position:relative;border-radius:20px;overflow:hidden;min-height:440px;height:100%}
+.thm .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thm .p{color:#CFD3C4}
+.thm .imp{margin-top:30px;padding-top:26px;border-top:1px solid var(--lineL)}
+.thm .imp .lbl{color:var(--oak2)}
+.thm .imp .gcs{margin-top:18px}
+.thm .imp .gc{background:rgba(239,233,220,.06);border:1px solid var(--lineL)}
+.ics{width:30px;height:30px;stroke:var(--oak2);fill:none;stroke-width:1.5;margin-bottom:6px}
+.zoffer{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;background:rgba(185,138,85,.16);color:#6d4a1f;font-size:13px;font-weight:500;margin-bottom:18px}
+.zoffer:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oak)}
+.wkg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.wkg .gcs{grid-template-columns:1fr}
+.wkg .gc{flex-direction:row;align-items:center;gap:18px;padding:22px 24px}
+.wkg .gc small{font-size:13px;width:28px}
+.wkg .gc div{display:flex;flex-direction:column;gap:3px}
+
+/* land form + maps */
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.lf label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:var(--ink2)}
+.lf .full{grid-column:1/-1}
+.lf label small{font-weight:300;color:var(--mute)}
+.lf .up{border:1px dashed rgba(22,32,26,.3);border-radius:14px;padding:18px;background:var(--card);cursor:pointer;font-weight:300;font-size:15px;color:var(--ink2)}
+.lf .up input{display:none}
+.lmap{height:420px;border-radius:18px;overflow:hidden;background:#dfe3d6;border:1px solid var(--line);z-index:0}
+.lmt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--ink2)}
+.lmt button{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.lmt b{font-weight:500;color:var(--ink)}
+.wmapw{display:grid;grid-template-columns:1.6fr .9fr;gap:14px}
+.wmap{height:540px;border-radius:var(--r);overflow:hidden;background:#dfe3d6;z-index:0}
+.wmap .leaflet-tile-pane{filter:grayscale(.85) sepia(.18) hue-rotate(60deg) saturate(.7) brightness(1.02)}
+.wfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.wfil button{padding:11px 18px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:rgba(255,255,255,.5);transition:all .3s}
+.wfil button.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.wcard img{width:100%;height:230px;object-fit:cover}
+.wcard .bd{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wcard .bd small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--oak)}
+.wcard .bd b{font-size:24px;font-weight:300;letter-spacing:-.03em}
+.wcard .bd p{font-size:15px;color:var(--ink2)}
+.wcard .bd a{margin-top:auto;align-self:flex-start}
+.wpin{width:16px;height:16px;border-radius:50%;background:var(--oak);border:3px solid var(--cream);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.wpin.on{background:var(--forest);transform:scale(1.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.loc span{padding:10px 15px;border-radius:99px;border:1px solid var(--lineL);font-size:15px;color:var(--cream)}
+.wher .phead{padding:0;min-height:86vh;display:flex;align-items:flex-end}
+.wher .phead .bg{opacity:1;mask-image:none}
+.wher .phead:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,22,17,.92),rgba(13,22,17,.3) 60%,rgba(13,22,17,.5)),linear-gradient(90deg,rgba(13,22,17,.55),rgba(13,22,17,0) 65%)}
+.wher .phead .wrap{position:relative;z-index:2;padding:150px 0 70px}
+
+/* guides */
+.gfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.gfil button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:rgba(255,255,255,.5);transition:all .3s}
+.gfil button.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(19,32,26,.4)}
+.gcard .im{height:220px;overflow:hidden;position:relative}
+.gcard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gcard:hover .im img{transform:scale(1.05)}
+.gcard .im span{position:absolute;top:14px;left:14px;font-size:12px;padding:7px 11px;border-radius:99px;background:rgba(19,32,26,.72);color:var(--cream);backdrop-filter:blur(8px)}
+.gcard .bd{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard small{font-size:12px;letter-spacing:.12em;color:var(--oak);text-transform:uppercase}
+.gcard b{font-size:21px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.gcard em{font-style:normal;font-size:13px;color:var(--mute);margin-top:auto;padding-top:10px}
+.art{max-width:820px;margin:0 auto}
+.art .meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.art .lede{font-size:clamp(18px,1.5vw,21px);color:var(--ink);margin-bottom:26px}
+.art h2{font-size:clamp(24px,2.3vw,32px);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin:44px 0 14px}
+.art p{font-size:17px;color:var(--ink2);margin-bottom:16px}
+.art .gcs,.art .flow,.art .cmp,.art figure{margin:26px 0}
+.art .note{font-size:14px;color:var(--mute);border-left:2px solid var(--oak2);padding-left:14px;margin:18px 0}
+.art .pull{font-size:clamp(20px,1.9vw,26px);font-weight:300;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin:36px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.art .cta{background:#24382D;color:var(--cream);border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:36px 0}
+.art .cta b{font-size:19px;font-weight:400;max-width:30ch}
+.art .fr2{font-size:14px;color:var(--mute)}.art .fr2 a{color:var(--moss);border-bottom:1px solid rgba(44,66,52,.3)}
+.art figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.art figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.art .gcs.c2 .gc b{font-size:17px}
+.temps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.temps div{border-radius:20px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.temps small{font-size:12px;letter-spacing:.14em;color:var(--oak);text-transform:uppercase}
+.temps b{display:block;font-size:40px;font-weight:200;letter-spacing:-.04em;margin:6px 0}
+.temps span{font-size:14.5px;color:var(--ink2)}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin:26px 0}
+.hc .ins{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.hc label{font-size:13px;font-weight:500;color:var(--ink2);display:flex;flex-direction:column;gap:10px}
+.hc label span{display:flex;justify-content:space-between}.hc label span b{color:var(--ink)}
+.hc input[type=range]{background:linear-gradient(to right,var(--forest) var(--v,40%),rgba(22,32,26,.15) var(--v,40%))}
+.hc input[type=range]::-webkit-slider-thumb{background:var(--forest)}
+.hc .bars{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.hc .bar{display:grid;grid-template-columns:110px 1fr 90px;gap:12px;align-items:center;font-size:15px}
+.hc .bar i{display:block;height:26px;border-radius:8px;background:var(--oak);width:0;transition:width .5s var(--ease)}
+.hc .bar.hp i{background:var(--moss)}
+.hc .bar b{font-weight:500;text-align:right}
+.hc .res{margin-top:18px;font-size:16px;color:var(--ink)}
+.hc .rst{margin-top:14px;padding:9px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+
+/* room designer */
+.rz{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+.rview{position:relative;height:min(74vh,720px);min-height:420px;border-radius:var(--r);overflow:hidden;background:#d9d6c9}
+.rview canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.rsw{display:flex;gap:8px;flex-wrap:wrap}
+.rsw button{width:42px;height:42px;border-radius:50%;outline:1px solid var(--lineL);outline-offset:2px;transition:transform .3s}
+.rsw button.on{outline:2px solid var(--oak2);transform:scale(1.08)}
+
+/* misc */
+.credits{font-size:12px;color:#7d8478;margin-top:14px;line-height:1.6}
+.credits summary{cursor:pointer}
+.bigq{font-size:clamp(26px,3vw,44px);font-weight:200;letter-spacing:-.035em;line-height:1.12;max-width:24ch}
+.bigq b{font-weight:500}
+
+@media (max-width:1180px){
+  .rz{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(3,1fr);gap:22px 22px}
+  .flow .gc:nth-child(3n):after{display:none}
+  .igg{grid-template-columns:repeat(3,1fr)}
+  .wmapw{grid-template-columns:1fr}
+  .stats.five{grid-template-columns:repeat(3,1fr)}.stats.five div{padding-bottom:20px}.stats.five div:nth-child(4){padding-left:0;border-left:0}
+}
+@media (max-width:820px){
+  .nav{padding:12px 16px}.nav .brand img{height:40px}
+  .top2,.two,.wkg,.acb,.thm .g{grid-template-columns:1fr;gap:22px}
+  .sec{padding:76px 0}.hdes{padding:76px 0}
+  .rvl{justify-content:flex-start}
+  .rvg,.gcs,.gcs.c2,.gcs.c4,.pgd,.tiers,.ggrid,.rel,.temps,.hc .ins,.lf{grid-template-columns:1fr}
+  .flow,.flow.c3,.flow.c4{grid-template-columns:1fr 1fr;gap:12px}.flow .gc:after{display:none!important}
+  .org .o3{grid-template-columns:1fr;padding-top:0;gap:22px;margin-top:22px}.org .o3:before{display:none}
+  .org .o2{min-width:0;width:100%}
+  .stats.five{grid-template-columns:1fr 1fr}.stats.five div:nth-child(odd){padding-left:0;border-left:0}.stats.five div:nth-child(4){padding-left:22px;border-left:1px solid var(--lineL)}
+  .zbk-t{grid-template-columns:1fr 1fr}.zbk-f{grid-template-columns:1fr}
+  .acb img{height:240px}.thm .ph{min-height:260px}
+  .pgc{height:230px}.pgc.tall{height:340px}
+  .cmp{font-size:13.5px}.cmp th,.cmp td{padding:12px 8px}
+  .wmap{height:420px}.lmap{height:340px}
+  .hc .bar{grid-template-columns:84px 1fr 74px}
+  .bas{height:62vh}
+  .wher .phead .wrap{padding:130px 0 50px}
+  .dvh .dlg{height:70px}
+}
+.sv-hero .wrap img.dlg{position:static;width:auto;height:92px;max-width:none;animation:none;display:block;margin-bottom:26px}
+.cmp thead th:first-child{color:#C4CAB9}
+@media (max-width:820px){.sv-hero .wrap img.dlg{height:70px}}
+
 </style>
 </head>
 <body data-route="home">
 
-<div id="ld"><img class="ldlogo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/65d1dd8b-4b4f-403e-a396-1751ae45762b.png" alt="ZJS Architectural Design"><i></i></div>
+<div id="ld"><img class="ldlogo" src="/zjs/img/logo-zjs-cream.png" alt="ZJS"><i></i></div>
 
 <nav class="nav">
-  <a href="#/" class="brand" aria-label="ZJS Architectural Design home"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/65d1dd8b-4b4f-403e-a396-1751ae45762b.png" alt="ZJS Architectural Design"></a>
+  <a href="#/" class="brand" aria-label="ZJS home"><img class="lgl" src="/zjs/img/logo-zjs-cream.png" alt="ZJS"><img class="lgd" src="/zjs/img/logo-zjs-forest.png" alt="ZJS"></a>
   <div class="links">
-    <div class="dd"><a href="#/services" data-nav="services">Services <span class="car">▾</span></a>
-      <div class="ddm"><a href="#/services/new-builds">New builds &amp; country houses</a><a href="#/services/extensions">Extensions</a><a href="#/services/renovations">Renovations</a><a href="#/services/development">Development</a><a href="#/services/land-promotion">Land promotion</a><a href="#/services/design-and-build">Design &amp; build</a></div></div>
-    <a href="#/design" data-nav="design">3D designer</a>
+    <div class="dd"><a href="#/divisions" data-nav="divisions">What We Do <span class="car">▾</span></a>
+      <div class="ddm"><a href="#/divisions/architecture">ZJS Architecture</a><a href="#/divisions/design-and-build">ZJS Design &amp; Build</a><a href="#/divisions/land-and-property">ZJS Land &amp; Property</a></div></div>
     <a href="#/projects" data-nav="projects">Projects</a>
-    <a href="#/workshop" data-nav="workshop">Design workshop</a>
-    <a href="#/where" data-nav="where">Where we work</a>
-    <a href="#/studio" data-nav="studio">Studio</a>
+    <a href="#/where" data-nav="where">Where We Work</a>
+    <a href="#/guides" data-nav="guides">Guides</a>
+    <a href="#/home/reviews" data-nav="reviews">Reviews</a>
   </div>
   <a href="#/start" class="cta">Start a project <span>→</span></a>
   <button class="burger" id="burger" aria-label="Menu"><i></i></button>
 </nav>
 <div class="mnav" id="mnav">
-  <a href="#/">Home</a><a href="#/services">Services</a><a href="#/design">3D designer</a><a href="#/projects">Projects</a><a href="#/workshop">Design workshop</a><a href="#/where">Where we work</a><a href="#/studio">Studio</a><a href="#/contact">Contact</a><a href="#/start" class="oakc">Start a project</a>
+  <a href="#/">Home</a><a href="#/divisions">What We Do</a><a class="sub" href="#/divisions/architecture">ZJS Architecture</a><a class="sub" href="#/divisions/design-and-build">ZJS Design &amp; Build</a><a class="sub" href="#/divisions/land-and-property">ZJS Land &amp; Property</a><a href="#/projects">Projects</a><a href="#/where">Where We Work</a><a href="#/guides">Guides</a><a href="#/home/reviews">Reviews</a><a href="#/start" class="oakc">Start a project</a>
 </div>
 
 <!-- ============ HOME ============ -->
@@ -659,61 +997,63 @@ a.pc{color:inherit}
       <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/2a2b98dd-a2b5-4173-89ab-1c2f1c7c1844.jpg"></video>
       <div class="shade"></div>
       <div class="copy">
-        <div class="lbl l">Countryside design studio · Odiham, Hampshire</div>
-        <h1 class="h1" id="heroH" style="margin-top:20px">From a plot of land <b>to a home that lasts.</b></h1>
-        <p class="lead">Award-winning architectural design for <b>bespoke new builds, country houses and extensions</b>, taken from first sketch through planning and onto site.</p>
+        <div class="lbl l">An independent design &amp; build studio · Odiham, Hampshire</div>
+        <h1 class="h1" id="heroH" style="margin-top:20px">We imagine what could be.<br><b>We create what should be.</b></h1>
+        <p class="lead">Award-winning architectural design for <b>bespoke new builds, country houses and extensions</b>, from concept to completion.</p>
         <div class="btns">
-          <a href="#/design" class="pill cream">Design your home in 3D <span class="ar">→</span></a>
-          <a href="#/workshop" class="pill ghost">Book a design workshop</a>
+          <a href="#/home/divisions" class="pill cream">What We Do <span class="ar">→</span></a>
+          <a href="#/home/consult" class="pill ghost">Book a design consultation <span>→</span></a>
         </div>
       </div>
       <div class="hmeta"><span><i></i>Plot to home · a ZJS new build</span><span class="sc">Scroll</span></div>
     </div>
   </section>
 
-  <section class="explore">
+  <section class="explore" id="sec-what">
     <div class="wrap">
       <div class="top">
-        <div><div class="lbl rv">Explore the studio</div><h2 class="h2 rv d1" style="margin-top:18px">Where would you <b>like to start?</b></h2></div>
-        <p class="p rv d2">New homes, country houses and extensions, designed with you in our countryside studio and taken all the way through planning and onto site.</p>
+        <div><div class="lbl rv">Explore the studio</div><h2 class="h2 rv d1" style="margin-top:18px">A different approach. <b>An exceptional result.</b></h2></div>
+        <p class="p rv d2">We believe exceptional architecture begins with a better design experience. Combining creativity, flexibility and technical expertise, we make the journey from concept to completion as rewarding as the result itself.</p>
       </div>
       <div class="eg">
-        <a href="#/services" class="ec big rv"><img src="/zjs/img/site-front.jpg" alt=""><span class="tag">Our focus</span><span class="go">↗</span><div class="in"><div class="t">Bespoke <b>new builds</b> &amp; country houses</div><p>From the first site appraisal to a finished home, with one joined-up team.</p></div></a>
-        <a href="#/design" class="ec rv d1"><img src="/zjs/img/render.jpg" alt=""><span class="tag">Interactive</span><span class="go">↗</span><div class="in"><div class="t">Design it <b>in 3D</b></div><p>Shape a new build or extension and send us the brief.</p></div></a>
-        <a href="#/workshop" class="ec rv d2"><img src="/zjs/img/sketch.jpg" alt=""><span class="tag">Mondays &amp; Tuesdays</span><span class="go">↗</span><div class="in"><div class="t">The <b>design workshop</b></div><p>Two hours at the studio, sketching your project with us.</p></div></a>
-        <a href="#/projects" class="ec rv d1"><img src="/zjs/img/oak-entrance.jpg" alt=""><span class="go">↗</span><div class="in"><div class="t">Selected <b>projects</b></div><p>Oak, glass, stone and brick, done properly.</p></div></a>
-        <a href="#/where" class="ec rv d2"><img src="/zjs/img/aerial-wide.jpg" alt=""><span class="tag">UK &amp; international</span><span class="go">↗</span><div class="in"><div class="t">Where <b>we work</b></div><p>Hampshire, Surrey, Berkshire, Cornwall and the Alps.</p></div></a>
+        <a href="#/divisions" class="ec big rv"><img src="/zjs/img/sb-entrance.jpg" alt="Oak and glass entrance by ZJS"><span class="go">↗</span><div class="in"><div class="t">Exceptional <b>architecture.</b></div><p>Thoughtfully designed, beautifully detailed and individually tailored to you. Architecture that goes beyond the expected.</p><span class="ecl">Discover our services →</span></div></a>
+        <a href="#/divisions/architecture/packages" class="ec rv d1"><img src="/zjs/img/sb-living.jpg" alt="Open-plan kitchen and living space"><span class="go">↗</span><div class="in"><div class="t">Design <b>your way.</b></div><p>Flexible, tiered design packages tailored to your ambitions, budget and level of involvement.</p><div class="ecc"><span>Essential</span><span>Premium</span><span>Elite</span></div></div></a>
+        <a href="#/home/workshop" class="ec rv d2"><img src="/zjs/img/sketch.jpg" alt="Design drawings on the table"><span class="go">↗</span><div class="in"><div class="t">The <b>design workshop.</b></div><p>Collaborate in real time, on the big screen or by video call. Explore ideas, refine designs and make decisions without endless emails.</p></div></a>
+        <a href="#/projects" class="ec rv d1"><img src="/zjs/img/sb-rear.jpg" alt="Stone-clad home and garden"><span class="go">↗</span><div class="in"><div class="t">Our <b>projects.</b></div><p>Distinctive spaces, ambitious ideas and thoughtful solutions. Explore what we've brought to life.</p></div></a>
+        <a href="#/divisions" class="ec rv d2"><img src="/zjs/img/ug-aerial.jpg" alt="Visual of a new development"><span class="go">↗</span><div class="in"><div class="t">Three divisions. <b>One vision.</b></div><p>Architectural Design, Design &amp; Build and Land &amp; Property — united by a commitment to excellence.</p></div></a>
       </div>
-      <div class="stats rv">
-        <div><b>Award-winning</b><span>Design practice</span></div>
-        <div><b>Concept → site</b><span>One joined-up team</span></div>
-        <div><b>Countryside studio</b><span>Near Odiham, Hampshire</span></div>
-        <div><b>Free</b><span>Initial consultation</span></div>
+      <div class="stats five rv">
+        <div><b>Award-winning</b><span>Recognised for design excellence</span></div>
+        <div><b>300+ projects</b><span>A proven track record</span></div>
+        <div><b>Industry expertise</b><span>Design, planning &amp; construction</span></div>
+        <div><b>Client-first</b><span>Your ambitions at the heart of our work</span></div>
+        <div><b>Family-run</b><span>Built on pride, passion &amp; integrity</span></div>
       </div>
     </div>
   </section>
   <div class="marq"><div class="track" id="mq1"></div></div>
 
-  <section class="prac">
+  <section class="prac" id="sec-divisions">
     <div class="wrap">
       <div class="top">
-        <div><div class="lbl rv">One practice, growing with you</div><h2 class="h2 rv d1" style="margin-top:18px">Design today. <b>Design &amp; build and land next.</b></h2></div>
-        <p class="p rv d2">ZJS Architectural Design is where it starts. Two new branches are on the way for clients who want one team from concept to completion, and for landowners.</p>
+        <div><div class="lbl rv">Discover ZJS</div><h2 class="h2 rv d1" style="margin-top:18px">Three divisions. <b>One vision.</b></h2></div>
+        <p class="p rv d2">Bringing together architectural design, construction expertise and property development to unlock potential and deliver exceptional results.</p>
       </div>
       <div class="pgrid">
-        <a href="#/services" class="pc rv">
-          <div class="im"><img class="a" src="/zjs/img/terrace.jpg" alt=""><img class="b" src="/zjs/img/oak-entrance.jpg" alt=""><span class="badge">Now</span><span class="sheen"></span></div>
-          <div class="bd"><h3 class="brh"><img class="bl" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/c8443a52-e27e-41d3-aa02-652ece223dc8.png" alt="ZJS"><span>The <b>design studio</b></span></h3><p>New builds, country houses, extensions and renovations, with planning, building control and structural calculations handled for you.</p><span class="lk">See what we design →</span></div>
+        <a href="#/divisions/architecture" class="pc rv">
+          <div class="im"><img class="a" src="/zjs/img/sb-front.jpg" alt="Oak-framed entrance to a remodelled home"><img class="b" src="/zjs/img/sb-rear.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-arch-forest.png" alt="ZJS Architecture"><h3>ZJS <b>Architecture</b></h3><p>Award-winning architectural design for bespoke homes, extensions, renovations and developments. Creative design backed by planning and technical expertise.</p><span class="lk">Explore our design studio →</span></div>
         </a>
-        <a href="#/services/design-and-build" class="pc rv d1">
-          <div class="im"><img class="a" src="/zjs/img/onsite.jpg" alt=""><img class="b" src="/zjs/img/site-front.jpg" alt=""><span class="badge soon">Introducing</span><span class="sheen"></span></div>
-          <div class="bd"><h3 class="brh"><img class="bl" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/c8443a52-e27e-41d3-aa02-652ece223dc8.png" alt="ZJS"><span>Design <b>&amp; Build</b></span></h3><p>A more joined-up service, taking projects from design and planning through to construction with our build partners.</p><span class="lk">Register interest →</span></div>
+        <a href="#/divisions/design-and-build" class="pc rv d1">
+          <div class="im"><img class="a" src="/zjs/img/onsite.jpg" alt="A ZJS-designed home under construction"><img class="b" src="/zjs/img/site-front.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-db-forest.png" alt="ZJS Design &amp; Build"><h3>ZJS <b>Design &amp; Build</b></h3><p>A coordinated approach to design and construction. We lead the design and manage project delivery, working alongside our trusted independent build partners.</p><span class="lk">Explore Design &amp; Build →</span></div>
         </a>
-        <a href="#/services/land-promotion" class="pc rv d2">
-          <div class="im"><img class="a" src="/zjs/img/plot-aerial.jpg" alt=""><img class="b" src="/zjs/img/aerial-wide.jpg" alt=""><span class="badge soon">Introducing</span><span class="sheen"></span></div>
-          <div class="bd"><h3 class="brh"><img class="bl" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/c8443a52-e27e-41d3-aa02-652ece223dc8.png" alt="ZJS"><span>Land <b>&amp; Property</b></span></h3><p>For landowners: finding development opportunities and promoting land through the planning process to unlock its value.</p><span class="lk">Talk to us about land →</span></div>
+        <a href="#/divisions/land-and-property" class="pc rv d2">
+          <div class="im"><img class="a" src="/zjs/img/land-field.jpg" alt="Aerial view of open land"><img class="b" src="/zjs/img/th-aerial.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-land-forest.png" alt="ZJS Land &amp; Property"><h3>ZJS <b>Land &amp; Property</b></h3><p>Identifying development opportunities and unlocking land value through strategic planning, design and land promotion. No win, no fee arrangements available.</p><span class="lk">Unlock your land's potential →</span></div>
         </a>
       </div>
+
     </div>
   </section>
 
@@ -723,71 +1063,17 @@ a.pc{color:inherit}
     </div>
   </section>
 
-  <section class="band">
-    <div class="fr">
-      <div class="l">
-        <div class="lbl l">The design workshop</div>
-        <h2 class="h2">Design it with us, <b>in the studio.</b></h2>
-        <p class="p">Bring your plot, your photos and your ideas. In two hours at our countryside studio we sketch, model and test options together, and you leave with a clear direction.</p>
-        <span class="slotchip"><i></i><span>Mondays &amp; Tuesdays · 2-hour sessions</span></span>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#/workshop/book" class="pill cream">Book a workshop <span class="ar">→</span></a><a href="#/workshop" class="pill ghost">How it works</a></div>
-      </div>
-      <div class="r"><img src="/zjs/img/sketch.jpg" alt="Hand-drawn elevation from the studio"></div>
+  <section class="designer hdes" id="sec-designer"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl l">Interactive · 3D designer</div><h2 class="h2" style="margin-top:18px">Shape your project <b>in 3D.</b></h2></div>
+      <p class="p" style="color:#BFC4B5">Pick a new build, a Georgian house, a country house or an extension, set the size, roof, materials, doors and windows, and turn it from every angle. Then send the brief to the studio. <a href="#/design-your-room">Or design your own room →</a></p>
     </div>
-  </section>
-</main>
-
-<!-- ============ SERVICES ============ -->
-<main class="page" data-page="services">
-  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/site-front.jpg')"></div><div class="wrap">
-    <div class="lbl l">New builds &amp; services</div>
-    <h1 class="h1">Bespoke homes, <b>designed around how you live.</b></h1>
-    <p class="p">Our focus is new homes and country houses, and we still love a well-designed extension. Every project gets the same design quality and attention. Only the scale of the service changes.</p>
-    <div class="crumbs"><a href="#/start?type=newbuild" class="pill oak">Start a new build <span class="ar">→</span></a><a href="#/design" class="pill ghost">Try the 3D designer</a></div>
-  </div></header>
-  <section class="doors"><div class="wrap">
-    <div class="lbl rv">Where are you starting from?</div>
-    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Two kinds of project. <b>The same attention.</b></h2>
-    <div class="door-grid">
-      <a href="#/start?type=newbuild" class="door rv"><span class="tag">Our focus</span><img src="/zjs/img/render.jpg" alt=""><div class="in"><div class="lbl l">New builds &amp; country houses</div><div class="h3">From a plot of land <b>to a bespoke home.</b></div><p>Contemporary rural homes, replacement dwellings and country houses, from the first site appraisal through planning, technical design and onto site.</p><ul><li>Bespoke new homes</li><li>Replacement dwellings</li><li>Country houses</li><li>Design &amp; build</li></ul></div></a>
-      <a href="#/start?type=extension" class="door rv d1"><img src="/zjs/img/kitchen.jpg" alt=""><div class="in"><div class="lbl l">Extensions &amp; renovations</div><div class="h3">Make the home you have <b>work for how you live now.</b></div><p>Rear, side and wraparound extensions, glazed links and whole-house remodels, designed around light, flow and value.</p><ul><li>Rear &amp; side extensions</li><li>Remodels</li><li>Planning &amp; building control</li></ul></div></a>
-    </div>
-    <div class="svc">
-      <a href="#/start?type=newbuild" class="rv">New builds<span>01</span></a>
-      <a href="#/start?type=newbuild" class="rv d1">Country houses<span>02</span></a>
-      <a href="#/start?type=extension" class="rv d2">Extensions<span>03</span></a>
-      <a href="#/start?type=reno" class="rv d3">Renovations<span>04</span></a>
-      <a href="#/start?type=dev" class="rv">Development<span>05</span></a>
-      <a href="#/start?type=promo" class="rv d1">Land promotion<span>06</span></a>
-      <a href="#/start?type=dnb" class="rv d2">Design &amp; build<span>07</span></a>
-      <a href="#/start" class="rv d3">Planning, building control &amp; structural calcs<span>08</span></a>
-    </div>
-  </div></section>
-  <section class="faq"><div class="wrap grid">
-    <div><div class="lbl rv">Questions</div><h2 class="h2 rv d1" style="margin-top:18px">Good to <b>know.</b></h2></div>
-    <div class="faqs">
-      <div class="qa open"><button>Is my project too small for you?<i>+</i></button><div class="a"><div><p>No. Extensions, alterations and renovations are the bread and butter of the practice. Whether it's a £100,000 extension or a £1 million new home, you get the same design quality and attention.</p></div></div></div>
-      <div class="qa"><button>Do you handle planning and building control?<i>+</i></button><div class="a"><div><p>Yes. We prepare and manage planning applications and look after building control approval and structural calculations, so one team takes the design all the way through.</p></div></div></div>
-      <div class="qa"><button>Can you help with the build itself?<i>+</i></button><div class="a"><div><p>Through ZJS Design &amp; Build we're introducing a joined-up service that takes projects through to construction with our build partners. Ask us about it for your project.</p></div></div></div>
-      <div class="qa"><button>We own land. Can you help?<i>+</i></button><div class="a"><div><p>ZJS Land &amp; Property is being introduced for landowners, identifying development opportunities and promoting land through the planning process.</p></div></div></div>
-      <div class="qa"><button>Do you work outside Hampshire?<i>+</i></button><div class="a"><div><p>Yes. Most of our work is across Hampshire, Surrey and Berkshire, and we also take on projects in Cornwall and selected international locations, including alpine ski resorts.</p></div></div></div>
-    </div>
-  </div></section>
-</main>
-
-<!-- ============ 3D DESIGNER ============ -->
-<main class="page" data-page="design">
-  <header class="phead" style="padding-bottom:40px"><div class="wrap">
-    <div class="lbl l">Interactive · 3D designer</div>
-    <h1 class="h1" style="max-width:18ch">Shape your project <b>in 3D.</b></h1>
-    <p class="p">Pick a new build or an extension, set the size, roof, materials, doors and windows, and turn it from every angle. Then send the brief to the studio, or bring it to a design workshop.</p>
-  </div></header>
-  <section class="designer"><div class="wrap">
     <div class="dz">
       <div class="panel">
         <div class="step"><div class="t"><b>Project</b><span id="tTxt"></span></div>
-          <div class="seg">
+          <div class="seg c5">
             <button class="opt" data-k="type" data-v="newbuild"><svg viewBox="0 0 60 30"><path d="M8 28V14L30 4l22 10v14zM24 28v-8h12v8"/></svg>New build<small>Two-storey home</small></button>
+            <button class="opt" data-k="type" data-v="georgian"><svg viewBox="0 0 60 30"><path d="M8 28V12h44v16zM6 12l6-7h36l6 7M27 28v-8h6v8M14 16h4v4h-4zM22 16h4v4h-4zM34 16h4v4h-4zM42 16h4v4h-4z"/></svg>Georgian house<small>Classical, symmetrical</small></button>
             <button class="opt" data-k="type" data-v="country"><svg viewBox="0 0 60 30"><path d="M22 28V13L38 5l16 8v15zM2 28V18h20M30 28v-7h8v7"/></svg>Country house<small>House + wing</small></button>
             <button class="opt" data-k="type" data-v="rear"><svg viewBox="0 0 60 30"><path d="M6 28V12L24 4l18 8v16zM42 28V18h14v10"/></svg>Rear extension<small>Single storey</small></button>
             <button class="opt" data-k="type" data-v="side"><svg viewBox="0 0 60 30"><path d="M4 28V12L22 4l18 8v16zM40 28V16h16v12"/></svg>Side extension<small>Single storey</small></button>
@@ -855,39 +1141,467 @@ a.pc{color:inherit}
               <input class="fld full" name="postcode" placeholder="Site postcode or location">
               <button class="sub" type="submit">Send my brief →</button>
             </form>
-            <p class="note">Or <a href="#/workshop/book" style="color:var(--oak2);text-decoration:underline">bring it to a design workshop</a>. Sizes and routes here are a starting point, not advice for your site.</p>
+            <p class="note">Or <a href="#/home/consult" style="color:var(--oak2);text-decoration:underline">book a design consultation</a>. Sizes and routes here are a starting point, not advice for your site.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="sec-ba"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">Before &amp; after</div><h2 class="h2 rv d1" style="margin-top:18px">The same house. <b>Reimagined.</b></h2></div>
+      <p class="p rv d2">Drag the slider to compare the existing property with the proposed design.</p>
+    </div>
+    <div class="bas rv" id="bas">
+      <img src="/zjs/img/it-proposed.jpg" alt="Proposed design">
+      <div class="bf"><img src="/zjs/img/it-existing.jpg" alt="Existing house"></div>
+      <span class="tag b">Before | Existing</span><span class="tag a">After | Proposed</span>
+      <div class="hd"><i>↔</i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+  </div></section>
+
+  <section class="sec" id="sec-reviews" style="padding-top:0"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">Reviews</div><h2 class="h2 rv d1" style="margin-top:18px">In our <b>clients' words.</b></h2></div>
+      <div class="rvl rv d2"><a class="pill forest" id="lkG" target="_blank" rel="noopener">Google reviews <span class="ar">↗</span></a><a class="pill line" id="lkT" target="_blank" rel="noopener">Trustpilot ↗</a><a class="pill line" id="lkF" target="_blank" rel="noopener">Facebook ↗</a></div>
+    </div>
+    <div class="rvg rv" data-reviews></div>
+  </div></section>
+
+  <section class="sec dk" id="sec-instagram"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl l">Instagram</div><h2 class="h2" style="margin-top:18px">Real jobs, <b>as they happen.</b></h2></div>
+      <div class="rvl"><a class="pill cream" id="lkI" target="_blank" rel="noopener">Follow on Instagram <span class="ar">↗</span></a></div>
+    </div>
+    <div class="igg" id="igg"></div>
+  </div></section>
+
+  <section class="band" id="sec-consult">
+    <div class="fr">
+      <div class="l">
+        <div class="lbl l">Let's talk about your project</div>
+        <h2 class="h2">Great projects begin <b>with a conversation.</b></h2>
+        <p class="p">Book a complimentary 15-minute consultation to discuss your ideas, explore your property's potential and understand how we can help bring your vision to life.</p>
+        <span class="meta3"><i></i>15 minutes · Complimentary · No obligation</span>
+        <div><a href="#/home/consult" class="pill cream" data-bookgo>Book your consultation <span class="ar">→</span></a></div>
+      </div>
+      <div class="r bkr"><div data-slot="book"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-workshop"><div class="wrap wkg">
+    <div>
+      <div class="lbl rv">A better design experience</div>
+      <h2 class="h2 rv d1" style="margin:18px 0 20px">Less back-and-forth. <b>More creativity.</b></h2>
+      <p class="p rv d2">Our Interactive Design Workshops allow you to work alongside us as your design evolves. Explore alternatives, make changes in real time and see your ideas take shape. Available as part of our Premium and Elite architecture packages.</p>
+      <div class="rv d2" style="margin-top:28px"><a href="#/divisions/architecture/process" class="pill forest">Discover our design process <span class="ar">→</span></a></div>
+    </div>
+    <div class="rv d1">
+      <div class="gcs">
+        <div class="gc"><small>01</small><div><b>Explore ideas</b><span>Discuss options together</span></div></div>
+        <div class="gc"><small>02</small><div><b>Design live</b><span>Big screen or video call</span></div></div>
+        <div class="gc"><small>03</small><div><b>Refine together</b><span>Make amendments in real time</span></div></div>
+      </div>
+      <p class="cap">Live amendments on a large screen in the studio, or through video calls.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="sec-ac" style="padding-top:0"><div class="wrap">
+    <div class="acb rv">
+      <div>
+        <div class="lbl">Complimentary air conditioning</div>
+        <h3>Extend your home. <b>Upgrade your comfort.</b></h3>
+        <p class="p">Complimentary air conditioning unit and installation available with your next extension through ZJS.</p>
+        <p class="tc">Terms and conditions apply. Contact us for details.</p>
+        <a href="#/start?type=extension&offer=ac" class="pill forest">Enquire about this offer <span class="ar">→</span></a>
+      </div>
+      <img src="/zjs/img/th-ac.jpg" alt="Kitchen extension with a discreet wall-mounted air conditioning unit" loading="lazy">
+    </div>
+
+  </div></section>
+
+  <section class="sec" id="sec-thermal" style="padding-top:0"><div class="wrap">
+    <div class="thm rv">
+      <div class="g">
+        <div class="ph"><img src="/zjs/img/th-before.jpg" alt="Aerial view of a home before improvement works" loading="lazy"></div>
+        <div>
+          <div class="lbl l">Smarter, more efficient homes</div>
+          <h2 class="h2" style="margin:18px 0 18px">Find the heat loss. <b>Keep the warmth.</b></h2>
+          <p class="p">Discover where your home is losing heat with our infrared thermal imaging assessment. We identify potential weaknesses and recommend practical, cost-effective improvements to increase comfort and help reduce heating costs. We provide a personalised report and can coordinate recommended interventions through independent installation partners.</p>
+          <ul class="chk"><li>Infrared thermal imaging survey</li><li>Personalised findings and recommendations</li><li>Practical, light-touch improvements</li><li>Installation coordinated through independent partners</li></ul>
+          <div style="margin-top:28px"><a href="#/start?type=thermal" class="pill cream">Book a home assessment <span class="ar">→</span></a></div>
+        </div>
+      </div>
+      <div class="imp">
+        <div class="lbl">Small changes. Meaningful improvements.</div>
+        <div class="gcs">
+          <div class="gc"><svg class="ics" viewBox="0 0 32 32"><path d="M9 28V5h11v23M20 8l4 2v18M6 28h22M16 16v2"/></svg><b>Door &amp; window seals</b><span>Reduce unwanted draughts.</span></div>
+          <div class="gc"><svg class="ics" viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M5 13h22M16 13v13M9 6v20"/></svg><b>Secondary glazing</b><span>Improve thermal comfort.</span></div>
+          <div class="gc"><svg class="ics" viewBox="0 0 32 32"><path d="M4 15L16 5l12 10M7 13v14h18V13M11 27v-7h10v7M11 23h10"/></svg><b>Additional insulation</b><span>Address thermal weaknesses.</span></div>
         </div>
       </div>
     </div>
   </div></section>
 </main>
 
+<!-- ============ OUR DIVISIONS ============ -->
+<main class="page" data-page="divisions">
+  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/sb-front.jpg')"></div><div class="wrap">
+    <div class="lbl l">Discover ZJS</div>
+    <h1 class="h1">Three divisions. <b>One vision.</b></h1>
+    <p class="p">From exceptional architectural design to coordinated project delivery and unlocking the potential of land. Three specialist divisions, united by a commitment to excellence.</p>
+    <div class="crumbs"><a href="#/divisions/cards" class="pill oak">Explore a division <span class="ar">→</span></a></div>
+  </div></header>
+  <section class="prac" id="sec-cards" style="padding:90px 0"><div class="wrap">
+    <div class="pgrid">
+        <a href="#/divisions/architecture" class="pc rv">
+          <div class="im"><img class="a" src="/zjs/img/sb-front.jpg" alt="Oak-framed entrance to a remodelled home"><img class="b" src="/zjs/img/sb-rear.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-arch-forest.png" alt="ZJS Architecture"><h3>ZJS <b>Architecture</b></h3><p>Award-winning architectural design for bespoke homes, extensions, renovations and developments. Creative design backed by planning and technical expertise.</p><span class="lk">Explore our design studio →</span></div>
+        </a>
+        <a href="#/divisions/design-and-build" class="pc rv d1">
+          <div class="im"><img class="a" src="/zjs/img/onsite.jpg" alt="A ZJS-designed home under construction"><img class="b" src="/zjs/img/site-front.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-db-forest.png" alt="ZJS Design &amp; Build"><h3>ZJS <b>Design &amp; Build</b></h3><p>A coordinated approach to design and construction. We lead the design and manage project delivery, working alongside our trusted independent build partners.</p><span class="lk">Explore Design &amp; Build →</span></div>
+        </a>
+        <a href="#/divisions/land-and-property" class="pc rv d2">
+          <div class="im"><img class="a" src="/zjs/img/land-field.jpg" alt="Aerial view of open land"><img class="b" src="/zjs/img/th-aerial.jpg" alt=""><span class="sheen"></span></div>
+          <div class="bd"><img class="dlogo" src="/zjs/img/logo-land-forest.png" alt="ZJS Land &amp; Property"><h3>ZJS <b>Land &amp; Property</b></h3><p>Identifying development opportunities and unlocking land value through strategic planning, design and land promotion. No win, no fee arrangements available.</p><span class="lk">Unlock your land's potential →</span></div>
+        </a>
+      </div>
+
+  </div></section>
+  <section class="sec stone"><div class="wrap two mid">
+    <div>
+      <div class="lbl rv">How the divisions work</div>
+      <h2 class="h2 rv d1" style="margin:18px 0 20px">Independent services. <b>Collective expertise.</b></h2>
+      <p class="p rv d2">Clients may appoint divisions separately or together. Each one stands on its own, and they are designed to work as one when a project calls for it.</p>
+    </div>
+    <svg class="venn rv d1" viewBox="0 0 640 330" role="img" aria-label="Three overlapping divisions: Architecture, Design and Build, Land and Property">
+      <ellipse cx="230" cy="130" rx="170" ry="110" fill="#C9D4C2" stroke="#8FA086"/>
+      <ellipse cx="410" cy="130" rx="170" ry="110" fill="#DDD1B6" stroke="#B9A77F"/>
+      <ellipse cx="320" cy="205" rx="170" ry="110" fill="#BFCBC0" stroke="#8FA086" fill-opacity=".92"/>
+      <text x="160" y="92" font-size="20" font-weight="500" text-anchor="middle">Architecture</text><text x="160" y="116" font-size="14" text-anchor="middle">Vision &amp; design</text>
+      <text x="482" y="92" font-size="20" font-weight="500" text-anchor="middle">Design &amp; Build</text><text x="482" y="116" font-size="14" text-anchor="middle">Project delivery</text>
+      <text x="320" y="168" font-size="24" font-weight="600" text-anchor="middle">ZJS</text>
+      <text x="320" y="254" font-size="20" font-weight="500" text-anchor="middle">Land &amp; Property</text><text x="320" y="278" font-size="14" text-anchor="middle">Opportunity &amp; value</text>
+    </svg>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="lbl rv">Where to start</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:22ch">Enter through any division. <b>Use all three if you need them.</b></h2>
+    <div class="gcs">
+      <a href="#/divisions/architecture" class="gc rv"><small>IMPROVE MY HOME</small><b>ZJS Architecture</b><span>New homes, extensions, renovations and developments. →</span></a>
+      <a href="#/divisions/design-and-build" class="gc rv d1"><small>DESIGN &amp; BUILD</small><b>ZJS Design &amp; Build</b><span>Design, coordination and agreed project management. →</span></a>
+      <a href="#/divisions/land-and-property" class="gc rv d2"><small>OWN LAND OR PROPERTY</small><b>ZJS Land &amp; Property</b><span>Planning strategy and land promotion. →</span></a>
+    </div>
+  </div></section>
+  <section class="band"><div class="fr">
+    <div class="l"><div class="lbl l">Let's talk about your project</div><h2 class="h2">Great projects begin <b>with a conversation.</b></h2><p class="p">Book a complimentary 15-minute consultation to discuss your ideas and find the right division for your project.</p><span class="meta3"><i></i>15 minutes · Complimentary · No obligation</span></div>
+    <div class="r bkr"><div data-slot="book"></div></div>
+  </div></section>
+</main>
+
+<!-- ============ ZJS ARCHITECTURE ============ -->
+<main class="page" data-page="architecture">
+  <header class="sv-hero dvh"><img src="/zjs/img/sb-entrance.jpg" alt="Oak-framed glazed entrance designed by ZJS"><div class="wrap">
+    <img class="dlg" src="/zjs/img/logo-arch-cream.png" alt="ZJS Architecture">
+    <div><div class="lbl l">ZJS Architecture</div></div>
+    <h1 class="h1" style="margin-top:18px;max-width:17ch">Designed around you. <b>Defined by detail.</b></h1>
+    <p class="p">Award-winning architectural design, combining creativity, planning expertise and technical knowledge to create exceptional spaces. Every project is individual, and so is our approach.</p>
+    <div class="crumbs"><a href="#/start" class="pill oak">Start your project <span class="ar">→</span></a><a href="#/projects" class="pill ghost">Explore our projects</a></div>
+  </div></header>
+
+  <section class="sec" id="sec-types"><div class="wrap">
+    <div class="lbl rv">What we design</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Every kind of project, <b>individually designed.</b></h2>
+    <div class="pgd">
+      <a href="#/start?type=newbuild" class="pgc rv"><img src="/zjs/img/site-front.jpg" alt="" loading="lazy"><div class="in"><b>Bespoke new homes</b><span>Individual homes</span></div></a>
+      <a href="#/start?type=extension" class="pgc rv d1"><img src="/zjs/img/th-rear.jpg" alt="" loading="lazy"><div class="in"><b>Extensions &amp; alterations</b><span>Unlock existing potential</span></div></a>
+      <a href="#/start?type=reno" class="pgc rv d2"><img src="/zjs/img/sb-kitchen.jpg" alt="" loading="lazy"><div class="in"><b>Renovations &amp; remodelling</b><span>Reimagine existing spaces</span></div></a>
+      <a href="#/start?type=reno" class="pgc rv"><img src="/zjs/img/gw-dusk.jpg" alt="" loading="lazy"><div class="in"><b>Heritage &amp; listed buildings</b><span>Sensitive architectural design</span></div></a>
+      <a href="#/start?type=dev" class="pgc rv d1"><img src="/zjs/img/ug-aerial2.jpg" alt="" loading="lazy"><div class="in"><b>Residential developments</b><span>Commercially considered schemes</span></div></a>
+      <a href="#/start" class="pgc rv d2"><img src="/zjs/img/sb-studio.jpg" alt="" loading="lazy"><div class="in"><b>Commercial projects</b><span>Functional, distinctive spaces</span></div></a>
+    </div>
+  </div></section>
+
+  <section class="sec dk" id="sec-process"><div class="wrap">
+    <div class="lbl l">Our design process</div>
+    <h2 class="h2" style="margin:18px 0 40px;max-width:22ch">From the first conversation <b>to construction-ready design.</b></h2>
+    <div class="flow">
+      <div class="gc"><small>01</small><b>Consultation</b><span>Brief &amp; budget</span></div>
+      <div class="gc"><small>02</small><b>Survey</b><span>Feasibility</span></div>
+      <div class="gc"><small>03</small><b>Concept</b><span>Developed design</span></div>
+      <div class="gc"><small>04</small><b>Planning</b><span>Permissions</span></div>
+      <div class="gc"><small>05</small><b>Technical</b><span>Building Regulations</span></div>
+      <div class="gc"><small>06</small><b>Construction</b><span>Support</span></div>
+    </div>
+    <p class="cap">From initial consultation through feasibility, design, planning, technical design and construction support. When it comes to building, you can choose your own contractor or explore <a href="#/divisions/design-and-build" style="color:var(--oak2);border-bottom:1px solid rgba(217,185,140,.4)">ZJS Design &amp; Build</a>.</p>
+  </div></section>
+
+  <section class="sec" id="sec-packages"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">Design your way</div><h2 class="h2 rv d1" style="margin-top:18px">Flexible packages. <b>You stay in control.</b></h2></div>
+      <p class="p rv d2">Flexible, tiered design packages tailored to your ambitions, budget and level of involvement. Flexible budget options, giving you control from the start.</p>
+    </div>
+    <div class="tiers" id="tiers">
+      <button class="tier rv" data-t="0"><small>01</small><b>Essential</b><p>Drawings only.</p></button>
+      <button class="tier rv d1 on" data-t="1"><small>02</small><b>Premium</b><p>Drawings and submissions to get you started. Interactive design workshops.</p></button>
+      <button class="tier rv d2" data-t="2"><small>03</small><b>Elite</b><p>Design your home in 3D, explore sunlight analysis and interact with your project using VR/AR. Interactive design workshops.</p></button>
+    </div>
+    <table class="cmp rv" id="cmp">
+      <thead><tr><th>Compare packages</th><th>Essential</th><th>Premium</th><th>Elite</th></tr></thead>
+      <tbody>
+        <tr><td>Architectural drawings</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Submissions to get you started</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Interactive design workshops</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Design your home in 3D</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+        <tr><td>Sunlight analysis</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+        <tr><td>VR / AR walkthrough</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Full package inclusions, revisions and fees are agreed with you at your consultation.</p>
+  </div></section>
+
+  <section class="sec stone" id="sec-workshop"><div class="wrap wkg">
+    <div>
+      <div class="lbl rv">Interactive design workshop</div>
+      <h2 class="h2 rv d1" style="margin:18px 0 20px">Less back-and-forth. <b>More creativity.</b></h2>
+      <p class="p rv d2">Explore alternatives and make changes in real time, reducing weeks of back-and-forth correspondence. Work alongside us on the big screen in the studio or by video call, and see your ideas take shape. Available as part of our Premium and Elite packages.</p>
+    </div>
+    <div class="gcs rv d1">
+      <div class="gc"><small>01</small><div><b>Explore ideas</b><span>Discuss options together</span></div></div>
+      <div class="gc"><small>02</small><div><b>Design live</b><span>Big screen or video call</span></div></div>
+      <div class="gc"><small>03</small><div><b>Refine together</b><span>Make amendments in real time</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="sec-specialist"><div class="wrap">
+    <div class="lbl rv">Specialist services</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Planning, technical design <b>and specialist expertise.</b></h2>
+    <div class="gcs">
+      <div class="gc lt rv"><small>01</small><b>Planning consultancy</b><span>Feasibility, strategy and applications.</span></div>
+      <div class="gc lt rv d1"><small>02</small><b>Measured surveys</b><span>Existing drawings and digital building surveys.</span></div>
+      <div class="gc lt rv d2"><small>03</small><b>Heritage</b><span>Listed Building Consent and sensitive alterations.</span></div>
+      <div class="gc lt rv"><small>04</small><b>Technical design</b><span>Building Regulations drawings and specifications.</span></div>
+      <div class="gc lt rv d1"><small>05</small><b>Consultant coordination</b><span>Structural engineering and other specialists.</span></div>
+      <div class="gc lt rv d2"><small>06</small><b>Visualisation</b><span>3D renders and interactive models.</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="top2"><div><div class="lbl rv">Relevant projects</div><h2 class="h2 rv d1" style="margin-top:18px">Recent <b>architecture.</b></h2></div><div class="rvl"><a href="#/projects" class="pill line">All projects →</a></div></div>
+    <div class="pgd">
+      <a href="#/projects" class="pgc tall rv"><img src="/zjs/img/sb-front.jpg" alt="" loading="lazy"><div class="in"><b>Silver Birches</b><span>Oak, glass and stone remodel</span></div></a>
+      <a href="#/projects" class="pgc tall rv d1"><img src="/zjs/img/th-garden.jpg" alt="" loading="lazy"><div class="in"><b>Tally Ho, Newnham</b><span>Rear extension</span></div></a>
+      <a href="#/projects" class="pgc tall rv d2"><img src="/zjs/img/gw-day.jpg" alt="" loading="lazy"><div class="in"><b>Greywell</b><span>Glazed link</span></div></a>
+    </div>
+    <div class="top2" style="margin-top:90px"><div><div class="lbl rv">Client reviews</div><h2 class="h2 rv d1" style="margin-top:18px">In our <b>clients' words.</b></h2></div><div class="rvl"><a class="pill line" data-lk="G" target="_blank" rel="noopener">Google reviews ↗</a></div></div>
+    <div class="rvg rv" data-reviews></div>
+  </div></section>
+
+  <section class="band"><div class="fr">
+    <div class="l"><div class="lbl l">Let's talk about your project</div><h2 class="h2">Great projects begin <b>with a conversation.</b></h2><p class="p">Book a complimentary 15-minute consultation to discuss your ideas, explore your property's potential and understand how we can help bring your vision to life.</p><span class="meta3"><i></i>15 minutes · Complimentary · No obligation</span></div>
+    <div class="r bkr"><div data-slot="book"></div></div>
+  </div></section>
+</main>
+
+<!-- ============ ZJS DESIGN & BUILD ============ -->
+<main class="page" data-page="designbuild">
+  <header class="sv-hero dvh"><img src="/zjs/img/onsite.jpg" alt="A ZJS-designed home under construction"><div class="wrap">
+    <img class="dlg" src="/zjs/img/logo-db-cream.png" alt="ZJS Design &amp; Build">
+    <div><div class="lbl l">ZJS Design &amp; Build</div></div>
+    <h1 class="h1" style="margin-top:18px;max-width:17ch">Beyond the drawings. <b>From vision to reality.</b></h1>
+    <p class="p">A more connected approach to architectural design and construction. We bring together design expertise, project coordination and trusted independent build partners.</p>
+    <div class="crumbs"><a href="#/divisions/design-and-build/enquire" class="pill oak">Discuss your project <span class="ar">→</span></a></div>
+  </div></header>
+
+  <section class="sec"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">How it works</div><h2 class="h2 rv d1" style="margin-top:18px">Design-led. <b>Partner-delivered.</b></h2></div>
+      <p class="p rv d2">ZJS focuses on architectural design, technical coordination and agreed project management. Independent construction partners undertake the physical building work; responsibilities are agreed before construction begins.</p>
+    </div>
+    <div class="org rv">
+      <div class="o1">You, the client</div><div class="ln"></div>
+      <div class="o2"><b>ZJS Design &amp; Build</b><span>Design • technical coordination • agreed project management</span></div><div class="ln"></div>
+      <div class="o3"><div><b>Independent build partner</b><span>Physical construction</span></div><div><b>Specialist consultants</b><span>Technical expertise</span></div><div><b>Suppliers &amp; specialist trades</b><span>Project support</span></div></div>
+    </div>
+    <p class="cap" style="text-align:center;margin:22px auto 0">The relationship between you, ZJS, independent build partners and specialist consultants.</p>
+  </div></section>
+
+  <section class="sec dk"><div class="wrap">
+    <div class="lbl l">Project delivery process</div>
+    <h2 class="h2" style="margin:18px 0 40px;max-width:20ch">Step by step, <b>from feasibility to completion.</b></h2>
+    <div class="flow">
+      <div class="gc"><small>01</small><b>Feasibility</b><span>Design &amp; brief</span></div>
+      <div class="gc"><small>02</small><b>Permissions</b><span>Technical design</span></div>
+      <div class="gc"><small>03</small><b>Build partner</b><span>Scope &amp; costs</span></div>
+      <div class="gc"><small>04</small><b>Pre-build</b><span>Programme</span></div>
+      <div class="gc"><small>05</small><b>Construction</b><span>Partner delivers</span></div>
+      <div class="gc"><small>06</small><b>Handover</b><span>Completion</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="lbl rv">Choose how you build</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Two routes <b>to construction.</b></h2>
+    <div class="gcs c2">
+      <a href="#/divisions/architecture" class="gc rv" style="padding:34px"><small>ROUTE ONE</small><b style="font-size:24px;font-weight:400">Design-only service</b><span>Choose and manage your own contractor.</span></a>
+      <a href="#/divisions/design-and-build/enquire" class="gc rv d1" style="padding:34px"><small>ROUTE TWO</small><b style="font-size:24px;font-weight:400">Coordinated Design &amp; Build</b><span>Retain ZJS for design and agreed project management; independent partners build.</span></a>
+    </div>
+    <p class="cap">The architectural design service remains available independently.</p>
+    <div class="lbl rv" style="margin-top:80px">Why retain ZJS throughout</div>
+    <div class="gcs c4" style="margin-top:22px">
+      <div class="gc lt rv"><b>Design integrity</b><span>Maintain the design ambition.</span></div>
+      <div class="gc lt rv d1"><b>Cost awareness</b><span>Consider buildability and costs early.</span></div>
+      <div class="gc lt rv d2"><b>Trusted partners</b><span>Independent construction professionals.</span></div>
+      <div class="gc lt rv d3"><b>Coordinated communication</b><span>Continuity between design and delivery.</span></div>
+    </div>
+  </div></section>
+
+  <section class="faq" style="padding-top:0"><div class="wrap grid">
+    <div><div class="lbl rv">Frequently asked questions</div><h2 class="h2 rv d1" style="margin-top:18px">Good to <b>know.</b></h2></div>
+    <div class="faqs">
+      <div class="qa open"><button>Are ZJS builders?<i>+</i></button><div class="a"><div><p>No. ZJS provides architectural design, technical coordination and agreed project management. Independent build partners undertake physical construction.</p></div></div></div>
+      <div class="qa"><button>Can I use my own builder?<i>+</i></button><div class="a"><div><p>Yes. Our architectural design services are available independently.</p></div></div></div>
+      <div class="qa"><button>Can you manage my project?<i>+</i></button><div class="a"><div><p>We agree the project management scope and responsibilities individually.</p></div></div></div>
+      <div class="qa"><button>Do you provide construction costs?<i>+</i></button><div class="a"><div><p>We work with build partners to establish costs against the agreed scope.</p></div></div></div>
+      <div class="qa"><button>Can I approach you with planning permission already in place?<i>+</i></button><div class="a"><div><p>Yes. We can review existing drawings and discuss technical design and delivery options.</p></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="lbl rv">On site</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Designs, <b>taking shape.</b></h2>
+    <div class="pgd">
+      <div class="pgc tall rv"><img src="/zjs/img/it-site.jpg" alt="" loading="lazy"><div class="in"><b>Itchel Manor, Surrey</b><span>Whole-house remodel on site</span></div></div>
+      <div class="pgc tall rv d1"><img src="/zjs/img/it-roof.jpg" alt="" loading="lazy"><div class="in"><b>Itchel Manor, Surrey</b><span>New roof structure</span></div></div>
+      <div class="pgc tall rv d2"><img src="/zjs/img/site-front.jpg" alt="" loading="lazy"><div class="in"><b>Country house</b><span>Delivered with independent build partners</span></div></div>
+    </div>
+    <div style="margin-top:60px"><div class="acb rv">
+      <div>
+        <div class="lbl">Complimentary air conditioning</div>
+        <h3>Extend your home. <b>Upgrade your comfort.</b></h3>
+        <p class="p">Complimentary air conditioning unit and installation available with your next extension through ZJS.</p>
+        <p class="tc">Terms and conditions apply. Contact us for details.</p>
+        <a href="#/start?type=extension&offer=ac" class="pill forest">Enquire about this offer <span class="ar">→</span></a>
+      </div>
+      <img src="/zjs/img/th-ac.jpg" alt="Kitchen extension with a discreet wall-mounted air conditioning unit" loading="lazy">
+    </div>
+</div>
+  </div></section>
+
+  <section class="hstart" id="sec-enquire"><div class="wrap">
+    <div data-slot="form" data-start="dnb" data-h="Discuss your &lt;b&gt;Design &amp;amp; Build project.&lt;/b&gt;"></div>
+  </div></section>
+</main>
+
+<!-- ============ ZJS LAND & PROPERTY ============ -->
+<main class="page" data-page="land">
+  <header class="sv-hero dvh"><img src="/zjs/img/land-field.jpg" alt="Aerial view of open land"><div class="wrap">
+    <img class="dlg" src="/zjs/img/logo-land-cream.png" alt="ZJS Land &amp; Property">
+    <div><div class="lbl l">ZJS Land &amp; Property</div></div>
+    <h1 class="h1" style="margin-top:18px;max-width:17ch">Recognising potential. <b>Unlocking value.</b></h1>
+    <p class="p">We help landowners identify, establish and realise the development potential of their land and property through strategic planning, architectural design and land promotion. No win, no fee opportunities available for suitable sites.</p>
+    <div class="crumbs"><a href="#/divisions/land-and-property/submit" class="pill oak">Discover your land's potential <span class="ar">→</span></a></div>
+  </div></header>
+
+  <section class="sec"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">Opportunities we consider</div><h2 class="h2 rv d1" style="margin-top:18px">Could your land <b>be worth more?</b></h2></div>
+      <p class="p rv d2">Development potential is not always obvious. Explore opportunities in large gardens, redundant buildings and land of different sizes.</p>
+    </div>
+    <div class="pgd">
+      <div class="pgc rv"><img src="/zjs/img/th-aerial.jpg" alt="" loading="lazy"><div class="in"><b>Large gardens</b><span>Additional dwellings</span></div></div>
+      <div class="pgc rv d1"><img src="/zjs/img/land-field.jpg" alt="" loading="lazy"><div class="in"><b>Agricultural land</b><span>Longer-term opportunities</span></div></div>
+      <div class="pgc rv d2"><img src="/zjs/img/st-barn.jpg" alt="" loading="lazy"><div class="in"><b>Redundant buildings</b><span>Conversion &amp; redevelopment</span></div></div>
+      <div class="pgc rv"><img src="/zjs/img/st-brown.jpg" alt="" loading="lazy"><div class="in"><b>Brownfield sites</b><span>Previously developed land</span></div></div>
+      <div class="pgc rv d1"><img src="/zjs/img/th-aerial2.jpg" alt="" loading="lazy"><div class="in"><b>Infill plots</b><span>Smaller-scale opportunities</span></div></div>
+      <div class="pgc rv d2"><img src="/zjs/img/before-house.jpg" alt="" loading="lazy"><div class="in"><b>Existing properties</b><span>Replacement dwellings</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec dk"><div class="wrap">
+    <div class="lbl l">Unlocking development potential</div>
+    <h2 class="h2" style="margin:18px 0 40px;max-width:22ch">How planning and design <b>can unlock opportunity.</b></h2>
+    <div class="flow c3">
+      <div class="gc"><small>01</small><b>Existing land</b><span>Current use</span></div>
+      <div class="gc"><small>02</small><b>Planning strategy</b><span>Establish potential</span></div>
+      <div class="gc"><small>03</small><b>Development</b><span>Realise opportunity</span></div>
+    </div>
+    <p class="cap">Planning and design can unlock opportunities; permission and uplift are not guaranteed.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="lbl rv">Commercial arrangements</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Three ways <b>to work with us.</b></h2>
+    <div class="gcs">
+      <div class="gc rv" style="padding:30px"><small>01</small><b style="font-size:22px;font-weight:400">No win, no fee</b><span>Success-based arrangements for selected sites, subject to appraisal and agreed terms.</span></div>
+      <div class="gc rv d1" style="padding:30px"><small>02</small><b style="font-size:22px;font-weight:400">Land promotion</b><span>Promote suitable land through planning, with an agreed share of proceeds on successful disposal.</span></div>
+      <div class="gc rv d2" style="padding:30px"><small>03</small><b style="font-size:22px;font-weight:400">Traditional consultancy</b><span>Fixed-fee or staged professional services for landowners funding the planning process.</span></div>
+    </div>
+    <div class="lbl rv" style="margin-top:80px">How land promotion works</div>
+    <div class="flow" style="margin-top:22px">
+      <div class="gc"><small>01</small><b>Appraisal</b><span>Location &amp; policy</span></div>
+      <div class="gc"><small>02</small><b>Feasibility</b><span>Capacity &amp; routes</span></div>
+      <div class="gc"><small>03</small><b>Agreement</b><span>Commercial terms</span></div>
+      <div class="gc"><small>04</small><b>Promotion</b><span>Planning strategy</span></div>
+      <div class="gc"><small>05</small><b>Potential</b><span>Planning milestone</span></div>
+      <div class="gc"><small>06</small><b>Realise value</b><span>Sale or next steps</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec stone" id="sec-submit"><div class="wrap two">
+    <div>
+      <div class="lbl rv">Submit your land</div>
+      <h2 class="h2 rv d1" style="margin:18px 0 20px">Tell us about <b>your site.</b></h2>
+      <p class="p rv d2">Share a few details and, if you like, mark the boundary on the map. We will review the opportunity and come back to you.</p>
+      <div class="lmap rv d2" id="lmap" style="margin-top:26px"></div>
+      <div class="lmt"><button type="button" id="lmUndo">Undo last point</button><button type="button" id="lmClear">Clear boundary</button><span id="lmInfo">Optional: tap the map to mark the corners of your site.</span></div>
+      <p class="cap">All commercial arrangements are subject to site suitability, due diligence and agreed terms.</p>
+    </div>
+    <form class="lf rv d1" id="landForm">
+      <label>Full name<input required name="name" autocomplete="name"></label>
+      <label>Email<input required type="email" name="email" autocomplete="email"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Site address or postcode<input required name="site" id="lfSite" placeholder="e.g. RG29 1GF"></label>
+      <label>Site area <small>Acres or square metres</small><input name="area" id="lfArea" placeholder="e.g. 2.5 acres"></label>
+      <label>Ownership<select name="own"><option>I own the land</option><option>Jointly owned</option><option>Family or trust owned</option><option>Under option or agreement</option><option>I represent the owner</option><option>Other</option></select></label>
+      <label class="full">Your ambitions <small>What would you like to achieve?</small><textarea name="amb" rows="4"></textarea></label>
+      <label class="full">Site plans or photographs <small>Optional</small><span class="up"><input type="file" id="lfFiles" multiple accept="image/*,.pdf"><span id="lfFilesT">Choose files to send with your enquiry</span></span></label>
+      <div class="full"><button type="submit" class="pill forest" style="height:56px">Submit your land for review <span class="ar">→</span></button></div>
+      <p class="cap full" id="lfDone" hidden>Thank you. Your email app has opened with your site details. Please attach the plans and photographs you selected before you press send.</p>
+    </form>
+  </div></section>
+</main>
+
+
 <!-- ============ PROJECTS ============ -->
 <main class="page" data-page="projects">
-  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/rear.jpg')"></div><div class="wrap">
+  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/sb-rear.jpg')"></div><div class="wrap">
     <div class="lbl l">Selected work</div>
     <h1 class="h1">Projects, <b>centre stage.</b></h1>
-    <p class="p">New homes on site, glazed links, oak-framed entrances and contemporary extensions. Tap a project to see more.</p>
+    <p class="p">Distinctive spaces, ambitious ideas and thoughtful solutions. Tap a project to see more.</p>
   </div></header>
   <section class="work"><div class="wrap">
     <div class="acc rv" id="acc">
-      <div class="it on" data-g="0"><img src="/zjs/img/site-front.jpg" alt=""><span class="n">01</span><span class="vt">Country house · new build</span><div class="tx"><h3>Country house, <b>new build</b></h3><p>Handmade clay tiles, cedar-clad dormers and brick, currently on site behind an old walled garden.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
-      <div class="it" data-g="1"><img src="/zjs/img/rear.jpg" alt=""><span class="n">02</span><span class="vt">Contemporary home</span><div class="tx"><h3>Contemporary home &amp; <b>garden studio</b></h3><p>Stone cladding, slim black frames and sedum roofs stepping down a wooded garden.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
-      <div class="it" data-g="2"><img src="/zjs/img/oak-entrance.jpg" alt=""><span class="n">03</span><span class="vt">Oak &amp; glass entrance</span><div class="tx"><h3>Oak-framed <b>glazed entrance</b></h3><p>A full-height oak and glass gable pulling light and the trees right through the house.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
-      <div class="it" data-g="3"><img src="/zjs/img/kitchen.jpg" alt=""><span class="n">04</span><span class="vt">Kitchen extension</span><div class="tx"><h3>Open-plan <b>kitchen extension</b></h3><p>Lantern roof lights over a kitchen, dining and living space opening onto the terrace.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
-      <div class="it" data-g="4"><img src="/zjs/img/link-dusk.jpg" alt=""><span class="n">05</span><span class="vt">Glazed link</span><div class="tx"><h3>Glazed <b>link extension</b></h3><p>A tight gap between two brick buildings turned into a warm, light-filled entrance.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
-      <div class="it" data-g="5"><img src="/zjs/img/landing.jpg" alt=""><span class="n">06</span><span class="vt">Interiors &amp; detail</span><div class="tx"><h3>Interiors &amp; <b>detailing</b></h3><p>Reclaimed brick, steel balustrades, oak and stone, chosen with the same care as the architecture.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it on" data-g="0"><img src="/zjs/img/sb-front.jpg" alt=""><span class="n">01</span><span class="vt">Silver Birches</span><div class="tx"><h3>Silver Birches, <b>remodel &amp; garden studio</b></h3><p>An oak-framed glazed entrance, stone cladding, an open-plan kitchen and a garden studio.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="1"><img src="/zjs/img/th-rear.jpg" alt=""><span class="n">02</span><span class="vt">Tally Ho, Newnham</span><div class="tx"><h3>Tally Ho, <b>Newnham</b></h3><p>A rear extension with a roof lantern, opening a bungalow up to its garden.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="2"><img src="/zjs/img/gw-dusk.jpg" alt=""><span class="n">03</span><span class="vt">Greywell</span><div class="tx"><h3>Greywell, <b>glazed link</b></h3><p>A tight gap between two brick buildings turned into a warm, light-filled entrance.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="3"><img src="/zjs/img/it-proposed.jpg" alt=""><span class="n">04</span><span class="vt">Itchel Manor, Surrey</span><div class="tx"><h3>Itchel Manor, <b>Surrey</b></h3><p>A whole-house remodel in timber cladding and clay tile, currently on site.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="4"><img src="/zjs/img/ug-georgian.jpg" alt=""><span class="n">05</span><span class="vt">Upton Grey</span><div class="tx"><h3>Upton Grey, <b>new homes</b></h3><p>Design visuals for a group of new homes, from a Georgian-style house to oak-framed country homes.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="5"><img src="/zjs/img/vd-gate.jpg" alt=""><span class="n">06</span><span class="vt">Varndell</span><div class="tx"><h3>Varndell, <b>country house</b></h3><p>A clay-tiled country house with a design visual of the proposed garden elevation.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
+      <div class="it" data-g="6"><img src="/zjs/img/nr-room.jpg" alt=""><span class="n">07</span><span class="vt">Nursery</span><div class="tx"><h3>Nursery, <b>interior design</b></h3><p>A calm, fitted nursery with built-in storage and soft, natural tones.</p><button class="pill cream">View project <span class="ar">↗</span></button></div></div>
     </div>
   </div></section>
   <section class="proc"><div class="wrap">
     <div class="lbl l">How a project comes together</div>
     <h2 class="h2" style="margin-top:18px;max-width:18ch">From a survey <b>to the day you move in.</b></h2>
     <div class="grid">
-      <div class="pics" id="pics"><img src="/zjs/img/drone-roof.jpg" class="on" alt=""><img src="/zjs/img/sketch.jpg" alt=""><img src="/zjs/img/render.jpg" alt=""><img src="/zjs/img/onsite.jpg" alt=""><img src="/zjs/img/rear.jpg" alt=""></div>
+      <div class="pics" id="pics"><img src="/zjs/img/th-before.jpg" class="on" alt=""><img src="/zjs/img/sketch.jpg" alt=""><img src="/zjs/img/it-proposed.jpg" alt=""><img src="/zjs/img/onsite.jpg" alt=""><img src="/zjs/img/sb-terrace.jpg" alt=""></div>
       <div id="steps">
         <div class="s on"><small>01 · SURVEY</small><h3>We start with what's already there.</h3><p>Measured surveys, drone photography and home scanning, so design starts from accurate drawings, not guesswork.</p></div>
-        <div class="s"><small>02 · DESIGN WORKSHOP</small><h3>Ideas, shaped with you in the studio.</h3><p>Two-hour design workshops at our countryside studio, sketching and modelling options together in real time.</p></div>
+        <div class="s"><small>02 · DESIGN WORKSHOP</small><h3>Ideas, shaped with you in real time.</h3><p>Interactive design workshops on the big screen in the studio or by video call, exploring options together as the design evolves.</p></div>
         <div class="s"><small>03 · VISUALISE &amp; PLANNING</small><h3>See it before it's built.</h3><p>3D visuals and drawings you can actually understand, then a planning application prepared and managed for you.</p></div>
         <div class="s"><small>04 · TECHNICAL &amp; BUILD</small><h3>Drawn to be built.</h3><p>Building control, structural calculations and technical design, with the option to build with our partners.</p></div>
         <div class="s"><small>05 · LIVE IN IT</small><h3>A home that fits how you live.</h3><p>More light, better flow and lasting value, whether it's an extension or a once-in-a-lifetime country house.</p></div>
@@ -896,85 +1610,139 @@ a.pc{color:inherit}
   </div></section>
 </main>
 
-<!-- ============ WORKSHOP ============ -->
-<main class="page" data-page="workshop">
-  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/sketch.jpg')"></div><div class="wrap">
-    <div class="lbl l">The design workshop</div>
-    <h1 class="h1">Two hours that <b>shape your whole project.</b></h1>
-    <p class="p">Our design workshops are how every ZJS project really begins. You come to the countryside studio near Odiham and we design with you, around the table, in real time.</p>
-    <div class="crumbs"><a href="#/workshop/book" class="pill oak">Book a workshop <span class="ar">↓</span></a><a href="#/design" class="pill ghost">Prepare in the 3D designer</a></div>
-  </div></header>
-  <section style="padding:100px 0"><div class="wrap">
-    <div class="lbl rv">How it works</div>
-    <h2 class="h2 rv d1" style="margin-top:18px;max-width:20ch">Not a meeting. <b>A design session.</b></h2>
-    <div class="wsteps">
-      <div class="rv"><small>BEFORE</small><h4>Send us what you have</h4><p>Your address or plot, a few photos and anything you've saved for inspiration. Your 3D designer brief works too.</p></div>
-      <div class="rv d1"><small>HOUR ONE</small><h4>Explore the options</h4><p>We look at the site and how you want to live, then sketch layouts, massing and character options together.</p></div>
-      <div class="rv d2"><small>HOUR TWO</small><h4>Test it in 3D</h4><p>The strongest ideas go into a quick model, so you can see light, scale and views before anything is drawn properly.</p></div>
-      <div class="rv d3"><small>AFTER</small><h4>Leave with a direction</h4><p>A clear design direction, the likely planning route and the next steps for budget and programme.</p></div>
-    </div>
-  </div></section>
-  <section class="book" id="book"><div class="wrap">
-    <div class="lbl l">Book a session</div>
-    <h2 class="h2" style="margin-top:18px;max-width:20ch">Mondays &amp; Tuesdays, <b>10am to 12pm.</b></h2>
-    <div class="bk">
-      <div class="cal">
-        <div class="hd"><button id="calP" aria-label="Previous month">←</button><b id="calM"></b><button id="calN" aria-label="Next month">→</button></div>
-        <div class="dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div class="days" id="calD"></div>
-        <p class="note" style="margin-top:16px">Workshops are held at the studio near Odiham. Dots show open sessions.</p>
-      </div>
-      <div class="slotbox" id="slotbox">
-        <div id="slotArea"><div class="empty">Pick a Monday or Tuesday to see the session.</div></div>
-        <form class="f2" id="wsForm" style="display:none">
-          <input class="fld" required name="name" placeholder="Your name">
-          <input class="fld" required name="phone" placeholder="Phone">
-          <input class="fld full" required type="email" name="email" placeholder="Email">
-          <select class="fld full" name="type"><option>New build</option><option>Country house</option><option>Extension</option><option>Renovation</option><option>Development</option><option>Land promotion</option><option>Design &amp; build</option></select>
-          <input class="fld full" name="site" placeholder="Site address or postcode">
-          <button class="sub" type="submit">Request this session →</button>
-        </form>
-        <div class="wsdone" id="wsDone"><div class="ok">✓</div><h3 class="h3">Request sent</h3><p class="p" style="margin:10px auto 18px;color:#BFC4B5" id="wsDoneTxt"></p><a class="pill ghost" id="wsCal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
-      </div>
-    </div>
-  </div></section>
-</main>
 
 <!-- ============ WHERE WE WORK ============ -->
-<main class="page" data-page="where">
-  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/aerial-wide.jpg')"></div><div class="wrap">
-    <div class="lbl l">Where we work</div>
-    <h1 class="h1">Rooted in Hampshire. <b>Designing further afield.</b></h1>
-    <p class="p">From villages around Odiham to the Cornish coast and alpine ski resorts, wherever the site, the same countryside studio designs it.</p>
-    <div class="crumbs"><a href="#/start" class="pill oak">Start a project <span class="ar">↓</span></a></div>
+<main class="page wher" data-page="where">
+  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/st-riviera.jpg')"></div><div class="wrap">
+    <div class="lbl l">British design. Global perspective.</div>
+    <h1 class="h1" style="max-width:18ch">Exceptional design. <b>Without boundaries.</b></h1>
+    <p class="p" style="color:#D6D6C9">From the English countryside to the Cornish coastline, alpine retreats and Mediterranean villas. Our approach to design is shaped by people, places and possibilities, wherever your project takes us.</p>
+    <div class="crumbs"><a href="#/start" class="pill oak">Discuss your project <span class="ar">→</span></a><a href="#/where/regions" class="pill ghost">Explore our locations ↓</a></div>
   </div></header>
-  <section class="where"><div class="wrap">
-    <div class="regions">
-      <div class="rg rv"><img src="/zjs/img/garden-high.jpg" alt=""><div class="in"><div class="lbl l">Home counties</div><h3>Hampshire, Surrey <b>&amp; Berkshire</b></h3><p>Our home patch, centred on the studio near Odiham.</p><div class="pl"><span>Odiham</span><span>Fleet</span><span>Hook</span><span>Hartley Wintney</span><span>Farnham</span><span>Basingstoke</span></div></div></div>
-      <div class="rg rv d1"><img src="https://images.pexels.com/photos/31208176/pexels-photo-31208176.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Cliff-top house on the Cornish coast at sunset" loading="lazy"><div class="in"><div class="lbl l">Coastal</div><h3><b>Cornwall</b></h3><p>Coastal homes and second homes on the north and south coasts.</p><div class="pl"><span>Rock</span><span>Polzeath</span><span>Mevagissey</span><span>Portmellon</span></div></div></div>
-      <div class="rg rv d2"><img src="https://images.unsplash.com/photo-1610803523148-a0052fa341bb?auto=format&fit=crop&w=1400&q=80" alt="Timber ski chalet in deep snow" loading="lazy"><div class="in"><div class="lbl l">International</div><h3>Ski chalets <b>&amp; the Alps</b></h3><p>Chalets and mountain homes in Europe's best-known resorts.</p><div class="pl"><span>Verbier</span><span>Méribel</span><span>Courchevel</span><span>Val d'Isère</span><span>Chamonix</span><span>Zermatt</span></div></div></div>
+
+  <section class="sec" id="sec-regions"><div class="wrap">
+    <div class="lbl rv">Where we work</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 40px;max-width:20ch">Distinctive places. <b>Exceptional possibilities.</b></h2>
+    <div class="pgd">
+      <a href="#/where/southern-england" class="pgc tall rv"><img src="/zjs/img/sb-front.jpg" alt="" loading="lazy"><div class="in"><b>Southern England</b><span>Our home region. Rural estates, heritage and contemporary urban homes.</span></div></a>
+      <a href="#/where/cornwall" class="pgc tall rv d1"><img src="/zjs/img/st-cornwall.jpg" alt="" loading="lazy"><div class="in"><b>Cornwall</b><span>Coastal living. Exceptional homes, second residences and retreats.</span></div></a>
+      <a href="#/where/international" class="pgc tall rv d2"><img src="/zjs/img/st-alps2.jpg" alt="" loading="lazy"><div class="in"><b>International</b><span>Beyond borders. Alpine chalets, Mediterranean villas and island residences.</span></div></a>
     </div>
-    <div class="lbl rv" style="margin-top:70px">International</div>
-    <div class="intl">
-      <div class="rv"><b>French Alps</b><span>Méribel, Courchevel, Val d'Isère, Chamonix, Megève, Morzine</span></div>
-      <div class="rv d1"><b>Swiss Alps</b><span>Verbier, Zermatt, St. Moritz, Gstaad, Crans-Montana</span></div>
-      <div class="rv d2"><b>Austrian &amp; Italian Alps</b><span>St. Anton, Kitzbühel, Lech, Cortina d'Ampezzo</span></div>
-      <div class="rv d3"><b>Further afield</b><span>Second homes and villas by arrangement. Just ask.</span></div>
-    </div>
-    <div class="lbl rv" style="margin-top:70px">Across the three counties</div>
-    <div class="towns rv">
-      <span class="k">Odiham</span><span class="k">Fleet</span><span class="k">Hook</span><span class="k">Hartley Wintney</span><span>Farnham</span><span>Basingstoke</span><span>Alton</span><span>Farnborough</span><span>Camberley</span><span>Guildford</span><span>Godalming</span><span>Haslemere</span><span>Wokingham</span><span>Reading</span><span>Bracknell</span><span>Ascot</span><span>Newbury</span><span>Henley-on-Thames</span><span>Petersfield</span><span>Woking</span>
-    </div>
-    <div class="vill"><div class="track" id="v1"></div></div>
-    <div class="vill r"><div class="track" id="v2"></div></div>
   </div></section>
-  <section class="hstart" id="wstart"><div class="wrap">
-    <div data-slot="form" data-h="Wherever it is, &lt;b&gt;tell us about it.&lt;/b&gt;"></div>
+
+  <section class="sec stone" id="sec-southern-england"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">Southern England</div><h2 class="h2 rv d1" style="margin-top:18px">Rooted in <b>Southern England.</b></h2></div>
+      <p class="p rv d2">Based near Odiham, Hampshire, we combine local knowledge, planning expertise and exceptional design across Southern England. From urban residences to historic country estates, our approach is individually tailored to every property.</p>
+    </div>
+    <div class="pgd">
+      <div class="pgc rv"><img src="/zjs/img/gw-day.jpg" alt="" loading="lazy"><div class="in"><b>Hampshire</b><div class="pl"><i>Odiham</i><i>Winchester</i><i>Hook</i></div></div></div>
+      <div class="pgc rv d1"><img src="/zjs/img/it-proposed.jpg" alt="" loading="lazy"><div class="in"><b>Surrey</b><div class="pl"><i>Farnham</i><i>Guildford</i><i>Cobham</i></div></div></div>
+      <div class="pgc rv d2"><img src="/zjs/img/st-berkshire.jpg" alt="" loading="lazy"><div class="in"><b>Berkshire</b><div class="pl"><i>Ascot</i><i>Windsor</i><i>Reading</i></div></div></div>
+      <div class="pgc rv"><img src="/zjs/img/st-london.jpg" alt="" loading="lazy"><div class="in"><b>London</b><div class="pl"><i>Chelsea</i><i>Richmond</i><i>Wimbledon</i></div></div></div>
+      <div class="pgc rv d1"><img src="/zjs/img/st-cotswolds.jpg" alt="" loading="lazy"><div class="in"><b>The Cotswolds</b><div class="pl"><i>Burford</i><i>Broadway</i><i>Stow-on-the-Wold</i></div></div></div>
+      <div class="pgc rv d2"><img src="/zjs/img/st-homecounties.jpg" alt="" loading="lazy"><div class="in"><b>Wider Home Counties</b><div class="pl"><i>Oxfordshire</i><i>Buckinghamshire</i><i>West Sussex</i></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec dk" id="sec-cornwall"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl l">Cornwall</div><h2 class="h2" style="margin-top:18px">Inspired by the coast. <b>Designed for the way you live.</b></h2></div>
+      <p class="p">Cornwall deserves its own identity: bespoke coastal homes, replacement dwellings, second residences, renovations and development opportunities.</p>
+    </div>
+    <div class="pgd" style="grid-template-columns:1.5fr 1fr">
+      <div class="pgc tall rv"><img src="/zjs/img/st-cornwall.jpg" alt="Contemporary stone and glass home on the Cornish coast" loading="lazy"><div class="in"><b>Coastal architecture</b><span>Contemporary homes shaped by light, weather and view.</span></div></div>
+      <div class="pgc tall rv d1"><img src="/zjs/img/st-cornwall2.jpg" alt="Waterfront houses in a Cornish harbour village" loading="lazy"><div class="in"><b>Harbour &amp; estuary</b><span>Renovations, replacement dwellings and second residences.</span></div></div>
+    </div>
+    <div class="chips loc rv" style="margin-top:26px"><span>Rock</span><span>Polzeath</span><span>Daymer Bay</span><span>St Ives</span><span>Mevagissey</span><span>Portmellon</span><span>Padstow</span><span>Fowey</span><span>St Mawes</span><span>Mawgan Porth</span></div>
+  </div></section>
+
+  <section class="sec" id="sec-international"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">International</div><h2 class="h2 rv d1" style="margin-top:18px">Extraordinary locations. <b>Individual architecture.</b></h2></div>
+      <p class="p rv d2">We welcome international design opportunities in exceptional locations worldwide. Combining British design expertise with an appreciation of local architecture, climate, culture and craftsmanship.</p>
+    </div>
+    <div class="pgd">
+      <div class="pgc rv"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-alps.jpg" alt="" loading="lazy"><div class="in"><b>The Alps</b><span>France, Switzerland, Austria, Italy</span></div></div>
+      <div class="pgc rv d1"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-riviera.jpg" alt="" loading="lazy"><div class="in"><b>French Riviera</b><span>Saint-Tropez, Cannes, Cap Ferrat and the South of France</span></div></div>
+      <div class="pgc rv d2"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-monaco.jpg" alt="" loading="lazy"><div class="in"><b>Monaco</b><span>Residences &amp; apartments</span></div></div>
+      <div class="pgc rv"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-caribbean.jpg" alt="" loading="lazy"><div class="in"><b>The Caribbean</b><span>Barbados, Antigua, Bahamas, St Barts</span></div></div>
+      <div class="pgc rv d1"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-greece.jpg" alt="" loading="lazy"><div class="in"><b>Greece</b><span>Mykonos, Corfu, Crete, Santorini</span></div></div>
+      <div class="pgc rv d2"><span class="enq">Enquiries welcome</span><img src="/zjs/img/st-como.jpg" alt="" loading="lazy"><div class="in"><b>Wider Mediterranean</b><span>Mallorca, Ibiza, the Algarve, Lake Como</span></div></div>
+    </div>
+    <p class="cap">Other exceptional international locations by arrangement. Locations shown are areas where we welcome design enquiries, not ZJS offices or a record of completed projects.</p>
+  </div></section>
+
+  <section class="sec stone" id="sec-map"><div class="wrap">
+    <div class="lbl rv">Interactive map</div>
+    <h2 class="h2 rv d1" style="margin:18px 0 30px;max-width:20ch">Find your <b>part of the world.</b></h2>
+    <div class="wfil" id="wfil"><button data-r="se" class="on">Southern England</button><button data-r="co">Cornwall</button><button data-r="in">International</button></div>
+    <div class="wmapw">
+      <div class="wmap" id="wmap"></div>
+      <div class="wcard" id="wcard"></div>
+    </div>
+    <p class="cap">Illustrative map of service and enquiry areas, not a record of completed projects or offices.</p>
+  </div></section>
+
+  <section class="sec" id="sec-collaboration"><div class="wrap">
+    <div class="top2">
+      <div><div class="lbl rv">International collaboration</div><h2 class="h2 rv d1" style="margin-top:18px">British expertise. <b>Local collaboration.</b></h2></div>
+      <p class="p rv d2">For international projects, ZJS provides creative design, concept development, visualisation and agreed design coordination, working alongside locally appointed architectural professionals, technical consultants and construction partners where required.</p>
+    </div>
+    <div class="org rv">
+      <div class="o1">International client</div><div class="ln"></div>
+      <div class="o2"><b>ZJS design team</b><span>Concept design • development • visualisation</span></div><div class="ln"></div>
+      <div class="o3"><div><b>Local architectural professionals</b><span>Local statutory approvals</span></div><div><b>Local technical consultants</b><span>Technical compliance</span></div><div><b>Independent build partners</b><span>Physical construction</span></div></div>
+    </div>
+    <p class="cap" style="text-align:center;margin:22px auto 0">Local statutory approvals, technical compliance and physical construction are undertaken or supported by appropriately qualified local professionals.</p>
+  </div></section>
+
+  <section class="band" id="sec-consult"><div class="fr">
+    <div class="l"><div class="lbl l">Wherever your next project takes you</div><h2 class="h2">Great design begins <b>with a conversation.</b></h2><p class="p">Whether your project is close to home or somewhere extraordinary, we'd love to explore the possibilities with you.</p><span class="meta3"><i></i>15 minutes · Complimentary · Times shown in your time zone</span><div><a href="#/where/consult" class="pill cream" data-bookgo>Book a complimentary consultation <span class="ar">→</span></a></div></div>
+    <div class="r bkr"><div data-slot="book"></div></div>
   </div></section>
 </main>
 
-<!-- ============ SERVICE DETAIL (template) ============ -->
-<main class="page" data-page="svc" id="svcPage"></main>
+<!-- ============ GUIDES ============ -->
+<main class="page" data-page="guides">
+  <header class="phead"><div class="bg" style="background-image:url('/zjs/img/sketch.jpg')"></div><div class="wrap">
+    <div class="lbl l">Knowledge, experience &amp; inspiration</div>
+    <h1 class="h1">Better informed. <b>Better designed.</b></h1>
+    <p class="p">Practical advice, expert insights and fresh perspectives on architecture, planning, construction and property. Helping you make informed decisions, understand your options and realise the full potential of your home or land.</p>
+  </div></header>
+  <section class="sec"><div class="wrap">
+    <div class="gfil" id="gfil"></div>
+    <div class="ggrid" id="ggrid"></div>
+  </div></section>
+</main>
+<main class="page" data-page="guide" id="guidePage"></main>
+
+<!-- ============ DESIGN YOUR OWN ROOM ============ -->
+<main class="page" data-page="room">
+  <header class="phead" style="padding-bottom:40px"><div class="wrap">
+    <div class="lbl l">Interactive · Design your own room</div>
+    <h1 class="h1" style="max-width:18ch">Design your own <b>kitchen or bathroom.</b></h1>
+    <p class="p">Choose a room, pick the layout, colours and finishes, and turn it round to see it from every side. Then send your ideas to the studio.</p>
+  </div></header>
+  <section class="designer"><div class="wrap">
+    <div class="rz">
+      <div class="panel" id="rpanel"></div>
+      <div class="stage">
+        <div class="rview" id="rview"><canvas id="rcv"></canvas>
+          <div class="vt-bot"><span></span><span class="hint">Drag to turn · scroll or pinch to zoom</span></div>
+        </div>
+        <div class="brief" style="grid-template-columns:1fr 1fr">
+          <div><div class="lbl l">Your room</div><ol id="rSum" style="margin-top:14px"></ol></div>
+          <div><div class="lbl l">Send it to the studio</div>
+            <form class="f2" id="rForm"><input class="fld" required name="name" placeholder="Your name"><input class="fld" required name="phone" placeholder="Phone"><input class="fld full" type="email" name="email" placeholder="Email"><button class="sub" type="submit">Send my room →</button></form>
+            <p class="note">Colours and layouts here are a starting point for a conversation, not a final design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
 
 <!-- ============ START ============ -->
 <main class="page" data-page="start">
@@ -989,7 +1757,7 @@ a.pc{color:inherit}
     <div class="lbl l">The studio</div>
     <h1 class="h1">A countryside studio, <b>near Odiham.</b></h1>
     <p class="p">We're an award-winning practice with a personal, hands-on approach to every project. Our countryside setting reflects our passion for country homes, rural properties and design that responds to its surroundings.</p>
-    <div class="crumbs"><a href="#/workshop/book" class="pill oak">Visit for a workshop <span class="ar">→</span></a><a href="#/contact" class="pill ghost">Contact us</a></div>
+    <div class="crumbs"><a href="#/home/consult" class="pill oak">Book a design consultation <span class="ar">→</span></a><a href="#/contact" class="pill ghost">Contact us</a></div>
   </div></header>
   <section style="padding:110px 0"><div class="wrap">
     <div class="split">
@@ -1004,7 +1772,7 @@ a.pc{color:inherit}
     </div>
   </div></section>
   <section class="band"><div class="fr">
-    <div class="l"><div class="lbl l">Three branches</div><h2 class="h2">One practice, <b>growing with you.</b></h2><p class="p">ZJS Architectural Design today, with ZJS Design &amp; Build and ZJS Land &amp; Property being introduced for clients who want one team from concept to completion, and for landowners.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#/services/design-and-build" class="pill cream">Design &amp; build <span class="ar">→</span></a><a href="#/services/land-promotion" class="pill ghost">Land &amp; property</a></div></div>
+    <div class="l"><div class="lbl l">Discover ZJS</div><h2 class="h2">Three divisions. <b>One vision.</b></h2><p class="p">Bringing together architectural design, construction expertise and property development to unlock potential and deliver exceptional results.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#/divisions" class="pill cream">Explore a division <span class="ar">→</span></a></div></div>
     <div class="r"><img src="/zjs/img/studio-room.jpg" alt=""></div>
   </div></section>
 </main>
@@ -1017,8 +1785,8 @@ a.pc{color:inherit}
     <div class="cgrid">
       <a href="tel:+447533625173" class="cc"><small>Call</small><b>07533 625173</b></a>
       <a href="mailto:zjsarchitecturaldesign@gmail.com" class="cc"><small>Email</small><b>zjsarchitecturaldesign@gmail.com</b></a>
-      <a href="https://maps.google.com/?q=Varndell+House+Farnham+Road+Odiham+RG29+1HS" target="_blank" rel="noopener" class="cc"><small>Studio</small><b>Varndell House, Farnham Road, Odiham RG29 1HS</b></a>
-      <a href="#/workshop/book" class="cc oakcc"><small>Visit</small><b>Book a design workshop →</b></a>
+      <a href="https://maps.google.com/?q=Barnsgrove+White+Lane+Greywell+Hampshire+RG29+1GF" target="_blank" rel="noopener" class="cc"><small>Studio</small><b>Barnsgrove, White Lane, Greywell, Hampshire RG29 1GF</b></a>
+      <a href="#/home/consult" class="cc oakcc"><small>Talk</small><b>Book a design consultation →</b></a>
     </div>
   </div></header>
   <section class="hstart"><div class="wrap">
@@ -1029,13 +1797,14 @@ a.pc{color:inherit}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div><b>ZJS Architectural Design</b>Award-winning countryside design studio near Odiham, Hampshire.<a href="#/workshop/book" style="color:var(--oak2);margin-top:6px">Book a design workshop →</a></div>
-      <div><b>Explore</b><a href="#/services/new-builds">New builds</a><a href="#/services/extensions">Extensions</a><a href="#/studio">The studio</a><a href="#/contact">Contact</a><a href="#/design">3D designer</a><a href="#/projects">Projects</a><a href="#/where">Where we work</a></div>
-      <div><b>Studio</b>Varndell House, Farnham Road<br>Odiham, Hampshire RG29 1HS</div>
+      <div><b>ZJS</b>An independent design &amp; build studio near Odiham, Hampshire.<a href="#/home/consult" style="color:var(--oak2);margin-top:6px">Book a design consultation →</a></div>
+      <div><b>Explore</b><a href="#/divisions/architecture">ZJS Architecture</a><a href="#/divisions/design-and-build">ZJS Design &amp; Build</a><a href="#/divisions/land-and-property">ZJS Land &amp; Property</a><a href="#/projects">Projects</a><a href="#/where">Where we work</a><a href="#/guides">Guides</a><a href="#/studio">The studio</a><a href="#/contact">Contact</a></div>
+      <div><b>Studio</b>Barnsgrove<br>White Lane<br>Greywell<br>Hampshire<br>RG29 1GF</div>
       <div><b>Contact</b><a href="mailto:zjsarchitecturaldesign@gmail.com">zjsarchitecturaldesign@gmail.com</a><a href="tel:+447533625173">07533 625173</a></div>
     </div>
-    <div class="mega"><img class="flogo" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/65d1dd8b-4b4f-403e-a396-1751ae45762b.png" alt="ZJS Architectural Design"><div class="tag">Rethink your space. <b>Realise its potential.</b></div></div>
-    <div class="legal"><span>© <span id="yr"></span> ZJS Architectural Design</span><span>Hampshire · Surrey · Berkshire · Cornwall · The Alps</span></div>
+    <div class="mega"><img class="flogo" src="/zjs/img/logo-zjs-cream.png" alt="ZJS"><div class="tag">Rethink your space. <b>Realise its potential.</b></div></div>
+    <div class="legal"><span>© <span id="yr"></span> ZJS</span><span>Hampshire · Surrey · Berkshire · Cornwall · The Alps</span></div>
+    <details class="credits"><summary>Image credits</summary>Location photographs via Wikimedia Commons: 1-13 Cheltenham Terrace, Chelsea, January 2024.jpg (CC BY-SA 4.0); Woodeaton Manor.JPG (CC BY-SA 3.0); Cap-Ferrat - Avenue Ephrussi de Rothschild - View East.jpg (CC BY-SA 4.0); Port Hercule Monaco with yachts and Le Rocher 2026.JPG (CC BY-SA 4.0); House, Epar. Od. Mikonou, Mykonos, Greece (53496485386).jpg (CC BY-SA 2.0); Villa Colani von Karl Heinz Richard Fürst von Sayn-Wittgenstein auf Mallorca.jpg (CC BY-SA 3.0); Villa Balbianello (Lenno) - Lake Como (36053422163).jpg (CC BY-SA 2.0); Fichte Dreischichtplatte 2009.jpg (CC BY-SA 3.0); Brownfield land at The Brook, Chatham.jpg (CC0); Chalets de Méribel-Centre en décembre 2019.JPG (CC BY-SA 4.0); Zermatt Chalets.jpg (CC BY-SA 4.0); Polzeath, Cornwall (14512330956).jpg (CC BY 2.0); Church and houses in St Mawes (8993).jpg (CC BY-SA 4.0); Traditional design hurricane resistant resort villas in Marigot Bay, Saint-Barthélemy FWI - panoramio (1).jpg (CC BY 3.0); Northcote House January 2025.jpg (CC BY-SA 4.0); East Banqueting StJames Chipping Campden.jpg (CC BY-SA 3.0); Air Source Heat Pump - Vailliant aroTherm Plus on a terraced house.jpg (CC0); Derelict farm building at Black Bush (geograph 2937728).jpg (CC BY-SA 2.0).</details>
   </div>
 </footer>
 
@@ -1044,129 +1813,107 @@ a.pc{color:inherit}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const EMAIL='zjsarchitecturaldesign@gmail.com';
-// Workshop sessions. Change these to match Zachary's calendar.
-const WORKSHOP={days:[1,2],start:'10:00',end:'12:00',weeksAhead:10,blocked:[]};
 $('#yr').textContent=new Date().getFullYear();
 
 /* loader */
 const LDT=(location.hash.replace(/^#\/?/,'')?900:1500);addEventListener('load',()=>setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('ready');startHero()},LDT));
 setTimeout(()=>{if(!document.body.classList.contains('ready')){$('#ld').classList.add('out');document.body.classList.add('ready');startHero()}},5000);
-(function(){const h=$('#heroH');h.innerHTML=h.innerHTML.replace(/(<b>|<\/b>)|([^\s<>]+)/g,(m,t,w)=>t?t:`<span class="w"><span>${w}</span></span>`);$$('#heroH .w span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s')})();
+(function(){const h=$('#heroH');h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^\s<>]+)/g,(m,t,w)=>t?t:`<span class="w"><span>${w}</span></span>`);$$('#heroH .w span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s')})();
 
 /* hero video */
 function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;v.src=sq?'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/32aaccd5-ae2a-432f-bf01-259252094f0a.mp4':'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/d271a893-115a-4286-8292-62dd6af0e7a0.mp4';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
 
-/* nav + router */
+
+/* ================= v5: Dec 2026 feedback ================= */
+// Review and social profile links. Swap these for the real profile URLs.
+const SOCIAL={google:'https://www.google.com/search?q=ZJS+Architectural+Design+Odiham+reviews',trustpilot:'https://uk.trustpilot.com/search?query=ZJS%20Architectural%20Design',facebook:'https://www.facebook.com/search/top?q=ZJS%20Architectural%20Design',instagram:'https://www.instagram.com/explore/search/keyword/?q=ZJS%20Architectural%20Design'};
+// Google reviews. Fed from the Google Business Profile once it is connected: {name,text,when,stars}
+const REVIEWS=[];
+// Consultation slots (UK time). 15-minute appointments.
+const CONSULT={slots:{2:['08:00','08:15','08:30','08:45'],3:['17:00','17:15','17:30','17:45'],4:['08:00','08:15','08:30','08:45']},mins:15,weeksAhead:8,tz:'Europe/London',blocked:[]};
+const ADDRESS='Barnsgrove, White Lane, Greywell, Hampshire RG29 1GF';
+const IMGB='/zjs/img/';
+
+/* nav: transparent bar, adapts to what is behind it, hides on scroll down */
 $('#burger').onclick=()=>$('#mnav').classList.toggle('open');
 $$('#mnav a').forEach(a=>a.onclick=()=>$('#mnav').classList.remove('open'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const NAV=$('.nav');let lastY=0,tick=false;
+function navTone(){
+  let lt=true;const els=document.elementsFromPoint(innerWidth/2,34);
+  for(const e of els){
+    if(NAV.contains(e)||e.id==='ld'||e.closest('#ld')||e.closest('#mnav'))continue;
+    if(/^(VIDEO|IMG|CANVAS)$/.test(e.tagName)){lt=false;break}
+    const cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=='none'){lt=false;break}
+    const m=cs.backgroundColor.match(/[\d.]+/g);
+    if(m&&(m.length<4||+m[3]>.5)){lt=(.299*m[0]+.587*m[1]+.114*m[2])>140;break}
+  }
+  NAV.classList.toggle('lt',lt);
+}
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;NAV.classList.toggle('hide',y>lastY&&y>260&&!$('#mnav').classList.contains('open'));lastY=y;navTone();tick=false})},{passive:true});
+addEventListener('resize',navTone);
+
+/* router */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+const PAGES={'divisions/architecture':'architecture','divisions/design-and-build':'designbuild','divisions/land-and-property':'land'};
+const REDIR={services:'divisions','services/new-builds':'divisions/architecture','services/extensions':'divisions/architecture','services/renovations':'divisions/architecture','services/development':'divisions/architecture','services/land-promotion':'divisions/land-and-property','services/design-and-build':'divisions/design-and-build',design:'home/designer',workshop:'home/workshop','workshop/book':'home/consult',reviews:'home/reviews','design-your-own-room':'design-your-room'};
+const NAVKEY={divisions:'divisions',architecture:'divisions',designbuild:'divisions',land:'divisions',projects:'projects',where:'where',guides:'guides',guide:'guides'};
+const META={
+  home:['ZJS | An independent design & build studio · Odiham, Hampshire','Award-winning architectural design, coordinated design and build, and land promotion. Three divisions, one vision. Based near Odiham, Hampshire.'],
+  divisions:['Our Divisions | ZJS Architecture, Design & Build, Land & Property','Three specialist divisions united by a commitment to excellence: ZJS Architecture, ZJS Design & Build and ZJS Land & Property.'],
+  architecture:['ZJS Architecture | Designed around you. Defined by detail.','Award-winning architectural design for bespoke homes, extensions, renovations and developments, with flexible design packages and interactive design workshops.'],
+  designbuild:['ZJS Design & Build | Beyond the drawings. From vision to reality.','A connected approach to design and construction. ZJS leads the design and agreed project management, working with trusted independent build partners.'],
+  land:['ZJS Land & Property | Recognising potential. Unlocking value.','Strategic planning, architectural design and land promotion for landowners. No win, no fee opportunities available for suitable sites.'],
+  projects:['Projects | ZJS','Distinctive spaces, ambitious ideas and thoughtful solutions from ZJS.'],
+  where:['Where We Work | Exceptional design. Without boundaries. | ZJS','Rooted in Southern England, with design enquiries welcome in Cornwall and exceptional international locations.'],
+  guides:['Guides & Insights | Better informed. Better designed. | ZJS','Practical advice and expert insight on architecture, planning, construction, land and energy efficiency.'],
+  room:['Design your own room | ZJS','Design your own kitchen or bathroom in 3D and send your ideas to the studio.'],
+  studio:['The Studio | ZJS','An award-winning, family-run practice with a personal, hands-on approach to every project.'],
+  contact:['Contact | ZJS','Talk to ZJS about your project. '+ADDRESS+'.'],
+  start:['Start a project | ZJS','Tell us about your project in two minutes.']
+};
+let zfAuto=false;
 function route(){
-  const h=location.hash.replace(/^#\/?/,'');const [path,qs]=h.split('?');const parts=path.split('/');let pg=parts[0]||'home';
-  if(pg==='services'&&parts[1]&&SVC[parts[1]]){renderSvc(parts[1]);pg='svc'}
+  const h=location.hash.replace(/^#\/?/,'');let [path,qs]=h.split('?');path=(path||'').replace(/\/$/,'');
+  if(REDIR[path]){location.replace('#/'+REDIR[path]+(qs?'?'+qs:''));return}
+  const parts=path.split('/');let pg=parts[0]||'home',anchor=parts[1];
+  if(pg==='divisions'){const two=parts.slice(0,2).join('/');if(PAGES[two]){pg=PAGES[two];anchor=parts[2]}}
+  else if(pg==='guides'&&parts[1]){anchor=null;if(renderGuide(parts[1]))pg='guide'}
+  else if(pg==='design-your-room'){pg='room'}
   const page=$(`.page[data-page="${pg}"]`)?pg:'home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===page));
   document.body.dataset.route=page;
-  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='svc'?'services':page)));
+  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVKEY[page]));
+  const mt=page==='guide'?GMETA:META[page];if(mt){document.title=mt[0];$('meta[name=description]').content=mt[1]}
   $$(`.page.on .rv`).forEach(el=>io.observe(el));
-  if(page==='design'){if(window.ZJS3D)ZJS3D.show();else addEventListener('zjs3d-ready',()=>ZJS3D.show(),{once:true})}
-  const slot=$(`.page.on [data-slot="form"]`);if(slot){if(ZF.el.parentNode!==slot)slot.appendChild(ZF.el);ZF.title(slot.dataset.h)}
-  const params=new URLSearchParams(qs||'');if(params.get('type'))ZF.start(params.get('type'));
-  const anchor=parts[1]==='book'?'#book':(page==='where'&&parts[1]==='start')?'#wstart':null;
-  requestAnimationFrame(()=>{if(anchor)$(anchor).scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'instant'})});
+  const slot=$(`.page.on [data-slot="form"]`);
+  if(slot){if(ZF.el.parentNode!==slot)slot.appendChild(ZF.el);ZF.title(slot.dataset.h);
+    if(slot.dataset.start){ZF.start(slot.dataset.start,'',true);zfAuto=true}else if(zfAuto){ZF.reset();zfAuto=false}}
+  const bs=$(`.page.on [data-slot="book"]`);if(bs&&ZB.el.parentNode!==bs)bs.appendChild(ZB.el);
+  const params=new URLSearchParams(qs||'');if(params.get('type')){ZF.start(params.get('type'),params.get('offer')==='ac'?'Complimentary air conditioning offer':'');zfAuto=true}
+  if(page==='land')landMap();if(page==='where')whereMap();if(page==='guides')renderGuides();
+  if(page==='room'){const go=()=>window.ZJSROOM&&ZJSROOM.show();window.ZJSROOM?go():addEventListener('zjsroom-ready',go,{once:true})}
+  requestAnimationFrame(()=>{const a=anchor&&$(`.page.on #sec-${anchor}`);if(a){const y=a.getBoundingClientRect().top+scrollY-(a.classList.contains('band')?12:0);scrollTo({top:y,behavior:'smooth'})}else scrollTo({top:0,behavior:'instant'});setTimeout(navTone,60);setTimeout(navTone,900)});
 }
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;
+  if(a.hasAttribute('data-bookgo')){e.preventDefault();ZB.el.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(a.getAttribute('href')===location.hash)route()});
+
 
 /* marquees */
-const SV=['Bespoke new builds','Country houses','Ski chalets','Rear & side extensions','Renovations','Design & build','Land promotion','Planning applications','Building control','Structural calculations','Design workshops'];
+const SV=['Bespoke new builds','Country houses','Planning uplift agreements','Rear & side extensions','Renovations','Design & build','Land promotion','Planning applications','Building control','Structural calculations','Design workshops'];
 $('#mq1').innerHTML=[...SV,...SV].map(s=>`<span>${s}</span>`).join('');
-const VL='North Warnborough,Greywell,Long Sutton,Winchfield,Dogmersfield,Upton Grey,Crookham Village,Rotherwick,Crondall,Elvetham Heath,Old Basing,Ewshot,Bentley,Sherfield on Loddon,Heckfield,Binsted,Rowledge,Eversley,Yateley,Finchampstead,Frensham,Tilford,Seale,Mortimer,Crowthorne,Churt,Four Marks,Selborne,Elstead,Thursley,Grayshott,Hindhead,Liphook,Pirbright,Bagshot,Windlesham,Chobham,Sunningdale,Wargrave,Sonning,Twyford,Pangbourne,Kingsclere,Overton,New Alresford,Liss,Chiddingfold,Witley,Shamley Green,Ripley,Virginia Water,Highclere,Burghclere,Thatcham'.split(',');
-const hf=Math.ceil(VL.length/2);
-$('#v1').innerHTML=[...VL.slice(0,hf),...VL.slice(0,hf)].map(s=>`<span>${s}</span>`).join('<span>·</span>');
-$('#v2').innerHTML=[...VL.slice(hf),...VL.slice(hf)].map(s=>`<span>${s}</span>`).join('<span>·</span>');
-
 /* faq */
 $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');q.parentElement.querySelectorAll('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});
 
 /* projects accordion + lightbox */
-const GAL=[{t:'Country house, new build (on site)',i:['site-front','gate']},{t:'Contemporary home & garden studio',i:['rear','terrace','garden-high','studio-room','window']},{t:'Oak-framed glazed entrance',i:['oak-entrance','oak-interior']},{t:'Open-plan kitchen extension',i:['kitchen']},{t:'Glazed link extension',i:['link-dusk']},{t:'Interiors & detailing',i:['landing','balcony','bathroom']}];
+const GAL=[{t:'Silver Birches',i:['sb-front','sb-entrance','sb-rear','sb-rear2','sb-terrace','sb-kitchen','sb-living','sb-hall','sb-bath','sb-bath2','sb-bed','sb-studio','sb-aerial']},{t:'Tally Ho, Newnham',i:['th-rear','th-garden','th-kitchen','th-ac','th-view','th-aerial2']},{t:'Greywell',i:['gw-dusk','gw-day','gw-int','gw-int2']},{t:'Itchel Manor, Surrey',i:['it-proposed','it-existing','it-site','it-roof','it-works']},{t:'Upton Grey',i:['ug-georgian','ug-aerial','ug-aerial2','ug-house','ug-house2','ug-rear','ug-view']},{t:'Varndell',i:['vd-gate','vd-house','vd-garden']},{t:'Nursery',i:['nr-room','nr-chair']}];
 let lg=0,li=0;const lbShow=()=>{const g=GAL[lg];$('#lbi').src='/zjs/img/'+g.i[li]+'.jpg';$('#lbt').textContent=g.t+'  ·  '+(li+1)+' / '+g.i.length};
 $$('#acc .it').forEach(it=>it.addEventListener('click',()=>{if(!it.classList.contains('on')&&innerWidth>820){$$('#acc .it').forEach(x=>x.classList.remove('on'));it.classList.add('on');return}lg=+it.dataset.g;li=0;lbShow();$('#lb').classList.add('open')}));
 $('#lbx').onclick=()=>$('#lb').classList.remove('open');
 $('#lbn').onclick=()=>{li=(li+1)%GAL[lg].i.length;lbShow()};$('#lbp').onclick=()=>{li=(li-1+GAL[lg].i.length)%GAL[lg].i.length;lbShow()};
 addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')$('#lbx').click();if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click()});
 (function(){const ss=$$('#steps .s'),ps=$$('#pics img');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=ss.indexOf(e.target);ss.forEach((s,j)=>s.classList.toggle('on',j===k));ps.forEach((p,j)=>p.classList.toggle('on',j===k))}}),{rootMargin:'-45% 0px -45% 0px'});ss.forEach(s=>o.observe(s))})();
-
-/* workshop booking */
-(function(){
-  const today=new Date();today.setHours(0,0,0,0);const last=new Date(today);last.setDate(last.getDate()+WORKSHOP.weeksAhead*7);
-  let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null;
-  const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const avail=d=>d>today&&d<=last&&WORKSHOP.days.includes(d.getDay())&&!WORKSHOP.blocked.includes(iso(d));
-  function draw(){
-    $('#calM').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-    const first=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();let h='';
-    for(let i=0;i<first;i++)h+='<span></span>';
-    for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);const a=avail(dt);h+=`<button type="button" class="${a?'av':''} ${sel&&+sel===+dt?'sel':''}" ${a?`data-d="${iso(dt)}"`:'disabled'}>${d}</button>`}
-    $('#calD').innerHTML=h;
-    $('#calP').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
-    $('#calN').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
-    $$('#calD .av').forEach(b=>b.onclick=()=>{const [y,m,dd]=b.dataset.d.split('-').map(Number);sel=new Date(y,m-1,dd);draw();slot()});
-  }
-  function slot(){
-    $('#slotArea').innerHTML=`<div class="lbl l" style="margin-bottom:12px">${fmt(sel)}</div><button type="button" class="slot on"><span><small>Design workshop · at the studio</small><b>${WORKSHOP.start} – ${WORKSHOP.end}</b></span><span>✓</span></button>`;
-    $('#wsForm').style.display='grid';$('#wsDone').classList.remove('on');
-  }
-  $('#calP').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
-  $('#calN').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
-  $('#wsForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-    const when=fmt(sel)+', '+WORKSHOP.start+'–'+WORKSHOP.end;
-    const body=`Design workshop request\n\nWhen: ${when}\nProject: ${f.get('type')}\nSite: ${f.get('site')}\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}`;
-    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Workshop request: '+when)+'&body='+encodeURIComponent(body);
-    const st=iso(sel).replace(/-/g,'')+'T'+WORKSHOP.start.replace(':','')+'00',en=iso(sel).replace(/-/g,'')+'T'+WORKSHOP.end.replace(':','')+'00';
-    $('#wsCal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ZJS design workshop')+'&dates='+st+'/'+en+'&ctz=Europe/London&location='+encodeURIComponent('Varndell House, Farnham Road, Odiham RG29 1HS');
-    $('#wsDoneTxt').textContent=when+'. We\'ll confirm by email shortly.';
-    e.target.style.display='none';$('#slotArea').innerHTML='';$('#wsDone').classList.add('on')};
-  {const d=new Date(today);for(let i=0;i<WORKSHOP.weeksAhead*7;i++){d.setDate(d.getDate()+1);if(avail(d)){sel=new Date(d);view=new Date(d.getFullYear(),d.getMonth(),1);break}}}
-  draw();if(sel)slot();
-})();
-
-/* services pages */
-const ONE={'new-builds':['Start your new build','new build'],'extensions':['Start your extension','extension'],'renovations':['Start your renovation','renovation'],'development':['Start your development','development'],'land-promotion':['Talk to us about your land','land'],'design-and-build':['Start your design &amp; build project','project']};
-const SVC={
- 'new-builds':{t:'New builds',h:'Bespoke new homes <b>&amp; country houses.</b>',img:'/zjs/img/site-front.jpg',type:'newbuild',
-   p:'Contemporary rural homes, replacement dwellings and country houses, designed around how you live and the land they sit in. We take you from the first site appraisal through planning, technical design and onto site.',
-   inc:[['Site appraisal','We look at the plot, its constraints and its potential before anything is drawn.'],['Design workshops','Ideas sketched and modelled with you at our countryside studio.'],['3D visuals','See light, scale and views before you commit.'],['Planning application','Prepared and managed for you, with pre-application advice where it helps.'],['Technical design','Building regulations, structural calculations and drawings to build from.'],['Build partners','The option to go on to construction through ZJS Design & Build.']],
-   gal:['/zjs/img/render.jpg','/zjs/img/onsite.jpg','/zjs/img/gate.jpg']},
- 'extensions':{t:'Extensions',h:'Extensions that <b>change how a home works.</b>',img:'/zjs/img/kitchen.jpg',type:'extension',
-   p:'Rear, side and wraparound extensions, glazed links and garden rooms, designed around light, flow and long-term value. Extensions are the bread and butter of the practice, and get the same design care as a new home.',
-   inc:[['Measured survey','Accurate drawings of the house as it is today.'],['Options in a workshop','Layouts and massing tested with you around the table.'],['Planning or PD check','Householder planning, or confirming permitted development.'],['Building regulations','Technical drawings and building control approval.'],['Structural calculations','Steels, beams and foundations specified properly.'],['Roof lights & glazing','Lanterns, glazed gables, bifolds and Crittall-style doors.']],
-   gal:['/zjs/img/kitchen.jpg','/zjs/img/link-dusk.jpg','/zjs/img/oak-entrance.jpg']},
- 'renovations':{t:'Renovations',h:'Renovations that <b>unlock what you own.</b>',img:'/zjs/img/landing.jpg',type:'reno',
-   p:'Whole-house remodels, period and rural properties and substantial renovations. We explore how an existing property can be transformed to better suit modern life while adding long-term value.',
-   inc:[['Survey & home scanning','A clear picture of the building before design starts.'],['Remodel options','New layouts, light and flow worked through with you.'],['Period & rural homes','Character properties treated with care.'],['Planning where needed','Applications when the outside of the building changes.'],['Building regulations','Technical design and approvals.'],['Interiors & detail','Stone, oak, brick and steel chosen with the architecture.']],
-   gal:['/zjs/img/landing.jpg','/zjs/img/balcony.jpg','/zjs/img/bathroom.jpg']},
- 'development':{t:'Development',h:'Small developments, <b>designed properly.</b>',img:'/zjs/img/plot-aerial.jpg',type:'dev',
-   p:'Design and planning for small residential schemes, from a pair of homes to a handful on a rural site. Thoughtful design that responds to its surroundings tends to make planning, and selling, easier.',
-   inc:[['Site appraisal','Capacity, access and constraints looked at early.'],['Scheme design','Layouts and house types that suit the location.'],['Pre-application advice','Testing the scheme with the planners first.'],['Planning application','Prepared and managed through to a decision.'],['Technical design','Drawings and approvals ready for the build.'],['Build partners','Construction through ZJS Design & Build, being introduced.']],
-   gal:['/zjs/img/aerial-wide.jpg','/zjs/img/render.jpg','/zjs/img/onsite.jpg']},
- 'land-promotion':{t:'Land promotion',h:'Unlock the value <b>in your land.</b>',img:'/zjs/img/aerial-wide.jpg',type:'promo',soon:1,
-   p:'ZJS Land & Property is being introduced for landowners: identifying development opportunities and promoting land through the planning process to help unlock and maximise its value.',
-   inc:[['Opportunity review','An honest look at what your land could become.'],['Planning strategy','The right route through the local plan and planning system.'],['Design-led proposals','Schemes designed to win support.'],['Planning applications','Prepared and managed for you.'],['Commercial awareness','Value and deliverability considered throughout.'],['Next steps','Sell with consent, develop, or partner.']],
-   gal:['/zjs/img/plot-aerial.jpg','/zjs/img/aerial-wide.jpg','/zjs/img/drone-roof.jpg']},
- 'design-and-build':{t:'Design & build',h:'One team, <b>concept to completion.</b>',img:'/zjs/img/onsite.jpg',type:'dnb',soon:1,
-   p:'Through ZJS Design & Build we are introducing a more joined-up service, taking projects from initial concept through planning, technical design and construction with our build partners.',
-   inc:[['One point of contact','The team that designed it stays with it on site.'],['Design & planning','Everything from the first sketch to consent.'],['Technical design','Drawn to be built, with buildability in mind.'],['Build partners','Construction through trusted partners.'],['Budget & programme','Costs and timings considered from the outset.'],['Handover','A finished home, done properly.']],
-   gal:['/zjs/img/onsite.jpg','/zjs/img/site-front.jpg','/zjs/img/rear.jpg']},
-};
-function renderSvc(k){const d=SVC[k];const others=Object.entries(SVC).filter(([x])=>x!==k);
-  $('#svcPage').innerHTML=`<header class="sv-hero"><img src="${d.img}" alt=""><div class="wrap"><div class="lbl l">${d.soon?'Introducing · ':''}${d.t}</div><h1 class="h1" style="margin-top:18px;max-width:16ch">${d.h}</h1><p class="p">${d.p}</p><div class="crumbs"><a href="#/start?type=${d.type}" class="pill oak">${(ONE[k]||['Start a project'])[0]} <span class="ar">→</span></a><a href="#/workshop/book" class="pill ghost">Book a design workshop</a></div></div></header>
-  <section class="sv-body"><div class="wrap"><div class="lbl rv">What's included</div><h2 class="h2 rv d1" style="margin-top:16px;max-width:20ch">How we take it <b>from idea to reality.</b></h2>
-  <div class="inc">${d.inc.map((x,i)=>`<div class="rv ${['','d1','d2'][i%3]}"><i>${String(i+1).padStart(2,'0')}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  <div class="sv-gal rv">${d.gal.map(g=>`<img src="${g}" alt="" loading="lazy">`).join('')}</div>
-  <div class="lbl rv" style="margin-top:70px">More services</div><div class="sv-next">${others.map(([x,o])=>`<a href="#/services/${x}">${o.t} →</a>`).join('')}</div></div></section>
-  <section class="hstart"><div class="wrap"><div data-slot="form" data-h="Tell us about your &lt;b&gt;${(ONE[k]||[0,'project'])[1]}.&lt;/b&gt;"></div></div></section>`;
-}
 
 /* ===== Lakeview-style step form ===== */
 const ILL={
@@ -1175,6 +1922,7 @@ const ILL={
  dev:`<svg viewBox="0 0 200 140"><line class="ln" x1="14" y1="118" x2="186" y2="118"/><g class="a-pop"><path class="ln" d="M24 118V84l22-16 22 16v34Z" fill="#fff"/><rect class="oakf" x="40" y="100" width="12" height="18"/></g><g class="a-pop" style="animation-delay:.25s"><path class="ln" d="M78 118V76l22-18 22 18v42Z" fill="#fff"/><rect class="oakf" x="94" y="98" width="12" height="20"/></g><g class="a-pop" style="animation-delay:.5s"><path class="ln" d="M132 118V84l22-16 22 16v34Z" fill="#fff"/><rect class="oakf" x="148" y="100" width="12" height="18"/></g></svg>`,
  promo:`<svg viewBox="0 0 200 140"><path d="M10 120 Q60 96 100 106 T190 96 V140 H10Z" class="sage" opacity=".55"/><polygon class="ln a-ants" points="52,98 124,82 156,108 70,124" fill="rgba(217,185,140,.25)"/><g class="a-pin"><path d="M104 64c-9 0-15 7-15 15 0 11 15 23 15 23s15-12 15-23c0-8-6-15-15-15z" class="forf"/><circle cx="104" cy="79" r="5" fill="#D9B98C"/></g><circle class="ln" cx="40" cy="44" r="10"/><path class="ln" d="M28 58c4-4 20-4 24 0"/></svg>`,
  reno:`<svg viewBox="0 0 200 140"><line class="ln" x1="20" y1="118" x2="180" y2="118"/><path class="ln" d="M44 118V58l56-30 56 30v60Z" fill="#fff"/><rect class="ln a-win" x="62" y="70" width="22" height="18" fill="#fff"/><rect class="ln a-win" style="animation-delay:.4s" x="116" y="70" width="22" height="18" fill="#fff"/><rect class="ln a-win" style="animation-delay:.8s" x="62" y="96" width="22" height="18" fill="#fff"/><rect class="ln a-win" style="animation-delay:1.2s" x="116" y="96" width="22" height="18" fill="#fff"/><rect class="oakf" x="92" y="94" width="16" height="24"/></svg>`,
+ thermal:`<svg viewBox="0 0 200 140"><line class="ln" x1="20" y1="118" x2="180" y2="118"/><path class="ln" d="M44 118V58l56-30 56 30v60Z" fill="#fff"/><rect class="oakf a-win" x="62" y="74" width="22" height="18"/><rect class="oakf a-win" style="animation-delay:.6s" x="116" y="74" width="22" height="18"/><rect class="ln" x="92" y="94" width="16" height="24"/></svg>`,
  dnb:`<svg viewBox="0 0 200 140"><line class="ln" x1="14" y1="118" x2="186" y2="118"/><path class="ln" d="M40 118V22M48 118V22M40 34l8 10M48 44l-8 10M40 54l8 10M48 64l-8 10M40 74l8 10M48 84l-8 10M40 94l8 10M20 22h150M44 10v12M44 10L20 22M44 10l126 12"/><g class="a-hook"><line class="ln" x1="140" y1="22" x2="140" y2="52"/><rect class="oakf" x="128" y="52" width="24" height="12"/></g><path class="ln" d="M110 118V96l22-14 22 14v22Z" fill="#fff"/></svg>`};
 const FT={
  newbuild:{n:'New build',s:'A bespoke home',steps:[['Do you have a site yet?',['Yes, I own it','Under offer','Still looking','Replacing an existing house']],['What kind of home?',['Contemporary','Traditional','Country house','Ski chalet']],['Roughly how big?',['Under 200 m²','200–350 m²','350–600 m²','600 m² +']],['Budget for the build',['Under £750k','£750k–£1.5m','£1.5m–£3m','£3m +']]]},
@@ -1182,38 +1930,355 @@ const FT={
  dev:{n:'Development',s:'A few homes',steps:[['How many homes?',['2–4','5–9','10–25','25 +']],['Where is the site at?',['I own it','Under option','Looking for one','Not sure']],['Planning so far',['Nothing yet','Pre-app done','Allocated','Consented']]]},
  promo:{n:'Land promotion',s:'Unlock your land',steps:[['How much land?',['Under 1 acre','1–5 acres','5–20 acres','20 acres +']],['What is it used for now?',['Agricultural','Paddock or garden','Brownfield','Woodland']],['What would you like to do?',['Sell with planning','Develop it myself','Joint venture','Just exploring']]]},
  reno:{n:'Renovation',s:'Remodel the house',steps:[['What kind of property?',['Period home','Listed building','Barn or rural','Modern house']],['What is the scope?',['Remodel inside','Whole-house refurb','Renovate and extend','Conversion']],['Budget',['Under £150k','£150k–£400k','£400k–£1m','£1m +']]]},
+ thermal:{n:'Home thermal assessment',s:'Find the heat loss',hid:1,steps:[['What kind of property?',['Period home','Listed building','Modern house','Barn or rural']],['What are you noticing?',['Cold rooms','Draughts','High heating bills','Just curious']],['How is it heated?',['Oil','Gas','Heat pump','Other']]]},
  dnb:{n:'Design & build',s:'Concept to completion',steps:[['What would we design and build?',['New home','Country house','Extension','Renovation']],['Where are you now?',['Just an idea','Have drawings','Have planning','Ready to build']],['When would you like to start?',['Within 6 months','6–12 months','12 months +','Not sure']]]}};
-const SHORT={newbuild:['Site','Style','Size','Budget'],extension:['Type','Size','Roof','Budget'],dev:['Homes','Site','Planning'],promo:['Land','Use','Goal'],reno:['Property','Scope','Budget'],dnb:['Project','Stage','Timing']};
+const SHORT={newbuild:['Site','Style','Size','Budget'],extension:['Type','Size','Roof','Budget'],dev:['Homes','Site','Planning'],promo:['Land','Use','Goal'],reno:['Property','Scope','Budget'],dnb:['Project','Stage','Timing'],thermal:['Property','Concern','Heating']};
 const ZF=(function(){
   const el=document.createElement('div');el.className='zf';
-  el.innerHTML=`<aside class="zl"><div class="lbl">Start a project</div><h2 class="h2 zt"></h2><p class="zp">A few quick taps, then we'll be in touch to arrange a free initial consultation at the studio.</p><ol class="zs"></ol><div class="zc"><span>Prefer to talk?</span><a href="tel:+447533625173">07533 625173</a><a href="mailto:zjsarchitecturaldesign@gmail.com">Email the studio</a></div></aside><div class="zr"><div class="zbar"><span class="zn"></span><span class="zline"><i></i></span></div><div class="zb"></div></div>`;
-  let type=null,step=0,ans=[];const zb=el.querySelector('.zb');let ready=false;
+  el.innerHTML=`<aside class="zl"><div class="lbl">Start a project</div><h2 class="h2 zt"></h2><p class="zp">A few quick taps, then we'll be in touch to arrange a complimentary consultation.</p><ol class="zs"></ol><div class="zc"><span>Prefer to talk?</span><a href="tel:+447533625173">07533 625173</a><a href="mailto:zjsarchitecturaldesign@gmail.com">Email the studio</a></div></aside><div class="zr"><div class="zbar"><span class="zn"></span><span class="zline"><i></i></span></div><div class="zb"></div></div>`;
+  let type=null,step=0,ans=[],offer='',quiet=false;const zb=el.querySelector('.zb');let ready=false;
   const names=()=>['Project',...(type?SHORT[type]:['Questions']),'Details'];
   const total=()=>names().length;
   function side(){const n=names();el.querySelector('.zs').innerHTML=n.map((x,i)=>`<li class="${i<step?'dn':''} ${i===step?'cu':''}"><i>${i<step?'✓':String(i+1).padStart(2,'0')}</i><span>${x}</span>${i<step&&i>0&&ans[i-1]?`<em>${ans[i-1]}</em>`:(i===0&&type&&step>0?`<em>${FT[type].n}</em>`:'')}</li>`).join('');
     const t=total(),c=Math.min(step+1,t);el.querySelector('.zn').textContent=step>=t?'Sent':(type?`Step ${c} of ${t}`:'Step 1');el.querySelector('.zline i').style.width=(Math.min(step,t)/t*100)+'%'}
   const back=()=>step?`<button type="button" class="zback">← Back</button>`:'';
   function draw(){side();let h='';const nq=type?FT[type].steps.length:0;
-    if(step===0){h=`<h3 class="zq">What are you <b>planning?</b></h3><div class="zgrid">${Object.entries(FT).map(([k,v],i)=>`<button type="button" class="zo zi ${type===k?'on':''}" data-t="${k}"><span class="zill">${ILL[k]}</span><span class="zx"><b>${v.n}</b><small>${v.s}</small></span><span class="zno">${String(i+1).padStart(2,'0')}</span></button>`).join('')}</div>`}
+    if(step===0){h=`<h3 class="zq">What are you <b>planning?</b></h3><div class="zgrid">${Object.entries(FT).filter(([k,v])=>!v.hid).map(([k,v],i)=>`<button type="button" class="zo zi ${type===k?'on':''}" data-t="${k}"><span class="zill">${ILL[k]}</span><span class="zx"><b>${v.n}</b><small>${v.s}</small></span><span class="zno">${String(i+1).padStart(2,'0')}</span></button>`).join('')}</div>`}
     else if(step<=nq){const [q,o]=FT[type].steps[step-1];h=`<h3 class="zq">${q}</h3><div class="zgrid two">${o.map(x=>`<button type="button" class="zo ${ans[step-1]===x?'on':''}"><span class="zx"><b>${x}</b></span><span class="zdot"></span></button>`).join('')}</div>${back()}`}
     else if(step===nq+1){h=`<h3 class="zq">Where should we <b>reach you?</b></h3><form class="zf2"><label class="full">Site location<input name="site" placeholder="Postcode, village or resort"></label><label>Name<input required name="name" autocomplete="name"></label><label>Phone<input required name="phone" type="tel" autocomplete="tel"></label><label class="full">Email<input name="email" type="email" autocomplete="email"></label><label class="full">Anything else? <small>Optional</small><textarea name="msg" rows="3"></textarea></label><button type="submit" class="pill forest">Send to the studio <span class="ar">→</span></button></form>${back()}`}
     else{h=`<div class="zok"><span class="ztk">✓</span><h3 class="zq">Thank you, <b>it's on its way.</b></h3><p class="zp">Your email app has opened with everything filled in. Press send and we'll be in touch to arrange a free initial consultation.</p><button type="button" class="zback" data-reset>Start again</button></div>`}
-    zb.innerHTML=`<div class="zstp">${h}</div>`;
-    if(ready&&el.isConnected){const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-110,behavior:'smooth'})}
+    zb.innerHTML=`<div class="zstp">${offer&&step<=nq+1?`<div class="zoffer">${offer}</div>`:''}${h}</div>`;
+    if(ready&&el.isConnected&&!quiet){const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-110,behavior:'smooth'})}
     zb.querySelectorAll('.zi').forEach(b=>b.onclick=()=>{if(type!==b.dataset.t){type=b.dataset.t;ans=[]}b.classList.add('on');setTimeout(()=>{step=1;draw()},220)});
     zb.querySelectorAll('.zo:not(.zi)').forEach(b=>b.onclick=()=>{ans[step-1]=b.textContent.trim();b.classList.add('on');setTimeout(()=>{step++;draw()},200)});
     const bk=zb.querySelector('.zback:not([data-reset])');if(bk)bk.onclick=()=>{step=Math.max(0,step-1);draw()};
-    const rs=zb.querySelector('[data-reset]');if(rs)rs.onclick=()=>{type=null;ans=[];step=0;draw()};
+    const rs=zb.querySelector('[data-reset]');if(rs)rs.onclick=()=>{type=null;ans=[];step=0;offer='';draw()};
     const f=zb.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);const qs=FT[type].steps.map((x,i)=>x[0]+': '+(ans[i]||'-')).join('\n');
-      const body=`New enquiry: ${FT[type].n}\n\n${qs}\nSite: ${d.get('site')}\n\n${d.get('msg')}\n\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email')}`;
-      location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('New enquiry: '+FT[type].n)+'&body='+encodeURIComponent(body);step++;draw()};
+      const body=`New enquiry: ${FT[type].n}${offer?'\nOffer: '+offer:''}\n\n${qs}\nSite: ${d.get('site')}\n\n${d.get('msg')}\n\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email')}`;
+      location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('New enquiry: '+FT[type].n+(offer?' ('+offer+')':''))+'&body='+encodeURIComponent(body);step++;draw()};
   }
   draw();ready=true;
-  return {el,title(h){el.querySelector('.zt').innerHTML=h||'Tell us about your project <b>in two minutes.</b>'},start(t){if(!FT[t])return;type=t;ans=[];step=1;draw()}};
+  return {el,title(h){el.querySelector('.zt').innerHTML=h||'Tell us about your project <b>in two minutes.</b>'},start(t,o,q){if(!FT[t])return;type=t;ans=[];step=1;offer=o||'';quiet=!!q;draw();quiet=false},reset(){type=null;ans=[];step=0;offer='';quiet=true;draw();quiet=false}};
 })();
+
+/* consultation booking */
+const ZB=(function(){
+  const el=document.createElement('div');el.className='zbk';
+  el.innerHTML=`<div class="zbk-h"><b>Select a date &amp; time</b><span>15-minute design consultation</span></div>
+  <div class="hd"><button type="button" class="pv" aria-label="Previous month">‹</button><b class="mo"></b><button type="button" class="nx" aria-label="Next month">›</button></div>
+  <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="days"></div>
+  <div class="zbk-s"><div class="zbk-l"><span class="dl">Available appointments</span><em class="tzl"></em></div><div class="zbk-t"></div></div>
+  <form class="zbk-f" hidden><input required name="name" placeholder="Your name" autocomplete="name"><input required name="phone" type="tel" placeholder="Phone" autocomplete="tel"><input class="full" required type="email" name="email" placeholder="Email" autocomplete="email"><input class="full" name="address" placeholder="Property address"><textarea class="full" name="msg" rows="2" placeholder="Brief description of your project"></textarea><button type="submit">Confirm consultation →</button></form>
+  <div class="zbk-d" hidden></div>`;
+  const q=s=>el.querySelector(s);
+  const n0=new Date();const today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());const last=new Date(today);last.setDate(last.getDate()+CONSULT.weeksAhead*7);
+  let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,time=null;
+  const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||CONSULT.tz,same=myTz===CONSULT.tz;
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const avail=d=>d>today&&d<=last&&!!CONSULT.slots[d.getDay()]&&!CONSULT.blocked.includes(iso(d));
+  // the real instant of a UK wall-clock time
+  function inst(d,t){const [hh,mm]=t.split(':').map(Number);const u=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm);const p=new Intl.DateTimeFormat('en-GB',{timeZone:CONSULT.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(u)).reduce((a,x)=>(a[x.type]=+x.value,a),{});return new Date(u-(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-u))}
+  const lt=dt=>dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const z=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  function draw(){
+    q('.mo').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    const first=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();let h='';
+    for(let i=0;i<first;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);const a=avail(dt);h+=`<button type="button" class="${a?'av':''} ${sel&&+sel===+dt?'sel':''}" ${a?`data-d="${iso(dt)}"`:'disabled'}>${d}</button>`}
+    q('.days').innerHTML=h;
+    q('.pv').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+    q('.nx').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+    el.querySelectorAll('.days .av').forEach(b=>b.onclick=()=>{const [y,m,dd]=b.dataset.d.split('-').map(Number);sel=new Date(y,m-1,dd);time=null;draw();times()});
+  }
+  function times(){
+    q('.zbk-d').hidden=true;q('.zbk-s').hidden=false;q('.hd').hidden=false;q('.dow').hidden=false;q('.days').hidden=false;
+    q('.dl').textContent=sel?fmt(sel):'Available appointments';
+    q('.tzl').textContent=same?'UK time':'Shown in your time zone ('+myTz.replace(/_/g,' ')+')';
+    q('.zbk-t').innerHTML=sel?CONSULT.slots[sel.getDay()].map(t=>`<button type="button" data-t="${t}" class="${time===t?'on':''}">${same?t:lt(inst(sel,t))}${same?'':`<small>${t} UK</small>`}</button>`).join(''):'';
+    el.querySelectorAll('.zbk-t button').forEach(b=>b.onclick=()=>{time=b.dataset.t;times();q('.zbk-f').hidden=false});
+    if(!time)q('.zbk-f').hidden=true;
+  }
+  q('.pv').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+  q('.nx').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+  q('.zbk-f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const st=inst(sel,time),en=new Date(+st+CONSULT.mins*6e4);
+    const when=`${fmt(sel)}, ${time} UK time`;
+    const body=`Complimentary 15-minute design consultation\n\nWhen: ${when}${same?'':' ('+lt(st)+' '+myTz+')'}\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nProperty address: ${f.get('address')}\n\nProject: ${f.get('msg')}`;
+    location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Consultation request: '+when)+'&body='+encodeURIComponent(body);
+    const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ZJS design consultation')+'&dates='+z(st)+'/'+z(en)+'&details='+encodeURIComponent('Complimentary 15-minute design consultation with ZJS.');
+    const ics='data:text/calendar;charset=utf-8,'+encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ZJS//Consultation//EN\nBEGIN:VEVENT\nUID:${+st}@zjs\nDTSTAMP:${z(new Date())}\nDTSTART:${z(st)}\nDTEND:${z(en)}\nSUMMARY:ZJS design consultation\nDESCRIPTION:Complimentary 15-minute design consultation with ZJS.\nEND:VEVENT\nEND:VCALENDAR`);
+    const canc='mailto:'+EMAIL+'?subject='+encodeURIComponent('Cancel consultation: '+when)+'&body='+encodeURIComponent(`Please cancel my consultation on ${when}.\n\n${f.get('name')}`);
+    q('.zbk-f').hidden=true;q('.zbk-s').hidden=true;q('.hd').hidden=true;q('.dow').hidden=true;q('.days').hidden=true;
+    const d=q('.zbk-d');d.hidden=false;d.innerHTML=`<div class="ok">✓</div><b style="font-size:20px;font-weight:500">${fmt(sel)}, ${same?time:lt(st)}</b><p>Your email app has opened with your booking request. Once it is sent, we confirm by email with a calendar invitation.</p><div class="acts"><a class="p" href="${gcal}" target="_blank" rel="noopener">Add to Google Calendar</a><a href="${ics}" download="zjs-consultation.ics">Download invite</a><button type="button" class="rs">Reschedule</button><a href="${canc}">Cancel</a></div>`;
+    d.querySelector('.rs').onclick=()=>{time=null;times()};
+  };
+  {const d=new Date(today);for(let i=0;i<CONSULT.weeksAhead*7;i++){d.setDate(d.getDate()+1);if(avail(d)){sel=new Date(d);view=new Date(d.getFullYear(),d.getMonth(),1);break}}}
+  draw();times();
+  return {el};
+})();
+
+/* reviews + socials */
+$$('#lkG,[data-lk="G"]').forEach(a=>a.href=SOCIAL.google);if($('#lkT'))$('#lkT').href=SOCIAL.trustpilot;if($('#lkF'))$('#lkF').href=SOCIAL.facebook;if($('#lkI'))$('#lkI').href=SOCIAL.instagram;
+$$('[data-reviews]').forEach(el=>{
+  if(REVIEWS.length){el.innerHTML=REVIEWS.slice(0,3).map(r=>`<div class="rvc"><span class="st">${'★'.repeat(r.stars||5)}</span><p>${r.text}</p><div class="who"><span class="gg">G</span><span>${r.name}<small>${r.when||'Google review'}</small></span></div></div>`).join('')}
+  else{el.innerHTML=[0,1,2].map(()=>`<a class="rvc ph" href="${SOCIAL.google}" target="_blank" rel="noopener"><span class="st">★★★★★</span><div><i style="width:96%"></i><i style="width:88%"></i><i style="width:62%"></i></div><div class="who"><span class="gg">G</span><span>Google review<small>Read on Google ↗</small></span></div></a>`).join('');
+    el.insertAdjacentHTML('afterend','<p class="rvnote">Live Google reviews load into these cards once the ZJS Google Business Profile is connected.</p>')}
+});
+if($('#igg'))$('#igg').innerHTML=['sb-terrace','th-rear','gw-dusk','it-roof','sb-hall','th-kitchen'].map(k=>`<a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="${IMGB+k}.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>`).join('');
+
+/* before / after slider */
+(function(){const b=$('#bas');if(!b)return;const r=b.querySelector('input');const u=()=>b.style.setProperty('--p',r.value+'%');r.addEventListener('input',u);u()})();
+
+/* package comparison */
+(function(){const ts=$$('#tiers .tier');if(!ts.length)return;const hl=i=>{ts.forEach((t,j)=>t.classList.toggle('on',i===j));$$('#cmp tr').forEach(tr=>[...tr.children].forEach((c,j)=>c.classList.toggle('hl',j===i+1&&c.tagName==='TD')))};ts.forEach((t,i)=>t.onclick=()=>hl(i));hl(1)})();
+
+/* 3D designer starts when it scrolls into view on the home page */
+(function(){const s=$('#sec-designer');if(!s)return;new IntersectionObserver(e=>{if(e[0].isIntersecting){const go=()=>ZJS3D.show();window.ZJS3D?go():addEventListener('zjs3d-ready',go,{once:true})}},{rootMargin:'400px'}).observe(s)})();
+
+/* maps (Leaflet, loaded on demand) */
+let LP=null;
+function leaflet(){return LP||(LP=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>res(window.L);s.onerror=rej;document.head.appendChild(s)}))}
+let lmDone=false;
+function landMap(){if(lmDone)return;lmDone=true;leaflet().then(L=>{
+  const map=L.map('lmap',{scrollWheelZoom:false}).setView([51.243,-0.966],15);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery © Esri'}).addTo(map);
+  let pts=[],poly=null,dots=[];
+  const area=()=>{if(pts.length<3)return 0;const la=pts.reduce((a,p)=>a+p.lat,0)/pts.length*Math.PI/180;const xy=pts.map(p=>[p.lng*Math.PI/180*6378137*Math.cos(la),p.lat*Math.PI/180*6378137]);let s=0;for(let i=0;i<xy.length;i++){const [x1,y1]=xy[i],[x2,y2]=xy[(i+1)%xy.length];s+=x1*y2-x2*y1}return Math.abs(s/2)};
+  const upd=()=>{if(poly)poly.remove();dots.forEach(d=>d.remove());dots=pts.map(p=>L.circleMarker(p,{radius:5,color:'#EFE9DC',weight:2,fillColor:'#B98A55',fillOpacity:1}).addTo(map));poly=pts.length>1?L.polygon(pts,{color:'#D9B98C',weight:2,fillColor:'#D9B98C',fillOpacity:.25}).addTo(map):null;
+    const m2=area();const ac=m2/4046.86;$('#lmInfo').innerHTML=m2?`Boundary marked: <b>${ac>=.1?ac.toFixed(2)+' acres':Math.round(m2)+' m²'}</b> approx.`:(pts.length?'Keep tapping to add corners.':'Optional: tap the map to mark the corners of your site.');
+    const a=$('#lfArea');if(m2&&(!a.value||a.dataset.auto)){a.value=(ac>=.1?ac.toFixed(2)+' acres':Math.round(m2)+' m²')+' (drawn on map)';a.dataset.auto=1}};
+  map.on('click',e=>{pts.push(e.latlng);upd()});
+  $('#lmUndo').onclick=()=>{pts.pop();upd()};$('#lmClear').onclick=()=>{pts=[];upd()};
+  $('#lfArea').addEventListener('input',e=>delete e.target.dataset.auto);
+  $('#lfSite').addEventListener('change',e=>{const v=e.target.value.trim();if(!/^[A-Za-z]{1,2}\d/.test(v))return;fetch('https://api.postcodes.io/postcodes/'+encodeURIComponent(v)).then(r=>r.json()).then(j=>{if(j.result)map.setView([j.result.latitude,j.result.longitude],17)}).catch(()=>{})});
+  window._landPts=()=>pts;setTimeout(()=>map.invalidateSize(),300);
+}).catch(()=>{$('#lmap').innerHTML='<p style="padding:20px;color:#46504A">The map could not load. You can still describe the site in the form.</p>'})}
+if($('#lfFiles'))$('#lfFiles').onchange=e=>{const n=e.target.files.length;$('#lfFilesT').textContent=n?[...e.target.files].map(f=>f.name).join(', '):'Choose files to send with your enquiry'};
+if($('#landForm'))$('#landForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const pts=(window._landPts?window._landPts():[]).map(p=>p.lat.toFixed(6)+', '+p.lng.toFixed(6)).join('\n');const files=[...$('#lfFiles').files].map(x=>x.name).join(', ');
+  const body=`Land submission for review\n\nName: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\n\nSite: ${f.get('site')}\nSite area: ${f.get('area')}\nOwnership: ${f.get('own')}\n\nAmbitions:\n${f.get('amb')}\n${pts?'\nBoundary points (lat, lng):\n'+pts+'\n':''}${files?'\nFiles to attach: '+files+'\n':''}`;
+  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Land submission: '+f.get('site'))+'&body='+encodeURIComponent(body);$('#lfDone').hidden=false};
+
+const LOCS=[
+ ['se','Hampshire',51.254,-.94,'gw-day','Odiham, Winchester, Hook and the villages around our studio.'],
+ ['se','Surrey',51.236,-.57,'it-proposed','Farnham, Guildford, Cobham and the Surrey Hills.'],
+ ['se','Berkshire',51.41,-.675,'st-berkshire','Ascot, Windsor, Reading and the Thames Valley.'],
+ ['se','London',51.487,-.168,'st-london','Chelsea, Richmond, Wimbledon and beyond.'],
+ ['se','The Cotswolds',51.808,-1.636,'st-cotswolds','Burford, Broadway and Stow-on-the-Wold.'],
+ ['se','Wider Home Counties',51.72,-.98,'st-homecounties','Oxfordshire, Buckinghamshire and West Sussex.'],
+ ['co','Rock & Daymer Bay',50.545,-4.92,'st-cornwall','Coastal living on the Camel Estuary.'],
+ ['co','Polzeath',50.573,-4.915,'st-cornwall','Contemporary coastal homes.'],
+ ['co','Padstow',50.541,-4.939,'st-cornwall2','Harbour homes and replacement dwellings.'],
+ ['co','Mawgan Porth',50.465,-5.03,'st-cornwall','Clifftop homes and retreats.'],
+ ['co','St Ives',50.211,-5.48,'st-cornwall2','Distinctive architecture by the sea.'],
+ ['co','St Mawes',50.159,-5.015,'st-cornwall2','Waterfront renovations and second residences.'],
+ ['co','Mevagissey & Portmellon',50.27,-4.787,'st-cornwall','Coastal retreats on the south coast.'],
+ ['co','Fowey',50.335,-4.636,'st-cornwall2','Estuary homes and renovations.'],
+ ['in','The Alps',46.096,7.228,'st-alps','France, Switzerland, Austria and Italy.'],
+ ['in','French Riviera',43.69,7.33,'st-riviera','Saint-Tropez, Cannes, Cap Ferrat and the South of France.'],
+ ['in','Monaco',43.738,7.424,'st-monaco','Residences and apartments.'],
+ ['in','Lake Como',45.99,9.26,'st-como','Lakeside villas.'],
+ ['in','Mallorca & Ibiza',39.57,2.65,'st-med','Island villas and fincas.'],
+ ['in','The Algarve',37.09,-8.25,'st-med','Coastal villas in southern Portugal.'],
+ ['in','Greece',37.445,25.33,'st-greece','Mykonos, Corfu, Crete and Santorini.'],
+ ['in','The Caribbean',13.19,-59.54,'st-caribbean','Barbados, Antigua, the Bahamas and St Barts.']];
+const RNAME={se:'Southern England',co:'Cornwall',in:'International'};
+let wmDone=false;
+function whereMap(){if(wmDone)return;wmDone=true;leaflet().then(L=>{
+  const map=L.map('wmap',{scrollWheelZoom:false,zoomControl:true}).setView([51.3,-1],8);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:14,attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
+  let ms=[],cur='se';
+  const card=l=>{$('#wcard').innerHTML=`<img src="${IMGB+l[4]}.jpg" alt=""><div class="bd"><small>${RNAME[l[0]]}${l[0]==='se'?'':' · Enquiries welcome'}</small><b>${l[1]}</b><p>${l[5]}</p><a href="#/start" class="pill forest">Enquire about a project here <span class="ar">→</span></a></div>`};
+  const show=r=>{cur=r;ms.forEach(m=>m.remove());ms=[];const ls=LOCS.filter(l=>l[0]===r);
+    ls.forEach((l,i)=>{const m=L.marker([l[2],l[3]],{icon:L.divIcon({className:'',html:`<div class="wpin${i?'':' on'}"></div>`,iconSize:[16,16],iconAnchor:[8,8]}),title:l[1]}).addTo(map);
+      m.on('click',()=>{ms.forEach(x=>x.getElement().firstChild.classList.remove('on'));m.getElement().firstChild.classList.add('on');card(l)});ms.push(m)});
+    map.fitBounds(L.latLngBounds(ls.map(l=>[l[2],l[3]])).pad(.35),{maxZoom:9});card(ls[0]);
+    $$('#wfil button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))};
+  $$('#wfil button').forEach(b=>b.onclick=()=>show(b.dataset.r));
+  setTimeout(()=>{map.invalidateSize();show('se')},300);
+}).catch(()=>{$('#wmap').innerHTML='<p style="padding:20px;color:#46504A">The map could not load.</p>'})}
+
+/* guides */
+const GCATS=['All','Architecture','Planning','Construction','Land & Property','Energy & Efficiency'];let gcat='All',GMETA=null;
+const gcard=g=>`<a class="gcard" href="#/guides/${g.slug}"><div class="im"><img src="${IMGB+g.img}.jpg" alt="" loading="lazy"><span>${g.cat}</span></div><div class="bd"><small>${g.n} · ${g.short}</small><b>${g.title}</b><em>${g.date} · ${g.read} min read</em></div></a>`;
+function renderGuides(){
+  $('#gfil').innerHTML=GCATS.map(c=>`<button class="${c===gcat?'on':''}" data-c="${c}">${c}</button>`).join('');
+  const ls=GUIDES.filter(g=>gcat==='All'||g.cat===gcat);
+  $('#ggrid').innerHTML=ls.length?ls.map(gcard).join(''):'<p class="p">New guides in this category are on the way.</p>';
+  $$('#gfil button').forEach(b=>b.onclick=()=>{gcat=b.dataset.c;renderGuides()});
+}
+function renderGuide(slug){const g=GUIDES.find(x=>x.slug===slug);if(!g)return false;
+  GMETA=[g.title+' | ZJS Guides',g.sub+' '+g.lede.slice(0,120)];
+  const rel=GUIDES.filter(x=>x.slug!==slug).sort((a,b)=>(b.cat===g.cat)-(a.cat===g.cat)).slice(0,3);
+  $('#guidePage').innerHTML=`<header class="phead"><div class="bg" style="background-image:url('${IMGB+g.img}.jpg')"></div><div class="wrap"><div class="crumbs" style="margin:0 0 26px"><a href="#/guides" class="pill ghost" style="height:40px;font-size:13px">← All guides</a></div><div class="lbl l">${g.cat} · Guide ${g.n}</div><h1 class="h1" style="max-width:20ch;font-size:clamp(36px,4.8vw,70px)">${g.title}</h1><p class="p">${g.sub}</p></div></header>
+  <section class="sec"><div class="wrap"><article class="art"><div class="meta"><span>Published ${g.date}</span><span>Last reviewed ${g.reviewed}</span><span>${g.cat}</span><span>${g.read} min read</span></div><p class="lede">${g.lede}</p>${g.body}</article>
+  <div class="lbl" style="margin-top:90px">Related guides</div><div class="rel">${rel.map(gcard).join('')}</div></div></section>`;
+  if($('#hcalc'))heatCalc($('#hcalc'));return true}
+function heatCalc(root){
+  const D={heat:12000,oil:65,elec:27,eff:90,scop:3.2},K=10.35;
+  const F=[['heat','Annual heat demand',3000,30000,500,v=>v.toLocaleString('en-GB')+' kWh'],['oil','Heating oil price',35,120,1,v=>v+'p / litre'],['elec','Electricity price',10,45,.5,v=>v+'p / kWh'],['eff','Oil boiler efficiency',65,95,1,v=>v+'%'],['scop','Heat pump SCOP',2,5,.1,v=>(+v).toFixed(1)]];
+  root.innerHTML=`<div class="ins">${F.map(f=>`<label><span>${f[1]}<b data-o="${f[0]}"></b></span><input type="range" data-k="${f[0]}" min="${f[2]}" max="${f[3]}" step="${f[4]}"></label>`).join('')}</div>
+  <div class="bars"><div class="bar"><span>Oil boiler</span><i data-b="oil"></i><b data-c="oil"></b></div><div class="bar hp"><span>Heat pump</span><i data-b="hp"></i><b data-c="hp"></b></div></div>
+  <p class="res"></p><button type="button" class="rst">Reset to example</button>
+  <p class="note" style="margin-top:16px">Illustrative annual running costs only. Excludes installation, servicing, grants, standing charges and auxiliary equipment. Default prices are examples, not live tariffs. Oil energy content assumed at ${K} kWh per litre.</p>`;
+  const S={...D};const calc=()=>{F.forEach(f=>{const i=root.querySelector(`[data-k="${f[0]}"]`);i.value=S[f[0]];i.style.setProperty('--v',((S[f[0]]-f[2])/(f[3]-f[2])*100)+'%');root.querySelector(`[data-o="${f[0]}"]`).textContent=f[5](S[f[0]])});
+    const oil=S.heat/(K*S.eff/100)*S.oil/100,hp=S.heat/S.scop*S.elec/100,mx=Math.max(oil,hp);
+    root.querySelector('[data-b=oil]').style.width=(oil/mx*100)+'%';root.querySelector('[data-b=hp]').style.width=(hp/mx*100)+'%';
+    root.querySelector('[data-c=oil]').textContent='£'+Math.round(oil).toLocaleString('en-GB');root.querySelector('[data-c=hp]').textContent='£'+Math.round(hp).toLocaleString('en-GB');
+    const d=Math.round(Math.abs(oil-hp));root.querySelector('.res').innerHTML=d<10?'On these figures the two cost about the same to run.':`On these figures, <b>${oil<hp?'oil':'the heat pump'}</b> is around <b>£${d.toLocaleString('en-GB')}</b> cheaper per year. Reducing heat demand reduces both.`};
+  root.querySelectorAll('input').forEach(i=>i.oninput=()=>{S[i.dataset.k]=+i.value;calc()});root.querySelector('.rst').onclick=()=>{Object.assign(S,D);calc()};calc();
+}
+
+/* ================= guides content ================= */
+const GDATE='December 2026';
+const gcta=(t,l,h)=>`<div class="cta"><b>${t}</b><a href="${h}" class="pill cream">${l} <span class="ar">→</span></a></div>`;
+const GUIDES=[
+{slug:'planning-permission-for-an-extension',n:'01',short:'Extension permission',cat:'Planning',img:'th-rear',read:4,date:GDATE,reviewed:GDATE,
+ title:'Do I need planning permission for an extension?',sub:'Understanding your options before you start designing.',
+ lede:'Extending your home can be one of the most rewarding ways to improve your living environment and unlock additional value. One of the first questions is whether planning permission is required. In England, the answer depends on more than the size of the extension.',
+ body:`<div class="gcs">
+  <div class="gc"><small>ROUTE 01</small><b>Permitted Development</b><span>Works within relevant statutory limits. A Lawful Development Certificate can confirm lawfulness.</span></div>
+  <div class="gc"><small>ROUTE 02</small><b>Prior Approval</b><span>A possible route for certain eligible larger single-storey rear extensions.</span></div>
+  <div class="gc"><small>ROUTE 03</small><b>Householder Planning</b><span>Typically required for proposals outside Permitted Development rights.</span></div></div>
+ <h2>Which route is right for you?</h2>
+ <p>The location, height, materials, previous extensions and planning history can all influence the route available. Conservation areas, listed buildings and planning conditions may impose additional restrictions. A modest extension in a sensitive location can sometimes be more challenging than a larger extension elsewhere.</p>
+ <h2>Planning permission is not Building Regulations approval</h2>
+ <p>Even where planning permission is not required, your extension will generally still need to comply with Building Regulations, including structural stability, insulation, ventilation, fire safety and drainage. Listed Building Consent may be required separately.</p>
+ <h2>Our approach at ZJS</h2>
+ <p>We assess the planning history, constraints and opportunities before establishing the most appropriate design and planning strategy. Rather than immediately restricting the design to Permitted Development, we explore the possibilities through different routes. Sometimes, the best design is not the one that avoids planning permission, but the one that makes the most of your property's potential.</p>
+ ${gcta('Thinking about extending your home? Book a complimentary 15-minute design consultation with ZJS.','Book your consultation','#/home/consult')}
+ <p class="fr2">Further reading: <a href="https://www.planningportal.co.uk/permission/common-projects/extensions/planning-permission/" target="_blank" rel="noopener">Planning Portal: Extensions</a></p>`},
+
+{slug:'building-your-own-home',n:'02',short:'Self-build sequence',cat:'Construction',img:'onsite',read:5,date:GDATE,reviewed:GDATE,
+ title:'Building your own home: getting things in the right order',sub:'From a plot of land to a finished home.',
+ lede:'The success of a self-build often depends as much on the decisions made before construction as the construction itself. One of the most common mistakes is progressing without understanding the sequence of design, planning, technical approvals and construction.',
+ body:`<div class="gcs c2">
+  <div class="gc lt"><small>01</small><b>Land feasibility</b><span>Review policy, access, flood risk, drainage, ecology, trees, services, site levels and ground conditions before committing.</span></div>
+  <div class="gc lt"><small>02</small><b>Brief &amp; budget</b><span>Consider how you live, future needs, sunlight, privacy, professional fees, surveys, statutory fees, connections, landscaping and contingency.</span></div>
+  <div class="gc lt"><small>03</small><b>Architectural design</b><span>Develop floor plans, elevations and 3D models. Consider construction methods and materials early.</span></div>
+  <div class="gc lt"><small>04</small><b>Planning permissions</b><span>Agree a planning strategy, submit applications and secure relevant approvals.</span></div>
+  <div class="gc lt"><small>05</small><b>Technical design</b><span>Coordinate engineering, foundations, insulation, drainage, heating, construction details and Building Regulations. Address planning conditions.</span></div>
+  <div class="gc lt"><small>06</small><b>Construction team</b><span>Obtain costs against a developed scope. Choose your own contractor or our independent build partners.</span></div>
+  <div class="gc lt"><small>07</small><b>Construction</b><span>With relevant approvals and contractual arrangements in place, coordinate design, construction and specialist consultants.</span></div>
+  <div class="gc lt"><small>08</small><b>Handover</b><span>Complete inspections, certification, commissioning, snagging and handover documentation.</span></div></div>
+ <p class="note">An indicative sequence: stages may overlap depending on the project and procurement route. Planning approval alone does not establish Building Regulations compliance.</p>
+ <p class="pull">Exceptional homes are rarely accidental. They are the result of thoughtful design, careful preparation and effective execution.</p>
+ ${gcta('Book a complimentary consultation to explore your self-build.','Book your consultation','#/home/consult')}`},
+
+{slug:'developing-land-in-the-countryside',n:'03',short:'Rural development',cat:'Land & Property',img:'land-field',read:5,date:GDATE,reviewed:GDATE,
+ title:'Can I develop land in the countryside?',sub:'Recognising opportunities where others see restrictions.',
+ lede:'Owning land outside a defined settlement boundary does not necessarily mean development is impossible. Rural development requires a considered understanding of planning policy, landscape character, sustainability and the circumstances of the site.',
+ body:`<h2>Settlement boundaries and opportunities</h2>
+ <p>Land outside settlement boundaries is generally subject to more restrictive policies, but some proposals may be supported. Opportunities can include small-scale housing, infill, replacement dwellings, agricultural conversions, previously developed land, rural business and tourism, Local Plan promotion and evidenced housing needs. Every opportunity must be assessed individually.</p>
+ <h2>Agricultural buildings and Class Q</h2>
+ <p>Certain agricultural buildings may qualify for residential conversion under Class Q, subject to eligibility, building history, condition, proposed works, location and statutory requirements. Not every barn qualifies.</p>
+ <h2>Permission in Principle</h2>
+ <p>For eligible housing-led development, Permission in Principle separates establishing the principle of development from detailed technical matters. Technical Details Consent is required before development can proceed.</p>
+ <h2>Unlocking development potential</h2>
+ <div class="flow c3"><div class="gc"><small>01</small><b>Existing land</b><span>Current use</span></div><div class="gc"><small>02</small><b>Planning strategy</b><span>Establish potential</span></div><div class="gc"><small>03</small><b>Development</b><span>Realise opportunity</span></div></div>
+ <p class="note">Planning strategy can help establish development potential; approval and increases in value are not guaranteed.</p>
+ <h2>Our approach at ZJS Land &amp; Property</h2>
+ <p>We assess opportunities, constraints and commercial potential. Suitable sites may benefit from land promotion agreements or no win, no fee arrangements, subject to individually agreed terms.</p>
+ ${gcta('Own land or property with potential? Speak to ZJS Land &amp; Property for an initial discussion.','Submit your land for review','#/divisions/land-and-property/submit')}`},
+
+{slug:'heat-pumps-vs-oil-boilers',n:'04',short:'Heating',cat:'Energy & Efficiency',img:'st-heatpump',read:6,date:GDATE,reviewed:GDATE,
+ title:'Heat pumps vs oil boilers: which is actually better?',sub:'Why the performance of your home matters just as much as your heating system.',
+ lede:'Is replacing your heating system necessarily the best first step? The answer depends on how your home is constructed, insulated, heated and occupied.',
+ body:`<div class="temps"><div><small>Oil boiler</small><b>60–75°C</b><span>Illustrative conventional water flow temperature. Hotter radiators can deliver heat over a shorter period.</span></div><div><small>Heat pump</small><b>35–45°C</b><span>Illustrative low-temperature water flow. Typically delivers warmth gradually and consistently, with suitable emitters.</span></div></div>
+ <p class="note">These are example water temperatures, not room temperatures. A correctly designed heat pump can provide the same comfortable room temperature; actual system temperatures vary.</p>
+ <h2>Why insulation changes everything</h2>
+ <p>Two homes with identical heating equipment can have very different heat demand. A well-insulated home with effective draught-proofing and controlled ventilation requires less energy to maintain comfort. An efficient, well-maintained oil boiler in such a home can use relatively modest amounts of fuel. Oil is a fossil fuel and produces direct carbon emissions; heat pumps transfer heat using electricity and can deliver several units of heat per unit of electricity.</p>
+ <h2>Which is cheaper to run?</h2>
+ <p>It depends on fuel prices, equipment efficiency, heat loss, radiator sizes, water temperatures, occupancy, installation cost and available grants. Improving the fabric may be a sensible first investment, especially if an existing boiler is relatively new.</p>
+ <h2>Interactive heating cost comparison</h2>
+ <p>Move the sliders to see illustrative annual running costs for each system.</p>
+ <div class="hc" id="hcalc"></div>
+ <h2>Start with the building</h2>
+ <p>Consider window and door seals, secondary glazing, loft insulation, thermal bridging and heating controls, while maintaining ventilation. ZJS Home Thermal Assessment uses infrared imaging to identify potential thermal weaknesses, provides a report and can coordinate improvements through independent partners.</p>
+ <p class="pull">Sometimes, the best investment is not in producing more heat, but in keeping the heat you already have.</p>
+ ${gcta('Find the heat loss. Keep the warmth.','Book a home thermal assessment','#/start?type=thermal')}
+ <p class="fr2">Further reading: <a href="https://energysavingtrust.org.uk/" target="_blank" rel="noopener">Energy Saving Trust: heat pumps and home energy efficiency</a></p>`},
+
+{slug:'making-your-home-flow',n:'05',short:'Home layout',cat:'Architecture',img:'sb-living',read:5,date:GDATE,reviewed:GDATE,
+ title:'Making your home flow',sub:'Great architecture is about more than creating additional space.',
+ lede:'Some of the most significant improvements to a home can be achieved without increasing its overall size. The difference lies in how the spaces work together. A beautifully finished house can still feel awkward if its layout is poorly considered.',
+ body:`<h2>Design around your daily routine</h2>
+ <p>Think about arriving home with shopping, preparing dinner, entertaining, doing laundry and getting children ready. Where do you enter? Where do coats and shoes go? How easily do the kitchen, utility, dining area and garden connect?</p>
+ <h2>Reduce unnecessary circulation</h2>
+ <p>Long corridors, awkward door positions and disconnected rooms can consume floor area. Good design reduces unnecessary circulation and improves relationships between rooms. Not every home should be open-plan: privacy, acoustics, storage and separation of activities matter too.</p>
+ <h2>Same footprint. Better flow.</h2>
+ <figure><svg viewBox="0 0 1400 660" font-family="Inter,sans-serif" fill="#22382C">
+  <text x="90" y="56" font-size="30" font-weight="600">BEFORE</text><text x="790" y="56" font-size="30" font-weight="600">AFTER</text>
+  <rect x="93" y="88" width="514" height="464" fill="#FBF8F1" stroke="#22382C" stroke-width="6"/>
+  <g fill="#DBD7C6" stroke="#22382C" stroke-width="3"><rect x="96" y="91" width="194" height="208"/><rect x="410" y="91" width="194" height="208"/><rect x="96" y="310" width="194" height="150"/><rect x="410" y="310" width="194" height="150"/></g>
+  <g font-size="25" text-anchor="middle"><text x="193" y="204">Kitchen</text><text x="507" y="204">Dining</text><text x="193" y="394">Living</text><text x="507" y="394">Utility</text><text x="350" y="508" font-size="22">Entry</text></g>
+  <path d="M350 530V130M350 195H200M350 250H500" stroke="#B86F52" stroke-width="8" fill="none"/>
+  <text x="350" y="610" font-size="27" font-weight="600" text-anchor="middle">Disconnected spaces</text>
+  <rect x="793" y="88" width="514" height="464" fill="#FBF8F1" stroke="#22382C" stroke-width="6"/>
+  <rect x="796" y="91" width="508" height="224" fill="#D3E0CE" stroke="#22382C" stroke-width="3"/>
+  <rect x="796" y="321" width="323" height="228" fill="#DDD6C6" stroke="#22382C" stroke-width="3"/>
+  <rect x="1126" y="321" width="178" height="88" fill="#E6E0D0" stroke="#22382C" stroke-width="3"/>
+  <rect x="890" y="80" width="320" height="10" fill="#7FB0B8"/>
+  <g font-size="27" text-anchor="middle"><text x="935" y="190">Kitchen</text><text x="1175" y="190">Dining</text><text x="945" y="450">Living</text><text x="1215" y="373" font-size="22">Utility</text><text x="1215" y="498" font-size="22">Entry</text></g>
+  <path d="M1215 530V460H1050V200M935 200H1180" stroke="#5E8A66" stroke-width="8" fill="none"/>
+  <text x="1050" y="610" font-size="27" font-weight="600" text-anchor="middle">Connected living</text>
+ </svg><figcaption>Conceptual layout diagram only, not construction drawings.</figcaption></figure>
+ <div class="gcs c2"><div class="gc lt"><small>BEFORE</small><span>Excessive circulation, interrupted movement and compartmentalised living.</span></div><div class="gc lt"><small>AFTER</small><span>More natural movement, stronger room relationships and improved connection to the garden.</span></div></div>
+ <h2>Follow the sunlight</h2>
+ <p>Morning sunlight can enhance breakfast spaces; afternoon and evening sunlight may benefit living areas and outdoor entertaining. Three-dimensional modelling and sunlight analysis can inform glazing, shading and overheating decisions.</p>
+ <h2>Connect inside and outside</h2>
+ <p>Framed views, thresholds and well-placed windows and doors can strengthen the relationship with the garden. It is not always about the largest possible amount of glazing, but about putting it in the right place.</p>
+ <h2>Consider future changes</h2>
+ <p>Growing families, homeworking, mobility needs and multigenerational living can influence the design. Flexibility should be considered from the beginning.</p>
+ <h2>Design collaboratively</h2>
+ <p>Our Interactive Design Workshops let clients explore layouts and make changes alongside us in real time. Sometimes moving a doorway, repositioning a staircase or rethinking two rooms can transform a home.</p>
+ <p class="pull">Better architecture is not always about building bigger. Sometimes, it is simply about designing smarter.</p>
+ <div class="cta"><b><small style="display:block;font-size:12px;letter-spacing:.14em;color:var(--oak2);margin-bottom:8px">INTELLIGENT DESIGN</small>More space is not always the answer. Better space is.</b><a href="#/divisions/architecture/process" class="pill cream">Explore our design process <span class="ar">→</span></a></div>`},
+
+{slug:'self-building-with-clt',n:'06',short:'CLT',cat:'Construction',img:'st-clt',read:7,date:GDATE,reviewed:GDATE,
+ title:'Self-building with CLT: a smarter way to build?',sub:'Precision engineering, exceptional architecture and a different approach to construction.',
+ lede:'Cross-laminated timber (CLT) offers a way to build with precision, architectural freedom and potentially shorter on-site structural programmes. Unlike conventional timber frame, which uses individual studs, CLT uses solid engineered timber panels for walls, floors and roofs.',
+ body:`<figure><svg viewBox="0 0 1400 430">${[0,1,2,3,4].map(i=>{const y=325-i*65,alt=i%2,top=alt?'#BC996B':'#DDC39D';
+   const lines=alt?[1,2,3,4,5].map(k=>`<path d="M${320+k*51.7} ${y+k*15}L${770+k*51.7} ${y-45+k*15}" stroke="#7d6646" stroke-width="1" fill="none"/>`).join(''):[1,2,3,4,5,6].map(k=>`<path d="M${320+k*64.3} ${y-k*6.4}L${630+k*64.3} ${y+90-k*6.4}" stroke="#7d6646" stroke-width="1" fill="none"/>`).join('');
+   return `<path d="M320 ${y}L770 ${y-45}L1080 ${y+45}L630 ${y+90}Z" fill="${top}"/>${lines}<path d="M320 ${y}L630 ${y+90}V${y+106}L320 ${y+16}Z" fill="#A8885B"/><path d="M630 ${y+90}L1080 ${y+45}V${y+61}L630 ${y+106}Z" fill="#BA976A"/>`}).join('')}</svg>
+ <figcaption>Illustrative exploded five-layer CLT panel: alternating layers of timber bonded at 90°.</figcaption></figure>
+ <h2>Designing your home before it arrives</h2>
+ <p>Wall panels, openings and agreed service penetrations can be manufactured using computer-controlled cutting equipment, delivered to site and assembled by specialist teams using lifting equipment. This requires more coordination before manufacture.</p>
+ <h2>Could the structure be assembled in days?</h2>
+ <p>For suitable projects, primary structural assembly may take days or a small number of weeks, depending on size and complexity. Foundations, insulation, external finishes, services and internal finishing still take time. Assembly time is not the total build programme.</p>
+ <h2>Architectural freedom</h2>
+ <p>CLT can support open-plan spaces, double-height rooms, contemporary roof forms, exposed timber, large glazing and engineered overhangs. External finishes can include brick, stone, render or timber; the house need not look like a timber building.</p>
+ <h2>CLT: from factory to finished home</h2>
+ <div class="flow c4"><div class="gc"><small>01</small><b>Precision manufacturing</b><span>Panels are produced to coordinated architectural and engineering information.</span></div><div class="gc"><small>02</small><b>Delivery to site</b><span>Prefabricated components arrive in the agreed sequence.</span></div><div class="gc"><small>03</small><b>Structural assembly</b><span>Specialists assemble the walls, floors and roof.</span></div><div class="gc"><small>04</small><b>Finished home</b><span>Insulation, finishes, services and detailing complete the building.</span></div></div>
+ <h2>Energy efficiency and sustainability</h2>
+ <p>CLT can form part of a highly efficient building with appropriate insulation, airtightness and ventilation. Continuous external insulation can reduce thermal weakness. Responsibly sourced timber stores biogenic carbon during use; consider whole-building impacts, transport and long-term durability.</p>
+ <h2>Is CLT cheaper?</h2>
+ <p>Not necessarily. The structural package may carry a premium, particularly on smaller schemes, but reduced assembly time, labour, waste, temporary site costs and finishing can offset part of this. Compare total completed-building costs.</p>
+ <h2>What are the challenges?</h2>
+ <p>Coordinate early: late changes after manufacture can be costly. Moisture protection, fire resistance, acoustics, condensation, connections, foundation tolerances, crane access and durability need specialist design. Consult mortgage, insurance and structural warranty providers early.</p>
+ <h2>Conceptual wall build-up</h2>
+ <div class="gcs">
+  <div class="gc lt"><small>01</small><b>Internal finish</b><span>Optional service cavity</span></div><div class="gc lt"><small>02</small><b>Structural CLT</b><span>Solid engineered timber panel</span></div><div class="gc lt"><small>03</small><b>External insulation</b><span>Continuous thermal envelope</span></div>
+  <div class="gc lt"><small>04</small><b>Weather protection</b><span>Weather-resistant membrane</span></div><div class="gc lt"><small>05</small><b>Ventilated cavity</b><span>Drained and ventilated gap</span></div><div class="gc lt"><small>06</small><b>External cladding</b><span>Selected architectural finish</span></div></div>
+ <p class="note">Concept only, not a construction detail. Membranes, fire protection, fixings and additional layers depend on specialist design.</p>
+ <h2>Comparing construction methods</h2>
+ <table class="cmp"><thead><tr><th>Feature</th><th>Masonry</th><th>Timber frame</th><th>CLT</th></tr></thead><tbody>
+  <tr><td>Primary structure</td><td>Brick/block</td><td>Timber studs</td><td>Solid panels</td></tr>
+  <tr><td>Off-site manufacture</td><td>Generally limited</td><td>Moderate to extensive</td><td>Extensive</td></tr>
+  <tr><td>Assembly</td><td>Generally slower</td><td>Fast</td><td>Potentially very fast</td></tr>
+  <tr><td>Late changes</td><td>Relatively flexible</td><td>Some flexibility</td><td>Restricted after manufacture</td></tr>
+  <tr><td>Initial cost</td><td>Project dependent</td><td>Often competitive</td><td>Can carry premium</td></tr>
+  <tr><td>Energy efficiency</td><td>High achievable</td><td>High achievable</td><td>High achievable</td></tr></tbody></table>
+ <h2>Design first. Manufacture second.</h2>
+ <p>The earlier decisions are made, the easier they are to accommodate. Once panels enter manufacture, changes become increasingly difficult and potentially expensive.</p>
+ <h2>Is CLT right for your self-build?</h2>
+ <p>ZJS considers CLT, timber frame, masonry and other construction methods during design development. Through Architecture and Design &amp; Build we can coordinate design, specialist engineering and technical development alongside independent manufacturing and construction partners.</p>
+ ${gcta('Thinking about building your own home? Book a complimentary design consultation.','Book your consultation','#/home/consult')}
+ <p class="fr2">Further reading: <a href="https://timberdevelopment.uk/" target="_blank" rel="noopener">Timber Development UK</a> · <a href="https://www.structuraltimber.co.uk/" target="_blank" rel="noopener">Structural Timber Association</a></p>`}
+];
 
 route();
 </script>
 <script type="module" src="/zjs/designer.js"></script>
+<script type="module" src="/zjs/room.js"></script>
 </body>
 </html>

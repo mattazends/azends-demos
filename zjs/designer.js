@@ -10,6 +10,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const TYPES = {
   newbuild: { n: 'New build', r: [120, 450, 240] },
   country: { n: 'Country house', r: [250, 900, 460] },
+  georgian: { n: 'Georgian house', r: [220, 650, 380] },
   rear: { n: 'Rear extension', r: [15, 80, 36] },
   side: { n: 'Side extension', r: [12, 60, 26] },
 };
@@ -335,6 +336,35 @@ function windowsRow(b, f, n, w, h, y, skip = null) {
   for (let i = 0; i < n; i++) { const u = -len / 2 + len * (i + .5) / n; if (skip && Math.abs(u - skip[0]) < skip[1]) continue; windowAt(b, f, u, y, Math.min(w, len / n - .5), h); }
 }
 
+// ---------------- georgian ----------------
+function sashAt(b, f, u, y, w, h) {
+  const g = at(b, f, u, y); const fm = mat('timber'), st = mat('sill');
+  box(w + .04, h + .04, .03, mat('plinth'), 0, -.02, -.01, g, { cs: false });
+  glassPane(g, w - .04, h - .04, 0, .02);
+  frameRect(g, w, h, .07, fm);
+  box(w, .06, .07, fm, 0, h / 2 - .03, .04, g);
+  for (const k of [1, 2]) box(.028, h - .1, .05, fm, -w / 2 + w * k / 3, .05, .03, g);
+  for (const k of [1, 3]) box(w - .1, .028, .05, fm, 0, h * k / 4, .03, g);
+  box(w + .2, .07, .16, st, 0, -.07, .08, g);
+  box(w + .3, .26, .05, st, 0, h + .02, .025, g);
+  box(.16, .3, .07, st, 0, h + .02, .035, g);
+  return g;
+}
+function georgianDoor(b, f, u) {
+  const g = at(b, f, u, 0); const w = 1.1, h = 2.25, st = mat('sill'), dm = mat('sage');
+  box(w + .9, h + 1.1, .03, mat('plinth'), 0, 0, -.01, g, { cs: false });
+  box(w, h, .06, dm, 0, 0, .03, g);
+  for (const yy of [.18, .86, 1.52]) for (const xx of [-.25, .25]) box(.36, yy > 1.4 ? .52 : .56, .03, dm, xx, yy, .07, g);
+  box(.06, .06, .06, mat('brass'), w / 2 - .14, 1.08, .1, g);
+  const fan = new THREE.Mesh(new THREE.CircleGeometry(w / 2, 28, 0, Math.PI), mat('glass')); fan.position.set(0, h + .08, .04); fan.userData.glass = true; g.add(fan);
+  for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; const bar = box(.025, w / 2, .04, mat('timber'), 0, 0, 0, g, { cs: false }); bar.position.set(Math.cos(a) * w / 4, h + .08 + Math.sin(a) * w / 4, .06); bar.rotation.z = a - Math.PI / 2; }
+  box(w + .1, .08, .08, mat('timber'), 0, h, .05, g);
+  for (const s of [1, -1]) { box(.24, h + .75, .16, st, s * (w / 2 + .26), 0, .08, g); box(.32, .12, .22, st, s * (w / 2 + .26), h + .75, .11, g); }
+  box(w + 1.1, .22, .42, st, 0, h + .87, .21, g);
+  box(w + 1.3, .1, .52, st, 0, h + 1.09, .26, g);
+  box(w + 1.2, .16, .9, st, 0, 0, .45, g); box(w + 1.7, .08, 1.25, st, 0, 0, .62, g);
+}
+
 // ---------------- landscape ----------------
 function tree(x, z, s) {
   const tm = mat('trunk'); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.16 * s, .26 * s, 3 * s, 8), tm); tr.position.set(x, 1.5 * s, z); tr.castShadow = true; G.add(tr);
@@ -370,6 +400,7 @@ function dim(a, b) {
 function calc() {
   const a = S.area; let w, d, h, st;
   if (S.type === 'newbuild') { const fp = a / 2; w = Math.sqrt(fp * 1.75); d = fp / w; h = 5.6; st = 2; }
+  else if (S.type === 'georgian') { const fp = a / 2; w = Math.sqrt(fp * 1.7); d = fp / w; h = 6.3; st = 2; }
   else if (S.type === 'country') { const main = a * .64 / 2; w = Math.sqrt(main * 1.9); d = main / w; h = 5.8; st = 2; }
   else if (S.type === 'rear') { w = Math.min(10.5, Math.max(3.6, Math.sqrt(a * 1.7))); d = a / w; h = S.roof === 'flat' ? 3.0 : 2.8; st = 1; }
   else { d = Math.min(8.5, Math.max(4, Math.sqrt(a * 2))); w = a / d; h = S.roof === 'flat' ? 3.0 : 2.8; st = 1; }
@@ -394,7 +425,34 @@ function rebuild() {
   G = new THREE.Group(); scene.add(G);
   const dmn = calc(); const gl = S.glaze; let span, top, cz = 0, cx = 0;
   ground.material = mat('ground');
-  if (S.type === 'newbuild' || S.type === 'country') {
+  if (S.type === 'georgian') {
+    const b = body(dmn.w, dmn.d, dmn.h, 0, 0);
+    const lan = S.lantern && (S.roof === 'flat' || S.roof === 'crown');
+    top = roofFor(b, { lantern: lan, glazedGable: false });
+    const st = mat('sill');
+    box(b.w + .1, .16, b.d + .1, st, 0, 3.12, 0, G, { cs: false });
+    box(b.w + .3, .22, b.d + .3, st, 0, b.h - .22, 0, G, { cs: false });
+    for (const sx of [1, -1]) for (const sz of [1, -1]) for (let k = 0; k < 9; k++) box(k % 2 ? .34 : .5, .36, k % 2 ? .5 : .34, st, sx * (b.w / 2 - (k % 2 ? .15 : .23)), .3 + k * .66, sz * (b.d / 2 - (k % 2 ? .23 : .15)), G, { cs: false });
+    const bays = b.w > 15.5 ? 7 : 5, sw = 1.0 + gl * .3, mid = (bays - 1) / 2;
+    for (let i = 0; i < bays; i++) { const u = -b.w / 2 + b.w * (i + .5) / bays;
+      sashAt(b, 'f', u, 3.75, sw, 1.75);
+      if (i !== mid) sashAt(b, 'f', u, .75, sw, 1.95);
+      sashAt(b, 'b', u, 3.75, sw, 1.75);
+      if (Math.abs(i - mid) > 1) sashAt(b, 'b', u, .75, sw, 1.95); }
+    georgianDoor(b, 'f', 0);
+    gardenDoors(b, 'b', 0, Math.min(b.w * 3 / bays - .8, 3 + gl * 2.4), 2.5);
+    for (const f of ['l', 'r']) { sashAt(b, f, -b.d * .22, 3.75, sw, 1.75); sashAt(b, f, b.d * .22, 3.75, sw, 1.75); sashAt(b, f, -b.d * .22, .75, sw, 1.95); sashAt(b, f, b.d * .22, .75, sw, 1.95); }
+    if (S.chimney && pitched()) { chimney(-b.w / 2 + 1.1, 0, top - .2); chimney(b.w / 2 - 1.1, 0, top - .2); }
+    box(b.w + 2, .08, 4.4, mat('paving'), 0, 0, -b.d / 2 - 2.2, G, { cs: false, tile: 3 });
+    if (S.pergola) pergola(b.w * .32, -b.d / 2 - 2.1, Math.min(5, b.w * .3), 3.4);
+    dim(V(-b.w / 2, .2, b.d / 2 + 2.2), V(b.w / 2, .2, b.d / 2 + 2.2)); label(b.w.toFixed(1) + ' m', -b.w * .3, 1.2, b.d / 2 + 2.8);
+    dim(V(b.w / 2 + 1.6, .2, -b.d / 2), V(b.w / 2 + 1.6, .2, b.d / 2)); label(b.d.toFixed(1) + ' m', b.w / 2 + 2.6, 1.2, 0);
+    box(b.w + 6, .04, 7, mat('gravel'), 0, 0, b.d / 2 + 4.6, G, { cs: false, tile: 3 });
+    box(5, .04, 14, mat('gravel'), 0, 0, b.d / 2 + 15, G, { cs: false, tile: 3 });
+    hedge(-3.2, b.d / 2 + 15, .8, 14); hedge(3.2, b.d / 2 + 15, .8, 14);
+    for (const s of [1, -1]) { hedge(s * (b.w / 2 + 3.4), b.d / 2 + 4.6, .8, 7); hedge(s * (b.w * .25 + .6), b.d / 2 + .9, b.w * .5 - 3.2, .6, .6); }
+    span = Math.max(b.w, b.d) * 1.1;
+  } else if (S.type === 'newbuild' || S.type === 'country') {
     const b = body(dmn.w, dmn.d, dmn.h, 0, 0);
     const lan = S.lantern && (S.roof === 'flat' || S.roof === 'crown');
     top = roofFor(b, { lantern: lan, glazedGable: S.ggable && S.roof === 'gable' });
@@ -531,7 +589,7 @@ function view(v, instant) {
 let visible = true;
 function loop() {
   requestAnimationFrame(loop);
-  if (!visible || document.body.dataset.route !== 'design') return;
+  if (!visible || document.body.dataset.route !== 'home') return;
   if (S.spin && performance.now() - lastUser > 5000) theta += .0012;
   cd += (dist - cd) * .08; tgt.lerp(tgtS, .08);
   camera.position.set(tgt.x + cd * Math.sin(phi) * Math.sin(theta), tgt.y + cd * Math.cos(phi), tgt.z + cd * Math.sin(phi) * Math.cos(theta));
@@ -542,12 +600,14 @@ function loop() {
 // ---------------- UI ----------------
 const CONSENT = d => S.type === 'rear' ? (d.d <= 4 && d.h <= 4 ? 'Possibly permitted development (we\'d check)' : 'Householder planning application')
   : S.type === 'side' ? 'Usually householder planning, sometimes permitted development'
+  : S.type === 'georgian' ? 'Full planning application, heritage context considered'
   : S.type === 'newbuild' ? 'Full planning application' : 'Full planning, with pre-application advice';
 const STEPS = {
-  newbuild: ['Site appraisal and measured survey', 'Design workshop at the studio', 'Concept design and 3D visuals', 'Planning application', 'Technical design and build partners'],
-  country: ['Site and land appraisal', 'Design workshops at the studio', 'Pre-application advice', 'Concept, 3D visuals and planning', 'Technical design, design and build'],
-  rear: ['Measured survey of the house', 'Design workshop at the studio', 'Planning or permitted development check', 'Building regs and structural calcs'],
-  side: ['Measured survey of the house', 'Design workshop at the studio', 'Planning application', 'Building regs and structural calcs'],
+  newbuild: ['Site appraisal and measured survey', 'Interactive design workshop', 'Concept design and 3D visuals', 'Planning application', 'Technical design and build partners'],
+  georgian: ['Site appraisal and measured survey', 'Interactive design workshop', 'Classical proportions, elevations and 3D visuals', 'Planning application', 'Technical design and build partners'],
+  country: ['Site and land appraisal', 'Interactive design workshops', 'Pre-application advice', 'Concept, 3D visuals and planning', 'Technical design, design and build'],
+  rear: ['Measured survey of the house', 'Interactive design workshop', 'Planning or permitted development check', 'Building regs and structural calcs'],
+  side: ['Measured survey of the house', 'Interactive design workshop', 'Planning application', 'Building regs and structural calcs'],
 };
 function brief(d) {
   const fp = S.type === 'country' ? null : d.w.toFixed(1) + ' × ' + d.d.toFixed(1);
@@ -577,7 +637,7 @@ function sync() {
   $('#dTxt').textContent = DOORS[S.door]; $('#gdTxt').textContent = GDOORS[S.gdoor]; $('#frTxt').textContent = FRAMES[S.frame];
 }
 let rbT; function change(rebuildNow = true) { sync(); if (!scene) { brief(calc()); return; } clearTimeout(rbT); rbT = setTimeout(rebuild, rebuildNow ? 0 : 60); }
-export function setType(t) { if (!TYPES[t]) return; S.type = t; S.area = TYPES[t].r[2]; if ((t === 'rear' || t === 'side') && S.roof === 'gable') { S.roof = 'flat'; } change(); if (scene) view(t === 'rear' ? 'rear' : 'front'); }
+export function setType(t) { if (!TYPES[t]) return; S.type = t; S.area = TYPES[t].r[2]; if (t === 'georgian') { Object.assign(S, { roof: 'hip', fin: 'slate', wall: 'brick', door: 'panel', frame: 'timber', gdoor: 'crittall', glaze: .35, chimney: true }); } if ((t === 'rear' || t === 'side') && S.roof === 'gable') { S.roof = 'flat'; } change(); if (scene) view(t === 'rear' ? 'rear' : 'front'); }
 
 function initUI() {
   swatches($('#walls'), WALLS, 'wall'); swatches($('#fins'), FIN, 'fin');
