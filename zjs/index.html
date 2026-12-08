@@ -1871,7 +1871,7 @@ const META={
   contact:['Contact | ZJS','Talk to ZJS about your project. '+ADDRESS+'.'],
   start:['Start a project | ZJS','Tell us about your project in two minutes.']
 };
-let zfAuto=false;
+let zfAuto=false,routeN=0,userMoved=false;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,()=>userMoved=true,{passive:true}));
 function route(){
   const h=location.hash.replace(/^#\/?/,'');let [path,qs]=h.split('?');path=(path||'').replace(/\/$/,'');
   if(REDIR[path]){location.replace('#/'+REDIR[path]+(qs?'?'+qs:''));return}
@@ -1892,7 +1892,7 @@ function route(){
   const params=new URLSearchParams(qs||'');if(params.get('type')){ZF.start(params.get('type'),params.get('offer')==='ac'?'Complimentary air conditioning offer':'');zfAuto=true}
   if(page==='land')landMap();if(page==='where')whereMap();if(page==='guides')renderGuides();
   if(page==='room'){const go=()=>window.ZJSROOM&&ZJSROOM.show();window.ZJSROOM?go():addEventListener('zjsroom-ready',go,{once:true})}
-  requestAnimationFrame(()=>{const a=anchor&&$(`.page.on #sec-${anchor}`);if(a){const y=a.getBoundingClientRect().top+scrollY-(a.classList.contains('band')?12:0);scrollTo({top:y,behavior:'smooth'})}else scrollTo({top:0,behavior:'instant'});setTimeout(navTone,60);setTimeout(navTone,900)});
+  const rid=++routeN;requestAnimationFrame(()=>{const a=anchor&&$(`.page.on #sec-${anchor}`);if(a){const go=bh=>{const t=a.getBoundingClientRect().top-(a.classList.contains('band')?12:0);if(Math.abs(t)>30)scrollTo({top:t+scrollY,behavior:bh})};go('smooth');[1100,2200].forEach(ms=>setTimeout(()=>{if(rid===routeN&&!userMoved)go('smooth')},ms))}else scrollTo({top:0,behavior:'instant'});userMoved=false;setTimeout(navTone,60);setTimeout(navTone,900)});
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;
