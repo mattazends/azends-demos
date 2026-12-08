@@ -1850,7 +1850,7 @@ function navTone(){
   NAV.classList.toggle('lt',lt);
 }
 addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;NAV.classList.toggle('hide',y>lastY&&y>260&&!$('#mnav').classList.contains('open'));lastY=y;navTone();tick=false})},{passive:true});
-addEventListener('resize',navTone);
+addEventListener('resize',navTone);addEventListener('scrollend',()=>{tick=false;navTone()});setInterval(navTone,1200);
 
 /* router */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
