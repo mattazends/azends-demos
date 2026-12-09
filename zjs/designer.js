@@ -23,7 +23,7 @@ const FRAMES = { alu: 'Black aluminium', timber: 'Painted timber', oak: 'Oak' };
 
 const S = {
   type: 'newbuild', area: 240, roof: 'gable', fin: 'clay', wall: 'brick', door: 'oak', gdoor: 'sliding', frame: 'alu',
-  glaze: .6, pergola: true, lantern: true, chimney: true, ggable: true, mode: 'materials', time: 'day', spin: true,
+  glaze: .6, pergola: true, lantern: true, chimney: true, ggable: true, pool: false, tennis: false, mode: 'materials', time: 'day', spin: true,
 };
 const pitched = () => S.roof === 'gable' || S.roof === 'hip';
 function fixFinish() {
@@ -95,7 +95,9 @@ function mat(key) {
   if (S.mode === 'card') {
     if (key === 'glass') m = std({ color: 0xc9cdcb, roughness: .35 });
     else if (key === 'ground') m = std({ color: 0xe6e1d5, roughness: 1 });
-    else if (key === 'paving' || key === 'gravel') m = std({ color: 0xdcd6c9, roughness: 1 });
+    else if (key === 'paving' || key === 'gravel' || key === 'court' || key === 'courtIn') m = std({ color: 0xdcd6c9, roughness: 1 });
+    else if (key === 'water') m = std({ color: 0xcfd6d6, roughness: .3 });
+    else if (key === 'net') m = std({ color: 0xbdb7aa, roughness: 1, transparent: true, opacity: .55, side: THREE.DoubleSide });
     else if (/leaf|hedge/.test(key)) m = std({ color: 0xeeebe3, roughness: 1 });
     else m = std({ color: key === 'existing' || key === 'existingRoof' ? 0xe2ddd2 : 0xf6f3ec, roughness: .92, side: THREE.DoubleSide });
   } else {
@@ -122,6 +124,13 @@ function mat(key) {
       case 'leaf2': m = std({ color: 0x4c6136, roughness: 1 }); break;
       case 'leaf3': m = std({ color: 0x6d7d44, roughness: 1 }); break;
       case 'pot': m = std({ color: 0x9c6b4c, roughness: 1 }); break;
+      case 'water': m = new THREE.MeshPhysicalMaterial({ color: 0x4fa3b5, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.5 }); break;
+      case 'poolTile': m = std({ color: 0x8fc7d1, roughness: .4 }); break;
+      case 'court': m = std({ color: 0x3d6a4a, roughness: .95 }); break;
+      case 'courtIn': m = std({ color: 0x55895f, roughness: .95 }); break;
+      case 'line': m = std({ color: 0xf4f2ec, roughness: .9 }); break;
+      case 'net': m = std({ color: 0x1f2322, roughness: 1, transparent: true, opacity: .5, side: THREE.DoubleSide }); break;
+      case 'linen': m = std({ color: 0xece6d8, roughness: .95 }); break;
       default:
         if (key.startsWith('wall:')) { const k = key.slice(5); m = std({ map: T(k), roughness: .92 }); }
         else if (key.startsWith('roof:')) { const k = key.slice(5); m = std({ map: T(k), roughness: k === 'seam' ? .45 : .85, metalness: k === 'seam' ? .45 : 0, side: THREE.DoubleSide }); }
@@ -336,6 +345,35 @@ function windowsRow(b, f, n, w, h, y, skip = null) {
   for (let i = 0; i < n; i++) { const u = -len / 2 + len * (i + .5) / n; if (skip && Math.abs(u - skip[0]) < skip[1]) continue; windowAt(b, f, u, y, Math.min(w, len / n - .5), h); }
 }
 
+// ---------------- pool + tennis court ----------------
+function pool(x, z) {
+  const L = 10, W = 4.5, st = mat('sill');
+  box(L + 4.4, .1, W + 3.6, mat('paving'), x, 0, z, G, { cs: false, tile: 3 });
+  box(L + 1.1, .16, W + 1.1, st, x, 0, z, G, { cs: false });
+  box(L, .05, W, mat('poolTile'), x, .13, z, G, { cs: false });
+  box(L - .08, .03, W - .08, mat('water'), x, .16, z, G, { cs: false });
+  for (let k = 0; k < 3; k++) box(1.6, .02, .34, mat('poolTile'), x - L / 2 + .95, .19, z - .55 + k * .55 - .02, G, { cs: false });
+  for (const sx of [-1.6, 1.6]) { // sun loungers
+    const lx = x + L / 2 - 2.4 + sx * .62, lz = z + W / 2 + 1.25;
+    box(.7, .3, 1.95, mat('oak'), lx, 0, lz); box(.62, .09, 1.35, mat('linen'), lx, .3, lz + .28);
+    const hb = box(.62, .09, .62, mat('linen'), lx, .42, lz - .62); hb.rotation.x = .5;
+  }
+}
+function tennis(x, z) {
+  const TL = 32, TW = 16.5, L = 23.77, W = 10.97, SW = 8.23, ln = mat('line'), y = .075;
+  box(TL, .06, TW, mat('court'), x, 0, z, G, { cs: false });
+  box(L, .012, W, mat('courtIn'), x, .06, z, G, { cs: false });
+  const lx = (cx, cz, w, d) => box(w, .012, d, ln, cx, y, cz, G, { cs: false });
+  for (const s of [-1, 1]) { lx(x + s * L / 2, z, .1, W + .1); lx(x, z + s * W / 2, L + .1, .07); lx(x, z + s * SW / 2, L, .06); lx(x + s * 6.4, z, .06, SW); lx(x + s * (L / 2 - .16), z, .3, .06); }
+  lx(x, z, 12.8, .06);
+  const pm = mat('alu');
+  for (const s of [-1, 1]) box(.09, 1.07, .09, pm, x, 0, z + s * (W / 2 + .91));
+  box(.02, .86, W + 1.8, mat('net'), x, .06, z, G, { cs: false }); box(.05, .07, W + 1.8, ln, x, .9, z, G, { cs: false });
+  // low enclosure posts and top rail at both ends
+  for (const s of [-1, 1]) { for (let k = 0; k <= 6; k++) box(.06, 2.7, .06, pm, x + s * (TL / 2 - .1), 0, z - TW / 2 + .1 + k * (TW - .2) / 6); box(.04, .04, TW - .2, pm, x + s * (TL / 2 - .1), 2.68, z, G, { cs: false });
+    box(.012, 2.6, TW - .2, mat('net'), x + s * (TL / 2 - .1), .06, z, G, { cs: false }); }
+}
+
 // ---------------- georgian ----------------
 function sashAt(b, f, u, y, w, h) {
   const g = at(b, f, u, y); const fm = mat('timber'), st = mat('sill');
@@ -423,7 +461,7 @@ function rebuild() {
   if (!scene) return;
   if (G) { G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); scene.remove(G); }
   G = new THREE.Group(); scene.add(G);
-  const dmn = calc(); const gl = S.glaze; let span, top, cz = 0, cx = 0;
+  const dmn = calc(); const gl = S.glaze; let span, top, cz = 0, cx = 0, rearZ = -8;
   ground.material = mat('ground');
   if (S.type === 'georgian') {
     const b = body(dmn.w, dmn.d, dmn.h, 0, 0);
@@ -451,7 +489,7 @@ function rebuild() {
     box(5, .04, 14, mat('gravel'), 0, 0, b.d / 2 + 15, G, { cs: false, tile: 3 });
     hedge(-3.2, b.d / 2 + 15, .8, 14); hedge(3.2, b.d / 2 + 15, .8, 14);
     for (const s of [1, -1]) { hedge(s * (b.w / 2 + 3.4), b.d / 2 + 4.6, .8, 7); hedge(s * (b.w * .25 + .6), b.d / 2 + .9, b.w * .5 - 3.2, .6, .6); }
-    span = Math.max(b.w, b.d) * 1.1;
+    span = Math.max(b.w, b.d) * 1.1; rearZ = -b.d / 2 - 4.6;
   } else if (S.type === 'newbuild' || S.type === 'country') {
     const b = body(dmn.w, dmn.d, dmn.h, 0, 0);
     const lan = S.lantern && (S.roof === 'flat' || S.roof === 'crown');
@@ -471,7 +509,7 @@ function rebuild() {
     // terrace + pergola at rear
     box(b.w + 2, .08, 4.2, mat('paving'), 0, 0, -b.d / 2 - 2.1, G, { cs: false, tile: 3 });
     if (S.pergola) pergola(b.w * .26, -b.d / 2 - 2, Math.min(5, b.w * .38), 3.4);
-    span = Math.max(b.w, b.d);
+    span = Math.max(b.w, b.d); rearZ = -b.d / 2 - 4.4;
     if (S.type === 'country') { // single-storey wing to the left
       const wd = b.d * .78, wl = Math.min(b.w * .9, Math.max(6, (S.area * .3) / wd));
       const wb = body(wl, wd, 3.2, -b.w / 2 - wl / 2 + .01, -(b.d - wd) / 2);
@@ -517,18 +555,23 @@ function rebuild() {
     label('Existing', -H.w * .25, 8.6, 0);
     box(5, .04, 14, mat('gravel'), 2, 0, H.d / 2 + 8, G, { cs: false, tile: 3 });
     hedge(-H.w / 2 + 2, H.d / 2 + 1.4, 3, .7, .7);
-    span = Math.max(H.w + (S.type === 'side' ? dmn.w : 0), H.d + (S.type === 'rear' ? dmn.d : 0));
+    span = Math.max(H.w + (S.type === 'side' ? dmn.w : 0), H.d + (S.type === 'rear' ? dmn.d : 0)); rearZ = Math.min(-H.d / 2, e.z - e.d / 2) - 4.3;
   }
+  // garden features behind the house
+  let far = 0;
+  if (S.pool) { pool(cx, rearZ - 1.4 - 4.05); far = cz - (rearZ - 1.4 - 8.1); }
+  if (S.tennis) { const tz = rearZ - (S.pool ? 10.6 : 2) - 8.25; tennis(cx, tz); far = cz - (tz - 8.25); }
+  const cspan = Math.max(span, S.tennis ? 34 : 0, far * 1.15);
   // trees around
-  const R0 = Math.max(16, span * 1.15);
+  const R0 = Math.max(16, span * 1.15, far ? far * 1.22 : 0, S.tennis ? 26 : 0);
   [[-1.05, .35, 1.2], [1.1, .55, 1], [-.9, -.95, 1.3], [.95, -.85, 1], [.15, -1.25, 1.15], [-1.3, -.2, .9], [1.3, -.15, 1.1]]
     .forEach(([a, b, s]) => tree(cx + a * R0, cz + b * R0, s * (.8 + span / 45)));
   LS = Math.max(1, span / 11);
   G.traverse(o => { if (o.isSprite) o.scale.set(2.9 * LS, .8 * LS, 1); });
   // camera framing
-  tgtS.set(cx, Math.min(4, dmn.h * .5 + 1), cz);
-  const asp = camera.aspect; dist = span * (asp < 1 ? 3.6 : 2.35) + 8; minD = span * .9 + 4; maxD = span * 5 + 30;
-  const sc = sun.shadow.camera; const ext = span * 1.7 + 8; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.updateProjectionMatrix();
+  tgtS.set(cx, Math.min(4, dmn.h * .5 + 1), cz - far * .36);
+  const asp = camera.aspect; dist = cspan * (asp < 1 ? 3.6 : 2.35) + 8; minD = span * .9 + 4; maxD = cspan * 5 + 30;
+  const sc = sun.shadow.camera; const ext = cspan * 1.7 + 8; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.updateProjectionMatrix();
   setTime();
   brief(dmn);
 }
@@ -656,7 +699,7 @@ function initUI() {
   $('#spin').addEventListener('click', () => { S.spin = !S.spin; $('#spin').classList.toggle('on', S.spin); });
   $('#bForm').addEventListener('submit', e => {
     e.preventDefault(); const f = new FormData(e.target);
-    const body = `3D designer brief\n\nProject: ${TYPES[S.type].n}\nFloor area: ${S.area} m2\nRoof: ${ROOFS[S.roof]} (${FIN[S.fin]})\nWalls: ${WALLS[S.wall]}\nFront door: ${DOORS[S.door]}\nGarden doors: ${GDOORS[S.gdoor]}\nWindow frames: ${FRAMES[S.frame]}\nGlazing: ${$('#gTxt').textContent}\nExtras: ${['pergola', 'lantern', 'chimney', 'ggable'].filter(k => S[k]).join(', ')}\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nPostcode: ${f.get('postcode')}`;
+    const body = `3D designer brief\n\nProject: ${TYPES[S.type].n}\nFloor area: ${S.area} m2\nRoof: ${ROOFS[S.roof]} (${FIN[S.fin]})\nWalls: ${WALLS[S.wall]}\nFront door: ${DOORS[S.door]}\nGarden doors: ${GDOORS[S.gdoor]}\nWindow frames: ${FRAMES[S.frame]}\nGlazing: ${$('#gTxt').textContent}\nExtras: ${['pergola', 'lantern', 'chimney', 'ggable', 'pool', 'tennis'].filter(k => S[k]).map(k => ({ ggable: 'glazed gable', pool: 'swimming pool', tennis: 'tennis court' }[k] || k)).join(', ')}\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nPostcode: ${f.get('postcode')}`;
     location.href = 'mailto:zjsarchitecturaldesign@gmail.com?subject=' + encodeURIComponent('3D brief: ' + TYPES[S.type].n + ', ' + S.area + ' m2') + '&body=' + encodeURIComponent(body);
   });
   sync(); brief(calc());

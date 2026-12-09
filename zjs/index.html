@@ -967,6 +967,39 @@ a.pc{color:inherit}
 .cmp thead th:first-child{color:#C4CAB9}
 @media (max-width:820px){.sv-hero .wrap img.dlg{height:70px}}
 
+/* ---- v6: bigger logos ---- */
+.nav .brand img{height:58px}
+.pc .dlogo{height:98px}
+.dvh .dlg,.sv-hero .wrap img.dlg{height:118px}
+.flogo{width:clamp(160px,18vw,270px)}
+@media (max-width:820px){.nav .brand img{height:48px}.dvh .dlg,.sv-hero .wrap img.dlg{height:88px}.pc .dlogo{height:86px}}
+/* ---- v6: room finishes picker ---- */
+.fin{padding-top:70px}
+.fin-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:#E8E2D4;margin-bottom:22px;max-width:100%;overflow-x:auto}
+.fin-tabs button{padding:12px 22px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:background .35s,color .35s}
+.fin-tabs button.on{background:var(--forest);color:var(--cream)}
+.fin-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:16px;align-items:stretch}
+.fin-stage{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:#DDD6C6}
+.fin-stage .fin-a{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.fin-stage .fin-a.on{opacity:1}
+.fin-cap{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:500;color:#fff;background:rgba(19,32,26,.55)}
+.fin-panel{display:flex;flex-direction:column;gap:26px;padding:30px;border-radius:var(--r);background:var(--forest);color:var(--cream)}
+.fin-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.fin-h small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--oak2)}
+.fin-h b{font-weight:500;font-size:15px}
+.fin-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fin-sw button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:9px;border-radius:14px;font-size:13px;color:#C4CAB9;background:rgba(239,233,220,.05);box-shadow:inset 0 0 0 1px var(--lineL);transition:box-shadow .3s,color .3s,background .3s;text-align:left}
+.fin-sw i{display:block;width:100%;aspect-ratio:1.5;border-radius:9px;background:var(--sw)}
+.fin-sw button.on{color:var(--cream);background:rgba(239,233,220,.1);box-shadow:inset 0 0 0 1.5px var(--oak2)}
+.fin-spec{list-style:none;margin:0;padding:0;border-top:1px solid var(--lineL)}
+.fin-spec li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--lineL);font-size:14px}
+.fin-spec li span{color:#A9B3A2}
+.fin-panel .pill{margin-top:auto;justify-content:space-between}
+@media (max-width:1000px){.fin-grid{grid-template-columns:1fr}.fin-stage{aspect-ratio:16/11}}
+@media (max-width:820px){.fin{padding-top:44px}.fin-tabs button{padding:11px 16px;font-size:13.5px}.fin-panel{padding:22px 18px;gap:22px}.fin-cap{left:10px;bottom:10px;font-size:12px}}
+.fin-stage{aspect-ratio:auto;min-height:560px;min-width:0}
+@media (max-width:1000px){.fin-stage{aspect-ratio:16/11;min-height:0}}
+
 </style>
 </head>
 <body data-route="home">
@@ -994,7 +1027,7 @@ a.pc{color:inherit}
 <main class="page" data-page="home">
   <section class="hero">
     <div class="frame" id="hero">
-      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/2a2b98dd-a2b5-4173-89ab-1c2f1c7c1844.jpg"></video>
+      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/58fc9bd6-b3fb-400f-9017-1a3c5fc3f16c.jpg"></video>
       <div class="shade"></div>
       <div class="copy">
         <div class="lbl l">An independent design &amp; build studio · Odiham, Hampshire</div>
@@ -1108,7 +1141,7 @@ a.pc{color:inherit}
           </div></div>
         <div class="step"><div class="t"><b>Glazing</b><span id="gTxt"></span></div><input type="range" id="glaze" min="0" max="100" value="60"><div class="rng"><span>Cosy</span><span>Floor-to-ceiling</span></div></div>
         <div class="step"><div class="t"><b>Extras</b></div>
-          <div class="tg"><button data-tg="pergola">Oak pergola</button><button data-tg="lantern">Roof lantern</button><button data-tg="ggable">Glazed gable</button><button data-tg="chimney">Chimney</button></div></div>
+          <div class="tg"><button data-tg="pergola">Oak pergola</button><button data-tg="lantern">Roof lantern</button><button data-tg="ggable">Glazed gable</button><button data-tg="chimney">Chimney</button><button data-tg="pool">Swimming pool</button><button data-tg="tennis">Tennis court</button></div></div>
       </div>
       <div class="stage">
         <div class="view" id="view">
@@ -1721,10 +1754,23 @@ a.pc{color:inherit}
 <main class="page" data-page="room">
   <header class="phead" style="padding-bottom:40px"><div class="wrap">
     <div class="lbl l">Interactive · Design your own room</div>
-    <h1 class="h1" style="max-width:18ch">Design your own <b>kitchen or bathroom.</b></h1>
-    <p class="p">Choose a room, pick the layout, colours and finishes, and turn it round to see it from every side. Then send your ideas to the studio.</p>
+    <h1 class="h1" style="max-width:18ch">Design your own room. <b>See it built.</b></h1>
+    <p class="p">Choose a room, pick the finishes and watch the room change in front of you. Then send your ideas to the studio.</p>
   </div></header>
-  <section class="designer"><div class="wrap">
+  <section class="sec fin" id="sec-finishes"><div class="wrap">
+    <div class="fin-tabs rv" id="finTabs" role="tablist"></div>
+    <div class="fin-grid">
+      <div class="fin-stage rv" id="finStage">
+        <img class="fin-a on" id="finA" alt="Room shown with the chosen finishes" src="/zjs/img/rm-ka1.webp">
+        <img class="fin-a" id="finB" alt="" aria-hidden="true">
+        <span class="fin-cap" id="finCap"></span>
+      </div>
+      <div class="fin-panel rv d1" id="finPanel"></div>
+    </div>
+    <p class="cap">Illustrative rooms to help you explore finishes. Your own design is drawn around your home.</p>
+  </div></section>
+  <section class="designer" id="sec-layout"><div class="wrap">
+    <div class="top2" style="margin-bottom:34px"><div><div class="lbl l">Plan the layout</div><h2 class="h2" style="margin-top:18px;color:var(--cream)">Try a layout <b>in 3D.</b></h2></div><p class="p" style="color:#C4CAB9">Pick a kitchen or bathroom layout, set the colours and turn it round to see it from every side.</p></div>
     <div class="rz">
       <div class="panel" id="rpanel"></div>
       <div class="stage">
@@ -1821,7 +1867,7 @@ setTimeout(()=>{if(!document.body.classList.contains('ready')){$('#ld').classLis
 (function(){const h=$('#heroH');h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^\s<>]+)/g,(m,t,w)=>t?t:`<span class="w"><span>${w}</span></span>`);$$('#heroH .w span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s')})();
 
 /* hero video */
-function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;v.src=sq?'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/32aaccd5-ae2a-432f-bf01-259252094f0a.mp4':'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/d271a893-115a-4286-8292-62dd6af0e7a0.mp4';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
+function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;v.src=sq?'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/707402ab-d6bc-42a0-a3bc-0d1320c8dc7a.mp4':'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/d4f47491-fc8f-4793-aeed-1a9d6e0716c9.mp4';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
 
 
 /* ================= v5: Dec 2026 feedback ================= */
@@ -2025,6 +2071,28 @@ $$('[data-reviews]').forEach(el=>{
     el.insertAdjacentHTML('afterend','<p class="rvnote">Live Google reviews load into these cards once the ZJS Google Business Profile is connected.</p>')}
 });
 if($('#igg'))$('#igg').innerHTML=['sb-terrace','th-rear','gw-dusk','it-roof','sb-hall','th-kitchen'].map(k=>`<a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="${IMGB+k}.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>`).join('');
+
+/* room finishes picker */
+const FIN={
+ kitchen:{n:'Kitchen',p:'k',groups:[{t:'Cabinets',o:[['a','Sage green','#9DA892'],['b','Deep navy','#26344A'],['c','Natural oak','linear-gradient(100deg,#C8A06C,#B98A55 55%,#CFA873)']]},{t:'Worktop',o:[['1','White marble','linear-gradient(125deg,#F4F2EE 0 38%,#D3CEC6 40%,#F2F0EC 43% 66%,#C6C0B7 68%,#F3F1ED 71%)'],['2','Dark soapstone','linear-gradient(125deg,#3A3D3F,#2B2E30)']]}],spec:[['Floor','Wide oak boards'],['Ceiling','Exposed oak beams'],['Doors','Steel-framed glazing']]},
+ bathroom:{n:'Bathroom',p:'b',groups:[{t:'Wall tiles',o:[['a','Carrara marble','linear-gradient(125deg,#F4F2EE 0 38%,#D3CEC6 40%,#F2F0EC 43% 66%,#C6C0B7 68%,#F3F1ED 71%)'],['b','Sage zellige','repeating-linear-gradient(90deg,#8FA08A 0 13px,#7D8F79 13px 14px,#9AAB94 14px 27px,#7D8F79 27px 28px)'],['c','Travertine','linear-gradient(170deg,#DCCDB4,#CDBB9E 50%,#E0D2BA)']]},{t:'Taps & fittings',o:[['1','Brushed brass','linear-gradient(120deg,#D9BC7C,#B8975A)'],['2','Matte black','linear-gradient(120deg,#2B2C2D,#161717)']]}],spec:[['Bath','Freestanding'],['Shower','Walk-in, frameless glass'],['Vanity','Floating oak']]},
+ bedroom:{n:'Bedroom',p:'d',groups:[{t:'Wall behind the bed',o:[['a','Warm white','#EFEAE0'],['b','Green panelling','#2C4234'],['c','Oak slats','repeating-linear-gradient(90deg,#C39A66 0 7px,#8E6B42 7px 9px)']]},{t:'Floor',o:[['1','Oak boards','linear-gradient(100deg,#C8A06C,#B98A55 55%,#CFA873)'],['2','Wool carpet','#D8CDB8']]}],spec:[['Ceiling','Vaulted, oak beams'],['Doors','Oak-framed glazing'],['Outlook','Open countryside']]},
+ living:{n:'Living room',p:'l',groups:[{t:'Fireplace wall',o:[['a','Warm white','#EFEAE0'],['b','Forest green','#2C4234'],['c','Natural stone','repeating-linear-gradient(0deg,#D9C9A8 0 10px,#BFAE8C 10px 11px,#E0D2B4 11px 20px,#BFAE8C 20px 21px)']]},{t:'Floor',o:[['1','Oak herringbone','repeating-linear-gradient(45deg,#C39A66 0 8px,#A9814F 8px 9px)'],['2','Limestone flags','#D6D0C2']]}],spec:[['Fire','Limestone surround'],['Joinery','Built-in oak shelving'],['Doors','Steel-framed glazing']]}
+};
+(function(){const st=$('#finStage');if(!st)return;let room='kitchen',sel=['a','1'],front=$('#finA'),back=$('#finB');
+  const key=()=>'rm-'+FIN[room].p+sel[0]+sel[1],url=k=>IMGB+k+(innerWidth<700?'-s':'')+'.webp';
+  const labs=()=>FIN[room].groups.map((g,i)=>g.o.find(o=>o[0]===sel[i])[1]);
+  function show(){const u=url(key());back.onload=()=>{back.classList.add('on');front.classList.remove('on');[front,back]=[back,front]};back.src=u;$('#finCap').textContent=labs().join(' · ')}
+  function panel(){const R=FIN[room];
+    $('#finTabs').innerHTML=Object.entries(FIN).map(([k,v])=>`<button type="button" role="tab" class="${k===room?'on':''}" data-r="${k}">${v.n}</button>`).join('');
+    $('#finPanel').innerHTML=R.groups.map((g,i)=>`<div><div class="fin-h"><small>0${i+1} · ${g.t}</small><b>${labs()[i]}</b></div><div class="fin-sw">${g.o.map(o=>`<button type="button" class="${sel[i]===o[0]?'on':''}" data-g="${i}" data-v="${o[0]}" style="--sw:${o[2]}"><i></i><span>${o[1]}</span></button>`).join('')}</div></div>`).join('')+
+      `<ul class="fin-spec">${R.spec.map(s=>`<li><span>${s[0]}</span>${s[1]}</li>`).join('')}</ul><a class="pill cream" id="finSend" href="#">Send this ${R.n.toLowerCase()} to the studio <span class="ar">→</span></a>`;
+    $$('#finTabs button').forEach(b=>b.onclick=()=>{if(b.dataset.r===room)return;room=b.dataset.r;sel=['a','1'];panel();show()});
+    $$('#finPanel [data-g]').forEach(b=>b.onclick=()=>{if(sel[+b.dataset.g]===b.dataset.v)return;sel[+b.dataset.g]=b.dataset.v;panel();show()});
+    $('#finSend').onclick=e=>{e.preventDefault();const body=`Design your own room\n\nRoom: ${R.n}\n${R.groups.map((g,i)=>g.t+': '+labs()[i]).join('\n')}\n\nName:\nPhone:\nA little about my project:`;location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Room finishes: '+R.n)+'&body='+encodeURIComponent(body)};
+  }
+  panel();$('#finA').src=url(key());$('#finCap').textContent=labs().join(' · ');
+})();
 
 /* before / after slider */
 (function(){const b=$('#bas');if(!b)return;const r=b.querySelector('input');const u=()=>b.style.setProperty('--p',r.value+'%');r.addEventListener('input',u);u()})();
