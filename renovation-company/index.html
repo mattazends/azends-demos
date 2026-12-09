@@ -484,7 +484,8 @@ body{overflow-x:clip}
 .submit{height:60px;font-size:16.5px}
 .ring{width:100%;margin-top:10px;height:56px;font-size:15px;background:#fff;border-color:var(--line2)}
 .fine{font-size:12.5px}
-.hero-media img{object-position:64% 50%}
+.hero-media picture{position:absolute;inset:0;display:block}
+.hero-media img{object-position:50% 40%}
 
 /* ============ DESKTOP ============ */
 @media (min-width:900px){
@@ -496,7 +497,7 @@ body{overflow-x:clip}
   .nav-links .btn{height:46px;flex:none;font-size:14px}
   .nav-r{display:none}
   .logo{font-size:17px}.logo small{font-size:11px}.logo-mk{width:44px;height:44px}
-  .hero-media img{object-position:50% 60%}
+  .hero-media img{object-position:50% 50%}
   .xt-track{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;max-width:1120px;margin:0 auto;padding:44px 40px 0}
   .xt{min-height:600px}.xt h3{font-size:32px}
   .duo.inside{margin-top:18px}.shot{aspect-ratio:4/3}
@@ -548,7 +549,7 @@ body{overflow-x:clip}
 <header class="hero" id="top">
   <div class="hero-frame" id="heroFrame">
     <div class="hero-media" id="heroMedia">
-      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133807_9edea679-c7f5-4765-8b24-2508bc2ab3ef.png" alt="Irish country farmhouse with a modern flat roof extension and green fields behind" fetchpriority="high">
+      <picture><source media="(min-width:900px)" srcset="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_190700_e31672ba-b2aa-435f-82c1-74a67cac8491.jpeg"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_190704_28a847ca-2dd2-47ba-95e8-053d66445827.jpeg" alt="Vaulted glazed extension with skylights on an Irish country farmhouse, green fields behind" fetchpriority="high"></picture>
     </div>
     <div class="hero-shade"></div>
     <div class="hero-glow"></div>
