@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lifestyle Secrets Group | Private Chauffeur and Concierge, London</title>
+<meta name="theme-color" content="#FAF8F4">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Private chauffeur and concierge in London. Airport transfers, hourly hire, events and corporate travel in a Mercedes First Class Landjet, S-Class or V-Class. Available 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F4;--paper2:#F2EEE7;--sand:#E9E3D9;--ink:#14201B;--mute:#6A726E;--line:#E2DCD1;
+  --green:#10332A;--green2:#184437;--mist:#E8EEEA;--gold:#B98F6F;--gold2:#D9B79B;
+  --ease:cubic-bezier(.22,.8,.24,1);--slow:cubic-bezier(.16,1,.3,1);
+  --d:"Jost",system-ui,sans-serif;--b:"DM Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);--max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:var(--b);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--d);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(42px,6.2vw,92px)}
+h2{font-size:clamp(32px,4.2vw,60px)}
+h3{font-size:clamp(22px,2vw,28px);font-weight:400;letter-spacing:-.01em}
+h1 b,h2 b{font-weight:400;color:var(--gold)}
+.on-dark h2 b{color:var(--gold2)}
+p{color:var(--mute);max-width:56ch}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(72px,10vw,140px) 0;position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.lede{font-size:clamp(16px,1.3vw,19px);margin-top:22px}
+.alt{background:var(--paper2)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:100px;padding:17px 30px;font-size:15px;font-weight:600;overflow:hidden;transition:transform .5s var(--ease),color .35s;white-space:nowrap}
+.btn span{position:relative;z-index:2}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:1}
+.btn:hover{transform:translateY(-2px)}.btn:hover::after{transform:none}
+.btn-dark{background:var(--green);color:#fff}.btn-dark::after{background:var(--gold)}
+.btn-line{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}.btn-line::after{background:var(--ink)}.btn-line:hover{color:#fff}
+.btn-gold{background:var(--gold2);color:var(--green)}.btn-gold::after{background:#fff}
+.btn-ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:#fff}.btn-ghost::after{background:#fff}.btn-ghost:hover{color:var(--green)}
+.link{font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px;transition:border-color .3s,gap .4s var(--ease)}
+.link:hover{border-color:var(--gold);gap:14px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .4s,box-shadow .4s,color .4s}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:76px;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.nav.solid{background:rgba(250,248,244,.9);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 var(--line)}
+.brand{font-family:var(--d);font-size:15px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;line-height:1.2}
+.brand small{display:block;font-size:9px;letter-spacing:.5em;color:var(--gold);margin-top:2px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav ul a:hover::after{transform:none}
+.nav .right{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+.nav .btn{padding:12px 22px;font-size:14px}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:26px}
+.open .burger i:first-child{top:22px;transform:rotate(45deg)}.open .burger i:last-child{top:22px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:70;background:var(--paper);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .7s var(--slow);overflow:auto}
+.open .menu{transform:none}
+.menu a.big{font-family:var(--d);font-size:34px;font-weight:300;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu .btn{margin-top:26px}
+
+/* hero */
+.hero{padding:0;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--paper)}
+.hero .copy{display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 70px;padding-left:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)))}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1.1s var(--slow)}
+.ready .hero h1 .w i{transform:none}
+.hero .lede{max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hero .trust b{color:var(--ink);font-weight:600}
+.stars{color:var(--gold);letter-spacing:2px}
+.hero .shot{position:relative;overflow:hidden;margin:92px var(--pad) 28px 0;border-radius:28px;background:var(--sand)}
+.hero .shot img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:50% 70%}
+.hero .tag{position:absolute;left:22px;bottom:22px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:100px;background:rgba(250,248,244,.92);font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#3FA56B;box-shadow:0 0 0 4px rgba(63,165,107,.18)}
+
+/* marquee */
+.marq{padding:22px 0;border-block:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.marq div{display:flex;gap:44px;width:max-content;animation:mq 46s linear infinite;font-family:var(--d);font-size:15px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.marq span::after{content:"◦";color:var(--gold);margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* editorial rows */
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(48px,7vw,96px)}
+.head p{justify-self:end}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,110px);align-items:center;margin-bottom:clamp(64px,9vw,130px)}
+.row:last-child{margin-bottom:0}
+.row.flip .ph{order:2}
+.ph{position:relative;overflow:hidden;border-radius:22px;background:var(--sand)}
+.ph img{width:100%;height:124%;object-fit:cover;position:absolute;top:-12%;left:0;will-change:transform}
+.r1 .ph{aspect-ratio:4/5}.r2 .ph{aspect-ratio:1/1;margin-top:40px}.r3 .ph{aspect-ratio:4/5;margin-bottom:30px}
+.num{font-family:var(--d);font-size:13px;letter-spacing:.2em;color:var(--gold);margin-bottom:18px}
+.row h3{font-size:clamp(28px,3vw,42px);font-weight:300;letter-spacing:-.02em}
+.row p{margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px;list-style:none}
+.facts li{font-size:13px;font-weight:500;padding:9px 16px;border-radius:100px;background:var(--paper2);color:var(--ink)}
+.alt .facts li{background:var(--paper)}
+
+/* fleet */
+.fleet{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px);align-items:stretch}
+.tabs{display:flex;flex-direction:column}
+.tab{text-align:left;padding:26px 0;border-top:1px solid var(--line);display:block;width:100%}
+.tab:last-of-type{border-bottom:1px solid var(--line)}
+.tab h3{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(24px,2.4vw,34px);font-weight:300;color:var(--mute);transition:color .4s}
+.tab h3 small{white-space:nowrap;flex:none;margin-left:14px;font-family:var(--b);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.tab .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--slow)}
+.tab .more>div{overflow:hidden}
+.tab.on h3{color:var(--ink)}.tab.on .more{grid-template-rows:1fr}
+.tab p{margin-top:12px;font-size:15px}
+.tab ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:16px;font-size:14px}
+.tab li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:middle}
+.stage{position:relative;border-radius:26px;overflow:hidden;background:var(--sand);min-height:560px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .9s var(--ease),transform 1.6s var(--slow)}
+.stage img.on{opacity:1;transform:none}
+.also{margin-top:26px;font-size:14px;color:var(--mute)}
+
+/* dark band */
+.band{background:var(--green);color:#fff;overflow:hidden}
+.band p{color:rgba(255,255,255,.72)}
+.band .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
+.logo{width:min(340px,70%);aspect-ratio:1;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);margin:0 auto}
+.quote{font-family:var(--d);font-weight:300;font-size:clamp(24px,2.7vw,38px);line-height:1.25;letter-spacing:-.01em;color:#fff;max-width:26ch}
+.quote b{font-weight:400;color:var(--gold2)}
+.sig{margin-top:26px;font-size:14px;color:rgba(255,255,255,.7)}
+.sig b{color:#fff;font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(255,255,255,.16)}
+.proof div{padding:26px 22px 0 0;font-size:14px;color:rgba(255,255,255,.72);line-height:1.5}
+.proof b{display:block;font-family:var(--d);font-weight:300;font-size:13px;letter-spacing:.2em;color:var(--gold2);margin-bottom:10px}
+.ribbon{display:flex;gap:16px;margin-top:clamp(56px,7vw,96px);width:max-content;will-change:transform}
+.ribbon img{height:clamp(260px,32vw,440px);width:auto;border-radius:16px;background:var(--green2)}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.area{position:relative;padding:34px 28px 34px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;min-height:170px;transition:padding .5s var(--ease)}
+.area:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.area small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.area h3{font-size:clamp(24px,2.3vw,34px);font-weight:300}
+.area p{font-size:14px;margin-top:8px}
+.arrow{flex:none;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:background .4s,color .4s,transform .5s var(--ease)}
+.area:hover .arrow{background:var(--green);color:#fff;transform:rotate(-45deg)}
+.counties{margin-top:28px;font-size:14px;color:var(--mute)}
+
+/* magnets */
+.mags{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.mag{position:relative;border-radius:26px;overflow:hidden;padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:280px}
+.mag.big{grid-row:span 2;min-height:600px;color:#fff;background:var(--green)}
+.mag.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.mag.big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,51,42,.1) 20%,rgba(16,51,42,.92) 85%)}
+.mag>*{position:relative;z-index:2}
+.mag.big p{color:rgba(255,255,255,.78)}
+.mag.sm{background:var(--paper)}
+.mag small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:14px}
+.mag.big small{color:var(--gold2)}
+.mag h3{font-size:clamp(26px,2.6vw,40px);font-weight:300}
+.mag p{margin:12px 0 22px;font-size:15px}
+.optin{display:flex;gap:8px;background:var(--paper2);border-radius:100px;padding:6px}
+.optin input{flex:1;min-width:0;border:0;background:none;padding:0 16px;font:inherit;font-size:15px;outline:0}
+.optin .btn{padding:13px 20px;font-size:14px}
+.done{font-size:14px;font-weight:600;color:var(--green)}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:start}
+.score{font-family:var(--d);font-weight:300;font-size:clamp(84px,10vw,150px);line-height:.9;letter-spacing:-.04em}
+.score sup{font-size:.28em;color:var(--mute);letter-spacing:0;vertical-align:top;margin-left:8px;top:.5em;position:relative}
+.themes{list-style:none}
+.themes li{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:20px}
+.themes li:last-child{border-bottom:1px solid var(--line)}
+.themes b{font-family:var(--d);font-weight:400;font-size:20px}
+.themes span{color:var(--mute);font-size:15px}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;font-family:var(--d);font-size:clamp(19px,1.7vw,24px)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:28px;line-height:1;transition:transform .5s var(--ease),color .3s;flex:none}
+details[open] summary::after{transform:rotate(135deg);color:var(--gold)}
+details p{padding:0 40px 28px 0;max-width:68ch}
+
+/* enquiry */
+.enq{background:var(--green);color:#fff}
+.enq .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:start}
+.enq p{color:rgba(255,255,255,.74)}
+.ways{margin-top:34px;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16)}
+.ways a{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:15px;transition:padding .4s var(--ease)}
+.ways a:hover{padding-left:10px}
+.ways small{color:var(--gold2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.card{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(24px,3.2vw,46px)}
+.card h3{margin-bottom:6px}
+.card>p{color:var(--mute);font-size:14px;margin-bottom:26px}
+.fld{margin-bottom:22px}
+.fld>label,.lab{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:12px 17px;border-radius:100px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s,box-shadow .3s}
+.chip.on{background:var(--green);color:#fff;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card input,.card textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0;font:inherit;font-size:16px;color:var(--ink);outline:0;border-radius:0;transition:border-color .3s}
+.card input:focus,.card textarea:focus{border-color:var(--gold)}
+.card textarea{resize:vertical;min-height:64px}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.send .btn{flex:1}
+.fine{font-size:12px;color:var(--mute);margin-top:16px;max-width:none}
+.ok{text-align:center;padding:50px 10px}
+.ok h3{margin:16px 0 8px}.ok p{margin:0 auto}
+.tick{width:58px;height:58px;border-radius:50%;background:var(--mist);color:var(--green);display:grid;place-items:center;margin:0 auto;font-size:24px}
+
+/* inner pages */
+.phero{padding:150px 0 0}
+.phero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:end}
+.phero h1{font-size:clamp(40px,5.4vw,80px)}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:26px}
+.crumb a:hover{color:var(--gold)}
+.phero .ph{aspect-ratio:4/5;border-radius:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.stats div{padding:22px 16px 0 0;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-family:var(--d);font-weight:300;font-size:clamp(22px,2.2vw,30px);color:var(--ink);margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px)}
+.cols div{border-top:1px solid var(--line);padding-top:24px}
+.cols h3{margin-bottom:10px}
+.cols p{font-size:15px}
+.list{columns:2;column-gap:60px;list-style:none;margin-top:36px}
+.list li{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px}
+
+/* planner */
+.plan{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.plan .card{box-shadow:0 30px 80px -40px rgba(20,32,27,.25)}
+.out{position:sticky;top:100px}
+.day{padding:22px 0;border-top:1px solid var(--line)}
+.day:last-of-type{border-bottom:1px solid var(--line)}
+.day small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.day h3{margin:6px 0 10px;font-size:22px}
+.day li{list-style:none;font-size:15px;color:var(--mute);padding:4px 0 4px 18px;position:relative}
+.day li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:1px;background:var(--gold)}
+.lock{position:relative}
+.lock .blur{filter:blur(5px);opacity:.6;pointer-events:none;user-select:none}
+.gate{margin-top:26px;background:var(--green);color:#fff;border-radius:22px;padding:28px}
+.gate p{color:rgba(255,255,255,.75);font-size:14px;margin:8px 0 18px}
+.gate .optin{background:rgba(255,255,255,.1)}.gate input{color:#fff}.gate input::placeholder{color:rgba(255,255,255,.5)}
+.gate .done{color:var(--gold2)}
+
+/* footer */
+footer{background:var(--paper);padding:70px 0 120px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:16px;font-weight:600}
+footer a{display:block;padding:5px 0;transition:color .3s}footer a:hover{color:var(--gold)}
+footer .brand{color:var(--ink);margin-bottom:18px}
+.legal{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* mobile bar */
+.bar{display:none}
+
+/* reveal */
+.r-up{opacity:0;transform:translateY(28px);transition:opacity 1s var(--slow),transform 1.2s var(--slow)}
+.r-up.in{opacity:1;transform:none}
+.page{display:none}.page.on{display:block}
+
+@media(max-width:1000px){
+  .nav ul,.nav .right .tel,.nav .right .btn{display:none}.burger{display:block}
+  .nav .in{height:66px}
+  .nav.over:not(.solid){color:#fff}
+  .open .nav{color:var(--ink)!important;background:none;box-shadow:none;backdrop-filter:none}
+  .hero{display:block;position:sticky;top:0;height:100svh;min-height:0;z-index:0}
+  .hero .shot{position:absolute;inset:0;margin:0;border-radius:0}
+  .hero .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,19,.45) 0,rgba(10,24,19,0) 28%,rgba(10,24,19,.2) 50%,rgba(10,24,19,.86) 100%)}
+  .hero .shot img{inset:0;height:100%;object-position:50% 60%}
+  .hero .tag{display:none}
+  .hero .copy{position:absolute;inset:0;z-index:2;justify-content:flex-end;padding:90px 22px 64px;color:#fff}
+  .hero .copy p{color:rgba(255,255,255,.84)}
+  .hero .eyebrow{color:var(--gold2)}
+  .hero h1 b{color:var(--gold2)}
+  .hero .cta .btn{flex:1}.hero .cta .btn-dark{background:#fff;color:var(--green)}
+  .hero .cta .btn-line{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff}
+  .hero .trust{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.75);margin-top:28px;padding-top:18px;gap:6px 20px}
+  .hero .trust b{color:#fff}
+  .sheet{position:relative;z-index:3;background:var(--paper);margin:-26px var(--sm,10px) 0;border-radius:26px 26px 0 0;overflow:clip;box-shadow:0 -20px 60px -20px rgba(0,0,0,.35)}
+  .head,.row,.fleet,.band .grid,.rev,.enq .grid,.phero .grid,.plan,.mags{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .row.flip .ph{order:0}.r2 .ph,.r3 .ph{margin:0}
+  .row .ph{aspect-ratio:4/5!important}
+  .stage{min-height:0;aspect-ratio:4/5;order:-1}
+  .proof{grid-template-columns:1fr 1fr}.proof div{padding-bottom:10px}
+  .areas{grid-template-columns:1fr}.area{padding:26px 0!important;border-left:0!important;min-height:0}
+  .mag.big{min-height:460px;grid-row:auto}
+  .themes li{grid-template-columns:1fr;gap:6px}
+  .cols{grid-template-columns:1fr}.list{columns:1}
+  .two{grid-template-columns:1fr}
+  .out{position:static}
+  .phero{padding-top:110px}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:100px;background:rgba(250,248,244,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px -14px rgba(20,32,27,.4),inset 0 0 0 1px var(--line);transform:translateY(140%);transition:transform .6s var(--slow)}
+  .bar.show{transform:none}
+  .bar a{display:grid;place-items:center;height:46px;border-radius:100px;font-size:14px;font-weight:600}
+  .bar a:last-child{background:var(--green);color:#fff}
+}
+@media(max-width:1000px){
+  .wrap>*,.head>*,.row>*,.fleet>*,.grid>*,.plan>*,.rev>*,.mags>*,.two>*{min-width:0}
+  body{font-size:16px}
+  h1{font-size:clamp(38px,10.6vw,56px)}
+  h2{font-size:clamp(30px,8.2vw,44px)}
+  section{padding:68px 0}
+  .head{gap:18px;margin-bottom:40px}
+  .hero .lede{font-size:16px;margin-top:16px}
+  .hero .cta{margin-top:24px}.hero .cta .btn{padding:16px 10px}
+  .hero .copy{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .row{gap:26px;margin-bottom:64px}
+  .tab{padding:20px 0}.tab ul{grid-template-columns:1fr}
+  .stage{border-radius:22px}
+  .ribbon img{height:240px}
+  .quote{max-width:none}
+  .logo{width:200px}
+  .mag{padding:26px;min-height:0}
+  .optin .btn{padding:13px 18px}
+  .score{font-size:92px}
+  summary{padding:22px 0;font-size:19px}details p{padding-right:0}
+  .card{border-radius:24px;padding:24px 20px}
+  .send{flex-direction:column}.send .btn{width:100%}
+  .stats div{padding-right:10px}.stats b{font-size:19px}
+  .phero .ph{aspect-ratio:1/1}
+  .gate{padding:22px}
+  .day h3{font-size:20px}
+  footer{padding:54px 0 calc(110px + env(safe-area-inset-bottom))}
+  footer .grid{gap:34px 20px}
+  footer .grid>div:first-child,footer .grid>div:last-child{grid-column:1/-1}
+  footer a{padding:8px 0;overflow-wrap:anywhere}
+  .legal{flex-direction:column;gap:8px}
+  .menu{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.optin{flex-direction:column;border-radius:22px;padding:8px}.optin input{padding:12px 14px}.hero .cta{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r-up{opacity:1;transform:none}.hero h1 .w i{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav over" id="nav">
+  <div class="in">
+    <a href="#/" class="brand">Lifestyle Secrets<small>Group</small></a>
+    <ul>
+      <li><a href="#/chauffeur">Chauffeur</a></li>
+      <li><a href="#/concierge">Concierge</a></li>
+      <li><a href="#/" data-jump="fleet">Fleet</a></li>
+      <li><a href="#/" data-jump="areas">Areas</a></li>
+      <li><a href="#/trip-planner">Trip Planner</a></li>
+    </ul>
+    <div class="right">
+      <a class="tel" href="tel:+442035762042">020 3576 2042</a>
+      <a class="btn btn-dark" href="#/enquire"><span>Enquire</span></a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu">
+  <a class="big" href="#/chauffeur">Chauffeur</a>
+  <a class="big" href="#/concierge">Concierge</a>
+  <a class="big" href="#/" data-jump="fleet">Fleet</a>
+  <a class="big" href="#/" data-jump="areas">Areas we cover</a>
+  <a class="big" href="#/trip-planner">Trip Planner</a>
+  <a class="btn btn-dark" href="#/enquire"><span>Make an enquiry</span></a>
+  <a class="btn btn-line" href="https://wa.me/442035762042"><span>WhatsApp us</span></a>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main class="page" id="p-home">
+  <section class="hero">
+    <div class="copy">
+      <div class="eyebrow">Private chauffeur and concierge · London</div>
+      <h1 id="h1">Driven privately. <b>Looked after properly.</b></h1>
+      <p class="lede">Airport transfers, hourly hire, events and corporate travel in a Mercedes First Class Landjet, S-Class or V-Class. And a concierge who gets the table, the tickets or the Hermès bag. 24 hours a day.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="#/enquire"><span>Make an enquiry</span></a>
+        <a class="btn btn-line" href="https://wa.me/442035762042"><span>WhatsApp us</span></a>
+      </div>
+      <div class="trust">
+        <span><span class="stars">★★★★★</span> <b>4.7</b> on Trustpilot</span>
+        <span><b>24/7</b>, 365 days a year</span>
+        <span><b>Four years</b> driving London</span>
+      </div>
+    </div>
+    <div class="shot">
+      <img data-d="193H8M8s5apvLZIvE5j7_6UdwE0zrhFfG" data-w="1600" alt="Mercedes S-Class with the rear door open on a tree-lined road" fetchpriority="high">
+      <div class="tag"><i class="dot"></i>Available now. We reply within 2 hours.</div>
+    </div>
+  </section>
+
+  <div class="sheet">
+  <div class="marq"><div id="marq"></div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">What we do</div><h2 class="r-up">Three ways we <b>look after you.</b></h2></div>
+        <p class="r-up">One number, one team. Book a single airport run or hand us the whole week.</p>
+      </div>
+      <div class="row r1">
+        <div class="ph r-up"><img data-d="1BTX_ksGu1Y2KVUddOQKE2J01HLfd2U55" data-par=".08" alt="Mercedes V-Class waiting kerbside with the door open"></div>
+        <div class="r-up">
+          <div class="num">01</div>
+          <h3>Chauffeur</h3>
+          <p>Your driver is early, the car is spotless, and the route is already planned. Airport transfers, hourly hire, corporate travel, events, weddings and long distance journeys across the UK.</p>
+          <ul class="facts"><li>Flight tracking</li><li>Meet and greet</li><li>Hourly hire from 4 hours</li></ul>
+          <a class="link" href="#/chauffeur">Chauffeur services <span>→</span></a>
+        </div>
+      </div>
+      <div class="row r2 flip">
+        <div class="ph r-up"><img data-d="1_j6cQgviR33BrzPeAP2iQwlvkax5_4VV" data-par=".06" alt="A Hermès bag sourced for a client"></div>
+        <div class="r-up">
+          <div class="num">02</div>
+          <h3>Concierge</h3>
+          <p>The things that are hard to get. Restaurant reservations, sold out events, hotels and private travel, personal shopping, and sought after pieces from Hermès, Chanel and Louis Vuitton, found and delivered.</p>
+          <ul class="facts"><li>Dining and events</li><li>Hotels and travel</li><li>Luxury sourcing</li></ul>
+          <a class="link" href="#/concierge">Concierge services <span>→</span></a>
+        </div>
+      </div>
+      <div class="row r3">
+        <div class="ph r-up"><img data-d="1Thy6fqZWAPc3KMZ7bW-hEOh5q44WBJXR" data-par=".08" alt="Champagne and water set out in the Landjet"></div>
+        <div class="r-up">
+          <div class="num">03</div>
+          <h3>The Lifestyle Office</h3>
+          <p>A dedicated lifestyle manager who runs travel, events, property, family arrangements and daily logistics for you, on one monthly account. Offered to a small number of clients by private arrangement.</p>
+          <ul class="facts"><li>One point of contact</li><li>One monthly account</li><li>By arrangement</li></ul>
+          <a class="link" href="#/enquire">Ask about the Lifestyle Office <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="fleet">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">The fleet</div><h2 class="r-up">Choose how <b>you arrive.</b></h2></div>
+        <p class="r-up">Every car is kept immaculate and driven by a vetted, uniformed chauffeur.</p>
+      </div>
+      <div class="fleet">
+        <div class="tabs r-up" id="tabs">
+          <button class="tab on" data-i="0"><h3>Mercedes First Class Landjet <small>5 or 6 seats</small></h3><div class="more"><div><p>Our flagship. A private lounge on wheels for match days, nights out and long journeys.</p><ul><li>32 inch smart screen</li><li>Reclining captain seats</li><li>Starlight ceiling</li><li>Full privacy partition</li></ul></div></div></button>
+          <button class="tab" data-i="1"><h3>Mercedes S-Class <small>Up to 3</small></h3><div class="more"><div><p>The executive saloon. Quiet, discreet and the right car for airports and meetings.</p><ul><li>Massaging rear seats</li><li>Burmester 3D sound</li><li>Privacy glass</li><li>Ambient lighting</li></ul></div></div></button>
+          <button class="tab" data-i="2"><h3>Mercedes V-Class AMG Line <small>Up to 6</small></h3><div class="more"><div><p>Space for the family, the team or the luggage, without giving up comfort.</p><ul><li>Leather seating</li><li>Generous boot space</li><li>Multi-zone climate</li><li>Premium interior</li></ul></div></div></button>
+          <p class="also">Range Rover also available on request.</p>
+          <div style="margin-top:28px"><a class="btn btn-dark" href="#/enquire"><span>Check availability</span></a></div>
+        </div>
+        <div class="stage r-up" id="stage">
+          <img class="on" data-d="1y1QBwWlvDGnscEUK0AR70HfH_t1naRzh" alt="Inside the Mercedes First Class Landjet with starlight ceiling">
+          <img data-d="193H8M8s5apvLZIvE5j7_6UdwE0zrhFfG" alt="Mercedes S-Class">
+          <img data-d="17VdaRyZQd8lpm-WLPd0DAOC0p79dmkM_" alt="Mercedes V-Class AMG Line">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band on-dark" id="felix">
+    <div class="wrap">
+      <div class="grid">
+        <img class="logo r-up" data-d="1nA1OiypeaptoNynLxN8pWCBr_IlMNoSK" data-w="800" alt="Lifestyle Secrets Group">
+        <div class="r-up">
+          <div class="eyebrow" style="color:var(--gold2)">Why clients stay</div>
+          <p class="quote">We are not a faceless company. <b>I meet every new client personally,</b> so you know exactly who is looking after you from the start.</p>
+          <p class="sig"><b>Felix</b>, founder, Lifestyle Secrets Group</p>
+        </div>
+      </div>
+      <div class="proof r-up">
+        <div><b>01</b>Regular chauffeur to a Premier League club captain.</div>
+        <div><b>02</b>Day to day driver for a Premier League defender.</div>
+        <div><b>03</b>Hermès bags sourced and delivered to international clients.</div>
+        <div><b>04</b>Most of our work is repeat clients and recommendations.</div>
+      </div>
+    </div>
+    <div class="ribbon" id="ribbon">
+      <img data-d="1NbWKdhohK3GXePMmJZWNLtoq7zzxazA8" data-w="900" alt="Landjet interior">
+      <img data-d="1ZCpjdOygYXSpvj7YN5pywf_EsSE9mvgF" data-w="1200" alt="Landjet cabin">
+      <img data-d="1ft3m_9IQCYkF_QV720GsgBLxPi8Fcbv9" data-w="900" alt="Landjet seats">
+      <img data-d="1HH_zAXBpDvOF9ehXqO3gVSQ6X0VAeHYN" data-w="1200" alt="Quilted door detail">
+      <img data-d="13sXavQjf8tcnwGiFmdTcfnI4d1-Ui6id" data-w="900" alt="Captain seats">
+      <img data-d="1-wyhUxgnONphbYCkPmeD4qNnOV8RLny8" data-w="1200" alt="Landjet rear cabin">
+      <img data-d="1XGsRPxUvSBvhKdfHxxde2n1h5tcGbHY_" data-w="900" alt="Our cars outside a London residence">
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Where we drive</div><h2 class="r-up">London, the airports, <b>and anywhere in the UK.</b></h2></div>
+        <p class="r-up">Based in London and on the road every day. Pick your area to see how we work there.</p>
+      </div>
+      <div class="areas r-up" id="areaGrid"></div>
+      <p class="counties">Also covering Surrey, Hertfordshire, Kent, Sussex and Middlesex, plus long distance journeys UK wide.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="free">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">Complimentary</div><h2 class="r-up">Planning a trip? <b>Start here.</b></h2></div>
+        <p class="r-up">Three things we give away, whether you book with us or not.</p>
+      </div>
+      <div class="mags">
+        <a class="mag big r-up" href="#/trip-planner">
+          <img data-d="1ZCpjdOygYXSpvj7YN5pywf_EsSE9mvgF" data-w="1400" alt="">
+          <small>Free tool · 60 seconds</small>
+          <h3>The London Trip Planner</h3>
+          <p>Tell us when you land and what you like. Get a day by day plan with every journey mapped out.</p>
+          <span class="btn btn-gold" style="align-self:flex-start"><span>Plan my trip</span></span>
+        </a>
+        <div class="mag sm r-up">
+          <small>Free guide</small>
+          <h3>The London Black Book</h3>
+          <p>The tables, suites and experiences our clients ask for most, and how far ahead to book each one.</p>
+          <form class="optin" data-magnet="black-book"><input type="email" required placeholder="Your email"><button class="btn btn-dark"><span>Send it</span></button></form>
+        </div>
+        <div class="mag sm r-up">
+          <small>For PAs and travel bookers</small>
+          <h3>Corporate account pack</h3>
+          <p>How accounts, invoicing and last minute changes work, in one page you can forward to finance.</p>
+          <form class="optin" data-magnet="corporate-pack"><input type="email" required placeholder="Work email"><button class="btn btn-dark"><span>Send it</span></button></form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="rev">
+        <div class="r-up">
+          <div class="eyebrow">Reviews</div>
+          <div class="score">4.7<sup>/ 5</sup></div>
+          <p style="margin:18px 0 26px"><span class="stars">★★★★★</span><br>Rated Excellent from 33 reviews on Trustpilot.</p>
+          <a class="link" href="https://uk.trustpilot.com/review/lifestylesecrets.co.uk" target="_blank" rel="noopener">Read them on Trustpilot <span>→</span></a>
+          <!-- TODO: drop the live Trustpilot / Google review widget here at go-live -->
+        </div>
+        <ul class="themes r-up">
+          <li><b>On time</b><span>The thing reviewers mention most. Drivers arrive early and journeys run to plan.</span></li>
+          <li><b>Immaculate cars</b><span>Clients describe spotless, spacious vehicles every time they book.</span></li>
+          <li><b>Last minute</b><span>Short notice bookings and changes handled without fuss.</span></li>
+          <li><b>Personal touches</b><span>From a toddler's car seat set up ready, to a birthday surprise arranged on board.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:54px"><div class="eyebrow" style="justify-content:center">Good to know</div><h2 class="r-up">Before you <b>book.</b></h2></div>
+      <div class="faq r-up" id="faqHome"></div>
+    </div>
+  </section>
+  <div data-form></div>
+  </div>
+</main>
+
+<!-- generic inner page -->
+<main class="page" id="p-inner"></main>
+
+<!-- ================= TRIP PLANNER ================= -->
+<main class="page" id="p-plan">
+  <section class="phero" style="padding-bottom:clamp(72px,10vw,140px)">
+    <div class="wrap">
+      <div class="crumb"><a href="#/">Home</a> / Trip Planner</div>
+      <div class="eyebrow">Free tool</div>
+      <h1 style="max-width:14ch">Plan your <b>London trip.</b></h1>
+      <p class="lede" style="margin-bottom:54px">Answer five quick questions. We will build a day by day outline with each journey mapped, then send you the full version with timings.</p>
+      <div class="plan">
+        <div class="card" id="planForm">
+          <div class="fld"><span class="lab">Arriving at</span><div class="chips" data-k="airport"><button class="chip on">Heathrow</button><button class="chip">Gatwick</button><button class="chip">London City</button><button class="chip">Private terminal</button><button class="chip">Already in London</button></div></div>
+          <div class="fld"><span class="lab">How many days</span><div class="chips" data-k="days"><button class="chip">1</button><button class="chip">2</button><button class="chip on">3</button><button class="chip">4</button><button class="chip">5</button></div></div>
+          <div class="fld"><span class="lab">Travelling as</span><div class="chips" data-k="party"><button class="chip on">Couple</button><button class="chip">Family</button><button class="chip">Friends</button><button class="chip">Business</button><button class="chip">Solo</button></div></div>
+          <div class="fld"><span class="lab">What you are here for (pick any)</span><div class="chips multi" data-k="likes"><button class="chip on">Dining</button><button class="chip on">Shopping</button><button class="chip">Sightseeing</button><button class="chip">Football and sport</button><button class="chip">Theatre and shows</button><button class="chip">Day out of London</button><button class="chip">Meetings</button></div></div>
+          <div class="fld" style="margin-bottom:0"><span class="lab">Pace</span><div class="chips" data-k="pace"><button class="chip">Slow</button><button class="chip on">Balanced</button><button class="chip">Packed</button></div></div>
+        </div>
+        <div class="out">
+          <div class="eyebrow">Your outline</div>
+          <h3 id="planTitle" style="font-size:clamp(26px,2.6vw,38px);font-weight:300;margin-bottom:22px"></h3>
+          <div id="planOut"></div>
+          <div class="gate">
+            <h3>Get the full plan, free</h3>
+            <p>Exact timings, where to book and which car suits each day, sent to you by our concierge team.</p>
+            <form class="optin" data-magnet="trip-plan"><input type="email" required placeholder="Your email"><button class="btn btn-gold"><span>Send my plan</span></button></form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div data-form></div>
+</main>
+
+<!-- ================= ENQUIRE ================= -->
+<main class="page" id="p-enq"><div style="height:76px;background:var(--green)"></div><div data-form></div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><a href="#/" class="brand" style="display:block">Lifestyle Secrets<small>Group</small></a><p style="font-size:14px;max-width:34ch">Private chauffeur and concierge, London. Available 24 hours a day, every day of the year.</p></div>
+      <div><h4>Services</h4><a href="#/chauffeur">Chauffeur</a><a href="#/concierge">Concierge</a><a href="#/enquire">The Lifestyle Office</a><a href="#/trip-planner">Trip Planner</a></div>
+      <div><h4>Areas</h4><div id="footAreas"></div></div>
+      <div><h4>Contact</h4><a href="tel:+442035762042">+44 20 3576 2042</a><a href="https://wa.me/442035762042">WhatsApp</a><a href="mailto:bookings@lifestylesecretsgroup.com">bookings@lifestylesecretsgroup.com</a><a href="https://www.instagram.com/lifestylesecretsgroup/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Lifestyle Secrets Group, a trading name of LS UK Enterprise Ltd. Registered in England and Wales No. 12791006.</span><span>Suite 57-58 Capital Business Centre, 22 Carlton Road, South Croydon, CR2 0BS</span></div>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a href="tel:+442035762042">Call</a><a href="https://wa.me/442035762042">WhatsApp</a><a href="#/enquire">Enquire</a></div>
+
+<template id="formTpl">
+<section class="enq on-dark">
+  <div class="wrap"><div class="grid">
+    <div>
+      <div class="eyebrow" style="color:var(--gold2)">Enquire</div>
+      <h2>Tell us the journey. <b>We will handle the rest.</b></h2>
+      <p class="lede">Send the details and we reply within 2 hours with availability and a fixed quote. No obligation.</p>
+      <div class="ways">
+        <a href="https://wa.me/442035762042"><span><small>WhatsApp</small><br>Message us now</span><span>→</span></a>
+        <a href="tel:+442035762042"><span><small>Call, 24/7</small><br>+44 20 3576 2042</span><span>→</span></a>
+        <a href="mailto:bookings@lifestylesecretsgroup.com"><span><small>Email</small><br>bookings@lifestylesecretsgroup.com</span><span>→</span></a>
+      </div>
+    </div>
+    <form class="card" data-enq novalidate>
+      <h3>Make an enquiry</h3><p>Takes about a minute.</p>
+      <div class="fld"><span class="lab">I need</span><div class="chips" data-k="service"><button type="button" class="chip on">Airport transfer</button><button type="button" class="chip">Hourly hire</button><button type="button" class="chip">Corporate travel</button><button type="button" class="chip">Event or wedding</button><button type="button" class="chip">Long distance</button><button type="button" class="chip">Concierge request</button></div></div>
+      <div class="fld"><span class="lab">Preferred car</span><div class="chips" data-k="car"><button type="button" class="chip">Landjet</button><button type="button" class="chip">S-Class</button><button type="button" class="chip">V-Class</button><button type="button" class="chip">Range Rover</button><button type="button" class="chip on">Advise me</button></div></div>
+      <div class="two">
+        <div class="fld"><label>Date</label><input name="date" type="date"></div>
+        <div class="fld"><label>Time</label><input name="time" type="time"></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label>Pick up</label><input name="from" placeholder="Heathrow T5, hotel, postcode"></div>
+        <div class="fld"><label>Drop off</label><input name="to" placeholder="Mayfair, or as directed"></div>
+      </div>
+      <div class="fld"><label>Anything else</label><textarea name="notes" placeholder="Passengers, luggage, flight number, child seat, the table you want"></textarea></div>
+      <div class="two">
+        <div class="fld"><label>Your name</label><input name="name" required autocomplete="name"></div>
+        <div class="fld"><label>Phone or WhatsApp</label><input name="phone" required type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="fld"><label>Email</label><input name="email" type="email" autocomplete="email"></div>
+      <div class="send">
+        <button class="btn btn-dark" type="submit"><span>Send enquiry</span></button>
+        <button class="btn btn-line" type="button" data-wa><span>Send on WhatsApp</span></button>
+      </div>
+      <p class="fine">We only use your details to reply to this enquiry. Everything you tell us stays private.</p>
+    </form>
+  </div></div>
+</section>
+</template>
+
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var PHONE='442035762042';
+/* Photos: Felix's own, currently served from his shared Drive folder. Move to site hosting at go-live. */
+function src(id,w){return 'https://lh3.googleusercontent.com/d/'+id+'=w'+(w||1400)}
+function hydrate(c){$$('img[data-d]',c).forEach(function(i){if(i.src)return;i.referrerPolicy='no-referrer';i.decoding='async';if(!i.hasAttribute('fetchpriority'))i.loading='lazy';i.src=src(i.dataset.d,i.dataset.w)})}
+
+/* ---------- content ---------- */
+var FAQ=[
+ ['How do I book?','Send the enquiry form, WhatsApp us or call. We confirm availability and a fixed quote, usually within 2 hours, and your booking is held once you confirm.'],
+ ['How much does it cost?','Every journey is quoted individually, based on the car, the distance and the time. You get one fixed price before you confirm, with no surprises afterwards.'],
+ ['Is there a minimum booking?','Hourly hire starts at 4 hours. Airport transfers and single journeys are quoted as one fixed trip.'],
+ ['What if my flight is delayed?','We track your flight and adjust the pick up to when you actually land. Your chauffeur meets you in arrivals with a name board.'],
+ ['Can I book at short notice?','Often, yes. We are available 24/7, so message or call and we will tell you straight away what we can do.'],
+ ['How private is it?','Completely. Our clients include some of the most recognisable names in Premier League football. We never share who we drive or where.']
+];
+var AREAS={
+ mayfair:{t:'Mayfair',k:'Central London',img:'1BUh0xFYrVAQ7CTL33_329B-2sN-3lDIs',
+  h:'Private chauffeur in <b>Mayfair.</b>',
+  p:'Hotel doors on Park Lane, dinner on Mount Street, a morning of meetings around Berkeley Square. We are in Mayfair every day, and we know which entrance to use.',
+  s:[['45 to 60 min','Typical drive from Heathrow'],['24/7','Day or night'],['4 hours','Minimum hourly hire']],
+  c:[['Hotels and residences','Collections from the Park Lane and Brook Street hotels and private addresses, timed to the minute with your concierge or front desk.'],['Dinner and members clubs','Dropped at the door and collected when you are ready, not when the meter says so. Your chauffeur waits close by.'],['Bond Street shopping','An hourly car that stays with you, keeps the bags, and moves between stores while you shop.']],
+  l:['Park Lane','Mount Street','Berkeley Square','Bond Street','Grosvenor Square','Savile Row','Curzon Street','Piccadilly']},
+ knightsbridge:{t:'Knightsbridge',k:'Central London',img:'1XGsRPxUvSBvhKdfHxxde2n1h5tcGbHY_',
+  h:'Private chauffeur in <b>Knightsbridge.</b>',
+  p:'For residents, hotel guests and visitors shopping on Brompton Road and Sloane Street. A discreet car and a driver who knows the area properly.',
+  s:[['40 to 55 min','Typical drive from Heathrow'],['24/7','Day or night'],['Up to 6','Passengers per car']],
+  c:[['Shopping days','Your car waits near Harrods and Harvey Nichols, takes the bags and has you home or at lunch in minutes.'],['International visitors','Airport collection, hotel check in and a driver on call for the length of your stay.'],['Luxury sourcing','Looking for a specific piece? Our concierge finds sought after bags and watches and delivers them to your door.']],
+  l:['Brompton Road','Sloane Street','Hyde Park Corner','Belgravia','Lowndes Square','Montpelier Square','Hans Place','South Kensington']},
+ chelsea:{t:'Chelsea',k:'Central London',img:'1BTX_ksGu1Y2KVUddOQKE2J01HLfd2U55',
+  h:'Private chauffeur in <b>Chelsea.</b>',
+  p:'School runs to airport runs, match days to dinner on the King\'s Road. A regular driver who gets to know your routine.',
+  s:[['35 to 50 min','Typical drive from Heathrow'],['24/7','Day or night'],['Regular','The same driver where possible']],
+  c:[['Day to day driving','A chauffeur on a regular arrangement for work, family and everything in between.'],['Match days and events','Door to door for football, concerts and private events, with the car waiting when you come out.'],['Evenings out','The Landjet for a group, or an S-Class for two. Collected and home safely, whatever the hour.']],
+  l:['King\'s Road','Sloane Square','Cheyne Walk','Chelsea Harbour','Fulham Road','The Boltons','Chelsea Embankment','Stamford Bridge']},
+ heathrow:{t:'Heathrow',k:'Airport transfers',img:'17VdaRyZQd8lpm-WLPd0DAOC0p79dmkM_',
+  h:'Heathrow <b>airport transfers.</b>',
+  p:'Met in arrivals, bags taken, car waiting close by. We track your flight, so a delay or an early landing changes nothing for you.',
+  s:[['All terminals','T2, T3, T4 and T5'],['Flight tracked','We adjust to your landing'],['Fixed price','Quoted before you book']],
+  c:[['Arrivals','Your chauffeur meets you in the arrivals hall with a name board and walks you to the car.'],['Departures','Collected with time in hand and dropped at the right terminal door, with help for your luggage.'],['Groups and families','A V-Class takes up to six with luggage. Child seats fitted before we arrive, on request.']],
+  l:['Heathrow to Mayfair','Heathrow to Knightsbridge','Heathrow to Chelsea','Heathrow to the City','Heathrow to Canary Wharf','Heathrow to Surrey','Heathrow to Gatwick','Heathrow to anywhere in the UK']},
+ gatwick:{t:'Gatwick',k:'Airport transfers',img:'1_W95CbDFA4C6RVqn_jQM0MrFHNu9Nn73',
+  h:'Gatwick <b>airport transfers.</b>',
+  p:'North or South terminal, early flight or late landing. A fixed price, a tracked flight and a chauffeur waiting when you walk out.',
+  s:[['North and South','Both terminals'],['75 to 100 min','Typical drive to central London'],['Fixed price','Quoted before you book']],
+  c:[['Arrivals','Met in the arrivals hall, luggage handled, and a quiet car for the drive into London.'],['Departures','We plan the pick up around the M23 and the time of day, so you are never rushing.'],['Onward journeys','Straight to Sussex, Surrey or Kent, or across to Heathrow for a connection.']],
+  l:['Gatwick to central London','Gatwick to Mayfair','Gatwick to Chelsea','Gatwick to Heathrow','Gatwick to Surrey','Gatwick to Sussex','Gatwick to Kent','Gatwick to anywhere in the UK']},
+ 'london-city-airport':{t:'London City Airport',k:'Airport transfers',img:'193H8M8s5apvLZIvE5j7_6UdwE0zrhFfG',
+  h:'London City Airport <b>transfers.</b>',
+  p:'The business traveller\'s airport, minutes from Canary Wharf and the City. An S-Class at the kerb so you can work, call or switch off.',
+  s:[['15 to 20 min','Typical drive to Canary Wharf'],['35 to 50 min','Typical drive to Mayfair'],['Accounts','For regular corporate travel']],
+  c:[['Corporate travel','Regular runs for executives and teams, booked by your PA and billed to one account.'],['Same day returns','Collected in the morning, driven between meetings and back for the evening flight.'],['Roadshows','A car and driver for the full day, with the schedule planned in advance.']],
+  l:['City Airport to Canary Wharf','City Airport to the City','City Airport to Mayfair','City Airport to Knightsbridge','City Airport to Heathrow','City Airport to Kent','City Airport to Essex','City Airport to anywhere in the UK']}
+};
+var SERV={
+ chauffeur:{t:'Chauffeur',k:'Services',img:'17VdaRyZQd8lpm-WLPd0DAOC0p79dmkM_',
+  h:'Chauffeur services, <b>done properly.</b>',
+  p:'A professional, uniformed driver and an immaculate Mercedes, for one journey or the whole day. On time, private, and calm about last minute changes.',
+  s:[['24/7','365 days a year'],['4 hours','Minimum hourly hire'],['UK wide','London and beyond']],
+  c:[['Airport transfers','Heathrow, Gatwick, London City and private terminals. Flight tracked, met in arrivals, fixed price.'],['Hourly hire','A car and chauffeur at your disposal from 4 hours. Shopping, meetings or a night out, as directed.'],['Corporate travel and accounts','Executive travel and roadshows, booked by your PA and billed to one monthly account.'],['Events and weddings','Arrive properly. Match days, concerts, red carpets and wedding days, timed with the venue.'],['Long distance','London to anywhere in the UK in comfort, with stops when you want them.'],['Special occasions','Birthdays, anniversaries and surprises, with the car dressed and stocked how you ask.']],
+  l:['Meet and greet in arrivals','Flight tracking','Child seats on request','Refreshments on board','Luggage assistance','Fixed quotes before you book','Vetted, uniformed chauffeurs','Total discretion']},
+ concierge:{t:'Concierge',k:'Services',img:'1TYSKNAR2XR4krdLEr-2FGheRcz9aAb5x',
+  h:'A concierge who <b>makes it happen.</b>',
+  p:'The table that is always full. The tickets that sold out. The bag with a waiting list. Tell us what you need and we get to work, quickly and quietly.',
+  s:[['Worldwide','Hotels, dining and travel'],['Fast','Requests handled with speed'],['Private','Never discussed, never shared']],
+  c:[['Dining and reservations','Restaurant bookings, private dining rooms and events, in London and abroad.'],['Tickets and hospitality','Sold out matches, concerts and shows, with hospitality where you want it.'],['Hotels and travel','Suites, villas, car rental and private travel, arranged end to end.'],['Luxury sourcing','Hermès, Chanel, Louis Vuitton and fine watches. Found and delivered.'],['Personal shopping','Gifts and wardrobe, chosen for you and brought to your door.'],['Special occasions','Proposals, birthdays and celebrations planned down to the last detail.']],
+  l:['Restaurant reservations','Private events','Event tickets and hospitality','Hotel and travel arrangements','Luxury procurement and gifting','Personal shopping','Special occasion planning','Car rental worldwide']}
+};
+
+/* ---------- build shared bits ---------- */
+function faqHTML(a){return a.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')}
+$('#faqHome').innerHTML=faqHTML(FAQ);
+$('#areaGrid').innerHTML=Object.keys(AREAS).map(function(k){var a=AREAS[k];return '<a class="area" href="#/areas/'+k+'"><div><small>'+a.k+'</small><h3>'+a.t+'</h3></div><span class="arrow">→</span></a>'}).join('');
+$('#footAreas').innerHTML=Object.keys(AREAS).map(function(k){return '<a href="#/areas/'+k+'">'+AREAS[k].t+'</a>'}).join('');
+var mq=['Airport transfers','Hourly hire','Corporate travel','Events and weddings','Long distance','Concierge','Luxury sourcing','24/7'];
+$('#marq').innerHTML=mq.concat(mq).map(function(x){return '<span>'+x+'</span>'}).join('');
+$$('[data-form]').forEach(function(m){m.appendChild($('#formTpl').content.cloneNode(true))});
+
+/* hero words */
+(function(){var h=$('#h1');function wrap(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim()){f.appendChild(document.createTextNode(w));return}var s=document.createElement('span');s.className='w';s.innerHTML='<i>'+w+'</i>';f.appendChild(s)});n.replaceChild(f,c)}else wrap(c)})}
+wrap(h);$$('.w i',h).forEach(function(i,n){i.style.transitionDelay=(n*70+100)+'ms'});})();
+
+/* ---------- inner page template ---------- */
+function inner(d,isArea){
+ return '<section class="phero"><div class="wrap"><div class="grid"><div>'+
+ '<div class="crumb"><a href="#/">Home</a> / '+(isArea?'Areas / ':'')+d.t+'</div>'+
+ '<div class="eyebrow">'+d.k+'</div><h1>'+d.h+'</h1><p class="lede">'+d.p+'</p>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px"><a class="btn btn-dark" href="#/enquire"><span>Get a quote</span></a><a class="btn btn-line" href="https://wa.me/'+PHONE+'"><span>WhatsApp us</span></a></div>'+
+ '<div class="stats">'+d.s.map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('')+'</div>'+
+ '</div><div class="ph"><img data-d="'+d.img+'" data-par=".06" alt="'+d.t+' chauffeur service"></div></div></div></section>'+
+ '<section><div class="wrap"><div class="head"><div><div class="eyebrow">'+(isArea?'How we work here':'What is included')+'</div><h2>'+(isArea?'What clients book us for <b>in '+d.t+'.</b>':'Everything under <b>one number.</b>')+'</h2></div></div>'+
+ '<div class="cols">'+d.c.map(function(x){return '<div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>'+
+ '<section class="alt"><div class="wrap"><div class="eyebrow">'+(isArea?(d.k==='Airport transfers'?'Popular routes':'Streets and places we know'):'As standard')+'</div><h2 style="max-width:16ch">'+(isArea?'Every corner, <b>covered.</b>':'The details <b>we never skip.</b>')+'</h2>'+
+ '<ul class="list">'+d.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+ (isArea?'<p class="counties" style="margin-top:36px">Looking elsewhere? '+Object.keys(AREAS).filter(function(k){return AREAS[k]!==d}).map(function(k){return '<a class="link" style="margin:0 14px 10px 0" href="#/areas/'+k+'">'+AREAS[k].t+'</a>'}).join('')+'</p>':'')+
+ '</div></section>'+
+ '<section><div class="wrap"><div style="text-align:center;margin-bottom:54px"><div class="eyebrow" style="justify-content:center">Good to know</div><h2>Before you <b>book.</b></h2></div><div class="faq">'+faqHTML(FAQ.slice(0,5))+'</div></div></section><div data-form></div>';
+}
+
+/* ---------- router ---------- */
+var pages={home:$('#p-home'),inner:$('#p-inner'),plan:$('#p-plan'),enq:$('#p-enq')},jump=null,nav=$('#nav');
+function route(){
+ var h=location.hash.replace(/^#\/?/,''),parts=h.split('/'),show='home',title='Lifestyle Secrets Group | Private Chauffeur and Concierge, London';
+ if(parts[0]==='areas'&&AREAS[parts[1]]){show='inner';pages.inner.innerHTML=inner(AREAS[parts[1]],true);title='Chauffeur '+AREAS[parts[1]].t+' | Lifestyle Secrets Group'}
+ else if(SERV[parts[0]]){show='inner';pages.inner.innerHTML=inner(SERV[parts[0]],false);title=SERV[parts[0]].t+' Services London | Lifestyle Secrets Group'}
+ else if(parts[0]==='trip-planner'){show='plan';title='London Trip Planner | Lifestyle Secrets Group'}
+ else if(parts[0]==='enquire'){show='enq';title='Make an Enquiry | Lifestyle Secrets Group'}
+ if(show==='inner'){var m=$('[data-form]',pages.inner);m.appendChild($('#formTpl').content.cloneNode(true));wire(pages.inner)}
+ Object.keys(pages).forEach(function(k){pages[k].classList.toggle('on',k===show)});
+ document.title=title;document.documentElement.classList.remove('open');
+ nav.classList.toggle('over',show==='home');
+ hydrate(pages[show]);
+ var j=jump;jump=null;
+ requestAnimationFrame(function(){if(j&&$('#'+j)){$('#'+j).scrollIntoView()}else scrollTo(0,0);onScroll();sweep()});
+}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-jump]');if(a){jump=a.dataset.jump;if(pages.home.classList.contains('on')){e.preventDefault();document.documentElement.classList.remove('open');$('#'+jump).scrollIntoView({behavior:rm?'auto':'smooth'});jump=null}else if(location.hash===''||location.hash==='#/'){route()}}});
+addEventListener('hashchange',route);
+$('#burger').addEventListener('click',function(){document.documentElement.classList.toggle('open')});
+
+/* ---------- chips + forms ---------- */
+function wire(c){
+ $$('.chips',c).forEach(function(g){if(g._w)return;g._w=1;g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;e.preventDefault();if(g.classList.contains('multi')){b.classList.toggle('on')}else{$$('.chip',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on')}if(g.closest('#planForm'))plan()})});
+ $$('form[data-enq]',c).forEach(function(f){if(f._w)return;f._w=1;
+  function data(){var d={};$$('.chips',f).forEach(function(g){d[g.dataset.k]=$$('.chip.on',g).map(function(x){return x.textContent}).join(', ')});$$('input,textarea',f).forEach(function(i){d[i.name]=i.value.trim()});d.page=location.hash||'#/';return d}
+  f.addEventListener('submit',function(e){e.preventDefault();var d=data();if(!d.name||!d.phone){(d.name?f.phone:f.name).focus();return}
+   /* TODO: POST d to the CRM webhook, which emails bookings@lifestylesecretsgroup.com and pings WhatsApp */
+   f.innerHTML='<div class="ok"><div class="tick">✓</div><h3>Thank you, '+d.name.split(' ')[0].replace(/[<>&]/g,'')+'.</h3><p>Your enquiry is with us. We will be in touch within 2 hours. If it is urgent, call +44 20 3576 2042.</p></div>'});
+  $('[data-wa]',f).addEventListener('click',function(){var d=data(),t='Hi, I would like to enquire.\nService: '+d.service+'\nCar: '+d.car+(d.date?'\nDate: '+d.date+(d.time?' at '+d.time:''):'')+(d.from?'\nPick up: '+d.from:'')+(d.to?'\nDrop off: '+d.to:'')+(d.notes?'\nNotes: '+d.notes:'')+(d.name?'\nName: '+d.name:'');open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank','noopener')})});
+ $$('form[data-magnet]',c).forEach(function(f){if(f._w)return;f._w=1;f.addEventListener('submit',function(e){e.preventDefault();
+  /* TODO: POST {email, magnet:f.dataset.magnet, plan:lastPlan} to the CRM webhook and trigger the delivery email */
+  var m=f.dataset.magnet==='trip-plan'?'Done. Your full plan is on its way.':'Done. Check your inbox shortly.';f.outerHTML='<p class="done">'+m+'</p>'})});
+}
+wire(document);
+
+/* ---------- fleet tabs ---------- */
+(function(){var t=$$('#tabs .tab'),im=$$('#stage img');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.classList.remove('on')});b.classList.add('on');im.forEach(function(x,i){x.classList.toggle('on',i==b.dataset.i)})})})})();
+
+/* ---------- trip planner ---------- */
+var lastPlan='';
+var POOL={
+ Dining:[['Long lunch in Mayfair','Table booked for you around Mount Street'],['Dinner somewhere hard to get into','Our concierge secures the reservation'],['Afternoon tea at a Park Lane hotel','Car waits outside'],['Chef\'s table evening','Collected at the door when you are ready']],
+ Shopping:[['Bond Street and Mount Street','Hourly car stays with you and keeps the bags'],['Harrods and Sloane Street','Dropped at the door, collected when you call'],['Savile Row fitting','Appointment arranged in advance'],['Private shopping appointment','Arranged by our concierge']],
+ Sightseeing:[['Westminster, the river and St Paul\'s','A driven tour, stopping where you like'],['Tower of London and Tower Bridge','Timed to miss the queues'],['Kensington Palace and Hyde Park','Short walk, car close by'],['Evening drive through the lit up city','Best seen from the Landjet']],
+ 'Football and sport':[['Match day, door to door','Dropped close to the ground, collected after the whistle'],['Stadium tour','Tickets arranged for you'],['Hospitality seats','Our concierge sources the tickets']],
+ 'Theatre and shows':[['West End show','Best available seats, car waiting at curtain down'],['Pre theatre dinner in Covent Garden','Timed around the performance'],['Live music night','Tickets and table arranged']],
+ 'Day out of London':[['Windsor and the Great Park','About an hour each way, lunch booked'],['The Cotswolds','A full day in the countryside with a driver'],['Oxford or Cambridge','College visit and a long lunch']],
+ Meetings:[['Meetings in the City and Canary Wharf','S-Class on hourly hire between appointments'],['Working breakfast in Mayfair','Car on standby for the day'],['Client dinner','Reservation and transfers handled']]
+};
+function vals(k){return $$('#planForm [data-k="'+k+'"] .chip.on').map(function(x){return x.textContent})}
+function plan(){
+ var ap=vals('airport')[0],days=+vals('days')[0],party=vals('party')[0],likes=vals('likes'),pace=vals('pace')[0];
+ if(!likes.length)likes=['Sightseeing'];
+ var per=pace==='Slow'?1:pace==='Packed'?3:2,car=(party==='Family'||party==='Friends')?'V-Class or Landjet':'S-Class';
+ var q=[],idx={},guard=0;while(q.length<days*per&&guard++<60){likes.forEach(function(l){idx[l]=idx[l]||0;var p=POOL[l];if(q.length<days*per){var it=p[idx[l]%p.length];if(l==='Day out of London'&&idx[l]>0)return;q.push(it);idx[l]++}})}
+ var html='',txt=[];
+ for(var d=1;d<=days;d++){var items=q.splice(0,per),li=[];
+  if(d===1&&ap!=='Already in London')li.push('<li>Met at '+(ap==='Private terminal'?'your private terminal':ap)+' and driven to your hotel in the '+car+'</li>');
+  items.forEach(function(it){li.push('<li>'+it[0]+'. '+it[1]+'.</li>')});
+  if(d===days&&ap!=='Already in London')li.push('<li>Collected with time in hand for your flight home</li>');
+  var name=d===1?'Arrive and settle in':d===days?'One last day':'In full swing';
+  var block='<div class="day"><small>Day '+d+'</small><h3>'+name+'</h3><ul>'+li.join('')+'</ul></div>';
+  html+=d>2?'<div class="lock"><div class="blur">'+block+'</div></div>':block;txt.push('Day '+d+': '+items.map(function(i){return i[0]}).join(', '));}
+ $('#planTitle').textContent=days+(days>1?' days':' day')+' in London, '+party.toLowerCase()+', '+pace.toLowerCase()+' pace';
+ $('#planOut').innerHTML=html+(days>2?'<p class="fine" style="margin-top:14px">Days 3 onwards unlock in the full plan.</p>':'');
+ lastPlan=txt.join(' | ');
+}
+plan();
+
+/* ---------- scroll: nav, parallax, ribbon, sheet, bar ---------- */
+var tick=0,rib=$('#ribbon'),bar=$('#bar');
+function onScroll(){tick=0;var y=scrollY,vh=innerHeight,mob=innerWidth<=1000;
+ nav.classList.toggle('solid',y>(mob&&nav.classList.contains('over')?vh-90:30));
+ bar.classList.toggle('show',y>vh*.6&&!pages.enq.classList.contains('on'));
+ var hc=$('.hero .copy');if(mob){var s=$('.sheet');if(s)s.style.setProperty('--sm',Math.max(0,10-10*Math.min(1,y/(vh*.45)))+'px');if(hc){hc.style.opacity=Math.max(0,1-y/(vh*.55));hc.style.transform='translateY('+(-y*.18)+'px)'}}else if(hc){hc.style.opacity='';hc.style.transform=''}
+ if(rm)return;
+ $$('.page.on img[data-par]').forEach(function(i){var r=i.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;i.style.transform='translateY('+((r.top+r.height/2-vh/2)*-(+i.dataset.par))+'px)'});
+ if(rib&&pages.home.classList.contains('on')){var r=rib.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<vh){var p=(vh-r.top)/(vh+r.height);rib.style.transform='translateX('+(-p*Math.max(0,rib.scrollWidth-innerWidth+40)+20)+'px)'}}
+}
+addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+
+/* ---------- reveal ---------- */
+var io='IntersectionObserver'in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+$$('.r-up').forEach(function(el,i){if(io)io.observe(el);else el.classList.add('in')});
+function sweep(){$$('.page.on .r-up').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.1&&r.bottom>-200)el.classList.add('in')})}
+addEventListener('load',sweep);setTimeout(sweep,600);
+
+route();
+requestAnimationFrame(function(){document.documentElement.classList.add('ready')});
+})();
+</script>
+</body>
+</html>
