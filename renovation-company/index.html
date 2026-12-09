@@ -1048,6 +1048,7 @@ $$('.tiles').forEach(g=>{
   });
 });
 backBtn.onclick=()=>goStep(cur-1);
+$$('.fld input').forEach(i=>i.addEventListener('input',()=>i.parentNode.classList.remove('err')));
 $('#qForm').addEventListener('submit',e=>{
   e.preventDefault();let ok=true;
   [['fName',v=>v.trim().length>1],['fPhone',v=>v.replace(/\D/g,'').length>=9],['fEmail',v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value);el.parentNode.classList.toggle('err',bad);if(bad)ok=false});
