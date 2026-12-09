@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBFAF6;--ink:#1C2218;--sage:#5A6E4D;--sage2:#7E9270;--soft:#ECF0E5;--mute:#767D6F;--grey:#ABAFA5;--line:#E6E6DE;--pad:clamp(20px,4.6vw,72px);--ease:cubic-bezier(.2,.75,.1,1);--r:28px}
+:root{--acc:#5A6E4D;--acc2:#B9CDA9;--stage:linear-gradient(180deg,#F1F4EB 0%,#DEE6D3 100%);--chip:#fff;--chipc:#1C2218;--bg:#FBFAF6;--ink:#1C2218;--sage:#5A6E4D;--sage2:#7E9270;--soft:#ECF0E5;--mute:#767D6F;--grey:#ABAFA5;--line:#E6E6DE;--pad:clamp(20px,4.6vw,72px);--ease:cubic-bezier(.2,.75,.1,1);--r:28px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -272,60 +272,294 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
   .feat em{grid-column:2;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.ln>span{transform:none}}
+
+.xhero{position:relative;height:100svh;min-height:680px;color:#fff;overflow:hidden;background:#3D4A33}
+.xhero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:xz 2.6s var(--ease) both}
+@keyframes xz{from{transform:scale(1.12)}to{transform:scale(1)}}
+.xhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,14,.52) 0%,rgba(18,24,14,.04) 30%,rgba(18,24,14,.22) 52%,rgba(18,24,14,.88) 100%)}
+.xhero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(30px,5vh,56px)}
+.xhero .eyebrow{color:#D5E3C8}
+.xhero h1{font-size:clamp(46px,7.6vw,128px);margin-top:14px}
+.xhero h1 .xg{color:rgba(255,255,255,.55)}
+.xrow{display:flex;justify-content:space-between;align-items:flex-end;gap:22px 50px;flex-wrap:wrap;margin-top:24px}
+.xrow p{font-size:clamp(16px,1.3vw,19px);color:rgba(255,255,255,.85);max-width:480px}
+.xctas{display:flex;gap:10px;flex-wrap:wrap}
+.xctas .btn-light i{background:var(--sage);color:#fff}
+.xstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(24px,4vh,44px);border-top:1px solid rgba(255,255,255,.22)}
+.xstats div{padding:18px 18px 0 0}
+.xstats div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.22)}
+.xstats b{display:block;font-size:clamp(22px,2.5vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.xstats small{font-size:13px;color:rgba(255,255,255,.72)}
+.nav:not(.solid):not(.mmopen) .logo,.nav:not(.solid):not(.mmopen) .lang b{color:#fff}
+.nav:not(.solid):not(.mmopen) .logo svg{color:#CFE0C0}
+.nav:not(.solid):not(.mmopen) .logo em,.nav:not(.solid):not(.mmopen) .lang{color:rgba(255,255,255,.72)}
+.nav:not(.solid):not(.mmopen) .btn-dark{background:#fff;color:var(--ink)}
+.cfg .trust{padding-top:34px}
+@media (max-width:900px){.xhero-in{padding-bottom:64px}.xhero{min-height:600px}}
+@media (max-width:600px){
+  .xhero h1{font-size:clamp(42px,12.6vw,64px)}
+  .xrow{margin-top:16px;gap:16px}.xrow p{font-size:15.5px}
+  .xctas{width:100%;flex-wrap:nowrap}.xctas .btn{flex:1;justify-content:space-between;padding:0 6px 0 14px;font-size:13.5px;gap:6px;height:50px}.xctas .btn i{width:34px;height:34px}
+  .xstats{grid-template-columns:1fr 1fr;margin-top:20px}
+  .xstats div{padding:12px 10px 0 0}.xstats div+div{padding-left:14px}
+  .xstats div:nth-child(3){padding-left:0;border-left:0}
+  .xstats b{font-size:22px}.xstats small{font-size:12px}
+}
+
+/* ===== 3D designer, lead magnets, sheet (shared) ===== */
+.sheet{position:relative;z-index:3;background:var(--bg)}
+.eb{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:500;font-size:15px;cursor:pointer;white-space:nowrap;transition:transform .35s var(--ease),opacity .3s}
+.eb:hover{transform:translateY(-2px)}
+.eb svg{width:14px;height:14px}
+.eb.acc{background:var(--acc)}
+.eb.ghost{background:transparent;color:var(--mute);padding:0 4px}
+.eb.ghost:hover{transform:none;color:var(--ink)}
+.eb[hidden]{display:none}
+
+.cfg{padding:clamp(64px,7.5vw,120px) 0 clamp(30px,4vw,60px)}
+.cfg-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3.2vw,46px)}
+.cfg-h h2{font-size:clamp(36px,4.8vw,74px);margin-top:14px}
+.cfg-h h2 .g{color:var(--grey)}
+.cfg-h .lead{max-width:400px}
+.cfg-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(380px,1fr);background:#fff;border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 60px 110px -80px rgba(20,24,16,.55)}
+.cfg-stage{position:relative;min-height:clamp(500px,70vh,740px);background:var(--stage);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cfg-stage.grab{cursor:grabbing}
+.cfg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
+.cfg-stage.ready canvas{opacity:1}
+.cfg-fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cfg-stage.nogl .cfg-fb{display:block}
+.cfg-stage.nogl canvas,.cfg-stage.nogl .cfg-hint{display:none}
+.cfg-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13.5px;color:var(--chipc);opacity:.6;transition:opacity .4s}
+.cfg-stage.ready .cfg-load,.cfg-stage.nogl .cfg-load{opacity:0}
+.cfg-live{position:absolute;left:18px;top:18px;right:18px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.cfg-live span{font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;background:var(--chip);color:var(--chipc);box-shadow:0 6px 18px -12px rgba(0,0,0,.4)}
+.cfg-live span.pop{animation:chipPop .5s var(--ease)}
+@keyframes chipPop{0%{transform:scale(.86);opacity:.3}100%{transform:none;opacity:1}}
+.cfg-hint{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--chipc);opacity:.7;pointer-events:none}
+.cfg-hint svg{width:18px;height:18px}
+.cfg-facts{position:absolute;left:22px;bottom:18px;display:flex;gap:26px;pointer-events:none;color:var(--chipc)}
+.cfg-facts b{display:block;font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.cfg-facts small{font-size:12px;opacity:.65}
+
+.cfg-panel{display:flex;flex-direction:column;padding:clamp(22px,2.3vw,34px);min-width:0}
+.cfg-prog{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.cfg-prog b{font-weight:500;color:var(--ink)}
+.cfg-bar{height:3px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+.cfg-bar i{display:block;height:100%;width:16.6%;background:var(--acc);border-radius:3px;transition:width .6s var(--ease)}
+#cfgSteps{display:flex;flex-direction:column}
+.cs{display:none;flex-direction:column;padding-top:26px}
+.cs.on{display:flex;animation:csIn .55s var(--ease)}
+@keyframes csIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.cs h3{font-size:clamp(24px,2.1vw,32px);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+.cs>p{font-size:14.5px;color:var(--mute);margin-top:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:12px;cursor:pointer;transition:border-color .25s,background .25s,transform .3s var(--ease);display:flex;flex-direction:column;gap:10px;font:inherit;color:inherit}
+.opt:hover{transform:translateY(-2px);border-color:var(--grey)}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+.opt img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--soft)}
+.opt b{font-weight:500;font-size:15.5px;letter-spacing:-.015em;display:block}
+.opt small{font-size:12.5px;color:var(--mute);display:block;margin-top:1px}
+.opt>svg{width:44px;height:36px;color:var(--acc);margin:4px 0 2px}
+.opt .ck{position:absolute;top:9px;right:9px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .35s var(--ease);z-index:2}
+.opt .ck svg{width:11px;height:11px}
+.opt.on .ck{transform:scale(1)}
+.size-n{font-size:clamp(60px,6vw,92px);font-weight:500;letter-spacing:-.055em;line-height:1;margin-top:20px;font-variant-numeric:tabular-nums}
+.size-n small{font-size:.28em;color:var(--mute);letter-spacing:-.01em;margin-left:8px}
+.rg{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:14px;cursor:pointer}
+.rg::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--line) var(--p,50%))}
+.rg::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
+.rg::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--acc);margin-top:-11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.rg::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--acc)}
+.rg-s{display:flex;justify-content:space-between;font-size:12.5px;color:var(--grey);margin-top:2px}
+.seg-l{font-size:13px;color:var(--mute);margin-top:22px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--soft);margin-top:8px;align-self:flex-start}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;padding:8px 18px;border-radius:999px;cursor:pointer;color:var(--mute);transition:all .25s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px -4px rgba(0,0,0,.2)}
+.sws{display:grid;gap:8px;margin-top:20px}
+.sw{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;background:#fff;cursor:pointer;font:inherit;color:inherit;text-align:left;transition:border-color .25s,background .25s}
+.sw i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.sw b{font-weight:500;font-size:15px}
+.sw.on{border-color:var(--acc);background:var(--soft)}
+.sw .t{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);position:relative;flex:none}
+.sw.on .t{border-color:var(--acc);background:var(--acc)}
+.sw.on .t:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.ex .t{width:40px;height:24px;border-radius:999px;border:0;background:var(--line);transition:background .25s}
+.ex .t:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s var(--ease);inset:auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ex.on .t{background:var(--acc)}
+.ex.on .t:after{transform:translateX(16px);inset:auto;left:3px;top:3px;background:#fff}
+.ex svg{width:22px;height:22px;color:var(--acc);flex:none}
+.ex small{display:block;font-size:12.5px;color:var(--mute)}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.fl label{display:block;font-size:12.5px;color:var(--mute)}
+.fl .full{grid-column:1/-1}
+.fl input{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;background:var(--bg);outline:0;margin-top:5px;font-size:15px;transition:border-color .2s}
+.fl input:focus{border-color:var(--acc);background:#fff}
+.fl .bad input{border-color:#C8553D}
+.chipset{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chipset button{border:1.5px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:14px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.chipset button.on{border-color:var(--acc);background:var(--soft)}
+.cfg-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:24px}
+.cfg-note{font-size:12.5px;color:var(--grey);margin-top:14px}
+.cfg-done{display:none;flex-direction:column;justify-content:center;flex:1;padding:20px 0;animation:csIn .6s var(--ease)}
+.cfg-done .ok{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.cfg-done .ok svg{width:24px;height:24px}
+.cfg-done h3{font-size:clamp(28px,2.6vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin-top:22px}
+.cfg-done p{color:var(--mute);margin-top:12px}
+.cfg-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.cfg-sum span{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--soft)}
+.cfg-panel.done .cfg-prog,.cfg-panel.done .cfg-bar,.cfg-panel.done .cs,.cfg-panel.done .cfg-nav,.cfg-panel.done .cfg-note{display:none}
+.cfg-panel.done .cfg-done{display:flex}
+
+/* lead magnets */
+.mag{padding:clamp(60px,7vw,120px) 0}
+.mag-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.mag-h h2{font-size:clamp(36px,4.6vw,70px);margin-top:14px}
+.mag-h h2 .g{color:var(--grey)}
+.mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(32px,4vw,56px)}
+.mc{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.mc:hover{transform:translateY(-6px);box-shadow:0 40px 70px -50px rgba(20,24,16,.5)}
+.mc-im{position:relative;aspect-ratio:16/9.5;overflow:hidden;background:var(--soft)}
+.mc-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mc:hover .mc-im img{transform:scale(1.05)}
+.mc-tag{position:absolute;left:14px;top:14px;font-size:12px;font-weight:500;background:#fff;color:var(--ink);padding:6px 11px;border-radius:999px}
+.mc-b{padding:22px;display:flex;flex-direction:column;flex:1}
+.mc h3{font-size:clamp(21px,1.75vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.12}
+.mc p{font-size:14.5px;color:var(--mute);margin-top:8px}
+.mf{display:flex;gap:8px;margin-top:auto;padding-top:20px}
+.mf.col{flex-direction:column}
+.mf input{flex:1;min-width:0;height:50px;border-radius:999px;border:1.5px solid var(--line);padding:0 18px;background:var(--bg);outline:0;font-size:15px}
+.mf.col input{flex:none}
+.mf input:focus{border-color:var(--acc);background:#fff}
+.mf input.bad{border-color:#C8553D}
+.mf .eb{padding:0 20px}
+.mok{display:none;align-items:center;gap:10px;margin-top:auto;padding-top:20px;font-size:14.5px;font-weight:500;color:var(--acc)}
+.mok svg{width:20px;height:20px;flex:none}
+.mc.sent .mf{display:none}.mc.sent .mok{display:flex}
+.mc.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mc.dk p{color:rgba(255,255,255,.62)}
+.mc.dk .mf input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+.mc.dk .mf input::placeholder{color:rgba(255,255,255,.45)}
+.mc.dk .eb{background:#fff;color:var(--ink)}
+.mc.dk .mok{color:var(--acc2)}
+.mc.dk .mc-tag{position:static;align-self:flex-start;background:rgba(255,255,255,.12);color:#fff;margin-bottom:16px}
+.calc-l{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6);margin-top:22px}
+.calc-l b{color:#fff;font-weight:500;font-size:15px}
+.mc.dk .rg::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--acc2) var(--p,50%),rgba(255,255,255,.16) var(--p,50%))}
+.mc.dk .rg::-webkit-slider-thumb{border-color:var(--acc2)}
+.calc-o{margin-top:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.calc-o b{display:block;font-size:clamp(44px,4.2vw,64px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--acc2);font-variant-numeric:tabular-nums}
+.calc-o span{font-size:13.5px;color:rgba(255,255,255,.62)}
+.calc-f{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:10px}
+.qz{margin-top:18px;display:grid;gap:14px}
+.qz small{font-size:12.5px;color:rgba(255,255,255,.55);display:block}
+.mc.dk .chipset button{background:transparent;border-color:rgba(255,255,255,.2);color:#fff;font-size:13.5px;padding:8px 13px}
+.mc.dk .chipset button.on{background:#fff;color:var(--ink);border-color:#fff}
+
+.xs-s{display:none}
+/* slide-in + mobile bar */
+.slide{position:fixed;right:22px;bottom:22px;z-index:60;width:340px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 40px 80px -40px rgba(20,24,16,.55);transform:translateY(140%);transition:transform .8s var(--ease)}
+.slide.on{transform:none}
+.slide h4{font-size:19px;font-weight:500;letter-spacing:-.03em;padding-right:26px}
+.slide p{font-size:13.5px;color:var(--mute);margin-top:6px}
+.slide .mf{padding-top:14px}
+.slide .mf input{height:46px}.slide .eb{height:46px}
+.slide .x{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:16px;line-height:1;color:var(--mute)}
+.slide.sent .mf{display:none}.slide.sent .mok{display:flex;padding-top:14px}
+.mbar{display:none}
+@media (max-width:1000px){
+  .cfg-card{grid-template-columns:1fr;border-radius:26px}
+  .cfg-stage{min-height:0;height:min(42svh,350px)}
+  .cfg-facts{display:none}
+  .mag-grid{grid-template-columns:1fr}
+  .mc-im{aspect-ratio:16/8}
+}
+@media (max-width:900px){
+  .hero,.xhero{position:sticky;top:0}
+  .sheet{margin-top:-30px;clip-path:inset(0 calc(8px*(1 - var(--sh,0))) 0 calc(8px*(1 - var(--sh,0))) round calc(26px*(1 - var(--sh,0))) calc(26px*(1 - var(--sh,0))) 0 0)}
+  .sheet.flat{clip-path:none}
+  .cfg{padding-top:44px}
+  .slide{display:none}
+  .mbar{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.45);border:1px solid var(--line);transform:translateY(160%);transition:transform .6s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:500}
+  .mbar a:first-child{background:var(--ink);color:#fff}
+  .mbar a:last-child{background:var(--soft);color:var(--ink)}
+}
+@media (max-width:600px){
+  .xs-h{display:none}.xs-s{display:inline}
+  .cfg-card{margin:0 calc(var(--pad)*-.45)}
+  .cfg-panel{padding:20px 16px 18px}
+  .opts.c3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .opts.c3 .opt{padding:10px 8px}
+  .opt b{font-size:14.5px}
+  .fl{grid-template-columns:1fr}
+  .cfg-live span{font-size:11.5px;padding:6px 10px}
+  .cfg-hint span{display:none}
+}
 </style>
 </head>
-<body class="lock">
-
-<!-- LOADER -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="ld-stage" id="ldStage">
-    <svg class="ld-outline" id="ldOut"><rect id="ldRect" x="0.5" y="0.5" rx="28" pathLength="1" style="width:calc(100% - 1px);height:calc(100% - 1px)"/></svg>
-    <div class="ld-logo" id="ldLogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>EcoBuild</div>
-  </div>
-  <p class="ld-count" id="ldCount">0%</p>
-</div>
-<div class="ld-reveal" id="ldReveal" aria-hidden="true"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/8cdbe233-ce97-4940-80cf-8d0c75fde8f3/hero-building.webp" alt=""></div>
+<body>
 
 <!-- NAV -->
 <header class="nav" id="nav">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>EcoBuild<em>Living</em></a>
   <nav class="links" aria-label="Main">
-    <a href="#homes">Homes</a><a href="#process">Process</a><a href="#sustainability">Sustainability</a><a href="#professionals">Professionals</a><a href="#financing">Financing</a>
+    <a href="#design">Design in 3D</a><a href="#homes">Homes</a><a href="#process">Process</a><a href="#sustainability">Sustainability</a><a href="#professionals">Professionals</a><a href="#financing">Financing</a>
   </nav>
   <div class="nav-r">
     <span class="lang"><b>EN</b> · NL · DE · FR</span>
-    <a class="btn btn-dark" href="#contact">Plan a call <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
+    <a class="btn btn-dark" href="#design">Design yours <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
     <button class="burger" id="burger" aria-label="Menu"><span></span></button>
   </div>
 </header>
 <div class="mm" id="mm">
-  <a href="#homes">Homes</a><a href="#process">Process</a><a href="#sustainability">Sustainability</a><a href="#professionals">Professionals</a><a href="#financing">Financing</a>
-  <a class="btn btn-dark" href="#contact">Plan a call <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
+  <a href="#design">Design in 3D</a><a href="#homes">Homes</a><a href="#process">Process</a><a href="#sustainability">Sustainability</a><a href="#professionals">Professionals</a><a href="#financing">Financing</a>
+  <a class="btn btn-dark" href="#design">Design yours <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 </div>
 
 <!-- HERO -->
-<section class="hero" id="top">
-  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
-  <div class="wrap" style="position:relative">
-    <span class="eyebrow rv">Prefab eco-homes · Netherlands, Belgium &amp; beyond</span>
-    <h1 class="h" id="heroH"><span class="ln"><span>Sustainable living.</span></span><span class="ln"><span><span class="s">Tomorrow,</span> <span class="g">today.</span></span></span></h1>
-    <p class="lead rv d2">Made-to-measure eco-homes for families, carers and developers. Fixed price, energy label A++++, and keys in an average of 14 weeks.</p>
-    <div class="hero-ctas rv d3">
-      <a class="btn btn-dark" href="#homes">Explore our homes <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
-      <a class="btn btn-light" href="#contact">Download price guide <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v9M3 7l4 4 4-4M2 13h10"/></svg></i></a>
+<section class="xhero" id="top">
+  <img class="xhero-img" src="https://www.ecobuildliving.nl/__l5e/assets-v1/8cdbe233-ce97-4940-80cf-8d0c75fde8f3/hero-building.webp" alt="EcoBuild prefab eco-home" fetchpriority="high">
+  <div class="xhero-in"><div class="wrap">
+    <span class="eyebrow">Prefab eco-homes · Netherlands, Belgium &amp; beyond</span>
+    <h1 class="h" id="heroH"><span class="ln"><span>Sustainable living.</span></span><span class="ln"><span>Tomorrow, <span class="xg">today.</span></span></span></h1>
+    <div class="xrow">
+      <p>Made-to-measure eco-homes for families, carers and developers. Fixed price, energy label A++++, and keys in an average of 14 weeks.</p>
+      <div class="xctas"><a class="btn btn-light" href="#design"><span class="xs-h">Design yours in 3D</span><span class="xs-s">Design in 3D</span> <i><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5z"/><path d="M2 5l6 3.5L14 5M8 8.5v6"/></svg></i></a><a class="btn ghost" href="#guides"><span class="xs-h">Get the price guide</span><span class="xs-s">Price guide</span> <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v9M3 7l4 4 4-4M2 13h10"/></svg></i></a></div>
     </div>
-  </div>
-  <div class="hero-media">
-    <div class="hm" id="hm">
-      <img id="hmImg" src="https://www.ecobuildliving.nl/__l5e/assets-v1/8cdbe233-ce97-4940-80cf-8d0c75fde8f3/hero-building.webp" alt="EcoBuild timber-frame eco-homes surrounded by greenery">
-      <div class="hm-in">
-        <div><h2 class="h">Designed with you. Built in our factory. Placed in days.</h2><p>Timber frame, wood-fibre insulation and 85% biobased materials, made to measure for your plot.</p></div>
-        <div class="chips"><div class="chip"><b>14 wks</b><small>average lead time</small></div><div class="chip"><b>A++++</b><small>standard energy label</small></div><div class="chip"><b>5 days</b><small>average placement</small></div></div>
+    <div class="xstats"><div><b>14 wks</b><small>average lead time</small></div><div><b>A++++</b><small>standard energy label</small></div><div><b>5 days</b><small>average placement</small></div><div><b>300+</b><small>homes delivered</small></div></div>
+  </div></div>
+</section>
+
+<div class="sheet">
+<!-- 3D DESIGNER -->
+<section class="cfg" id="design">
+  <div class="wrap">
+    <div class="cfg-h">
+      <div><span class="eyebrow rv">Design yours in 3D</span><h2 class="h"><span class="ln"><span>Design your home in 3D.</span></span><span class="ln"><span><span class="s">Get a fixed quote</span> <span class="g">back.</span></span></span></h2></div>
+      <p class="lead rv d2">Pick a home, size it, choose the roof and finish. We turn your design into a fixed-price quote.</p>
+    </div>
+    <div class="cfg-card rv">
+      <div class="cfg-stage" id="cfgStage">
+        <img class="cfg-fb" src="https://www.ecobuildliving.nl/__l5e/assets-v1/1a7764f0-53fe-47e7-a2eb-b96b152a1499/house-gezin.webp" alt="" loading="lazy">
+        <canvas id="cfgCv" aria-label="Interactive 3D model of your home"></canvas>
+        <span class="cfg-load">Loading your 3D model</span>
+        <div class="cfg-live" id="cfgLive"></div>
+        <div class="cfg-facts"><div><b>14 wks</b><small>average lead time</small></div><div><b>5 days</b><small>average placement</small></div><div><b>A++++</b><small>energy label</small></div></div>
+        <div class="cfg-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4"/><path d="m9 13 3 3-3 3"/></svg><span>Drag to rotate</span></div>
+      </div>
+      <div class="cfg-panel" id="cfgPanel">
+        <div class="cfg-prog"><b id="cfgStepNm"></b><span id="cfgStepNo"></span></div>
+        <div class="cfg-bar"><i id="cfgBar"></i></div>
+        <div id="cfgSteps"></div>
+        <div class="cfg-done"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h3 id="doneH"></h3><p>Our team will look at it together with your plot and reply with an honest assessment within 48 hours. No obligation.</p><div class="cfg-sum" id="doneSum"></div><a class="eb" href="#guides" style="margin-top:24px;align-self:flex-start">Get the price guide too <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+        <div class="cfg-nav"><button class="eb ghost" id="cfgBack" type="button" hidden>&larr; Back</button><button class="eb" id="cfgNext" type="button"></button></div>
+        <p class="cfg-note">No obligation. Fixed contract price, with two weeks to decide.</p>
       </div>
     </div>
-  </div>
-  <div class="trust wrap">
-    <div class="row rv"><span>300+ homes delivered in the Benelux</span><span>BENG certified</span><span>FSC timber</span><span>BREEAM-NL ready</span><span>10-year build guarantee</span></div>
+    <div class="trust"><div class="row rv"><span>300+ homes delivered in the Benelux</span><span>BENG certified</span><span>FSC timber</span><span>BREEAM-NL ready</span><span>10-year build guarantee</span></div></div>
   </div>
 </section>
 
@@ -338,10 +572,10 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
       <p class="lead rv d2">Four types, each made to measure. Start from a model, then shape it around how you live.</p>
     </div>
     <div class="homes">
-      <a class="home rv" href="#contact"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/1a7764f0-53fe-47e7-a2eb-b96b152a1499/house-gezin.webp" alt="EcoBuild family home" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Gezinswoning</small><h3>Family home</h3><p>Room for life, today and tomorrow. Space that grows with your family.</p></div></a>
-      <a class="home rv d1" href="#contact"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/0f3d1ae9-8433-405d-b170-f36506c41ff8/house-mantelzorg.webp" alt="EcoBuild care annex in a garden" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Mantelzorgwoning</small><h3>Care annex</h3><p>Care close by, with privacy kept. A home in the garden for someone you love.</p></div></a>
-      <a class="home rv d2" href="#contact"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/3f93652c-4c8a-4ad9-bb9b-bdcddb0dbd0c/house-tiny.webp" alt="EcoBuild tiny house at sunset" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Tiny House</small><h3>Tiny house</h3><p>Small in size, big in freedom. Everything you need, nothing you don't.</p></div></a>
-      <a class="home rv d3" href="#contact"><img src="https://www.ecobuildliving.nl/assets/house-tuinstudio-B8iTwoEt.webp" alt="EcoBuild garden studio" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Tuinstudio</small><h3>Garden studio</h3><p>A quiet place to rest, work or create, a few steps from your back door.</p></div></a>
+      <a class="home rv" href="#design" data-design="family"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/1a7764f0-53fe-47e7-a2eb-b96b152a1499/house-gezin.webp" alt="EcoBuild family home" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Gezinswoning</small><h3>Family home</h3><p>Room for life, today and tomorrow. Space that grows with your family.</p></div></a>
+      <a class="home rv d1" href="#design" data-design="care"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/0f3d1ae9-8433-405d-b170-f36506c41ff8/house-mantelzorg.webp" alt="EcoBuild care annex in a garden" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Mantelzorgwoning</small><h3>Care annex</h3><p>Care close by, with privacy kept. A home in the garden for someone you love.</p></div></a>
+      <a class="home rv d2" href="#design" data-design="tiny"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/3f93652c-4c8a-4ad9-bb9b-bdcddb0dbd0c/house-tiny.webp" alt="EcoBuild tiny house at sunset" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Tiny House</small><h3>Tiny house</h3><p>Small in size, big in freedom. Everything you need, nothing you don't.</p></div></a>
+      <a class="home rv d3" href="#design" data-design="studio"><img src="https://www.ecobuildliving.nl/assets/house-tuinstudio-B8iTwoEt.webp" alt="EcoBuild garden studio" loading="lazy"><span class="arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span><div class="home-t"><small>Tuinstudio</small><h3>Garden studio</h3><p>A quiet place to rest, work or create, a few steps from your back door.</p></div></a>
     </div>
   </div>
 </section>
@@ -360,6 +594,18 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
       <div class="num rv d2"><b data-count="85">0<small>%</small></b><span class="cap">biobased building materials</span></div>
       <div class="num rv d3"><b>€<span data-count="47">0</span><small>/mo</small></b><span class="cap">average energy bill</span></div>
       <div class="num rv d4"><b data-count="300">0<small>+</small></b><span class="cap">homes delivered across the Benelux</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNETS -->
+<section class="mag" id="guides">
+  <div class="wrap">
+    <div class="mag-h"><div><span class="eyebrow rv">Free tools &amp; guides</span><h2 class="h"><span class="ln"><span>Not ready to design yet?</span></span><span class="ln"><span><span class="s">Start</span> <span class="g">with the numbers.</span></span></span></h2></div><p class="lead rv d2">Three quick ways to find out what an eco-home would mean for you, before you speak to anyone.</p></div>
+    <div class="mag-grid">
+      <div class="mc rv"><div class="mc-im"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/1a7764f0-53fe-47e7-a2eb-b96b152a1499/house-gezin.webp" alt="EcoBuild family home" loading="lazy"><span class="mc-tag">Price guide</span></div><div class="mc-b"><h3>The EcoBuild price guide</h3><p>See what is included and how our fixed contract price works. Sent straight to your inbox.</p><form class="mf" data-mf novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" required><button class="eb" type="submit">Send it</button></form><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg>On its way. Check your inbox.</div></div></div>
+      <div class="mc dk rv d1"><div class="mc-b"><span class="mc-tag">Energy calculator</span><h3>What would you save on energy?</h3><p>Slide to what you pay each month today.</p><div class="calc-l"><span>Your energy bill now</span><b id="calcV"></b></div><input class="rg" id="calcR" type="range" min="80" max="450" step="5" value="190" aria-label="Your current monthly energy bill"><div class="calc-o"><b id="calcY"></b><span>saved a year, or <span id="calc10" style="color:#fff"></span> over 10 years</span></div><p class="calc-f">Compared with EcoBuild's average energy bill of €47 a month. Your home and usage will differ.</p><form class="mf" data-mf novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" required><button class="eb" type="submit">Email my savings</button></form><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Sent. Your savings breakdown is on its way.</div></div></div>
+      <div class="mc rv d2"><div class="mc-im"><img src="https://www.ecobuildliving.nl/__l5e/assets-v1/837bcccb-57cc-456d-95cb-810b1d8af403/card-family.webp" alt="Family at an EcoBuild home" loading="lazy"><span class="mc-tag">48-hour plot check</span></div><div class="mc-b"><h3>Is your plot right for an eco-home?</h3><p>Tell us where it is. You get an honest assessment within 48 hours.</p><form class="mf col" data-mf novalidate><input name="plot" placeholder="Town or postcode of your plot" required><input type="email" name="email" placeholder="Your email" autocomplete="email" required><button class="eb" type="submit">Check my plot</button></form><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Got it. You will hear from us within 48 hours.</div></div></div>
     </div>
   </div>
 </section>
@@ -460,11 +706,11 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
 <section class="cta" id="contact">
   <img src="https://www.ecobuildliving.nl/__l5e/assets-v1/3f93652c-4c8a-4ad9-bb9b-bdcddb0dbd0c/house-tiny.webp" alt="EcoBuild home at dusk" loading="lazy">
   <div class="wrap">
-    <h2 class="h"><span class="ln"><span>Your eco-home</span></span><span class="ln"><span><span style="color:#C9D8BC">starts with</span> <span style="color:rgba(255,255,255,.6)">one call.</span></span></span></h2>
-    <p class="rv d2">Tell us about your plot and plans. You'll get an honest assessment within 48 hours.</p>
+    <h2 class="h"><span class="ln"><span>Your eco-home</span></span><span class="ln"><span><span style="color:#C9D8BC">starts with</span> <span style="color:rgba(255,255,255,.6)">one design.</span></span></span></h2>
+    <p class="rv d2">Design it in 3D and send it over. You'll get an honest assessment within 48 hours.</p>
     <div class="hero-ctas rv d3">
-      <a class="btn btn-light" href="mailto:info@ecobuildliving.nl">Plan an introduction <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
-      <a class="btn ghost" href="mailto:info@ecobuildliving.nl?subject=Price%20guide">Get the price guide <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v9M3 7l4 4 4-4M2 13h10"/></svg></i></a>
+      <a class="btn btn-light" href="#design">Design yours in 3D <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
+      <a class="btn ghost" href="#guides">Get the price guide <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v9M3 7l4 4 4-4M2 13h10"/></svg></i></a>
     </div>
   </div>
 </section>
@@ -481,6 +727,10 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
     <div class="f-bot"><span>© 2026 EcoBuild Living. All rights reserved.</span><span>Privacy · Terms · Cookies</span></div>
   </div>
 </footer>
+</div><!-- /sheet -->
+<div class="slide" id="slide"><button class="x" type="button" aria-label="Close">&times;</button><h4>Want the price guide?</h4><p>See what is included and how the fixed price works.</p><form class="mf" data-mf novalidate><input type="email" placeholder="Your email" autocomplete="email" required><button class="eb" type="submit">Send it</button></form><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7"/></svg>On its way. Check your inbox.</div></div>
+<div class="mbar" id="mbar"><a href="#design">Design in 3D</a><a href="#guides">Price guide</a></div>
+
 
 <script>
 (function(){
@@ -489,37 +739,10 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
   function arm(){document.querySelectorAll('.rv,.h').forEach(function(el){if(el.id!=='heroH')io.observe(el)})}
 
-  /* LOADER */
-  var L=document.getElementById('loader'),RV=document.getElementById('ldReveal'),rvImg=RV.querySelector('img'),rect=document.getElementById('ldRect'),out=document.getElementById('ldOut'),cnt=document.getElementById('ldCount'),logo=document.getElementById('ldLogo'),stage=document.getElementById('ldStage'),hmEl=document.getElementById('hm');
-  var t0=performance.now(),DUR=reduce?10:1700;
-  function tick(now){
-    var p=Math.min(1,(now-t0)/DUR),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-    cnt.textContent=Math.round(e*100)+'%';rect.style.strokeDashoffset=1-e;
-    if(p>.15)logo.classList.add('on');
-    if(p<1)requestAnimationFrame(tick);else setTimeout(finish,200);
-  }
-  function box(r){RV.style.left=r.left+'px';RV.style.top=r.top+'px';RV.style.width=r.width+'px';RV.style.height=r.height+'px'}
-  function finish(){
-    var r=stage.getBoundingClientRect();box(r);
-    logo.style.opacity=0;cnt.style.opacity=0;
-    RV.style.transition='opacity .45s ease';RV.style.opacity=1;
-    setTimeout(function(){
-      out.style.opacity=0;L.style.opacity=0;
-      var t=hmEl.getBoundingClientRect();
-      RV.style.transition='left 1.2s cubic-bezier(.76,0,.24,1),top 1.2s cubic-bezier(.76,0,.24,1),width 1.2s cubic-bezier(.76,0,.24,1),height 1.2s cubic-bezier(.76,0,.24,1)';
-      box(t);rvImg.style.transform='scale(1)';
-      setTimeout(function(){document.getElementById('heroH').classList.add('in')},450);
-      setTimeout(function(){
-        L.remove();document.body.classList.remove('lock');arm();
-        RV.style.transition='opacity .5s ease';RV.style.opacity=0;setTimeout(function(){RV.remove()},520);
-      },1250);
-    },450);
-  }
-  requestAnimationFrame(tick);
-
+  document.getElementById('heroH').classList.add('in');arm();
   /* nav */
   var nav=document.getElementById('nav'),lastY=0;
-  addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('solid',y>40);nav.classList.toggle('up',y>lastY&&y>400);lastY=y},{passive:true});
+  addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('solid',y>innerHeight*.8);nav.classList.toggle('up',y>lastY&&y>400);lastY=y},{passive:true});
   var mm=document.getElementById('mm');document.getElementById('burger').addEventListener('click',function(){mm.classList.toggle('open');nav.classList.toggle('mmopen')});
   mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');nav.classList.remove('mmopen')})});
   var navLinks=document.querySelectorAll('.links a');
@@ -530,8 +753,7 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
   function onScroll(){
     var vh=innerHeight;
     if(!reduce){
-      var r=hm.getBoundingClientRect(),p=Math.max(0,Math.min(1,1-(r.top/vh)));
-      hm.style.transform='scale('+(0.92+0.08*p)+')';hmImg.style.transform='translateY('+(-p*6)+'%)';
+      
       var s=susImg.getBoundingClientRect();susImg.style.transform='translateY('+(((s.top/vh)-.5)*-8)+'%)';
     }
     var pr=proc.getBoundingClientRect(),q=Math.max(0,Math.min(1,(vh*.8-pr.top)/(pr.height+vh*.2)));
@@ -552,6 +774,211 @@ footer p{font-size:14.5px;color:var(--mute);margin-top:14px;max-width:300px}
   /* offers accordion */
   var offers=document.querySelectorAll('.offer');
   offers.forEach(function(o){o.addEventListener('click',function(){offers.forEach(function(x){x.classList.toggle('on',x===o)})})});
+})();
+</script>
+<script>window.ECO={"dark": false, "door": "#3F5136", "ground": "#D2DBC5", "tree": "#8DA27F", "avgBill": 47, "lastH": "Where should we send your fixed quote?", "lastP": "We look at your design and your plot, then reply with an honest assessment within 48 hours.", "locPh": "Town or postcode", "submit": "Get my fixed quote", "types": [{"id": "family", "label": "Family home", "sub": "Gezinswoning", "img": "https://www.ecobuildliving.nl/__l5e/assets-v1/1a7764f0-53fe-47e7-a2eb-b96b152a1499/house-gezin.webp", "min": 80, "max": 200, "def": 120, "depth": 7, "two": true, "df": 2, "roof": "pitched"}, {"id": "care", "label": "Care annex", "sub": "Mantelzorgwoning", "img": "https://www.ecobuildliving.nl/__l5e/assets-v1/0f3d1ae9-8433-405d-b170-f36506c41ff8/house-mantelzorg.webp", "min": 35, "max": 80, "def": 55, "depth": 5.6, "roof": "flat"}, {"id": "tiny", "label": "Tiny house", "sub": "Tiny House", "img": "https://www.ecobuildliving.nl/__l5e/assets-v1/3f93652c-4c8a-4ad9-bb9b-bdcddb0dbd0c/house-tiny.webp", "min": 18, "max": 50, "def": 30, "depth": 3.5, "roof": "mono"}, {"id": "studio", "label": "Garden studio", "sub": "Tuinstudio", "img": "https://www.ecobuildliving.nl/assets/house-tuinstudio-B8iTwoEt.webp", "min": 10, "max": 35, "def": 20, "depth": 3.4, "roof": "flat"}], "clad": [{"id": "natural", "label": "Natural timber", "hex": "#C9A273"}, {"id": "black", "label": "Black timber", "hex": "#2D2D2B"}, {"id": "brown", "label": "Warm brown timber", "hex": "#7B573C"}, {"id": "render", "label": "Light render", "hex": "#EDEAE2", "plain": true}]};</script>
+<script>
+(function(){
+var E=window.ECO,D=document,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||D).querySelector(s)}
+function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+function typ(id){return E.types.filter(function(t){return t.id===(id||S.type)})[0]}
+var CK='<span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span>';
+var ARR='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
+var ROOFS=[['pitched','Pitched','<path d="M3 18 22 5l19 13M8 15.5V30h28V15.5"/>'],['flat','Flat','<path d="M4 12h36M8 12v18h28V12"/>'],['mono','Mono-pitch','<path d="M4 7l36 8M8 8.5V30h28V14.5"/>']];
+var EXTRAS=[['solar','Solar panels','Generate your own power','<path d="M3 7h18l-2 11H5zM9 7l-1 11M15 7l1 11M4 12.5h16"/>'],['glass','Panoramic glazing','Floor-to-ceiling windows','<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h18"/>'],['terrace','Terrace with pergola','Outdoor living, built in','<path d="M3 9h18M5 9v11M19 9v11M3 20h18M9 9v-3M15 9v-3"/>'],['heat','Heat pump','All-electric heating and cooling','<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3.2"/><path d="M16 10h2M16 14h2"/>']];
+var first=E.types[0];
+var S={type:first.id,area:first.def,floors:first.df||1,roof:first.roof||'pitched',clad:E.clad[0].id,ex:{},plot:''},roofTouched=false,step=0,N=6;
+
+/* ---------- panel ---------- */
+var steps=$('#cfgSteps');
+steps.innerHTML=
+'<div class="cs on"><h3>What would you like to build?</h3><p>Pick a starting point. Everything is made to measure.</p><div class="opts'+(first.img?'':' c3')+'" id="oType">'+E.types.map(function(t){return '<button type="button" class="opt" data-v="'+t.id+'">'+CK+(t.img?'<img src="'+t.img+'" alt="" loading="lazy">':'<svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'+t.icon+'</svg>')+'<span><b>'+t.label+'</b><small>'+t.sub+'</small></span></button>'}).join('')+'</div></div>'+
+'<div class="cs"><h3>How much space do you need?</h3><p>Slide to size it. Watch the modules change.</p><div class="size-n"><span id="szN"></span><small>m²</small></div><input class="rg" id="szR" type="range" step="1" aria-label="Floor area in square metres"><div class="rg-s"><span id="szMin"></span><span id="szMax"></span></div><div id="flWrap"><div class="seg-l">Floors</div><div class="seg" id="flSeg"><button type="button" data-v="1">One floor</button><button type="button" data-v="2">Two floors</button></div></div></div>'+
+'<div class="cs"><h3>Which roof suits your plot?</h3><p>Tap to try each one on your home.</p><div class="opts c3" id="oRoof">'+ROOFS.map(function(r){return '<button type="button" class="opt" data-v="'+r[0]+'">'+CK+'<svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+r[2]+'</svg><b>'+r[1]+'</b></button>'}).join('')+'</div></div>'+
+'<div class="cs"><h3>Choose your exterior.</h3><p>A first look. Final materials are confirmed in your design.</p><div class="sws" id="oClad">'+E.clad.map(function(c){return '<button type="button" class="sw" data-v="'+c.id+'"><i style="background:'+c.hex+'"></i><b>'+c.label+'</b><span class="t"></span></button>'}).join('')+'</div></div>'+
+'<div class="cs"><h3>Anything extra?</h3><p>Switch them on to see them on your home.</p><div class="sws" id="oEx">'+EXTRAS.map(function(x){return '<button type="button" class="sw ex" data-v="'+x[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">'+x[3]+'</svg><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><span class="t"></span></button>'}).join('')+'</div></div>'+
+'<div class="cs"><h3>'+E.lastH+'</h3><p>'+E.lastP+'</p><div class="fl"><label id="fNameL">Your name<input id="fName" autocomplete="name" placeholder="Full name"></label><label id="fMailL">Email<input id="fMail" type="email" autocomplete="email" placeholder="you@email.com"></label><label>Phone (optional)<input id="fTel" type="tel" autocomplete="tel" placeholder="Phone number"></label><label>Where is your plot?<input id="fLoc" placeholder="'+E.locPh+'"></label><div class="full"><label>Do you already have a plot?</label><div class="chipset" id="fPlot"><button type="button">Yes, I have a plot</button><button type="button">Still looking</button><button type="button">It&rsquo;s my garden</button></div></div><input id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div></div>';
+
+var panel=$('#cfgPanel'),css=$$('.cs',steps),bBack=$('#cfgBack'),bNext=$('#cfgNext'),bar=$('#cfgBar'),stepNo=$('#cfgStepNo'),stepNm=$('#cfgStepNm'),live=$('#cfgLive');
+var NAMES=['Home type','Size','Roof','Exterior','Extras','Your details'];
+function lab(list,id){for(var i=0;i<list.length;i++)if(list[i][0]===id)return list[i][1]}
+function cladOf(){return E.clad.filter(function(c){return c.id===S.clad})[0]}
+function summary(){var a=[typ().label,S.area+' m²'+(S.floors>1?' · 2 floors':''),lab(ROOFS,S.roof)+' roof',cladOf().label];EXTRAS.forEach(function(x){if(S.ex[x[0]])a.push(x[1])});return a}
+var lastSum=[];
+function paint(){
+  $$('#oType .opt').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.type)});
+  $$('#oRoof .opt').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.roof)});
+  $$('#oClad .sw').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.clad)});
+  $$('#oEx .sw').forEach(function(b){b.classList.toggle('on',!!S.ex[b.dataset.v])});
+  $$('#flSeg button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===S.floors)});
+  var t=typ(),r=$('#szR');r.min=t.min;r.max=t.max;r.value=S.area;r.style.setProperty('--p',((S.area-t.min)/(t.max-t.min)*100)+'%');
+  $('#szN').textContent=S.area;$('#szMin').textContent=t.min+' m²';$('#szMax').textContent=t.max+' m²';
+  $('#flWrap').style.display=t.two?'':'none';
+  var s=summary();live.innerHTML=s.map(function(x,i){return '<span'+(lastSum[i]!==x?' class="pop"':'')+'>'+x+'</span>'}).join('');lastSum=s;
+}
+function go(i){step=Math.max(0,Math.min(N-1,i));css.forEach(function(c,k){c.classList.toggle('on',k===step)});bar.style.width=((step+1)/N*100)+'%';stepNo.textContent='Step '+(step+1)+' of '+N;stepNm.textContent=NAMES[step];bBack.hidden=step===0;bNext.innerHTML=(step===N-1?E.submit:step===0?'Start designing':'Continue')+' '+ARR}
+function setType(id,anim){var t=typ(id);S.type=id;S.area=t.def;S.floors=t.df||1;if(!roofTouched)S.roof=t.roof||'pitched';paint();rebuild(anim!==false)}
+$('#oType').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;setType(b.dataset.v);setTimeout(function(){if(step===0)go(1)},520)});
+$('#szR').addEventListener('input',function(){S.area=+this.value;paint();rebuild(false)});
+$('#flSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.floors=+b.dataset.v;paint();rebuild(true)});
+$('#oRoof').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;S.roof=b.dataset.v;roofTouched=true;paint();rebuild(false,'roof')});
+$('#oClad').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;S.clad=b.dataset.v;paint();rebuild(false)});
+$('#oEx').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;var k=b.dataset.v;S.ex[k]=!S.ex[k];paint();rebuild(false,S.ex[k]?k:null)});
+$('#fPlot').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#fPlot button').forEach(function(x){x.classList.toggle('on',x===b)});S.plot=b.textContent});
+bBack.addEventListener('click',function(){go(step-1)});
+bNext.addEventListener('click',function(){
+  if(step<N-1){go(step+1);return}
+  if($('#fHp').value)return;
+  var n=$('#fName').value.trim(),m=$('#fMail').value.trim(),bn=n.length<2,bm=!/.+@.+\..+/.test(m);
+  $('#fNameL').classList.toggle('bad',bn);$('#fMailL').classList.toggle('bad',bm);
+  if(bn||bm)return;
+  $('#doneH').textContent='Thanks, '+n.split(' ')[0]+'. Your design is saved.';
+  $('#doneSum').innerHTML=summary().map(function(x){return '<span>'+x+'</span>'}).join('');
+  panel.classList.add('done');leadDone=true;
+});
+$$('[data-design]').forEach(function(a){a.addEventListener('click',function(){var v=a.dataset.design;if(v&&typ(v)){setType(v);go(1)}})});
+paint();go(0);
+
+/* ---------- 3D ---------- */
+var stage=$('#cfgStage'),rebuild=function(){},pending=true;
+function init3d(T){
+  var cv=$('#cfgCv'),R;
+  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){stage.classList.add('nogl');return}
+  var dark=!!E.dark;
+  R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=dark?1.15:1.05;
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,500);
+  scene.add(new T.HemisphereLight(dark?0x8fa0c8:0xffffff,dark?0x1b1713:0xc9d2bc,dark?.9:1.7));
+  var sun=new T.DirectionalLight(dark?0xffb878:0xfff1dc,dark?2.2:3.1);sun.position.set(-16,dark?11:22,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  var sc=sun.shadow.camera;sc.left=-28;sc.right=28;sc.top=28;sc.bottom=-28;sc.near=1;sc.far=90;sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sun.shadow.radius=5;scene.add(sun);
+  function tex(rot){var c=D.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');for(var i=0;i<8;i++){var v=222+Math.round(Math.random()*33);x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(i*32,0,32,256);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(i*32,0,3,256);x.fillStyle='rgba(0,0,0,.07)';for(var k=0;k<4;k++)x.fillRect(i*32+6+Math.random()*22,0,1,256)}var t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rot){t.center.set(.5,.5);t.rotation=Math.PI/2}return t}
+  var slat=tex(false),slatH=tex(true);
+  function mat(c,r,m,o){var p={color:c,roughness:r==null?.85:r,metalness:m||0};if(o)for(var k in o)p[k]=o[k];return new T.MeshStandardMaterial(p)}
+  var M={clad:mat(0xffffff,.82,0,{map:slat}),trim:mat(0x25272a,.7,.2),glass:mat(dark?0x1a1a18:0x2b3c48,.16,dark?.2:.05,{emissive:0xffc27a,emissiveIntensity:dark?1.25:0}),roof:mat(0x3a3e42,.72,.08),roofTop:mat(dark?0x3a3d41:0x4a4d50,.9),deck:mat(0xc9a57a,.85,0,{map:slatH}),timber:mat(0xb98f62,.8),stone:mat(dark?0x6f6a62:0xdedad0,.95),white:mat(0xe6e6e2,.6,.1),panel:mat(0x101c2c,.22,.65),door:mat(E.door,.6),ground:mat(E.ground,1),tree:mat(E.tree,.95,0,{flatShading:true}),trunk:mat(0x6b5642,.9)};
+  function box(w,h,d,m,uv){var g=new T.BoxGeometry(w,h,d);if(uv){var a=g.attributes.uv,dm=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(var f=0;f<6;f++)for(var v=0;v<4;v++){var i=f*4+v;a.setXY(i,a.getX(i)*dm[f][0]/1.2,a.getY(i)*dm[f][1]/1.2)}}var o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o}
+  function at(o,x,y,z){o.position.set(x,y,z);return o}
+  var ground=new T.Mesh(new T.CircleGeometry(1,72),M.ground);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  var house=new T.Group(),site=new T.Group();scene.add(house);scene.add(site);
+  if(dark){var glow=new T.PointLight(0xffb070,40,26,1.6);glow.position.set(2,2.2,7);scene.add(glow)}
+  var drops=[],t0=-100,hl=null;
+  function clear(g){for(var i=g.children.length-1;i>=0;i--){var c=g.children[i];g.remove(c);c.traverse(function(o){if(o.geometry)o.geometry.dispose()})}}
+  function drop(o,d,key){o.userData.k=key;drops.push({o:o,y:o.position.y,d:d,k:key})}
+  function win(g,x,yb,ww,wh,z,side){var o=new T.Group(),fr=box(ww+.14,wh+.14,.08,M.trim),gl=box(ww,wh,.1,M.glass);gl.castShadow=false;o.add(fr);o.add(gl);if(wh>1.6&&ww>1.5){var mu=box(.06,wh,.12,M.trim);o.add(mu)}o.position.set(x,yb+wh/2,z);if(side)o.rotation.y=Math.PI/2;g.add(o)}
+  function tree(x,z,s){var g=new T.Group(),tr=new T.Mesh(new T.CylinderGeometry(.1*s,.15*s,1.7*s,8),M.trunk);tr.position.y=.85*s;tr.castShadow=true;g.add(tr);[[0,2.5,0,1.25],[.6,2,.3,.85],[-.55,2.1,-.2,.8]].forEach(function(c){var m=new T.Mesh(new T.IcosahedronGeometry(c[3]*s,1),M.tree);m.position.set(c[0]*s,c[1]*s,c[2]*s);m.castShadow=true;g.add(m)});g.position.set(x,0,z);site.add(g)}
+  function bush(x,z,s){var m=new T.Mesh(new T.IcosahedronGeometry(s,1),M.tree);m.position.set(x,s*.6,z);m.scale.y=.75;m.castShadow=true;site.add(m)}
+  var fit={r:10,cy:2},dist=40,cy=2,az=-.62,el=.34,auto=!reduce,idle=0,dragging=false;
+  function build(anim,only){
+    clear(house);clear(site);drops=[];
+    var t=typ(),fl=S.floors,per=S.area/fl,defPer=t.def/(t.df||1),d=t.depth*Math.pow(per/defPer,.3),w=per/d,H=2.7,P=.25,n=Math.max(1,Math.round(w/4.2)),mw=w/n,top=P+H*fl,ov=.38,big=!!S.ex.glass,render=cladOf().plain;
+    M.clad.color.set(cladOf().hex);M.clad.map=render?null:slat;M.clad.needsUpdate=true;
+    house.add(at(box(w-.14,P,d-.14,M.trim),0,P/2,0));
+    var doorI=Math.min(n-1,Math.floor(n/2));
+    for(var f=0;f<fl;f++)for(var i=0;i<n;i++){
+      var g=new T.Group();g.add(box(mw-.03,H-.03,d,M.clad,true));if(i<n-1)g.add(at(box(.03,H-.03,d-.03,M.trim),mw/2,0,0));g.position.set(-w/2+mw*(i+.5),P+H*(f+.5),0);
+      var zf=d/2+.01,b=-H/2;
+      if(f===0&&i===doorI){
+        var dx=n===1&&mw>3.4?-mw*.24:0;g.add(at(box(1.14,2.24,.08,M.trim),dx,b+1.12,zf));g.add(at(box(1,2.14,.12,M.door),dx,b+1.07,zf));g.add(at(box(.05,.3,.16,M.white),dx+.36,b+1.05,zf));
+        if(n===1&&mw>3.4)win(g,mw*.2,b+(big?.12:.95),Math.min(mw*.36,2),big?2.2:1.3,zf);
+      }else{var ww=big?Math.min(mw*.78,3.6):Math.min(mw*.5,2.2);win(g,0,b+(big?(f?.5:.12):.95),ww,big?(f?1.75:2.2):1.3,zf)}
+      win(g,0,b+1.15,Math.min(mw*.3,1.2),1,-d/2-.01);
+      if(i===0)win(g,-mw/2-.0,b+.95,Math.min(d*.3,1.6),1.3,0,true);
+      if(i===n-1)win(g,mw/2+.0,b+.95,Math.min(d*.3,1.6),1.3,0,true);
+      house.add(g);drop(g,(f*n+i)*.17,'mod');
+    }
+    for(var k=1;k<fl;k++)house.add(at(box(w+.03,.1,d+.03,M.trim),0,P+H*k,0));
+    house.add(at(box(1.5,.1,1,M.stone),-w/2+mw*(doorI+.5)+(n===1&&mw>3.4?-mw*.24:0),.05,d/2+.5));
+    /* roof */
+    var roof=new T.Group(),rise=0,a=0,Ls=0;roof.position.y=top;
+    if(S.roof==='flat'){roof.add(at(box(w+ov*2,.26,d+ov*2,M.roof),0,.13,0));roof.add(at(box(w+ov*2-.3,.04,d+ov*2-.3,M.roofTop),0,.27,0));rise=.3}
+    else{
+      var sh=new T.Shape(),pitched=S.roof==='pitched';
+      if(pitched){rise=d*.36;a=Math.atan2(rise,d/2);Ls=Math.hypot(d/2,rise);sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(0,rise)}
+      else{rise=d*.2;a=Math.atan2(rise,d);Ls=Math.hypot(d,rise);sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(d/2,rise)}
+      sh.closePath();
+      var gm=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:w-.03,bevelEnabled:false}),M.clad);gm.rotation.y=Math.PI/2;gm.position.x=-(w-.03)/2;gm.castShadow=gm.receiveShadow=true;roof.add(gm);
+      if(pitched){[1,-1].forEach(function(sg){var L=Ls+ov*1.3,s=box(w+ov*2,.14,L,M.roof);s.rotation.x=sg*a;s.position.set(0,rise-Math.sin(a)*L/2+.09,sg*Math.cos(a)*L/2);roof.add(s)});roof.add(at(box(w+ov*2,.1,.34,M.roof),0,rise+.12,0))}
+      else{var L2=Ls+ov*2,s2=box(w+ov*2,.14,L2,M.roof);s2.rotation.x=a;s2.position.set(0,rise/2+.1,0);roof.add(s2)}
+    }
+    if(S.ex.solar){
+      var pw=1.05,pl=1.7,sg2=new T.Group(),cols=Math.max(1,Math.min(9,Math.floor((w-.5)/(pw+.06))));
+      if(S.roof==='flat'){var rows=d>6.2?2:1;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var p=box(pw,.05,pl,M.panel);p.rotation.x=.3;p.position.set((c-(cols-1)/2)*(pw+.06),.62,rows===1?-d*.08:(r?d*.22:-d*.2));sg2.add(p);var lg=box(pw*.8,.5,.05,M.trim);lg.position.set(p.position.x,.5,p.position.z-pl*.42);sg2.add(lg)}}
+      else{var span=S.roof==='pitched'?Ls:Ls,rws=span>pl*2+.9?2:1,pll=Math.min(pl,span-.5);for(var r2=0;r2<rws;r2++)for(var c2=0;c2<cols;c2++){var p2=box(pw,.05,pll,M.panel);p2.position.set((c2-(cols-1)/2)*(pw+.06),0,(r2-(rws-1)/2)*(pll+.06));sg2.add(p2)}
+        sg2.rotation.x=a;if(S.roof==='pitched')sg2.position.set(0,rise-Math.sin(a)*Ls/2+.2,Math.cos(a)*Ls/2);else sg2.position.set(0,rise/2+.22,0)}
+      roof.add(sg2);
+    }
+    house.add(roof);drop(roof,n*fl*.17+.1,'roof');
+    if(S.ex.terrace){
+      var tw=Math.min(Math.max(w*.6,3),7),td=2.8,tg=new T.Group();tg.position.set(w/2-tw/2,0,d/2+td/2+.02);
+      tg.add(at(box(tw,.16,td,M.deck,true),0,.13,0));
+      [[-1,1],[1,1]].forEach(function(q){tg.add(at(box(.1,2.4,.1,M.timber),q[0]*(tw/2-.08),1.4,td/2-.08))});
+      tg.add(at(box(tw,.12,.1,M.timber),0,2.6,td/2-.08));tg.add(at(box(.1,.12,td,M.timber),-(tw/2-.08),2.6,0));tg.add(at(box(.1,.12,td,M.timber),tw/2-.08,2.6,0));
+      for(var q2=1;q2<Math.round(tw/.55);q2++)tg.add(at(box(.05,.07,td,M.timber),-tw/2+q2*(tw/Math.round(tw/.55)),2.68,0));
+      house.add(tg);drop(tg,n*fl*.17+.45,'terrace');
+    }
+    if(S.ex.heat){var hp=new T.Group();hp.position.set(-w/2-.62,0,-d*.18);hp.add(at(box(.9,.06,1.3,M.stone),0,.03,0));hp.add(at(box(.42,.88,1.02,M.white),0,.5,0));var fan=new T.Mesh(new T.CylinderGeometry(.3,.3,.03,28),M.trim);fan.rotation.z=Math.PI/2;fan.position.set(-.22,.52,0);hp.add(fan);house.add(hp);drop(hp,n*fl*.17+.5,'heat')}
+    /* site */
+    var gr=Math.max(w,d)*.9+8;ground.scale.set(gr,gr,1);
+    site.add(at(box(1.3,.04,gr-d/2-1.5,M.stone),-w/2+mw*(doorI+.5),.02,d/2+1+(gr-d/2-1.5)/2));
+    tree(-w/2-3.2,-d/2-2.4,1.25);tree(w/2+3.6,-d/2-1.2,.9);tree(-w/2-5.6,d/2-1.2,.75);bush(w/2+1.4,d/2+.9,.55);bush(-w/2-1.3,d/2+.7,.45);bush(w/2+2.2,d/2+1.5,.4);
+    fit={r:Math.hypot(w/2+(S.ex.terrace?1:0)+1.5,(top+rise)/2+.5,d/2+(S.ex.terrace?3:1.5)),cy:(top+rise)*.42};
+    if(anim&&!reduce){t0=performance.now()/1000}else{t0=-100;if(only&&!reduce){var ok=only==='solar'?'roof':only;drops.forEach(function(x){if(x.k===ok){x.d=0;x.solo=performance.now()/1000}})}}
+    if(only==='glass')pulse=performance.now()/1000;
+    wake();
+  }
+  var pulse=0;
+  function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  if(window.ResizeObserver)new ResizeObserver(function(){size();wake()}).observe(stage);else addEventListener('resize',size);
+  var vis=false,raf=0;
+  function frame(ms){
+    raf=0;if(!vis)return;
+    var now=ms/1000,busy=false;
+    drops.forEach(function(x){var base=x.solo||t0,k=(now-base-x.d)/.75;if(k<=0){x.o.visible=false;busy=true;return}x.o.visible=true;if(k>=1){x.o.position.y=x.y;return}busy=true;var e=1-Math.pow(1-k,4);x.o.position.y=x.y+(1-e)*(x.solo?2.4:7)});
+    if(pulse){var pk=(now-pulse)/.9;M.glass.emissiveIntensity=(dark?1.25:0)+(pk<1?Math.sin(pk*Math.PI)*1.6:0);if(pk>=1)pulse=0;else busy=true}
+    if(auto){busy=true;if(!dragging&&now>idle)az+=.0021}
+    var asp=cam.aspect||1,td=fit.r/Math.sin(15*Math.PI/180)*(asp<1.15?1.15/asp:1)*1.08;
+    if(Math.abs(td-dist)>.01||Math.abs(fit.cy-cy)>.005){dist+=(td-dist)*.09;cy+=(fit.cy-cy)*.09;busy=true}
+    cam.position.set(Math.sin(az)*Math.cos(el)*dist,cy+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);cam.lookAt(0,cy,0);
+    R.render(scene,cam);
+    if(busy||dragging)raf=requestAnimationFrame(frame);
+  }
+  function wake(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;wake()},{threshold:.05}).observe(stage);
+  var px=0,py=0;
+  stage.addEventListener('pointerdown',function(e){dragging=true;px=e.clientX;py=e.clientY;stage.classList.add('grab');try{stage.setPointerCapture(e.pointerId)}catch(_){}wake()});
+  stage.addEventListener('pointermove',function(e){if(!dragging)return;az-=(e.clientX-px)*.0075;el=Math.max(.12,Math.min(1.15,el+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
+  function up(){if(!dragging)return;dragging=false;stage.classList.remove('grab');idle=performance.now()/1000+5;wake()}
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')up()});
+  size();rebuild=build;build(true);
+  dist=fit.r/Math.sin(15*Math.PI/180)*1.5;
+  stage.classList.add('ready');
+  window.__eco={S:S,build:build,scene:scene};
+}
+var lazy=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;lazy.disconnect();
+  var ok=false;try{var c=D.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){}
+  if(!ok){stage.classList.add('nogl');return}
+  import(E.three||'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').then(init3d).catch(function(){stage.classList.add('nogl')});
+},{rootMargin:'900px 0px'});
+lazy.observe(stage);
+
+/* ---------- lead magnets ---------- */
+var leadDone=false;
+$$('[data-mf]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var bad=false;$$('input[required]',f).forEach(function(i){var b=i.type==='email'?!/.+@.+\..+/.test(i.value.trim()):i.value.trim().length<2;i.classList.toggle('bad',b);if(b)bad=true});if(bad)return;f.closest('.mc,.slide').classList.add('sent');leadDone=true;if(f.closest('.slide'))setTimeout(function(){slide.classList.remove('on')},3200)})});
+$$('.chipset[data-one]').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',c).forEach(function(x){x.classList.toggle('on',x===b)})})});
+var cr=$('#calcR');
+if(cr){var eur=function(n){return '€'+Math.round(n).toLocaleString('en-GB')},cu=function(){var v=+cr.value,sv=Math.max(0,(v-E.avgBill)*12);cr.style.setProperty('--p',((v-cr.min)/(cr.max-cr.min)*100)+'%');$('#calcV').textContent=eur(v)+' a month';$('#calcY').textContent=eur(sv);$('#calc10').textContent=eur(sv*10)};cr.addEventListener('input',cu);cu()}
+
+/* ---------- sheet, slide-in, mobile bar ---------- */
+var sheet=$('.sheet'),slide=$('#slide'),mbar=$('#mbar'),design=$('#design'),shown=false,closed=false;
+try{closed=sessionStorage.getItem('ecoSlide')==='1'}catch(e){}
+if(slide)$('.x',slide).addEventListener('click',function(){slide.classList.remove('on');closed=true;try{sessionStorage.setItem('ecoSlide','1')}catch(e){}});
+function sc(){
+  var y=window.scrollY,vh=innerHeight;
+  if(sheet&&innerWidth<=900){var p=Math.max(0,Math.min(1,y/(vh*.45)));sheet.style.setProperty('--sh',p.toFixed(3));sheet.classList.toggle('flat',p>=1)}
+  var dr=design.getBoundingClientRect(),inD=dr.top<vh*.7&&dr.bottom>vh*.3,max=D.documentElement.scrollHeight-vh;
+  if(mbar)mbar.classList.toggle('on',y>vh*.7&&!inD&&y<max-500);
+  var gd=D.getElementById('guides');if(slide&&!shown&&!closed&&!leadDone&&!inD&&gd&&gd.getBoundingClientRect().bottom<vh*.2){shown=true;slide.classList.add('on')}
+}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
 })();
 </script>
 </body>
