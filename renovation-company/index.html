@@ -596,7 +596,7 @@ body{overflow-x:clip}
 <div class="stats">
   <div class="stat" data-r><div class="n"><span data-count="25">0</span><sup>yrs</sup></div><div class="l">Of trade relationships behind every job</div></div>
   <div class="stat" data-r style="--d:80ms"><div class="n"><span data-count="3">0</span><sup>counties</sup></div><div class="l">Kilkenny, Carlow and Laois</div></div>
-  <div class="stat" data-r style="--d:160ms"><div class="n"><span data-count="2">0</span><sup>owners</sup></div><div class="l">Mark and John, both carpenters by trade</div></div>
+  <div class="stat" data-r style="--d:160ms"><div class="n">100<sup>s</sup></div><div class="l">Of happy clients across Ireland</div></div>
   <div class="stat" data-r style="--d:240ms"><div class="n"><span data-count="1">0</span><sup>contact</sup></div><div class="l">One point of contact from design to handover</div></div>
 </div>
 
@@ -684,7 +684,7 @@ body{overflow-x:clip}
   <div class="wrap">
     <div class="label" data-r>Get a quote</div>
     <h2 class="h2" data-split><span class="thin">Tell us what you need.</span> <b>We will ring you back.</b></h2>
-    <p class="lead" data-r>Two quick steps. Pick the kind of job, leave your name and number, and Mark or John will give you a call.</p>
+    <p class="lead" data-r>Two quick steps. Pick the kind of job, leave your name and number, and we will give you a call.</p>
   </div>
 
   <div class="qbox" data-r>
@@ -757,7 +757,7 @@ body{overflow-x:clip}
         <div class="done" id="done">
           <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0f9e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3><span class="thin">Lights on.</span> <b>We have your details.</b></h3>
-          <p id="doneTxt">Thanks. Mark or John will ring you back to talk it through.</p>
+          <p id="doneTxt">Thanks. We will ring you back to talk it through.</p>
           <a href="#work" class="btn btn-g" style="margin-top:20px">See what we take on</a>
         </div>
       </div>
@@ -834,7 +834,7 @@ body{overflow-x:clip}
     <svg class="logo-mk" viewBox="0 0 26 26" fill="none"><rect x=".75" y=".75" width="24.5" height="24.5" rx="7" stroke="#0f9e6c" stroke-width="1.5"/><path d="M6.5 13.5L13 7.5l6.5 6M8.5 12v7h9v-7" stroke="#0e1714" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>RENOVATION<small>COMPANY</small></span>
   </a>
-  <p style="margin-top:16px;max-width:36ch">Home renovation experts for Kilkenny city and county, County Carlow and County Laois. Owned and run by Mark and John.</p>
+  <p style="margin-top:16px;max-width:36ch">Home renovation experts for Kilkenny city and county, County Carlow and County Laois. Owned and run by carpenters by trade.</p>
   <div class="fgrid">
     <div><small>Call</small><a href="tel:+353874415482">087 441 5482</a></div>
     <div><small>Email</small><a href="mailto:info@renovationcompany.ie">info@renovationcompany.ie</a></div>
@@ -897,7 +897,7 @@ const ic={
  pencil:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 6l3 3"/>'
 };
 const B1=[['pencil','Design and build','One team'],['user','One point of contact',''],['key','Turnkey projects',''],['award','25 years of trade relationships',''],['home','Farmhouse renovations','']];
-const B2=[['pin','Kilkenny city and county',''],['pin','County Carlow',''],['pin','County Laois',''],['star','Hundreds of happy clients',''],['shield','Owned by two carpenters','Mark and John']];
+const B2=[['pin','Kilkenny city and county',''],['pin','County Carlow',''],['pin','County Laois',''],['star','Hundreds of happy clients',''],['shield','Run by carpenters by trade','']];
 const badge=([k,t,s])=>`<div class="badge"><span class="bi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></span>${t}${s?`<small>· ${s}</small>`:''}</div>`;
 const fill=(el,arr)=>{const set=`<div class="mq-set">${arr.map(badge).join('')}${arr.map(badge).join('')}</div>`;el.innerHTML=set+set};
 fill($('#mq1'),B1);fill($('#mq2'),B2);
@@ -1054,7 +1054,7 @@ $('#qForm').addEventListener('submit',e=>{
   [['fName',v=>v.trim().length>1],['fPhone',v=>v.replace(/\D/g,'').length>=9],['fEmail',v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value);el.parentNode.classList.toggle('err',bad);if(bad)ok=false});
   if(!ok){$('#qForm').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:320});return}
   const nm=$('#fName').value.trim().split(' ')[0];
-  $('#doneTxt').textContent=`Thanks ${nm}. Mark or John will ring you back to talk it through and arrange a site visit.`;
+  $('#doneTxt').textContent=`Thanks ${nm}. We will ring you back to talk it through and arrange a site visit.`;
   /* TODO before go-live: send this lead to Mark (email / CRM webhook). Name and phone are required, email is optional.
      const lead={type:state.type,name:$('#fName').value,phone:$('#fPhone').value,town:$('#fPost').value,email:$('#fEmail').value,note:$('#fNote').value}; */
   goStep(3);
