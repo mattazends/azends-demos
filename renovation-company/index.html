@@ -458,6 +458,34 @@ body{overflow-x:clip}
 .menu a{font-size:36px}
 .menu-open .menu a:nth-child(5){transition-delay:.44s}
 
+/* bigger logo */
+.logo{gap:12px;font-size:15.5px;letter-spacing:.2em}
+.logo-mk{width:38px;height:38px}
+.logo small{font-size:10px;letter-spacing:.34em;margin-top:3px}
+
+/* extension styles carousel */
+.xt-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 22px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.xt-track::-webkit-scrollbar{display:none}
+.xt{flex:0 0 84%;scroll-snap-align:center;min-height:500px}
+.xt h3{font-size:27px}
+.duo.inside{margin-top:14px}
+.shot{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#dfe5e1}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:14px;bottom:14px;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#0e1714}
+
+/* simpler, bigger form */
+.qstep h3{font-size:26px}
+.tile{min-height:158px}
+.tile .t{font-size:16px}
+.tile .s{font-size:12.5px}
+.fld input,.fld textarea{font-size:17px;height:62px}
+.fld textarea{height:100px}
+.fld label{font-size:16px;top:20px}
+.submit{height:60px;font-size:16.5px}
+.ring{width:100%;margin-top:10px;height:56px;font-size:15px;background:#fff;border-color:var(--line2)}
+.fine{font-size:12.5px}
+.hero-media img{object-position:64% 50%}
+
 /* ============ DESKTOP ============ */
 @media (min-width:900px){
   body{max-width:none}
@@ -467,7 +495,11 @@ body{overflow-x:clip}
   .nav-links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:500}
   .nav-links .btn{height:46px;flex:none;font-size:14px}
   .nav-r{display:none}
-  .logo{font-size:14px}.logo small{font-size:9.5px}
+  .logo{font-size:17px}.logo small{font-size:11px}.logo-mk{width:44px;height:44px}
+  .hero-media img{object-position:50% 60%}
+  .xt-track{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;max-width:1120px;margin:0 auto;padding:44px 40px 0}
+  .xt{min-height:600px}.xt h3{font-size:32px}
+  .duo.inside{margin-top:18px}.shot{aspect-ratio:4/3}
   .hero-c{max-width:1120px;margin:0 auto;padding:0 40px 130px}
   .h1{font-size:clamp(48px,min(6.2vw,10.5vh),96px);margin:20px 0 22px}
   .hero-shade{background:linear-gradient(90deg,rgba(10,10,9,.78) 0%,rgba(10,10,9,.45) 38%,rgba(10,10,9,0) 70%),linear-gradient(180deg,rgba(10,10,9,.55) 0%,rgba(10,10,9,0) 22%,rgba(10,10,9,.5) 100%)}
@@ -516,9 +548,7 @@ body{overflow-x:clip}
 <header class="hero" id="top">
   <div class="hero-frame" id="heroFrame">
     <div class="hero-media" id="heroMedia">
-      <img src="https://images.pexels.com/photos/39750370/pexels-photo-39750370.jpeg?auto=compress&cs=tinysrgb&w=900"
-           srcset="https://images.pexels.com/photos/39750370/pexels-photo-39750370.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/39750370/pexels-photo-39750370.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w"
-           sizes="100vw" alt="Large period country home with a modern extension and striped lawn" fetchpriority="high">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133807_9edea679-c7f5-4765-8b24-2508bc2ab3ef.png" alt="Irish country farmhouse with a modern flat roof extension and green fields behind" fetchpriority="high">
     </div>
     <div class="hero-shade"></div>
     <div class="hero-glow"></div>
@@ -529,7 +559,7 @@ body{overflow-x:clip}
         <span>RENOVATION<small>COMPANY</small></span>
       </a>
       <div class="nav-links">
-        <a href="#work">Projects</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#process">How it works</a>
+        <a href="#extensions">Extensions</a><a href="#work">Projects</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a><a href="#process">How it works</a>
         <a href="tel:+353874415482">087 441 5482</a>
         <a href="#quote" class="btn btn-p">Get my quote</a>
       </div>
@@ -588,7 +618,7 @@ body{overflow-x:clip}
       </div>
     </article>
     <article class="sc" data-r style="--d:100ms">
-      <img src="https://images.pexels.com/photos/16879642/pexels-photo-16879642.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Stone farmhouse in the countryside" loading="lazy">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133811_a7e7971f-5687-4fce-b001-8d6ecdede968.png" alt="Standing seam clad extension on a country farmhouse with fields behind" loading="lazy">
       <div class="sc-c">
         <small>02 · In the countryside</small>
         <h3><span class="thin">Countryside</span> <b>renovations</b></h3>
@@ -596,6 +626,39 @@ body{overflow-x:clip}
         <div class="chips"><span>Farmhouse renovations</span><span>Large country homes</span><span>Barn conversions</span></div>
       </div>
     </article>
+  </div>
+</section>
+
+<!-- ============ EXTENSIONS ============ -->
+<section class="sec" id="extensions">
+  <div class="wrap">
+    <div class="label" data-r>Extensions</div>
+    <h2 class="h2" data-split><span class="thin">Modern extensions</span> <b>that belong in the countryside.</b></h2>
+    <p class="lead" data-r>Three styles we design and build for country homes, each one made to suit the house and the view behind it.</p>
+  </div>
+  <div class="xt-track" id="xtTrack">
+    <article class="sc xt" data-r>
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133808_027902f7-6429-4b50-8c50-873a9747796a.png" alt="Flat roof kitchen extension with a roof lantern on a stone farmhouse" loading="lazy">
+      <div class="sc-c"><small>01 · Flat roof</small><h3><span class="thin">Flat roof</span> <b>extensions</b></h3>
+      <p>Clean lines, a roof lantern overhead and wide sliding doors that open the kitchen out to the garden and the fields.</p>
+      <div class="chips"><span>Roof lanterns</span><span>Sliding doors</span><span>Kitchen extensions</span></div></div>
+    </article>
+    <article class="sc xt" data-r style="--d:80ms">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133810_1a6b7b7d-df55-455c-881c-dd18558a38f1.png" alt="Vaulted gable extension with skylights on a rendered country house" loading="lazy">
+      <div class="sc-c"><small>02 · Vaulted</small><h3><span class="thin">Vaulted extensions</span> <b>with skylights</b></h3>
+      <p>A pitched roof, a glazed gable and skylights that fill the room with light. A classic look that sits well beside an older house.</p>
+      <div class="chips"><span>Vaulted ceilings</span><span>Skylights</span><span>Glazed gables</span></div></div>
+    </article>
+    <article class="sc xt" data-r style="--d:160ms">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133808_949eebd3-77c3-4231-b06d-91e9628a0045.png" alt="Standing seam metal clad extension on a whitewashed stone cottage" loading="lazy">
+      <div class="sc-c"><small>03 · Standing seam</small><h3><span class="thin">Standing seam</span> <b>cladding extensions</b></h3>
+      <p>Modern steel frame extensions wrapped in standing seam cladding. A sharp, low maintenance finish that looks right against stone or render.</p>
+      <div class="chips"><span>Steel frame</span><span>Standing seam cladding</span><span>Picture windows</span></div></div>
+    </article>
+  </div>
+  <div class="duo inside">
+    <figure class="shot" data-r><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133806_8826f0be-7dd3-4c87-b8c5-b01143666f44.png" alt="Inside a vaulted kitchen extension with oak beams and skylights" loading="lazy"><figcaption>Inside a vaulted kitchen extension</figcaption></figure>
+    <figure class="shot" data-r style="--d:100ms"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133807_3b43e431-a9f2-4c8f-b2c0-4b3a33de62e6.png" alt="Inside a flat roof extension with a large roof light and open sliding doors" loading="lazy"><figcaption>Inside a flat roof living extension</figcaption></figure>
   </div>
 </section>
 
@@ -620,8 +683,8 @@ body{overflow-x:clip}
 <section class="quote" id="quote">
   <div class="wrap">
     <div class="label" data-r>Get a quote</div>
-    <h2 class="h2" data-split><span class="thin">Build your quote</span> <b>in 60 seconds.</b></h2>
-    <p class="lead" data-r>Tap through three quick questions and watch your project take shape. Mark or John will call you back to talk it through.</p>
+    <h2 class="h2" data-split><span class="thin">Tell us what you need.</span> <b>We will ring you back.</b></h2>
+    <p class="lead" data-r>Two quick steps. Pick the kind of job, leave your name and number, and Mark or John will give you a call.</p>
   </div>
 
   <div class="qbox" data-r>
@@ -647,92 +710,54 @@ body{overflow-x:clip}
       <div class="stage-hint">Drag to rotate</div>
     </div>
 
-    <div class="steps-bar" id="stepsBar"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="steps-bar" id="stepsBar"><i class="on"></i><i></i></div>
     <div class="qstep-meta">
       <button class="back" id="backBtn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
-      <span id="stepNo">STEP 1 OF 4</span>
+      <span id="stepNo">STEP 1 OF 2</span>
     </div>
 
     <div class="qviewport">
       <!-- STEP 1 -->
       <div class="qstep on" data-step="1">
-        <h3><span class="thin">What are you</span> <b>planning?</b></h3>
+        <h3><span class="thin">What do you</span> <b>need done?</b></h3>
         <div class="tiles" data-key="type">
-          <button type="button" class="tile" data-v="Farmhouse renovation"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M16 58V32l24-17 24 17v26z"/><path class="ln" d="M50 22v-9h7v14"/><path class="ln" d="M34 58V44h12v14"/><path class="ln" d="M64 58V40h32v18"/><rect class="la" x="74" y="46" width="12" height="12"/><g class="tb a-grow"><path class="la" d="M106 58V46"/><circle class="la" cx="106" cy="40" r="6"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Farmhouse</span><span class="s">Country home renovation</span></button>
-          <button type="button" class="tile" data-v="Full house renovation"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><rect class="ln" x="30" y="8" width="60" height="50" rx="2"/><rect class="tb a-paint" x="46" y="10" width="20" height="46" fill="rgba(95,224,176,.28)"/><g class="a-roll"><rect class="la" x="44" y="6" width="24" height="9" rx="3"/><path class="la" d="M68 10h6v10H56v8"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Full renovation</span><span class="s">Strip back and rebuild</span></button>
           <button type="button" class="tile" data-v="Extension"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
             <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M14 58V30l22-16 22 16v28z"/><path class="ln" d="M30 58V44h12v14"/><g class="tb a-ext"><path class="la" d="M58 58V36h40v22" stroke-dasharray="4 3"/><path class="la" d="M58 36l40 0"/><rect class="la" x="70" y="42" width="16" height="10"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Extension</span><span class="s">Kitchen, rear or side</span></button>
-          <button type="button" class="tile" data-v="Period home restoration"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M36 58V14h48v44"/><rect class="ln" x="48" y="30" width="24" height="28"/><path class="la a-draw" d="M48 30a12 12 0 0 1 24 0"/><path class="la" d="M60 30V19M60 30l-8-7M60 30l8-7"/><circle class="fa" cx="67" cy="45" r="1.8"/><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Period home</span><span class="s">Restore and upgrade</span></button>
-          <button type="button" class="tile" data-v="Barn conversion"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M24 58V30l36-21 36 21v28z"/><g class="a-dorm"><path class="la" d="M46 58V36l14-8 14 8v22"/><path class="la" d="M60 28v30M46 45h28"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Barn conversion</span><span class="s">Outbuildings made liveable</span></button>
-          <button type="button" class="tile" data-v="Kitchen or bathroom"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M40 22V12a8 8 0 0 1 8-8h14a6 6 0 0 1 6 6v6"/><path class="ln" d="M34 22h12M68 16v4"/><circle class="fa a-drop" cx="68" cy="26" r="2.4"/><circle class="fa a-drop d2" cx="68" cy="26" r="2.4"/><path class="ln" d="M22 48h76M28 48l4 10h56l4-10"/></svg></span>
-            <span class="t">Kitchen or bath</span><span class="s">Design and fit</span></button>
+            <span class="t">Extension</span><span class="s">More room at home</span></button>
+          <button type="button" class="tile" data-v="House renovation"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 120 66"><rect class="ln" x="30" y="8" width="60" height="50" rx="2"/><rect class="tb a-paint" x="46" y="10" width="20" height="46" fill="rgba(95,224,176,.28)"/><g class="a-roll"><rect class="la" x="44" y="6" width="24" height="9" rx="3"/><path class="la" d="M68 10h6v10H56v8"/></g><path class="ln" d="M6 58h108"/></svg></span>
+            <span class="t">House renovation</span><span class="s">Part or all of the house</span></button>
+          <button type="button" class="tile" data-v="Farmhouse or old house"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M16 58V32l24-17 24 17v26z"/><path class="ln" d="M50 22v-9h7v14"/><path class="ln" d="M34 58V44h12v14"/><path class="ln" d="M64 58V40h32v18"/><rect class="la" x="74" y="46" width="12" height="12"/><g class="tb a-grow"><path class="la" d="M106 58V46"/><circle class="la" cx="106" cy="40" r="6"/></g><path class="ln" d="M6 58h108"/></svg></span>
+            <span class="t">Farmhouse or old house</span><span class="s">Doing up an older home</span></button>
+          <button type="button" class="tile" data-v="Something else"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M24 54h72" opacity=".35"/><path class="la a-draw" d="M34 46c8-14 14 4 22-8s14 6 22-6"/><g class="a-pen"><path class="ln" d="M34 46l-6 -18 6-4 6 18z"/><path class="ln" d="M28 28l6-4"/></g></svg></span>
+            <span class="t">Something else</span><span class="s">Tell us on the next step</span></button>
         </div>
       </div>
 
       <!-- STEP 2 -->
       <div class="qstep" data-step="2">
-        <h3><span class="thin">Where is</span> <b>the home?</b></h3>
-        <div class="tiles" data-key="where">
-          <button type="button" class="tile" data-v="Kilkenny city"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M20 58V28h20v30M40 58V18h22v40M62 58V32h18v26M80 58V24h20v34"/><rect class="a-brick fa" style="--i:1" x="26" y="36" width="8" height="8" rx="1"/><rect class="a-brick fa" style="--i:4" x="47" y="26" width="8" height="8" rx="1"/><rect class="a-brick fa" style="--i:7" x="67" y="40" width="8" height="8" rx="1"/><rect class="a-brick fa" style="--i:10" x="86" y="32" width="8" height="8" rx="1"/><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Kilkenny city</span><span class="s">City and suburbs</span></button>
-          <button type="button" class="tile" data-v="County Kilkenny"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M6 58c18-18 34-18 52-6s34 8 56-10" opacity=".5"/><path class="ln" d="M30 58V42l12-9 12 9v16z"/><g class="a-dorm"><path class="fa" d="M84 12a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z" opacity=".85"/><circle cx="84" cy="21" r="3" fill="#fff"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Co. Kilkenny</span><span class="s">Thomastown, Callan and beyond</span></button>
-          <button type="button" class="tile" data-v="County Carlow"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M6 50c20-14 40 6 60-6s30-4 48-12" opacity=".5"/><path class="ln" d="M66 58V42l12-9 12 9v16z"/><g class="a-dorm"><path class="fa" d="M36 10a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z" opacity=".85"/><circle cx="36" cy="19" r="3" fill="#fff"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Co. Carlow</span><span class="s">Carlow town, Tullow, Borris</span></button>
-          <button type="button" class="tile" data-v="County Laois"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span>
-            <span class="ic"><svg viewBox="0 0 120 66"><path class="ln" d="M6 46c16 8 30-10 50-4s36 10 58-4" opacity=".5"/><path class="ln" d="M48 58V42l12-9 12 9v16z"/><g class="a-dorm"><path class="fa" d="M60 4a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8z" opacity=".85"/><circle cx="60" cy="12" r="2.7" fill="#fff"/></g><path class="ln" d="M6 58h108"/></svg></span>
-            <span class="t">Co. Laois</span><span class="s">Portlaoise, Abbeyleix</span></button>
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="qstep" data-step="3">
-        <h3><span class="thin">Rough</span> <b>budget?</b></h3>
-        <div class="tiles" data-key="budget">
-          <button type="button" class="tile" data-v="Under €75k"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="ic"><svg viewBox="0 0 120 66" id="b1"></svg></span><span class="t">Under €75k</span><span class="s">Smaller works</span></button>
-          <button type="button" class="tile" data-v="€75k to €150k"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="ic"><svg viewBox="0 0 120 66" id="b2"></svg></span><span class="t">€75k to €150k</span><span class="s">Extensions, part renovations</span></button>
-          <button type="button" class="tile" data-v="€150k to €300k"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="ic"><svg viewBox="0 0 120 66" id="b3"></svg></span><span class="t">€150k to €300k</span><span class="s">Full renovations</span></button>
-          <button type="button" class="tile" data-v="€300k+"><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="ic"><svg viewBox="0 0 120 66" id="b4"></svg></span><span class="t">€300k+</span><span class="s">Large homes, farmhouses</span></button>
-        </div>
-      </div>
-
-      <!-- STEP 4 -->
-      <div class="qstep" data-step="4">
-        <h3><span class="thin">Where should we</span> <b>send it?</b></h3>
+        <h3><span class="thin">Where can we</span> <b>reach you?</b></h3>
         <div class="summary" id="summary"></div>
         <form class="fields" id="qForm" novalidate>
           <div class="fld"><input id="fName" name="name" placeholder=" " autocomplete="name"><label for="fName">Your name</label></div>
-          <div class="fld"><input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fPhone">Mobile number</label></div>
-          <div class="row2">
-            <div class="fld"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="fEmail">Email</label></div>
-            <div class="fld"><input id="fPost" name="eircode" placeholder=" " autocomplete="postal-code" style="text-transform:uppercase"><label for="fPost">Eircode or town</label></div>
-          </div>
-          <label class="upload"><span class="uic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span><b id="upTxt">Add photos (optional)</b>Helps us price it faster</span><input type="file" accept="image/*" multiple id="fFiles"></label>
-          <div class="fld"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote">Tell us about the house (optional)</label></div>
-          <button class="btn btn-p submit" type="submit">Send my quote request <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="fine">No obligation. No spam. We only use your details to reply.</p>
+          <div class="fld"><input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><label for="fPhone">Phone number</label></div>
+          <div class="fld"><input id="fPost" name="town" placeholder=" " autocomplete="address-level2"><label for="fPost">Town or area</label></div>
+          <div class="fld"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email (if you have one)</label></div>
+          <div class="fld"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote">A few words about the job (optional)</label></div>
+          <button class="btn btn-p submit" type="submit">Ask for a call back <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="btn btn-g ring" href="tel:+353874415482">Or just ring us on 087 441 5482</a>
+          <p class="fine">No obligation. We only use your details to get back to you.</p>
         </form>
       </div>
 
       <!-- DONE -->
-      <div class="qstep" data-step="5">
+      <div class="qstep" data-step="3">
         <div class="done" id="done">
           <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0f9e6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3><span class="thin">Lights on.</span> <b>We have your details.</b></h3>
-          <p id="doneTxt">Thanks. We will call you to talk through your plans and arrange a site visit.</p>
+          <p id="doneTxt">Thanks. Mark or John will ring you back to talk it through.</p>
           <a href="#work" class="btn btn-g" style="margin-top:20px">See what we take on</a>
         </div>
       </div>
@@ -829,9 +854,9 @@ body{overflow-x:clip}
 
 <!-- menu -->
 <nav class="menu" id="menu">
-  <a href="#work"><small>01</small><span class="thin">Our</span> <b>work</b></a>
-  <a href="#areas"><small>02</small><b>Areas</b></a>
-  <a href="#reviews"><small>03</small><b>Reviews</b></a>
+  <a href="#extensions"><small>01</small><b>Extensions</b></a>
+  <a href="#work"><small>02</small><span class="thin">Our</span> <b>work</b></a>
+  <a href="#areas"><small>03</small><b>Areas</b></a>
   <a href="#process"><small>04</small><span class="thin">How it</span> <b>works</b></a>
   <a href="#quote"><small>05</small><span class="thin">Get a</span> <b>quote</b></a>
   <div class="mc">087 441 5482<br>info@renovationcompany.ie</div>
@@ -842,6 +867,7 @@ body{overflow-x:clip}
 (function(){
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const IMG=(id,w=900)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const U=(x,w)=>typeof x==='number'?IMG(x,w):x;
 const DESK=matchMedia('(min-width:900px)');
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="rgba(14,23,20,.12)"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FBBC04"/></svg>';
 const small=n=>Array.from({length:n},()=>'<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FBBC04"/></svg>').join('');
@@ -901,36 +927,29 @@ setInterval(()=>{if(!rvAuto||DESK.matches)return;const r=track.getBoundingClient
   const n=(rvIdx+1)%rvCards.length;track.scrollTo({left:rvCards[n].offsetLeft-(track.clientWidth-rvCards[n].offsetWidth)/2,behavior:'smooth'})},4800);
 rvUpdate();
 
-/* --- budget brick icons --- */
-[[2,'b1'],[4,'b2'],[7,'b3'],[10,'b4']].forEach(([n,id])=>{
-  let s='<path class="ln" d="M14 58h92"/>';const per=4;
-  for(let i=0;i<n;i++){const row=Math.floor(i/per),col=i%per,off=row%2?12:0;
-    s+=`<rect class="a-brick" style="--i:${i}" x="${14+off+col*24}" y="${45-row*13}" width="22" height="11" rx="2" fill="${i===n-1?'#3fcf98':'rgba(14,23,20,.07)'}" stroke="rgba(14,23,20,.45)" stroke-width="1"/>`}
-  $('#'+id).innerHTML=s;
-});
 
 /* --- what we take on (stock photos for now: swap for the client's own job photos) --- */
 const PJ=[
- {t:['Farmhouse','renovations'],loc:'Countryside · Kilkenny, Carlow, Laois',tag:'Countryside',img:39381590,g:[7746106,34423185,39590851],
+ {t:['Farmhouse','renovations'],loc:'Countryside · Kilkenny, Carlow, Laois',tag:'Countryside',img:'https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261209_133816_f5df7bca-7f0d-4c0d-98f2-def1cc080f67.png',g:[7746106,34423185,39590851],
   spec:[['Typical home','Stone and period farmhouses'],['Scope','Design, build, finish'],['Often includes','New kitchen, heating, insulation'],['Team','One point of contact']],
-  story:'Old farmhouses have thick walls, small rooms and plenty of surprises. We open them up, bring in light and modern comfort, and keep the stone, timber and character that made you fall for the place.',type:'Farmhouse renovation'},
+  story:'Old farmhouses have thick walls, small rooms and plenty of surprises. We open them up, bring in light and modern comfort, and keep the stone, timber and character that made you fall for the place.',type:'Farmhouse or old house'},
  {t:['Large homes','and extensions'],loc:'Bigger family homes · city and county',tag:'Extension',img:4626267,g:[36777559,5178059,10670947],
   spec:[['Typical home','Detached family homes'],['Scope','Extension and renovation'],['Often includes','Kitchen extension, new layout'],['Team','One point of contact']],
   story:'More room for the way your family lives now. A modern luxury extension tied properly into the existing house, with the rest of the home renovated to match, so old and new feel like one building.',type:'Extension'},
  {t:['City','town houses'],loc:'Period homes · Kilkenny city, Carlow, Portlaoise',tag:'City',img:37919969,g:[12700466,6587896,13005094],
   spec:[['Typical home','Period town houses'],['Scope','Full house renovation'],['Often includes','Rewire, replumb, new joinery'],['Team','One point of contact']],
-  story:'City houses renovated from the front door back. New services, careful joinery and a high-end finish on every floor, with a tidy site and good relations with the neighbours along the way.',type:'Full house renovation'},
+  story:'City houses renovated from the front door back. New services, careful joinery and a high-end finish on every floor, with a tidy site and good relations with the neighbours along the way.',type:'House renovation'},
  {t:['Barn','conversions'],loc:'Outbuildings and stone barns · countryside',tag:'Conversion',img:145661,g:[28218306,10827341,38209969],
   spec:[['Typical building','Stone barns and outbuildings'],['Scope','Convert and fit out'],['Often includes','Glazing, insulation, new floors'],['Team','One point of contact']],
-  story:'That old barn or outbuilding beside the house can become a guest house, a home office or part of the main home. We handle the structure, the glazing and the full fit out.',type:'Barn conversion'}
+  story:'That old barn or outbuilding beside the house can become a guest house, a home office or part of the main home. We handle the structure, the glazing and the full fit out.',type:'Something else'}
 ];
 $('#projects').innerHTML=PJ.map((p,i)=>`<article class="proj" data-r style="--d:${i*60}ms">
- <button type="button" class="ph" aria-expanded="false"><span class="pimg"><img src="${IMG(p.img,1000)}" alt="${p.t.join(' ')}" loading="lazy"></span>
+ <button type="button" class="ph" aria-expanded="false"><span class="pimg"><img src="${U(p.img,1000)}" alt="${p.t.join(' ')}" loading="lazy"></span>
   <span class="pidx">0${i+1}</span><span class="ptag">${p.tag}</span>
   <span class="pmeta"><span class="tx"><h3><span class="thin">${p.t[0]}</span><br><b>${p.t[1]}</b></h3><p>${p.loc}</p></span>
   <span class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span></button>
  <div class="pb"><div><div class="pin">
-  <div class="gal">${p.g.map(id=>`<img src="${IMG(id,700)}" alt="" loading="lazy">`).join('')}</div>
+  <div class="gal">${p.g.map(id=>`<img src="${U(id,700)}" alt="" loading="lazy">`).join('')}</div>
   <div class="specs">${p.spec.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   <p class="pstory">${p.story}</p>
   <a href="#quote" class="btn btn-p pcta" data-type="${p.type}">Start a project like this</a>
@@ -992,7 +1011,7 @@ stage.addEventListener('pointermove',e=>{if(drag)ang=drag.a+(e.clientX-drag.x)*.
 ['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>{drag=null;stage.style.cursor=''}));
 function build(n){world.className='world'+Array.from({length:n},(_,i)=>' s'+(i+1)).join('')}
 build(0);
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>build(cur>=5?4:Math.min(3,cur)),300);o.disconnect()}}),{threshold:.4}).observe(stage);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>build(cur>=3?4:cur+1),300);o.disconnect()}}),{threshold:.4}).observe(stage);
 
 /* --- form steps (3D flip) --- */
 const state={};let cur=1,busy=false;
@@ -1007,20 +1026,20 @@ function goStep(n,instant){
   from.animate([{transform:'none',opacity:1},{transform:`rotateY(${dir*75}deg) translateZ(-60px)`,opacity:0}],{duration:300,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=fin;
 }
 function after(){
-  bar.forEach((b,i)=>b.classList.toggle('on',i<Math.min(cur,4)));
-  backBtn.classList.toggle('show',cur>1&&cur<5);
-  stepNo.textContent=cur<5?`STEP ${cur} OF 4`:'SENT';
-  build(cur>=5?4:Math.min(3,cur));
-  if(cur===4){$('#summary').innerHTML=['type','where','budget'].filter(k=>state[k]).map(k=>`<span>${state[k]}</span>`).join('')}
-  if(cur===5){build(4);setTimeout(()=>$('#done').classList.add('show'),50)}
+  bar.forEach((b,i)=>b.classList.toggle('on',i<Math.min(cur,2)));
+  backBtn.classList.toggle('show',cur===2);
+  stepNo.textContent=cur<3?`STEP ${cur} OF 2`:'SENT';
+  build(cur>=3?4:cur+1);
+  if(cur===2){$('#summary').innerHTML=['type'].filter(k=>state[k]).map(k=>`<span>${state[k]}</span>`).join('')}
+  if(cur===3){build(4);setTimeout(()=>$('#done').classList.add('show'),50)}
 }
-// house stages: slab -> walls -> roof -> lights on when sent
+// house stages: slab -> walls when a job is picked -> roof on the contact step -> lights on when sent
 $$('.tiles').forEach(g=>{
   const key=g.dataset.key;
   $$('.tile',g).forEach(t=>{
     t.addEventListener('click',()=>{
       $$('.tile',g).forEach(x=>x.classList.remove('sel'));t.classList.add('sel');state[key]=t.dataset.v;
-      const s=+g.closest('.qstep').dataset.step;build(Math.min(3,s+1));
+      const s=+g.closest('.qstep').dataset.step;build(2);
       setTimeout(()=>goStep(s+1),480);
     });
     t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -1029,17 +1048,15 @@ $$('.tiles').forEach(g=>{
   });
 });
 backBtn.onclick=()=>goStep(cur-1);
-$('#fFiles').addEventListener('change',e=>{const n=e.target.files.length;$('#upTxt').textContent=n?`${n} photo${n>1?'s':''} added`:'Add photos (optional)'});
 $('#qForm').addEventListener('submit',e=>{
   e.preventDefault();let ok=true;
-  [['fName',v=>v.trim().length>1],['fPhone',v=>v.replace(/\D/g,'').length>=9],['fEmail',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value);el.parentNode.classList.toggle('err',bad);if(bad)ok=false});
+  [['fName',v=>v.trim().length>1],['fPhone',v=>v.replace(/\D/g,'').length>=9],['fEmail',v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())]].forEach(([id,fn])=>{const el=$('#'+id),bad=!fn(el.value);el.parentNode.classList.toggle('err',bad);if(bad)ok=false});
   if(!ok){$('#qForm').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:320});return}
   const nm=$('#fName').value.trim().split(' ')[0];
-  $('#doneTxt').textContent=`Thanks ${nm}. We will call you to talk through your ${(state.type||'project').toLowerCase()} and arrange a site visit.`;
-  /* TODO before go-live: send this lead to Mark (email / CRM webhook). Email is always required.
-     const lead={type:state.type,where:state.where,budget:state.budget,name:$('#fName').value,phone:$('#fPhone').value,
-       email:$('#fEmail').value,eircode:$('#fPost').value,note:$('#fNote').value,files:$('#fFiles').files}; */
-  goStep(5);
+  $('#doneTxt').textContent=`Thanks ${nm}. Mark or John will ring you back to talk it through and arrange a site visit.`;
+  /* TODO before go-live: send this lead to Mark (email / CRM webhook). Name and phone are required, email is optional.
+     const lead={type:state.type,name:$('#fName').value,phone:$('#fPhone').value,town:$('#fPost').value,email:$('#fEmail').value,note:$('#fNote').value}; */
+  goStep(3);
   setTimeout(()=>{const b=$('.qbox');scrollTo({top:b.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})},320);
 });
 })();
