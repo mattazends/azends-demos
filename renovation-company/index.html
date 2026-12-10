@@ -115,17 +115,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opac
 [data-r="clip"]{transform:none;filter:none;opacity:1;clip-path:inset(18% 6% 18% 6% round 28px);transition:clip-path 1.3s var(--ease)}
 [data-r="clip"].in{clip-path:inset(0 0 0 0 round 22px)}
 
-/* ============ MARQUEE ============ */
-.trust{padding:30px 0 10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.mq{display:flex;width:max-content;animation:mq 34s linear infinite}
-.mq.rev{animation-direction:reverse;animation-duration:40s;margin-top:12px}
-.mq-set{display:flex;gap:10px;padding-right:10px}
-@keyframes mq{to{transform:translateX(-50%)}}
-.badge{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 8px;border-radius:999px;
-  background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);white-space:nowrap;font-size:13px;font-weight:500}
-.badge .bi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(95,224,176,.12);color:var(--acc)}
-.badge small{color:var(--dim);font-weight:400;margin-left:2px}
-
 /* ============ STATS ============ */
 .stats{display:grid;grid-template-columns:1fr 1fr;margin:34px 22px 0;border-top:1px solid var(--line)}
 .stat{padding:22px 0 20px;border-bottom:1px solid var(--line)}
@@ -423,7 +412,6 @@ body{overflow-x:clip}
 .g-chip{margin-top:18px}
 .sheet{position:relative;z-index:2;background:var(--bg);margin-top:-58px;border-radius:26px 26px 0 0;clip-path:inset(0 10px 0 10px round 26px 26px 0 0);will-change:clip-path}
 .sheet:before{content:"";position:absolute;top:10px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--line2)}
-.trust{padding-top:34px}
 .stat .n sup{font-size:.3em;letter-spacing:.02em;margin-left:5px}
 
 /* city + countryside */
@@ -507,7 +495,6 @@ body{overflow-x:clip}
   .hero-p{font-size:18px;max-width:48ch}
   .cta-row{max-width:400px;margin-top:30px}
   .sheet{margin-top:-74px;clip-path:inset(0 18px 0 18px round 26px 26px 0 0)}
-  .trust{padding-top:46px}
   .stats{grid-template-columns:repeat(4,1fr);max-width:1040px;margin:54px auto 0}
   .stat,.stat:nth-child(odd),.stat:nth-child(even){padding:28px 24px;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0}
@@ -587,12 +574,6 @@ body{overflow-x:clip}
 </header>
 
 <main class="sheet" id="sheet">
-
-<!-- ============ TRUST MARQUEE ============ -->
-<div class="trust" aria-label="Why homeowners choose us">
-  <div class="mq" id="mq1"></div>
-  <div class="mq rev" id="mq2"></div>
-</div>
 
 <div class="stats">
   <div class="stat" data-r><div class="n"><span data-count="40">0</span><sup>+ yrs</sup></div><div class="l">Of renovation experience in a quality team</div></div>
@@ -886,22 +867,6 @@ $$('[data-split]').forEach(el=>{
 /* --- hero text in straight away (no loading screen) --- */
 requestAnimationFrame(()=>{document.body.classList.add('go');$$('.hero [data-split]').forEach(e=>e.classList.add('in'))});
 
-/* --- marquee badges --- */
-const ic={
- shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
- award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
- home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
- key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
- user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
- pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
- star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
- pencil:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 6l3 3"/>'
-};
-const B1=[['pencil','Design and build','One team'],['user','One point of contact',''],['key','Turnkey projects',''],['award','Quality team','Over 40 years of experience'],['home','Farmhouse renovations','']];
-const B2=[['pin','Kilkenny city and county',''],['pin','County Carlow',''],['pin','County Laois',''],['star','Hundreds of happy clients',''],['shield','Run by carpenters by trade','']];
-const badge=([k,t,s])=>`<div class="badge"><span class="bi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></span>${t}${s?`<small>· ${s}</small>`:''}</div>`;
-const fill=(el,arr)=>{const set=`<div class="mq-set">${arr.map(badge).join('')}${arr.map(badge).join('')}</div>`;el.innerHTML=set+set};
-fill($('#mq1'),B1);fill($('#mq2'),B2);
 
 /* --- reviews: real client quotes from renovationcompany.ie. Swap in the full text and add new Kilkenny / Carlow / Laois reviews when available --- */
 const RV=[
