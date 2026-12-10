@@ -155,7 +155,7 @@ h1{font-size:clamp(44px,12.5vw,62px)}
 /* ================= SETTINGS ================= */
 const CONFIG = { WHOP_PLAN_ID: "plan_GQpxIDObxEP1x", SUPPORT_URL: "#", PRIVACY_URL: "#", TERMS_URL: "#" };
 /* ============================================ */
-['Support','Privacy','Terms'].forEach(k=>document.getElementById('lnk'+k).href=CONFIG[k.toUpperCase()+'_URL']);
+['Support','Privacy','Terms'].forEach(k=>{const a=document.getElementById('lnk'+k),u=CONFIG[k.toUpperCase()+'_URL'];if(u&&u!=='#')a.href=u;else a.removeAttribute('href')});
 const home=location.pathname.replace(/[^/]*$/,'')+'index.html';
 document.querySelectorAll('.js-home').forEach(a=>a.href=home);
 

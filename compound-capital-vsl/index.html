@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(p){if(!/\.[a-z0-9]+$/i.test(p)&&!p.endsWith("/"))document.write('<base href="'+p+'/">')})(location.pathname)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Compound Capital | Turn content into booked calls</title>
 <meta name="description" content="The exact system for turning your content into booked sales calls. 60% off for the next 50 members.">
@@ -199,7 +200,7 @@ main{padding-top:60px}
 <body>
 
 <nav id="nav">
-  <a href="#top" aria-label="Compound Capital"><img src="cc-nav-black.png" alt="Compound Capital"></a>
+  <a href="#" id="toTop" aria-label="Compound Capital"><img src="cc-nav-black.png" alt="Compound Capital"></a>
   <button class="btn solid sm js-open">Join <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
 </nav>
 
@@ -306,7 +307,8 @@ const CONFIG = {
   SUPPORT_URL: "#", PRIVACY_URL: "#", TERMS_URL: "#"
 };
 /* ============================================ */
-['Support','Privacy','Terms'].forEach(k=>document.getElementById('lnk'+k).href=CONFIG[k.toUpperCase()+'_URL']);
+['Support','Privacy','Terms'].forEach(k=>{const a=document.getElementById('lnk'+k),u=CONFIG[k.toUpperCase()+'_URL'];if(u&&u!=='#')a.href=u;else a.removeAttribute('href')});
+document.getElementById('toTop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
 
 /* nav border + reveal */
 const nav=document.getElementById('nav');
