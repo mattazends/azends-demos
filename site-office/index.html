@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F5F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Site Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE; --card:#FFFFFF; --ink:#10131A; --ink2:#5B6170; --ink3:#9AA0AD; --line:#ECE9E2;
+  --orange:#FF6B2C; --green:#0E9F6E; --red:#E5484D;
+  --peach:#FFE8DA; --mint:#DDF6EA; --sky:#DFEEFF; --lilac:#ECE6FF; --butter:#FFF3C9;
+  --r:28px;
+  --sh:0 1px 1px rgba(16,19,26,.03),0 8px 24px -8px rgba(16,19,26,.10),0 24px 48px -24px rgba(16,19,26,.10);
+  --sh2:0 2px 4px rgba(16,19,26,.05),0 18px 40px -10px rgba(16,19,26,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#E9E6DF}
+body{font-family:-apple-system,"SF Pro Display","SF Pro Text","Geist",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overscroll-behavior:none;font-feature-settings:"tnum"}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{position:relative;max-width:440px;height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden}
+/* soft colour bubbles behind everything */
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:260px;height:260px;background:#FFD9C2;top:-90px;right:-80px}
+.orb.b{width:220px;height:220px;background:#D6F3E4;top:300px;left:-120px;animation-delay:-6s}
+.orb.c{width:240px;height:240px;background:#E3DCFF;bottom:40px;right:-120px;animation-delay:-11s}
+@keyframes drift{to{transform:translate(24px,36px) scale(1.12)}}
+
+#scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 130px);scrollbar-width:none}
+#scroll::-webkit-scrollbar{display:none}
+
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;letter-spacing:-.02em;box-shadow:var(--sh)}
+.top .co{flex:1;line-height:1.15}
+.top .co b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.top .co span{font-size:12px;color:var(--ink2)}
+.sync{display:flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:8px 12px 8px 10px;font-size:12px;font-weight:500;box-shadow:var(--sh)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--green);opacity:.35;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.5);opacity:.5}to{transform:scale(1.6);opacity:0}}
+
+.view{display:none}
+.view.on{display:block;animation:vin .45s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-size:34px;line-height:1.05;font-weight:300;letter-spacing:-.035em;margin-bottom:6px}
+h1 b{font-weight:600}
+.sub{font-size:14px;color:var(--ink2);margin-bottom:20px}
+h2{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:-.005em;margin:26px 4px 12px;display:flex;justify-content:space-between;align-items:center}
+h2 em{font-style:normal;font-weight:500;color:var(--ink3);font-size:12px}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;position:relative}
+.card+.card{margin-top:12px}
+.press{transition:transform .2s var(--ease)}
+.press:active{transform:scale(.975)}
+
+/* bubbles */
+.bub{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:500;white-space:nowrap}
+.bub b{font-weight:600}
+.peach{background:var(--peach);color:#9A3A10}.mint{background:var(--mint);color:#0B6B4A}.sky{background:var(--sky);color:#1B4F9C}.lilac{background:var(--lilac);color:#4B349E}.butter{background:var(--butter);color:#7A5A00}.plain{background:#F1EFE9;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hs{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:4px 18px 18px;scrollbar-width:none;scroll-snap-type:x proximity}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{flex:none;scroll-snap-align:start}
+
+/* hero */
+.hero{padding:22px;overflow:hidden}
+.hero .lab{font-size:13px;color:var(--ink2);font-weight:500}
+.hero .big{font-size:58px;font-weight:300;letter-spacing:-.05em;line-height:1;margin:8px 0 4px}
+.hero .big small{font-size:22px;font-weight:400;letter-spacing:-.02em;color:var(--ink2);margin-left:8px}
+.hero p{font-size:13.5px;color:var(--ink2);margin-bottom:16px}
+.hero .blob{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFB48E,#FF6B2C 70%);opacity:.9;box-shadow:inset -10px -14px 30px rgba(120,30,0,.25),0 20px 40px -10px rgba(255,107,44,.5);animation:bob 6s ease-in-out infinite}
+.hero .blob.s{width:46px;height:46px;right:96px;top:26px;background:radial-gradient(circle at 35% 35%,#fff,#FFD9C2 75%);box-shadow:inset -4px -6px 12px rgba(255,107,44,.25),0 10px 20px -8px rgba(255,107,44,.4);animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* approvals */
+.ap{display:flex;flex-direction:column;gap:14px}
+.ap .t{display:flex;gap:12px;align-items:flex-start}
+.ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px}
+.ap b{font-size:15px;font-weight:600;letter-spacing:-.015em;display:block;margin-bottom:3px}
+.ap span{font-size:13px;color:var(--ink2);line-height:1.4;display:block}
+.btns{display:flex;gap:8px}
+.btn{flex:1;border-radius:99px;padding:14px 16px;font-size:14px;font-weight:600;text-align:center;transition:transform .2s var(--ease),opacity .2s}
+.btn:active{transform:scale(.95)}
+.btn.k{background:var(--ink);color:#fff;box-shadow:0 10px 20px -8px rgba(16,19,26,.5)}
+.btn.g{background:#F1EFE9}
+.btn.o{background:var(--orange);color:#fff;box-shadow:0 10px 22px -8px rgba(255,107,44,.7)}
+.gone{animation:gone .5s var(--ease) forwards}
+@keyframes gone{to{opacity:0;transform:translateX(60px) scale(.94);height:0;padding-top:0;padding-bottom:0;margin:0}}
+
+/* feed */
+.feed{padding:6px 20px}
+.fi{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.fi:last-child{border:0}
+.fi.new{animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.fi .ico{width:34px;height:34px}.fi .ico svg{width:16px;height:16px}
+.fi p{font-size:14px;line-height:1.35;flex:1;letter-spacing:-.005em}
+.fi p i{font-style:normal;color:var(--ink2)}
+.fi time{font-size:12px;color:var(--ink3);padding-top:2px}
+
+.money{width:168px;padding:18px;border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.money span{font-size:12px;color:var(--ink2);font-weight:500}
+.money b{display:block;font-size:26px;font-weight:400;letter-spacing:-.035em;margin:6px 0 8px}
+.money .bub{padding:6px 10px;font-size:11.5px}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 16px;padding:2px 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:99px;padding:10px 16px;font-size:13.5px;font-weight:500;background:#fff;box-shadow:0 1px 2px rgba(16,19,26,.06);transition:all .25s var(--ease)}
+.chip.on{background:var(--ink);color:#fff;box-shadow:0 8px 18px -8px rgba(16,19,26,.55)}
+
+/* jobs */
+.job{display:flex;gap:16px;align-items:center}
+.ring{width:62px;height:62px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .bg{stroke:#F1EFE9}
+.ring .fg{transition:stroke-dashoffset 1.2s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.job .m{flex:1;min-width:0}
+.job b{font-size:16px;font-weight:600;letter-spacing:-.02em;display:block}
+.job .ad{font-size:13px;color:var(--ink2);margin:2px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .bub{padding:5px 10px;font-size:11.5px}
+.avs{display:flex}
+.av{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:grid;place-items:center;font-size:10.5px;font-weight:600}
+.av:first-child{margin-left:0}
+.jf{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+
+/* quote */
+.seg{display:flex;background:#EFECE5;border-radius:99px;padding:4px;position:relative;margin-bottom:16px}
+.seg button{flex:1;padding:11px 0;font-size:13.5px;font-weight:500;border-radius:99px;position:relative;z-index:1;color:var(--ink2);transition:color .25s}
+.seg button.on{color:var(--ink);font-weight:600}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(16,19,26,.12);transition:transform .4s var(--ease)}
+.lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);font-weight:500;margin:4px 2px 12px}
+.lbl b{color:var(--ink);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin-bottom:14px}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--p,30%),#EFECE5 var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 2px 4px rgba(16,19,26,.15),0 8px 16px -4px rgba(16,19,26,.3);border:0}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#EFECE5}
+input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--orange)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 8px 16px -4px rgba(16,19,26,.3)}
+.est{text-align:center;padding:26px 20px}
+.est span{font-size:13px;color:var(--ink2);font-weight:500}
+.est .n{font-size:52px;font-weight:300;letter-spacing:-.05em;line-height:1.05;margin:6px 0}
+.est .row{justify-content:center;margin-top:12px}
+.ql{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;opacity:0;transform:translateY(8px);transition:all .45s var(--ease)}
+.ql.in{opacity:1;transform:none}
+.ql span{color:var(--ink2)}.ql b{font-weight:500}
+.ql.tot{border:0;font-size:17px;padding-top:16px}.ql.tot b{font-weight:600}.ql.tot span{color:var(--ink);font-weight:600}
+.think{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);padding:6px 0 10px}
+.dots{display:flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+
+/* suppliers */
+.mail{display:flex;gap:13px;align-items:flex-start}
+.mail .ico{font-weight:600;font-size:14px}
+.mail .m{flex:1;min-width:0}
+.mail .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mail b{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.mail time{font-size:12px;color:var(--ink3);flex:none}
+.mail .s{font-size:13.5px;color:var(--ink2);margin:2px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.did{display:flex;gap:8px;align-items:flex-start;background:#F7F5F0;border-radius:16px;padding:11px 12px;font-size:13px;line-height:1.4}
+.did svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--orange)}
+.cmp{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:#F7F5F0;margin-top:10px;transition:all .3s var(--ease);border:2px solid transparent}
+.cmp.best{background:var(--mint);border-color:#9EE2C3}
+.cmp .m{flex:1}.cmp b{font-size:15px;font-weight:600;display:block;letter-spacing:-.015em}.cmp span{font-size:12.5px;color:var(--ink2)}
+.cmp .p{font-size:20px;font-weight:500;letter-spacing:-.03em;text-align:right}
+.cmp .p small{display:block;font-size:11.5px;font-weight:500;color:var(--ink2);letter-spacing:0}
+.cmp.best .p small{color:#0B6B4A}
+.list{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:8px 0 4px}
+.del{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.del:last-child{border:0}
+.del .d{width:50px;height:54px;border-radius:16px;background:#F7F5F0;display:grid;place-items:center;text-align:center;font-size:10.5px;color:var(--ink2);font-weight:600;line-height:1.1;flex:none}
+.del .d b{display:block;font-size:19px;color:var(--ink);font-weight:500;letter-spacing:-.03em}
+.del .m{flex:1}.del .m b{font-size:14.5px;font-weight:600;display:block;letter-spacing:-.01em}.del .m span{font-size:12.5px;color:var(--ink2)}
+
+/* ads */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{border-radius:24px;padding:16px}
+.stat span{font-size:12.5px;font-weight:500;opacity:.8}
+.stat b{display:block;font-size:26px;font-weight:400;letter-spacing:-.035em;margin-top:6px}
+.stat small{font-size:11.5px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:18px}
+.bars i{flex:1;border-radius:99px;background:#EFECE5;height:0;transition:height .9s var(--ease)}
+.bars i.hi{background:var(--orange)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:8px}
+.fun{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.fun div{display:flex;justify-content:space-between;align-items:center;border-radius:99px;padding:12px 16px;font-size:13.5px;font-weight:500;width:0;min-width:fit-content;white-space:nowrap;gap:14px;transition:width 1s var(--ease)}
+.fun b{font-weight:600}
+.camp{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.camp:last-child{border:0}
+.camp .m{flex:1;min-width:0}.camp b{font-size:14.5px;font-weight:600;display:block;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camp span{font-size:12.5px;color:var(--ink2)}
+.pl{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.tg{width:48px;height:29px;border-radius:99px;background:#E4E1DA;position:relative;flex:none;transition:background .3s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(16,19,26,.25);transition:transform .35s var(--ease)}
+.tg.on{background:var(--green)}.tg.on::after{transform:translateX(19px)}
+.tip{background:linear-gradient(135deg,#FFF1E8,#FFE2D2);border-radius:var(--r);padding:20px;margin-top:12px;box-shadow:var(--sh)}
+.tip .bub{background:#fff;color:#9A3A10;margin-bottom:12px;padding:6px 11px;font-size:12px}
+.tip p{font-size:15px;line-height:1.45;letter-spacing:-.01em;margin-bottom:16px}
+
+/* tab bar */
+.tab{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:66px;background:#fff;border-radius:99px;box-shadow:var(--sh2);display:flex;align-items:center;padding:7px;z-index:20}
+.tab button{flex:1;height:52px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink3);font-size:13px;font-weight:600;transition:flex .4s var(--ease),background .3s,color .3s;overflow:hidden}
+.tab svg{width:22px;height:22px;flex:none}
+.tab span{max-width:0;opacity:0;transition:max-width .4s var(--ease),opacity .3s;white-space:nowrap}
+.tab button.on{flex:2.1;background:var(--ink);color:#fff}
+.tab button.on span{max-width:80px;opacity:1}
+.fab{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 94px);width:58px;height:58px;border-radius:50%;z-index:19;background:radial-gradient(circle at 32% 30%,#FFB48E,#FF6B2C 70%);box-shadow:inset -5px -7px 14px rgba(120,30,0,.25),0 14px 28px -8px rgba(255,107,44,.75);display:grid;place-items:center;color:#fff;transition:transform .25s var(--ease);animation:bob 5s ease-in-out infinite}
+.fab:active{transform:scale(.9)}
+.fab svg{width:25px;height:25px}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(16,19,26,.32);opacity:0;pointer-events:none;transition:opacity .35s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--bg);border-radius:34px 34px 0 0;z-index:31;transform:translateY(105%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:0 -20px 50px rgba(16,19,26,.2)}
+.sheet{visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}.sheet.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.grab{width:40px;height:5px;border-radius:99px;background:#D9D5CC;margin:10px auto 4px;flex:none}
+.sb{overflow-y:auto;padding:12px 18px calc(env(safe-area-inset-bottom) + 22px);scrollbar-width:none}
+.sb::-webkit-scrollbar{display:none}
+.sb h3{font-size:26px;font-weight:300;letter-spacing:-.035em;margin-bottom:4px}
+.sb h3 b{font-weight:600}
+.sb .sub{margin-bottom:16px}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}.kv span{color:var(--ink2)}.kv b{font-weight:600;text-align:right}
+.stg{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:14px}
+.stg i{width:22px;height:22px;border-radius:50%;border:2px solid #D9D5CC;flex:none;display:grid;place-items:center}
+.stg.d i{background:var(--green);border-color:var(--green)}.stg.d i::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.stg.n i{border-color:var(--orange);box-shadow:0 0 0 4px var(--peach)}
+.stg.n{font-weight:600}.stg:not(.d):not(.n){color:var(--ink3)}
+.bar{height:10px;border-radius:99px;background:#EFECE5;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green);width:0;transition:width 1s var(--ease) .2s}
+.raw{background:#F7F5F0;border-radius:18px;padding:14px;font-size:13px;line-height:1.5;color:var(--ink2);margin-bottom:12px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px;min-height:200px;margin-bottom:14px}
+.msg{max-width:86%;padding:12px 16px;border-radius:22px;font-size:14.5px;line-height:1.42;animation:pop .4s var(--ease)}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:8px}
+.msg.ai{align-self:flex-start;background:#fff;box-shadow:var(--sh);border-bottom-left-radius:8px}
+.msg b{font-weight:600}
+.sug{display:flex;flex-wrap:wrap;gap:8px}
+.sug button{background:#fff;border-radius:99px;padding:11px 15px;font-size:13.5px;font-weight:500;box-shadow:0 1px 2px rgba(16,19,26,.08);transition:transform .2s var(--ease)}
+.sug button:active{transform:scale(.94)}
+
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-90px);background:var(--ink);color:#fff;padding:13px 18px 13px 14px;border-radius:99px;font-size:13.5px;font-weight:500;z-index:50;display:flex;gap:9px;align-items:center;transition:transform .5s var(--ease);box-shadow:var(--sh2);max-width:92%;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.toast i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.empty{text-align:center;padding:26px 20px;font-size:14px;color:var(--ink2)}
+.empty b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+  <div id="scroll">
+    <div class="top">
+      <div class="logo">H&amp;V</div>
+      <div class="co"><b>Harlow &amp; Vane Build</b><span id="today"></span></div>
+      <div class="sync"><i class="dot"></i>Gmail synced</div>
+    </div>
+
+    <!-- TODAY -->
+    <section class="view on" id="v-today">
+      <h1>Morning, <b>Dan.</b></h1>
+      <p class="sub">The office ran itself while you were on site.</p>
+
+      <div class="card hero">
+        <div class="blob"></div><div class="blob s"></div>
+        <div class="lab">Handled for you today</div>
+        <div class="big"><span id="cnt">0</span><small>jobs done</small></div>
+        <p><b id="hrs">0h 00m</b> of admin you did not have to do</p>
+        <div class="row">
+          <span class="bub peach"><b>9</b> emails answered</span>
+          <span class="bub mint"><b>3</b> quotes sent</span>
+          <span class="bub sky"><b>4</b> customers updated</span>
+          <span class="bub lilac"><b>2</b> invoices chased</span>
+        </div>
+      </div>
+
+      <h2>Needs you <em id="apn">2 things</em></h2>
+      <div id="aps"></div>
+
+      <h2>Money</h2>
+      <div class="hs">
+        <div class="money"><span>Due this week</span><b>£18,400</b><span class="bub mint">3 invoices sent</span></div>
+        <div class="money"><span>Overdue</span><b>£3,200</b><span class="bub peach">Chased at 9:02</span></div>
+        <div class="money"><span>Quotes out</span><b>£212k</b><span class="bub sky">7 being followed up</span></div>
+      </div>
+
+      <h2 style="margin-top:8px">Live <em>happening now</em></h2>
+      <div class="card feed" id="feed"></div>
+    </section>
+
+    <!-- JOBS -->
+    <section class="view" id="v-jobs">
+      <h1>Your <b>jobs.</b></h1>
+      <p class="sub">Every site, crew and budget in one place.</p>
+      <div class="chips" id="jchips"></div>
+      <div id="jobs"></div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="view" id="v-quote">
+      <h1>Quote in <b>30 seconds.</b></h1>
+      <p class="sub">Priced from your own rates and live supplier prices.</p>
+      <div class="chips" id="qchips"></div>
+      <div class="card">
+        <div class="lbl"><span>Size</span><b id="szv">32 m²</b></div>
+        <input type="range" id="sz" min="8" max="120" value="32">
+        <div class="lbl"><span>Finish</span></div>
+        <div class="seg" id="fin" style="margin-bottom:4px"><div class="pill"></div><button class="on">Standard</button><button>Premium</button><button>Luxury</button></div>
+      </div>
+      <div class="card est">
+        <span>Estimated price</span>
+        <div class="n" id="estn">£0</div>
+        <div class="row"><span class="bub mint" id="estm">Margin 24%</span><span class="bub sky" id="estw">10 weeks</span></div>
+      </div>
+      <div class="card" id="qout" style="display:none"></div>
+      <div class="btns" style="margin-top:14px"><button class="btn o" id="qgo">Build the full quote</button></div>
+    </section>
+
+    <!-- SUPPLIERS -->
+    <section class="view" id="v-sup">
+      <h1>Suppliers, <b>sorted.</b></h1>
+      <p class="sub">Every supplier email read, matched to a job and dealt with.</p>
+      <div class="row" style="margin-bottom:16px">
+        <span class="bub plain"><i class="dot"></i>&nbsp;Reading your Gmail</span>
+        <span class="bub mint"><b>£640</b> saved this week</span>
+      </div>
+      <div class="seg" id="sseg"><div class="pill"></div><button class="on">Inbox</button><button>Compare</button><button>Deliveries</button></div>
+      <div id="sup"></div>
+    </section>
+
+    <!-- ADS -->
+    <section class="view" id="v-ads">
+      <h1>Your <b>ads.</b></h1>
+      <p class="sub">What you spent, what came back, in plain English.</p>
+      <div class="chips" id="achips"></div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:0"><span>Work won from ads</span><span class="bub mint" id="roas" style="padding:5px 10px;font-size:12px"></span></div>
+        <div class="hero" style="padding:0"><div class="big" id="won" style="font-size:50px">£0</div></div>
+        <div class="bars" id="bars"></div>
+        <div class="axis"><span id="ax1"></span><span>Enquiries per day</span><span>Today</span></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="tip" id="tip">
+        <span class="bub">Suggestion</span>
+        <p>Your <b>Loft conversions</b> ad on Google is costing £96 an enquiry. <b>Extensions</b> on Meta is at £21. Move £15 a day across and you should get about 5 more enquiries a week.</p>
+        <div class="btns"><button class="btn k" id="tipgo">Do it</button><button class="btn g" style="background:#fff" id="tipno">Not now</button></div>
+      </div>
+      <h2>From enquiry to job</h2>
+      <div class="card"><div class="fun" id="fun"></div></div>
+      <h2>Campaigns</h2>
+      <div class="card" style="padding:6px 20px" id="camps"></div>
+    </section>
+  </div>
+
+  <button class="fab" id="fab" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z" fill="currentColor"/><path d="M19 3v4M17 5h4"/></svg></button>
+
+  <nav class="tab" id="tab">
+    <button class="on" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Today</span></button>
+    <button data-v="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18v-5a7 7 0 0 1 14 0v5M10 6.3V4h4v2.3"/></svg><span>Jobs</span></button>
+    <button data-v="quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1zM9.5 8h5M9.5 12h5"/></svg><span>Quote</span></button>
+    <button data-v="sup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v10H2zM13 10h4l4 4v3h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Suppliers</span></button>
+    <button data-v="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Ads</span></button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div class="sb" id="sb"></div></div>
+  <div class="toast" id="toast"><i></i><span></span></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const IC={
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg>',
+  pound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20H7c1.5-1.5 2-3 2-5V9a4 4 0 0 1 7.5-2M6 13h8"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>'
+};
+const d=new Date();$('#today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+
+/* toast */
+let tt;function toast(m){const t=$('#toast');t.querySelector('span').textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+/* sheet */
+function sheet(html){$('#sb').innerHTML=html;$('#sb').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#sb .bar i').forEach(b=>b.style.width=b.dataset.w+'%')))}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=closeSheet;
+(()=>{let y0=null;const s=$('#sheet');s.addEventListener('touchstart',e=>{if($('#sb').scrollTop<=0)y0=e.touches[0].clientY},{passive:true});
+s.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0){s.style.transition='none';s.style.transform=`translateY(${dy}px)`}},{passive:true});
+s.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;s.style.transition='';s.style.transform='';if(dy>110)closeSheet();y0=null})})();
+
+/* tabs */
+function go(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));$$('#tab button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));$('#scroll').scrollTop=0;
+  if(v=='jobs')renderJobs();if(v=='ads')renderAds();if(v=='quote')calc();if(v=='sup')placePill('#sseg')}
+$$('#tab button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function placePill(id){const s=$(id),bs=[...s.querySelectorAll('button')],i=bs.findIndex(b=>b.classList.contains('on')),p=s.querySelector('.pill');p.style.width=`calc((100% - 8px)/${bs.length})`;p.style.transform=`translateX(${i*100}%)`}
+function seg(id,fn){const s=$(id);s.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');placePill(id);fn(i)});placePill(id)}
+
+/* ---------- TODAY ---------- */
+let done=23,mins=400;
+function countUp(el,to,fmt,ms=1400){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f)})(t0)}
+const hm=m=>Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0')+'m';
+function bump(n=1,m=12){done+=n;mins+=m;$('#cnt').textContent=done;$('#hrs').textContent=hm(mins)}
+countUp($('#cnt'),done,v=>Math.round(v));countUp($('#hrs'),mins,hm);
+
+const APS=[
+ {c:'peach',i:'box',t:'Order timber for Elm Rise?',s:'Brookes Timber came in cheapest of 3 at £1,284. Delivers Thursday 7:30, the day before first fix.',y:'Order it',m:'Order placed with Brookes Timber'},
+ {c:'lilac',i:'doc',t:'Send variation to Mrs Okafor?',s:'Extra steel beam found on strip out at 9 Calder Road. Priced at £2,150 with photos attached.',y:'Send it',m:'Variation sent for signature'}
+];
+function renderAps(){const w=$('#aps');w.innerHTML=APS.length?APS.map((a,i)=>`<div class="card ap" data-i="${i}"><div class="t"><div class="ico ${a.c}">${IC[a.i]}</div><div><b>${a.t}</b><span>${a.s}</span></div></div><div class="btns"><button class="btn k" data-y>${a.y}</button><button class="btn g" data-n>Later</button></div></div>`).join(''):`<div class="card empty"><b>All clear.</b>Nothing needs you right now.</div>`;
+  $('#apn').textContent=APS.length?APS.length+(APS.length>1?' things':' thing'):'';
+  w.querySelectorAll('.ap').forEach(c=>{const a=APS[c.dataset.i];
+    const out=(msg)=>{c.style.height=c.offsetHeight+'px';c.style.overflow='hidden';c.classList.add('gone');setTimeout(()=>{APS.splice(APS.indexOf(a),1);renderAps()},480);if(msg){toast(msg);bump(1,15);addFeed({c:'mint',i:a.i,h:`<b>${msg}.</b> <i>Approved by you</i>`})}};
+    c.querySelector('[data-y]').onclick=()=>out(a.m);c.querySelector('[data-n]').onclick=()=>out()})}
+renderAps();
+
+const FEED=[
+ {c:'sky',i:'chat',h:'Replied to <b>Tom Whitlock</b> about his loft enquiry and booked a survey <i>for Tuesday 10am</i>',t:'2m'},
+ {c:'mint',i:'pound',h:'Invoice <b>£6,400</b> sent to Mr Farrow <i>when plastering was signed off</i>',t:'18m'},
+ {c:'peach',i:'mail',h:'Read delivery email from <b>Northgate Supplies</b> and told the Elm Rise crew',t:'41m'},
+ {c:'lilac',i:'cal',h:'Moved the sparky to Thursday <i>because the timber is a day late</i>',t:'1h'},
+ {c:'butter',i:'star',h:'Asked the Hensleys for a review <i>the day after handover</i>',t:'2h'}
+];
+const LIVE=[
+ {c:'sky',i:'chat',h:'Answered a missed call by text <i>in 40 seconds</i> and got the job details'},
+ {c:'peach',i:'mail',h:'Matched an invoice from <b>Calder Merchants</b> to 9 Calder Road'},
+ {c:'mint',i:'pound',h:'Chased <b>£3,200</b> overdue from Linden Homes <i>politely, third reminder</i>'},
+ {c:'lilac',i:'cal',h:'Sent Friday progress photos to <b>4 customers</b>'},
+ {c:'butter',i:'doc',h:'Quote for a kitchen refit sent <i>11 minutes after the enquiry</i>'},
+ {c:'sky',i:'box',h:'Skip swap booked with <b>Ardent Skips</b> <i>for tomorrow 8am</i>'}
+];
+function fi(f,n){return `<div class="fi${n?' new':''}"><div class="ico ${f.c}">${IC[f.i]}</div><p>${f.h}</p><time>${f.t||'now'}</time></div>`}
+$('#feed').innerHTML=FEED.map(f=>fi(f)).join('');
+function addFeed(f){const w=$('#feed');w.insertAdjacentHTML('afterbegin',fi(f,1));while(w.children.length>7)w.lastChild.remove()}
+let li=0;setInterval(()=>{if(!$('#v-today').classList.contains('on')||document.hidden)return;addFeed(LIVE[li++%LIVE.length]);bump(1,9)},5200);
+
+/* ---------- JOBS ---------- */
+const JOBS=[
+ {n:'Rear extension',a:'14 Elm Rise, Northwood',p:62,st:'On site',stage:'First fix',c:'orange',bud:86000,sp:51200,crew:['MJ','KP','SA'],next:'Timber arrives Thu 7:30',cust:'Mr & Mrs Farrow',stages:['Groundworks','Structure','Roof on','First fix','Plastering','Second fix','Handover'],si:3},
+ {n:'Full refurb',a:'9 Calder Road, Ruislip',p:34,st:'On site',stage:'Strip out',c:'orange',bud:142000,sp:46800,crew:['DT','RB','LM','JO'],next:'Steel beam variation waiting',cust:'Mrs Okafor',stages:['Strip out','Structure','First fix','Plastering','Kitchen','Second fix','Handover'],si:0},
+ {n:'Loft conversion',a:'31 Hawthorn Way, Pinner',p:91,st:'Snagging',stage:'Snag list',c:'green',bud:58000,sp:54100,crew:['KP','SA'],next:'3 snags left, handover Friday',cust:'The Hensleys',stages:['Scaffold','Structure','Dormer','First fix','Plastering','Second fix','Snagging'],si:6},
+ {n:'Kitchen refit',a:'6 Marlow Close, Harrow',p:0,st:'Starting',stage:'Starts Monday',c:'ink',bud:27500,sp:0,crew:['MJ','LM'],next:'Units delivered Friday',cust:'Ms Devlin',stages:['Strip out','First fix','Plastering','Units','Worktops','Second fix','Handover'],si:-1}
+];
+const AVC=['peach','mint','sky','lilac'];let jf='All';
+$('#jchips').innerHTML=['All','On site','Starting','Snagging'].map(c=>`<button class="chip${c=='All'?' on':''}">${c}</button>`).join('');
+$$('#jchips .chip').forEach(c=>c.onclick=()=>{$$('#jchips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');jf=c.textContent;renderJobs()});
+function ring(p,col){const C=2*Math.PI*27;return `<div class="ring"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="27"/><circle class="fg" cx="31" cy="31" r="27" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-o="${C*(1-p/100)}"/></svg><span>${p}%</span></div>`}
+function renderJobs(){const col={orange:'#FF6B2C',green:'#0E9F6E',ink:'#10131A'},tint={orange:'peach',green:'mint',ink:'plain'};
+  const L=JOBS.filter(j=>jf=='All'||j.st==jf);
+  $('#jobs').innerHTML=L.map(j=>`<div class="card press" data-i="${JOBS.indexOf(j)}"><div class="job">${ring(j.p,col[j.c])}<div class="m"><b>${j.n}</b><div class="ad">${j.a}</div><span class="bub ${tint[j.c]}">${j.stage}</span></div></div><div class="jf"><span>${j.next}</span><div class="avs">${j.crew.map((c,k)=>`<div class="av ${AVC[k%4]}">${c}</div>`).join('')}</div></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#jobs .fg').forEach(r=>r.style.strokeDashoffset=r.dataset.o)));
+  $$('#jobs .card').forEach(c=>c.onclick=()=>jobSheet(JOBS[c.dataset.i]))}
+function jobSheet(j){const pc=j.bud?Math.round(j.sp/j.bud*100):0,ok=pc<=j.p+6;
+  sheet(`<h3><b>${j.n}</b></h3><p class="sub">${j.a} · ${j.cust}</p>
+  <div class="card"><div class="lbl" style="margin-bottom:0"><span>Budget</span><b>${gbp(j.sp)} of ${gbp(j.bud)}</b></div><div class="bar"><i data-w="${pc}" style="background:${ok?'var(--green)':'var(--orange)'}"></i></div><span class="bub ${ok?'mint':'peach'}" style="padding:6px 11px;font-size:12px">${j.p?(ok?'On budget':'Running a little over'):'Not started'}</span></div>
+  <div class="card">${j.stages.map((s,i)=>`<div class="stg ${i<j.si?'d':i==j.si?'n':''}"><i></i>${s}</div>`).join('')}</div>
+  <div class="card"><div class="kv"><span>Next</span><b>${j.next}</b></div><div class="kv"><span>Crew today</span><b>${j.crew.length} on site, all clocked in</b></div><div class="kv"><span>Customer update</span><b>Goes Friday 4pm with photos</b></div><div class="kv"><span>Next payment</span><b>Invoices itself at stage sign off</b></div></div>
+  <div class="btns" style="margin-top:14px"><button class="btn k" onclick="closeSheet();toast('Progress update sent to ${j.cust.replace(/&/g,'and')}')">Send update now</button><button class="btn g" style="background:#fff" onclick="closeSheet()">Close</button></div>`)}
+
+/* ---------- QUOTE ---------- */
+const QT=[{n:'Rear extension',r:2300,w:.32,min:12,max:80,d:32},{n:'Loft conversion',r:1900,w:.28,min:15,max:70,d:35},{n:'Kitchen refit',r:1400,w:.22,min:8,max:45,d:18},{n:'Bathroom',r:2100,w:.3,min:4,max:20,d:7},{n:'Full refurb',r:1150,w:.14,min:40,max:260,d:110}];
+const FM=[1,1.22,1.5];let qt=0,qf=0;
+const SPLIT=[['Groundworks and prep',.11],['Structure and build',.24],['Roofing and windows',.13],['Electrics',.08],['Plumbing and heating',.09],['Plastering',.07],['Kitchen, joinery and finishes',.17],['Skips, waste and access',.04],['Contingency',.07]];
+$('#qchips').innerHTML=QT.map((q,i)=>`<button class="chip${i?'':' on'}">${q.n}</button>`).join('');
+$$('#qchips .chip').forEach((c,i)=>c.onclick=()=>{$$('#qchips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');qt=i;const s=$('#sz');s.min=QT[i].min;s.max=QT[i].max;s.value=QT[i].d;calc(1)});
+const price=()=>Math.round(QT[qt].r*$('#sz').value*FM[qf]/50)*50;
+let lastP=0;
+function calc(reset){const s=$('#sz');s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%');$('#szv').textContent=s.value+' m²';const p=price();
+  const from=lastP;lastP=p;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/350);$('#estn').textContent=gbp(from+(p-from)*k);if(k<1&&lastP==p)requestAnimationFrame(f)})(t0);
+  $('#estm').textContent='Margin '+[24,27,31][qf]+'%';$('#estw').textContent=Math.max(1,Math.round(s.value*QT[qt].w*(1+qf*.12)))+' weeks';
+  if(reset!==0){$('#qout').style.display='none';$('#qgo').textContent='Build the full quote';$('#qgo').dataset.s=''}}
+$('#sz').oninput=()=>calc();seg('#fin',i=>{qf=i;calc()});
+$('#qgo').onclick=function(){if(this.dataset.s=='ready'){toast('Quote sent. Follow up booked for 2 days');this.textContent='Sent';this.dataset.s='sent';bump(1,45);return}
+  if(this.dataset.s)return;this.dataset.s='busy';const p=price(),o=$('#qout');o.style.display='block';
+  o.innerHTML=`<div class="think"><div class="dots"><i></i><i></i><i></i></div><span id="thk">Checking your rates</span></div><div id="qls"></div>`;
+  setTimeout(()=>{const sc=$('#scroll');sc.scrollTo({top:sc.scrollTop+o.getBoundingClientRect().top-90,behavior:'smooth'})},60);
+  const steps=['Checking your rates','Pulling live supplier prices','Adding labour and plant','Writing it up'];let si=0;const ti=setInterval(()=>{si++;if(steps[si])$('#thk').textContent=steps[si]},750);
+  SPLIT.forEach((l,i)=>setTimeout(()=>{$('#qls').insertAdjacentHTML('beforeend',`<div class="ql"><span>${l[0]}</span><b>${gbp(p*l[1])}</b></div>`);const e=$('#qls').lastChild;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')))},500+i*300));
+  setTimeout(()=>{clearInterval(ti);o.querySelector('.think').innerHTML=`<span class="bub mint">Ready in 4 seconds</span>`;$('#qls').insertAdjacentHTML('beforeend',`<div class="ql tot"><span>Total, ex VAT</span><b>${gbp(p)}</b></div>`);const e=$('#qls').lastChild;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')));this.textContent='Send to customer';this.dataset.s='ready'},500+SPLIT.length*300+250)};
+
+/* ---------- SUPPLIERS ---------- */
+const MAILS=[
+ {f:'Brookes Timber',in:'BT',c:'peach',t:'8:14',s:'RE: Quote request, C24 and sheet materials',tag:'Quote',did:'Compared with 2 other quotes. Cheapest by £146. Waiting on your OK.',raw:'Hi Dan, please find our best price for the attached list. £1,284.00 ex VAT, we can deliver Thursday first drop. Price held for 7 days. Regards, Sam',kv:[['Job','14 Elm Rise'],['Total','£1,284.00'],['Delivery','Thu, 7:30am'],['Valid for','7 days']],a:'Order it',m:'Order placed with Brookes Timber'},
+ {f:'Northgate Building Supplies',in:'NB',c:'sky',t:'7:52',s:'Your delivery is booked for tomorrow',tag:'Delivery',did:'Added to the Elm Rise diary and texted Mark so someone is there to sign.',raw:'Order NB-20418 is confirmed for delivery tomorrow between 7:00 and 9:00. 60 sheets 12.5mm plasterboard, 14 bags multi finish.',kv:[['Job','14 Elm Rise'],['Window','Tomorrow 7:00 to 9:00'],['Items','60 boards, 14 bags'],['Told','Mark (site lead)']],a:'Looks good',m:'Delivery confirmed'},
+ {f:'Calder Merchants',in:'CM',c:'mint',t:'Yesterday',s:'Invoice INV-7731 attached',tag:'Invoice',did:'Matched to the order, prices checked line by line. Filed and ready to pay.',raw:'Please find attached invoice INV-7731 for £2,946.20 inc VAT. Payment terms 30 days.',kv:[['Job','9 Calder Road'],['Amount','£2,946.20'],['Matches order','Yes, to the penny'],['Due','30 days']],a:'Mark to pay',m:'Added to Friday payment run'},
+ {f:'Marlowe Electrical',in:'ME',c:'butter',t:'Yesterday',s:'Price update from 1 January',tag:'Price rise',did:'Cable is going up 6%. 2 open quotes use it, so I updated them before they go out.',raw:'Dear customer, due to copper prices our cable range will increase by 6% from 1 January. All other lines unchanged.',kv:[['Affects','Twin and earth, SWA'],['Increase','6% from 1 Jan'],['Quotes updated','2'],['Extra cost covered','£318']],a:'Got it',m:'Noted'},
+ {f:'Fenwick Plant Hire',in:'FP',c:'lilac',t:'Mon',s:'Off hire reminder: 1.5t digger',tag:'Hire',did:'Groundworks finished Friday. Off hired it for you, saving £85 a day.',raw:'Reminder that your 1.5t excavator has been on hire for 14 days at Calder Road. Please confirm if still required.',kv:[['Job','9 Calder Road'],['On hire','14 days'],['Action','Off hired, collection Wed'],['Saved','£85 a day']],a:'Nice one',m:'Done'}
+];
+const TAGC={Quote:'peach',Delivery:'sky',Invoice:'mint','Price rise':'butter',Hire:'lilac'};
+function supInbox(){$('#sup').innerHTML=MAILS.map((m,i)=>`<div class="card press" data-i="${i}"><div class="mail"><div class="ico ${m.c}">${m.in}</div><div class="m"><div class="h"><b>${m.f}</b><time>${m.t}</time></div><div class="s">${m.s}</div><div class="did">${IC.spark}<span>${m.did}</span></div></div></div></div>`).join('');
+  $$('#sup .card').forEach(c=>c.onclick=()=>{const m=MAILS[c.dataset.i];sheet(`<span class="bub ${TAGC[m.tag]}" style="margin-bottom:12px">${m.tag}</span><h3><b>${m.f}</b></h3><p class="sub">${m.s}</p><div class="raw">${m.raw}</div><h2 style="margin-top:6px">What I pulled out</h2><div class="card">${m.kv.map(k=>`<div class="kv"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div><div class="card"><div class="did" style="background:none;padding:0">${IC.spark}<span>${m.did}</span></div></div><div class="btns" style="margin-top:14px"><button class="btn k" onclick="closeSheet();toast('${m.m}')">${m.a}</button><button class="btn g" style="background:#fff" onclick="closeSheet();toast('Reply drafted in Gmail')">Draft a reply</button></div>`)})}
+function supCompare(){const Q=[['Brookes Timber','Thu 7:30am, free delivery',1284,1],['Northgate Building Supplies','Fri, £35 delivery',1430,0],['Calder Merchants','Next Tue, free delivery',1512,0]];
+  $('#sup').innerHTML=`<div class="card"><span class="bub peach" style="padding:6px 11px;font-size:12px">14 Elm Rise · first fix</span><div class="list">38 lengths C24 47x150 · 60 sheets plasterboard · 24 sheets 18mm OSB · fixings</div><div class="did">${IC.spark}<span>I emailed your 3 usual suppliers at 4:10pm yesterday. All 3 replied by this morning.</span></div>
+  ${Q.map(q=>`<div class="cmp${q[3]?' best':''}"><div class="m"><b>${q[0]}</b><span>${q[1]}</span></div><div class="p">${gbp(q[2])}<small>${q[3]?'Cheapest':'+'+gbp(q[2]-1284)}</small></div></div>`).join('')}
+  <div class="btns" style="margin-top:16px"><button class="btn o" id="ordgo">Order from Brookes</button></div></div>
+  <div class="card"><div class="kv"><span>Saved on this order</span><b>£146</b></div><div class="kv"><span>Saved this month</span><b>£2,310</b></div><div class="kv"><span>Time you spent on it</span><b>0 minutes</b></div></div>`;
+  $('#ordgo').onclick=function(){this.textContent='Ordered';this.classList.replace('o','g');toast('Order sent from your Gmail');bump(1,25)}}
+function supDel(){const D=[['Thu','11','Brookes Timber','Timber and sheets · Elm Rise · 7:30am','sky','Booked'],['Thu','11','Ardent Skips','8yd skip swap · Calder Road · 8am','sky','Booked'],['Fri','12','Northgate Building Supplies','Plasterboard and finish · Elm Rise','mint','Confirmed'],['Fri','12','Kitchen units','22 boxes · Marlow Close · 2 man lift','butter','Needs 2 people'],['Wed','17','Fenwick Plant Hire','Digger collection · Calder Road','plain','Off hire']];
+  $('#sup').innerHTML=`<div class="card" style="padding:6px 20px">${D.map(x=>`<div class="del"><div class="d"><div>${x[0]}<b>${x[1]}</b></div></div><div class="m"><b>${x[2]}</b><span>${x[3]}</span></div><span class="bub ${x[4]}" style="padding:6px 10px;font-size:11.5px">${x[5]}</span></div>`).join('')}</div><div class="card"><div class="did" style="background:none;padding:0">${IC.spark}<span>Each crew gets a text the night before with what is arriving and who signs for it.</span></div></div>`}
+seg('#sseg',i=>[supInbox,supCompare,supDel][i]());supInbox();
+
+/* ---------- ADS ---------- */
+const AD={
+ '7 days':{sp:1240,ld:41,sv:14,won:68500,bars:[4,6,5,7,3,8,8],ax:'7 days ago',f:[41,41,14,9,2]},
+ '30 days':{sp:5180,ld:163,sv:52,won:241000,bars:[3,5,4,6,5,7,4,6,8,5,6,7,5,9,6,4,7,8,6,5,7,9,6,8,7,5,8,9,7,8],ax:'30 days ago',f:[163,161,52,38,7]},
+ '90 days':{sp:14900,ld:447,sv:139,won:612000,bars:[18,22,25,21,28,31,27,34,36,33,38,41,44],ax:'90 days ago',f:[447,441,139,97,18]}
+};
+let ar='30 days';
+$('#achips').innerHTML=Object.keys(AD).map(k=>`<button class="chip${k==ar?' on':''}">${k}</button>`).join('');
+$$('#achips .chip').forEach(c=>c.onclick=()=>{$$('#achips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');ar=c.textContent;renderAds()});
+const CAMPS=[['M','sky','Extensions, before and after video','Meta · £21 an enquiry · 74 enquiries',1],['G','peach','Builders near me','Google · £38 an enquiry · 49 enquiries',1],['M','sky','Kitchen refits, offer','Meta · £29 an enquiry · 31 enquiries',1],['G','peach','Loft conversions','Google · £96 an enquiry · 9 enquiries',1]];
+function renderCamps(){$('#camps').innerHTML=CAMPS.map((c,i)=>`<div class="camp"><div class="pl ${c[1]}">${c[0]}</div><div class="m"><b>${c[2]}</b><span>${c[3]}</span></div><button class="tg${c[4]?' on':''}" data-i="${i}" aria-label="toggle"></button></div>`).join('');
+  $$('#camps .tg').forEach(t=>t.onclick=()=>{const c=CAMPS[t.dataset.i];c[4]=!c[4];t.classList.toggle('on');toast(c[4]?'Campaign switched on':'Campaign paused')})}
+function renderAds(){const a=AD[ar];countUp($('#won'),a.won,gbp,1100);$('#roas').textContent='£'+Math.round(a.won/a.sp)+' back per £1';$('#ax1').textContent=a.ax;
+  const mx=Math.max(...a.bars);$('#bars').innerHTML=a.bars.map(b=>`<i class="${b==mx?'hi':''}"></i>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#bars i').forEach((e,i)=>{e.style.transitionDelay=i*18+'ms';e.style.height=(a.bars[i]/mx*100)+'%'})));
+  $('#stats').innerHTML=[['Spent',gbp(a.sp),'sky','Meta and Google'],['Enquiries',a.ld,'mint','Up 18%'],['Cost per enquiry','£'+Math.round(a.sp/a.ld),'peach','Down £6'],['Surveys booked',a.sv,'lilac','Booked automatically']].map(s=>`<div class="stat ${s[2]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[3]}</small></div>`).join('');
+  const F=['Enquiries','Replied to in 60 seconds','Survey booked','Quote sent','Jobs won'],FC=['plain','sky','lilac','peach','mint'];
+  $('#fun').innerHTML=F.map((n,i)=>`<div class="${FC[i]}" data-w="${100-i*11}"><span>${n}</span><b>${a.f[i]}</b></div>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#fun div').forEach(e=>e.style.width=e.dataset.w+'%')));
+  renderCamps()}
+$('#tipgo').onclick=()=>{$('#tip').innerHTML=`<span class="bub">Done</span><p style="margin:0">Moved <b>£15 a day</b> from Loft conversions to Extensions. I will tell you on Monday how it went.</p>`;toast('Budget moved')};
+$('#tipno').onclick=()=>{$('#tip').style.display='none'};
+
+/* ---------- ASK ---------- */
+const QA=[
+ ['Who owes me money?','<b>£3,200</b> is overdue from Linden Homes, 9 days late. I sent the third reminder at 9:02. Another <b>£18,400</b> is due this week across 3 invoices, none late yet.'],
+ ['What is arriving tomorrow?','Two things. <b>Brookes Timber</b> at Elm Rise, 7:30am, and a skip swap at Calder Road at 8am. Both crews have been told.'],
+ ['Which ad is working best?','<b>Extensions, before and after video</b> on Meta. £21 an enquiry and it has brought in 4 of your last 7 jobs.'],
+ ['Am I on budget at Elm Rise?','Yes. You are <b>62%</b> through the build and have spent <b>60%</b> of the budget. The timber order tomorrow is already counted.'],
+ ['What did you do today?','So far: answered 9 emails, sent 3 quotes, chased 2 invoices, updated 4 customers, booked 2 deliveries and rebooked your electrician.']
+];
+$('#fab').onclick=()=>{sheet(`<h3>Ask <b>anything.</b></h3><p class="sub">It knows your jobs, emails, money and ads.</p><div class="chat" id="chat"><div class="msg ai">Morning Dan. What do you want to know?</div></div><div class="sug" id="sug">${QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('')}</div>`);
+  $$('#sug button').forEach(b=>b.onclick=()=>{const q=QA[b.dataset.i],c=$('#chat');b.remove();c.insertAdjacentHTML('beforeend',`<div class="msg me">${q[0]}</div><div class="msg ai" id="ty"><div class="dots"><i></i><i></i><i></i></div></div>`);$('#sb').scrollTop=1e5;
+    setTimeout(()=>{const t=$('#ty');if(!t)return;t.removeAttribute('id');t.innerHTML=q[1];$('#sb').scrollTop=1e5},1100)})};
+</script>
+</body>
+</html>
