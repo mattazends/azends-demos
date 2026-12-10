@@ -67,10 +67,23 @@ h1{font-size:clamp(28px,7.4vw,38px);line-height:1.08;letter-spacing:-.033em;font
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);background:var(--bg);border-radius:12px;padding:11px 13px;margin-bottom:14px}
 .who b{color:var(--ink)}
 .who a{color:var(--gold-3);font-weight:600;text-decoration:none;font-size:13px}
-#whop{min-height:420px;position:relative}
-#whop-embedded-checkout{position:relative;z-index:1}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:14px}
-.loading i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(17,17,17,.15);border-top-color:var(--gold-3);animation:sp .8s linear infinite;margin:0 auto 10px}
+
+#whop{min-height:420px}
+.paybox{background:var(--bg);border-radius:14px;padding:16px}
+.pl{display:flex;justify-content:space-between;align-items:baseline}
+.pl span{font-size:14px;color:var(--ink-2)}
+.pl strong{font-size:28px;letter-spacing:-.03em}
+.paybox p{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;text-decoration:none;
+  font:600 17px "Instrument Sans",sans-serif;color:#111;background:var(--gold);border-radius:16px;padding:19px 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 14px 30px -12px rgba(156,122,60,.65);transition:transform .15s}
+.cta:active{transform:scale(.985)}
+.cta svg{width:18px;height:18px}
+.cards{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.cards span{font-size:11.5px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:#fff}
+
+.x-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:14px}
+.x-loading i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(17,17,17,.15);border-top-color:var(--gold-3);animation:sp .8s linear infinite;margin:0 auto 10px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .alt{margin-top:14px;text-align:center;font-size:13px;color:var(--ink-3)}
 .alt a{color:var(--ink);font-weight:600}
@@ -122,16 +135,28 @@ footer a{color:var(--ink-3);text-decoration:none;margin:0 7px}
 
     <section class="card pay">
       <div class="who" id="who" hidden><span>Signed up as <b id="whoName"></b></span><a href="index.html">Edit</a></div>
-      <div id="whop"><div class="loading"><div><i></i>Loading secure checkout</div></div>
-        <div id="whop-embedded-checkout" data-whop-checkout-plan-id="plan_GQpxIDObxEP1x" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="gold"></div>
-        <script>
-          (function(){ try{ var l = JSON.parse(sessionStorage.getItem('cc_lead')||'{}'); var el = document.getElementById('whop-embedded-checkout');
-            if(l.email) el.setAttribute('data-whop-checkout-prefill-email', l.email);
-            if(l.name) el.setAttribute('data-whop-checkout-prefill-name', l.name); }catch(e){} })();
-        </script>
-        <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
+      <div id="hosted">
+        <div class="paybox">
+          <div class="pl"><span>Due today</span><strong>$97</strong></div>
+          <p>Then $97/month. You'll enter your card on Whop's secure checkout and get access straight away.</p>
+        </div>
+        <a class="cta" id="payBtn" href="#" rel="noopener">Complete my order
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-      <div class="alt">Checkout not loading? <a id="altLink" href="#" rel="noopener">Open it here</a></div>
+      <script>
+        /* Set to true once embedding is switched on for this plan in Whop. Until then the hosted checkout is used. */
+        window.CC_EMBED = false;
+        if (window.CC_EMBED) {
+          document.getElementById('hosted').style.display = 'none';
+          var l = {}; try{ l = JSON.parse(sessionStorage.getItem('cc_lead')||'{}'); }catch(e){}
+          var esc = function(v){ return String(v).replace(/[&"<>]/g, function(c){ return {'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]; }); };
+          document.write('<div id="whop"><div id="whop-embedded-checkout" data-whop-checkout-plan-id="plan_GQpxIDObxEP1x" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="gold"'
+            + (l.email ? ' data-whop-checkout-prefill-email="'+esc(l.email)+'"' : '') + '></div></div>'
+            + '<script async src="https://js.whop.com/static/checkout/loader.js"><\/script>');
+        }
+      </script>
+      <div class="alt" id="altRow" style="display:none">Checkout not loading? <a id="altLink" href="#" rel="noopener">Open it here</a></div>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Whop</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Instant access</span>
@@ -163,11 +188,9 @@ if(lead.email){ document.getElementById('who').hidden = false; document.getEleme
 const alt = new URL('https://whop.com/checkout/' + CONFIG.WHOP_PLAN_ID);
 if(lead.email) alt.searchParams.set('email', lead.email);
 document.getElementById('altLink').href = alt.toString();
+if (window.CC_EMBED) document.getElementById('altRow').style.display = '';
 
-const box = document.getElementById('whop');
-// hide the spinner once Whop's iframe is in
-(function chk(){ if(box.querySelector('iframe')){ const l=box.querySelector('.loading'); l&&l.remove(); } else setTimeout(chk,250); })();
-setTimeout(()=>{ const l=box.querySelector('.loading'); if(l && !box.querySelector('iframe')) l.innerHTML='<div>Checkout is taking a while. <a href="'+alt+'" style="color:#111;font-weight:600">Open it here</a></div>'; }, 9000);
+document.getElementById('payBtn').href = alt.toString();
 
 /* summary toggle on mobile */
 document.getElementById('tgl').onclick = () => document.getElementById('summary').classList.toggle('open');
