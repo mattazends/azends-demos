@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ee">
+<title>Hefty Removals & Storage | 120 Vans, 14 Depots, One Phone Call</title>
+<meta name="description" content="Hefty Removals & Storage. Home moves, office moves, packing and secure storage from 14 depots across the UK. Build your move and get a price in 30 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf6ee;--ink:#161514;--blue:#1f4bff;--kraft:#e3a765;--kraft2:#f3d9b5;--mute:rgba(22,21,20,.64);--white:#fffdf8;
+  --ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.56,.64,1);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);max-width:480px;margin:0 auto;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.92}
+.hw{font-family:"Patrick Hand",sans-serif;font-size:19px;line-height:1.15}
+.wrap{padding:0 22px}
+.ch{pointer-events:none;user-select:none}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.wig{animation:wig 2.4s ease-in-out infinite;transform-origin:50% 95%}@keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+[data-r]{opacity:0;transform:translateY(24px) rotate(-1deg);transition:opacity .7s var(--ease),transform .9s var(--pop);transition-delay:var(--dl,0ms)}
+[data-r].in{opacity:1;transform:none}
+[data-pop]{opacity:0;transform:scale(.6) rotate(8deg);transition:opacity .5s,transform .9s var(--pop)}
+[data-pop].in{opacity:1;transform:none}
+
+/* wobbly marker box: border lives on a filtered pseudo layer so text stays crisp */
+.bx{position:relative;isolation:isolate}
+.bx:before{content:"";position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:var(--rd,20px);background:var(--bg,var(--white));filter:url(#wob)}
+.bx.sh:after{content:"";position:absolute;inset:6px -6px -7px 6px;z-index:-2;border-radius:var(--rd,20px);background:var(--ink);filter:url(#wob)}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:58px;padding:0 24px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;transition:transform .12s}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:16px;background:var(--bg,var(--blue));filter:url(#wob)}
+.btn:after{content:"";position:absolute;inset:5px -5px -6px 5px;z-index:-2;border-radius:16px;background:var(--ink);filter:url(#wob);transition:inset .12s}
+.btn:active{transform:translate(4px,5px)}.btn:active:after{inset:0}
+.b1{color:#fff}.b2{--bg:var(--white)}.b3{--bg:var(--kraft)}
+/* marker scribbles */
+.ul{position:relative;white-space:nowrap}
+.ul svg{position:absolute;left:-3%;bottom:-.18em;width:106%;height:.34em;overflow:visible}
+.circ{position:relative;white-space:nowrap}
+.circ svg{position:absolute;left:-9%;top:-8%;width:118%;height:120%;overflow:visible}
+.ul path,.circ path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease) .35s}
+.in .ul path,.in .circ path,.ul.in path,.circ.in path{stroke-dashoffset:0}
+.tape{position:absolute;width:74px;height:24px;background:rgba(31,75,255,.72);transform:rotate(var(--a,-6deg));z-index:3;clip-path:polygon(0 12%,4% 0,9% 14%,14% 0,100% 6%,97% 50%,100% 94%,92% 100%,86% 88%,4% 100%,0 60%)}
+
+/* HERO */
+.hero{position:relative;padding:14px 22px 110px;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+.nav .lg{width:150px;margin:-34px 0 -40px -14px}
+.nav .btn{height:44px;font-size:15px;padding:0 15px}
+.kick{display:inline-block;margin-top:30px;transform:rotate(-2deg);color:var(--blue)}
+.h1{font-size:62px;margin-top:6px;position:relative;z-index:2}
+.h1 span{display:block;opacity:0;transform:translateY(28px) rotate(-3deg);animation:up .8s var(--pop) forwards}
+.h1 span:nth-child(2){animation-delay:.1s}.h1 span:nth-child(3){animation-delay:.2s}
+@keyframes up{to{opacity:1;transform:none}}
+.hsub{font-size:16px;line-height:1.5;margin-top:16px;max-width:236px;color:var(--mute);position:relative;z-index:2}
+.hch{position:absolute;right:-46px;top:196px;width:236px;z-index:1}
+.hnote{position:absolute;right:16px;top:150px;transform:rotate(7deg);color:var(--ink);z-index:2;text-align:center;font-size:17px}
+.hnote svg{display:block;margin:2px auto 0;width:34px}
+.hstart{position:relative;z-index:3;margin-top:34px;padding:18px 16px 20px;--rd:22px}
+.hstart h2{font-size:27px}
+.hstart p{font-size:14px;color:var(--mute);margin-top:4px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:14px}
+.sizes .btn{height:54px;font-size:16.5px;padding:0 8px;--bg:var(--white)}
+.sizes .btn:nth-child(odd){transform:rotate(-1deg)}.sizes .btn:nth-child(even){transform:rotate(1deg)}
+.hstats{display:flex;gap:18px;margin-top:26px;position:relative;z-index:2}
+.hstats div{flex:1}
+.hstats b{display:block;font-size:34px}
+.hstats span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3;margin-top:2px}
+
+/* SHEET */
+.sheet{position:relative;z-index:4;background:var(--blue);color:#fff;border-radius:34px 34px 0 0;margin-top:-70px;padding:10px 0 70px}
+.grab{width:42px;height:5px;border-radius:5px;background:rgba(255,255,255,.35);margin:4px auto 0}
+.mq{overflow:hidden;white-space:nowrap;display:flex;margin-top:18px;padding:6px 0}
+.mq div{display:flex;flex-shrink:0;animation:mq 30s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:16px;padding-left:16px;font-size:25px}
+.mq span:after{content:"";width:22px;height:14px;background:var(--kraft);border:2.5px solid var(--ink);border-radius:3px;transform:rotate(-8deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lab{display:inline-block;transform:rotate(-2deg);color:var(--blue);font-size:20px}
+.sheet .lab,.dk .lab{color:var(--kraft2)}
+.h2{font-size:44px;margin-top:4px}
+.lead{font-size:15px;line-height:1.55;color:var(--mute);margin-top:12px;max-width:310px}
+.sheet .lead{color:rgba(255,255,255,.82)}
+.sheet .ul path,.sheet .circ path{stroke:var(--kraft)}
+.sec{padding-top:78px;position:relative}
+
+/* MOVE BUILDER */
+.mb{margin:24px 16px 0;color:var(--ink);padding:18px 16px 20px;--rd:26px;position:relative}
+.mb .mc{position:absolute;right:-12px;top:-92px;width:190px}
+.room{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:2.5px dashed rgba(22,21,20,.16)}
+.room .ic{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}
+.room b{flex:1;font-size:16px;font-weight:600}
+.room b small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:40px;height:40px;position:relative;isolation:isolate;font-family:"Baloo 2";font-weight:800;font-size:24px;line-height:1}
+.stp button:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:12px;background:var(--kraft2);filter:url(#wob)}
+.stp button:active{transform:scale(.9)}
+.stp span{width:26px;text-align:center;font-family:"Baloo 2";font-weight:800;font-size:24px}
+.xt{display:flex;gap:10px;margin-top:14px}
+.xt button{flex:1;height:50px;position:relative;isolation:isolate;font-weight:600;font-size:14px}
+.xt button:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:14px;background:var(--white);filter:url(#wob)}
+.xt button.on{color:#fff}.xt button.on:before{background:var(--blue)}
+.van{margin-top:18px;height:118px;position:relative}
+.van svg{position:absolute;left:0;bottom:0;height:104px;overflow:visible}
+.van .body{transition:width .6s var(--pop)}
+.van .rear{transition:transform .6s var(--pop)}
+.van .lbl{position:absolute;right:0;top:0;transform:rotate(4deg);text-align:right;color:var(--blue);font-size:20px}
+.res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.res div{background:var(--kraft2);border-radius:14px;padding:10px 8px;text-align:center}
+.res small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.res b{display:block;font-size:22px;margin-top:2px}
+.price{text-align:center;margin-top:16px}
+.price span{font-size:13px;color:var(--mute)}
+.price b{display:block;font-size:50px;margin-top:2px}
+.mb .btn{width:100%;margin-top:12px}
+
+/* DEPOT */
+.dp{margin:24px 16px 0;padding:18px 16px 20px;--rd:24px;position:relative}
+.dp .dc{position:absolute;right:-6px;top:-104px;width:150px}
+.dpr{display:flex;gap:10px;margin-top:14px}
+.dpr .in{flex:1;min-width:0;position:relative;isolation:isolate}
+.dpr .in:before{content:"";position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:16px;background:var(--paper);filter:url(#wob)}
+.dpr input{width:100%;height:58px;border:0;background:none;outline:0;padding:0 14px;font-family:"Baloo 2";font-weight:800;font-size:24px;text-transform:uppercase;color:var(--ink)}
+.dpr input::placeholder{color:rgba(22,21,20,.28)}
+.dpr .btn{padding:0 18px;flex-shrink:0}
+.dp.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-7px) rotate(-1deg)}75%{transform:translateX(7px) rotate(1deg)}}
+.dpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.dpo.on{grid-template-rows:1fr}.dpo>div{overflow:hidden}
+.dpres{margin-top:16px;padding:14px;background:var(--kraft2);border-radius:16px;transform:rotate(-1deg)}
+.dpres b{display:block;font-size:26px}
+.dpres span{display:block;font-size:14px;line-height:1.45;margin-top:4px}
+.deps{display:flex;flex-wrap:wrap;gap:6px 8px;margin:20px 22px 0}
+.deps span{font-size:17px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white)}
+.deps span:nth-child(3n){transform:rotate(2deg)}.deps span:nth-child(3n+1){transform:rotate(-2deg)}
+
+/* SERVICES */
+.svs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 24px 26px;scrollbar-width:none}
+.svs::-webkit-scrollbar{display:none}
+.sv{flex:0 0 76%;scroll-snap-align:center;position:relative;background:var(--white);padding:10px 10px 16px;box-shadow:0 12px 26px -14px rgba(22,21,20,.5);transform:rotate(var(--a,-2deg))}
+.sv img{width:100%;height:190px;object-fit:cover}
+.sv h3{font-size:28px;margin:12px 6px 0}
+.sv p{font-size:14px;line-height:1.5;color:var(--mute);margin:4px 6px 0}
+.sv .hw{display:block;margin:8px 6px 0;color:var(--blue);font-size:20px}
+.sv .tape{left:50%;top:-11px;margin-left:-37px}
+.svch{position:absolute;right:6px;top:6px;width:150px}
+
+/* CHECKLIST */
+.cl{margin:26px 16px 0;padding:8px 18px 12px;--rd:22px;--bg:var(--white)}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:2.5px dashed rgba(22,21,20,.16)}
+.ci:last-child{border:0}
+.ci .tk{width:38px;height:38px;flex-shrink:0;position:relative}
+.ci .tk svg{position:absolute;inset:0;overflow:visible}
+.ci .tk .box{fill:none;stroke:var(--ink);stroke-width:3.5}
+.ci .tk .t{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease) .3s}
+.ci.in .tk .t{stroke-dashoffset:0}
+.ci h3{font-size:23px;transition:color .3s}
+.ci p{font-size:14px;line-height:1.5;color:var(--mute);margin-top:2px}
+.clch{position:absolute;right:0;top:20px;width:136px}
+
+/* REVIEWS */
+.dk{background:var(--ink);color:#fff;margin-top:78px;padding:64px 0 60px;position:relative}
+.dk .ul path{stroke:var(--blue)}
+.gr{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 14px;border-radius:14px;background:var(--white);color:var(--ink);font-size:13.5px;font-weight:600;transform:rotate(-1.5deg)}
+.gr b{font-size:24px}
+.s5{display:inline-flex;gap:1px}
+.rvs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 24px 22px;scrollbar-width:none}
+.rvs::-webkit-scrollbar{display:none}
+.rv{flex:0 0 80%;scroll-snap-align:center;background:var(--paper);color:var(--ink);padding:22px 18px 16px;position:relative;transform:rotate(var(--a,-1.5deg));min-height:270px;display:flex;flex-direction:column}
+.rv .tape{left:50%;top:-11px;margin-left:-37px}
+.rv p{font-size:22px;line-height:1.22;flex:1;margin-top:10px}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:14px;font-family:"DM Sans";font-size:13px}
+.rv .who b{display:block;font-size:14.5px}.rv .who span{color:var(--mute);font-size:12px}
+.rv .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex-shrink:0}
+.rvch{position:absolute;right:8px;top:-84px;width:150px}
+
+/* QUOTE */
+.qt{margin:30px 16px 0;padding:20px 16px 22px;--rd:26px;--bg:var(--kraft2);position:relative}
+.qt .qc{position:absolute;right:-8px;top:-112px;width:150px}
+.prog{display:flex;gap:8px}
+.prog i{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:8px;background:var(--white);position:relative;overflow:hidden}
+.prog i:after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.prog i.on:after{transform:none}
+.qs{display:none;margin-top:16px}.qs.on{display:block;animation:qin .5s var(--pop)}
+@keyframes qin{from{opacity:0;transform:translateX(24px) rotate(1.5deg)}}
+.qs h3{font-size:30px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+.opt .btn{height:56px;font-size:16px;padding:0 6px;--bg:var(--white)}
+.opt .btn.on{color:#fff;--bg:var(--blue)}
+.fi{position:relative;isolation:isolate;margin-top:10px}
+.fi:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:14px;background:var(--white);filter:url(#wob)}
+.fi.err:before{background:#ffd9d2}
+.fi input{width:100%;height:56px;border:0;background:none;outline:0;padding:0 14px;font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
+.qb{display:flex;gap:12px;margin-top:16px}
+.qb .btn{flex:1}.qb .bk{flex:0 0 58px;padding:0;--bg:var(--white)}
+.fine{text-align:center;margin-top:12px;font-size:18px;color:var(--ink)}
+.done{text-align:center;padding:4px 0}
+.done img{width:200px;margin:0 auto}
+.done h3{font-size:34px}
+.done p{font-size:15px;line-height:1.5;margin-top:6px}
+
+/* MOVES */
+.pj{margin:22px 22px 0;background:var(--white);padding:10px;position:relative;box-shadow:0 12px 26px -14px rgba(22,21,20,.5);transform:rotate(var(--a,1deg));transition:transform .5s var(--pop)}
+.pj.open{transform:none}
+.pj .tape{left:20px;top:-11px}
+.pj .top{display:block;width:100%;position:relative;text-align:left}
+.pj .top img{width:100%;height:200px;object-fit:cover}
+.pj .cap{display:flex;align-items:center;gap:10px;padding:10px 6px 4px}
+.pj .cap div{flex:1}
+.pj .cap b{display:block;font-size:26px}
+.pj .cap span{font-size:13px;color:var(--mute)}
+.pj .pl{width:46px;height:46px;position:relative;isolation:isolate;display:grid;place-items:center;transition:transform .5s var(--pop);font-family:"Baloo 2";font-weight:800;font-size:30px;line-height:1}
+.pj .pl:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:50%;background:var(--kraft);filter:url(#wob)}
+.pj.open .pl{transform:rotate(135deg)}
+.pj .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.pj.open .more{grid-template-rows:1fr}.pj .more>div{overflow:hidden}
+.pj .fx{display:flex;gap:8px;margin:10px 6px 0}
+.pj .fx div{flex:1;background:var(--kraft2);border-radius:12px;padding:9px 10px}
+.pj .fx small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pj .fx b{font-size:15.5px}
+.pj .more p{font-size:14px;line-height:1.55;color:var(--mute);margin:10px 6px 8px}
+.pj .more img{width:100%;height:150px;object-fit:cover;margin-top:10px}
+
+/* FAQ */
+.fq{margin:0 22px;border-bottom:2.5px dashed rgba(22,21,20,.2)}
+.fq button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;text-align:left;font-family:"Baloo 2";font-weight:700;font-size:20px;line-height:1.15}
+.fq button i{font-style:normal;font-family:"Baloo 2";font-weight:800;font-size:30px;line-height:1;color:var(--blue);transition:transform .5s var(--pop)}
+.fq.open button i{transform:rotate(45deg)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}.fq .a>div{overflow:hidden}
+.fq .a p{padding:0 30px 18px 0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+
+.fin{margin-top:78px;background:var(--blue);color:#fff;padding:54px 22px calc(124px + var(--sab));text-align:center;position:relative;border-radius:34px 34px 0 0}
+.fin img{width:250px;margin:-10px auto 0}
+.fin h2{font-size:46px}
+.fin .ul path{stroke:var(--kraft)}
+.fin .btn{width:100%;margin-top:16px;color:var(--ink)}
+.fin .ft{margin-top:30px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.78)}
+.dock{position:fixed;left:50%;bottom:calc(14px + var(--sab));transform:translate(-50%,180%);z-index:50;display:flex;gap:12px;width:min(440px,calc(100% - 32px));transition:transform .7s var(--pop)}
+.dock.show{transform:translate(-50%,0)}
+.dock .btn{height:54px;font-size:17px}
+.dock .btn:first-child{flex:0 0 auto;padding:0 18px;--bg:var(--white)}
+.dock .btn:last-child{flex:1;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],[data-pop],.h1 span{opacity:1!important;transform:none!important}.ul path,.circ path,.ci .tk .t{stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header class="hero" id="top">
+  <nav class="nav"><a href="#top"><img class="lg" data-ch="logo" alt="Hefty Removals & Storage"></a><a class="btn b2" href="tel:08000000000">Call us</a></nav>
+  <span class="kick hw">120 vans. 14 depots. Zero drama.</span>
+  <h1 class="h1 d"><span>We shift</span><span>the <em class="circ in" style="font-style:normal">heavy</em></span><span>stuff.</span></h1>
+  <p class="hsub">Home moves, office moves, packing and storage. One crew, one price, all over the UK.</p>
+  <div class="hnote hw">that's<br>Hefty<svg viewBox="0 0 40 46" fill="none" stroke="#161514" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3c-8 10-9 22-2 36"/><path d="M8 28l12 12 10-13"/></svg></div>
+  <img class="hch ch bob" data-ch="sofa" alt="">
+  <div class="hstart bx sh">
+    <h2 class="d">How big is your move?</h2>
+    <p>Tap one. Price in 30 seconds.</p>
+    <div class="sizes" id="sizes"><button class="btn" data-b="1">Studio / 1 bed</button><button class="btn" data-b="2">2 bed</button><button class="btn" data-b="3">3 bed</button><button class="btn" data-b="5">4 bed +</button></div>
+  </div>
+  <div class="hstats"><div><b class="d" data-count="41">0</b><span>thousand moves done</span></div><div><b class="d" data-count="120">0</b><span>vans on the road</span></div><div><b class="d">4.9</b><span>on Google, 3,180 reviews</span></div></div>
+</header>
+
+<main>
+<section class="sheet" id="build">
+  <div class="grab"></div>
+  <div class="mq d" id="mq" aria-hidden="true"></div>
+  <div class="wrap" style="margin-top:40px"><span class="lab hw" data-r>the move builder</span>
+    <h2 class="h2 d" data-r>Build your move.<br>See the <span class="ul">price.</span></h2>
+    <p class="lead" data-r>Tap in your rooms. We work out the van, the crew and the cost.</p></div>
+  <div class="mb bx sh" data-r style="margin-top:110px">
+    <img class="mc ch wig" data-ch="van" alt="">
+    <div id="rooms"></div>
+    <div class="xt"><button type="button" id="xp">+ Piano or safe</button><button type="button" id="xk">+ We pack for you</button></div>
+    <div class="van"><svg id="vansvg" viewBox="0 0 300 104" fill="none" stroke="#161514" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" filter="url(#wob)"><rect class="body" x="4" y="10" width="120" height="66" rx="6" fill="#1f4bff"/><g class="rear" id="cab"><path d="M124 30h34l20 22v24h-54z" fill="#fffdf8"/><path d="M136 38h18l10 12h-28z" fill="#bcd0ff"/><circle cx="150" cy="80" r="12" fill="#161514"/><circle cx="150" cy="80" r="3" fill="#fffdf8" stroke="none"/></g><circle id="w1" cx="36" cy="80" r="12" fill="#161514"/><circle cx="36" cy="80" r="3" fill="#fffdf8" stroke="none"/></svg><span class="lbl hw" id="vlbl"></span></div>
+    <div class="res"><div><small>Crew</small><b class="d" id="rcrew">2</b></div><div><small>Time</small><b class="d" id="rtime">3 hrs</b></div><div><small>Load</small><b class="d" id="rvol">0 m³</b></div></div>
+    <div class="price"><span>Fixed price from</span><b class="d" id="pr">£0</b></div>
+    <a class="btn b1" href="#quote">Lock in this price</a>
+  </div>
+</section>
+
+<section class="sec" id="depots">
+  <div class="wrap"><span class="lab hw" data-r>big, but local</span>
+    <h2 class="h2 d" data-r>Find your<br><span class="ul">nearest depot.</span></h2>
+    <p class="lead" data-r>14 depots means a crew near you, wherever you're going.</p></div>
+  <form class="dp bx sh" id="dp" novalidate data-r style="margin-top:96px">
+    <img class="dc ch bob" data-ch="pin" alt="">
+    <h3 class="d" style="font-size:26px">Where are you moving from?</h3>
+    <div class="dpr"><div class="in"><input id="dpi" placeholder="HA6 2AB" autocomplete="postal-code" autocapitalize="characters" maxlength="8" aria-label="Postcode"></div><button class="btn b1" type="submit">Find</button></div>
+    <div class="dpo" id="dpo"><div><div class="dpres"><b class="d" id="dpt"></b><span id="dps"></span></div><a href="#quote" class="btn b3" style="width:100%;margin-top:14px">Book a crew</a></div></div>
+  </form>
+  <div class="deps hw" id="deps" data-r></div>
+</section>
+
+<section class="sec" id="services">
+  <img class="svch ch wig" data-ch="piano" data-pop alt="">
+  <div class="wrap"><span class="lab hw" data-r>what we move</span>
+    <h2 class="h2 d" data-r>If it fits<br>through the<br>door, <span class="ul">we've got it.</span></h2></div>
+  <div class="svs" id="svs"></div>
+</section>
+
+<section class="sec" id="how" style="padding-top:50px">
+  <img class="clch ch bob" data-ch="clip" data-pop alt="">
+  <div class="wrap"><span class="lab hw" data-r>moving day, sorted</span>
+    <h2 class="h2 d" data-r>The Hefty<br><span class="ul">checklist.</span></h2></div>
+  <div class="cl bx sh" id="cl"></div>
+</section>
+
+<section class="dk" id="reviews">
+  <img class="rvch ch bob" data-ch="party" data-pop alt="">
+  <div class="wrap"><span class="lab hw">google reviews</span>
+    <h2 class="h2 d">3,180 moves<br>rated. <span class="ul in">Still 4.9.</span></h2>
+    <div class="gr"><span class="gi"></span><b class="d">4.9</b><span class="s5"></span><span>on Google</span></div></div>
+  <div class="rvs hw" id="rvs"></div>
+</section>
+
+<section class="sec" id="quote" style="padding-top:70px">
+  <div class="wrap"><span class="lab hw" data-r>free quote</span>
+    <h2 class="h2 d" data-r>Three taps.<br><span class="ul">Proper price.</span></h2></div>
+  <div class="qt bx sh" data-r style="margin-top:100px">
+    <img class="qc ch wig" data-ch="clip" alt="">
+    <div class="prog"><i class="on"></i><i></i><i></i></div>
+    <div class="qs on" data-s="1"><h3 class="d">What are we moving?</h3><div class="opt" id="q1"></div></div>
+    <div class="qs" data-s="2"><h3 class="d">When's the big day?</h3><div class="opt" id="q2"></div><div class="qb"><button class="btn bk" type="button" data-back>←</button></div></div>
+    <div class="qs" data-s="3"><h3 class="d">Where do we send it?</h3>
+      <form id="qf" novalidate><div class="fi"><input id="fn" placeholder="Your name" autocomplete="name"></div><div class="fi"><input id="fp" placeholder="Phone number" type="tel" inputmode="tel" autocomplete="tel"></div><div class="fi"><input id="fz" placeholder="Moving from (postcode)" autocomplete="postal-code" style="text-transform:uppercase"></div>
+      <div class="qb"><button class="btn bk" type="button" data-back>←</button><button class="btn b1" type="submit">Send my quote</button></div></form>
+      <p class="fine hw">no deposit. no pushy calls. promise.</p></div>
+    <div class="qs" data-s="4"><div class="done"><img class="ch bob" data-ch="party" alt=""><h3 class="d" id="dh">Sorted!</h3><p id="dp2"></p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap"><span class="lab hw" data-r>last week's moves</span>
+    <h2 class="h2 d" data-r>Fresh off<br><span class="ul">the van.</span></h2>
+    <p class="lead" data-r>Tap one to see how it went.</p></div>
+  <div id="pjs" style="margin-top:10px"></div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap"><span class="lab hw" data-r>before you ask</span>
+    <h2 class="h2 d" data-r>Quick <span class="ul">answers.</span></h2></div>
+  <div id="fqs" style="margin-top:14px"></div>
+</section>
+
+<footer class="fin">
+  <h2 class="d">Ready when<br><span class="ul in">you are.</span></h2>
+  <a href="#quote" class="btn b3">Get my free quote</a>
+  <a href="tel:08000000000" class="btn b2">Call 0800 000 0000</a>
+  <p class="ft">Hefty Removals & Storage · 7 days a week, 7am to 8pm<br>14 depots across England, Scotland and Wales<br>© 2026 Hefty Removals Ltd.</p>
+</footer>
+</main>
+
+<div class="dock" id="dock"><a class="btn" href="tel:08000000000">Call</a><a class="btn b1" href="#quote">Get my free quote</a></div>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const HF='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_';
+const CH={logo:HF+'131213_7200205f-48fe-4f39-ab8f-ec3b23b919c9.png',sofa:HF+'131403_ef5250fe-d65d-4c2d-903d-c7212498b238.png',van:HF+'131408_7a4dc863-02ca-4816-8c9e-8b0bf2544bf4.png',clip:HF+'131414_b3142815-41a4-45e9-9d85-6f04435b9bdf.png',party:HF+'131420_299e2841-1b62-4ebf-af0c-871172a9ad08.png',pin:HF+'131423_c2c5cd06-2ae1-481e-9f9a-e2d2145b62b8.png',piano:HF+'131426_a6904c1b-9f03-459c-bb86-8dcbf14a22b1.png'};
+/* the mascot art has a flat grey backdrop: key that grey out in the browser */
+function cut(url){return new Promise(done=>{const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>done(url);im.onload=()=>{try{const W=640,H=Math.round(W*im.height/im.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data,r0=p[0],g0=p[1],b0=p[2];
+  for(let i=0;i<p.length;i+=4){const df=Math.max(Math.abs(p[i]-r0),Math.abs(p[i+1]-g0),Math.abs(p[i+2]-b0));if(df<9)p[i+3]=0;else if(df<34){const a=(df-9)/25;p[i+3]=Math.round(255*a);p[i]=Math.round((p[i]-r0*(1-a))/a);p[i+1]=Math.round((p[i+1]-g0*(1-a))/a);p[i+2]=Math.round((p[i+2]-b0*(1-a))/a)}}
+  x.putImageData(d,0,0);done(c.toDataURL('image/png'))}catch(e){done(url)}};im.src=url})}
+const cache={};$$('[data-ch]').forEach(i=>{const k=i.dataset.ch;i.style.visibility='hidden';(cache[k]=cache[k]||cut(CH[k])).then(u=>{i.src=u;i.style.visibility=''})});
+const IMG=(id,w=800)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
+const S5=Array(5).fill('<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FBBC04"/></svg>').join('');
+$$('.gi').forEach(e=>e.innerHTML=G);$$('.s5').forEach(e=>e.innerHTML=S5);
+/* marker scribbles */
+$$('.ul').forEach(e=>e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12C40 4 82 16 120 9s58-3 77 2"/></svg>'));
+$$('.circ').forEach(e=>e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path pathLength="1" d="M28 20C70 2 150 2 182 28c22 20 2 54-56 64-60 10-118-6-120-38C4 30 40 10 96 8c40-2 70 6 92 22"/></svg>'));
+
+const M=['Fully insured','Fixed prices','7 days a week','Own storage sites','No subcontractors','Pianos welcome'].map(t=>`<span>${t}</span>`).join('');
+$('#mq').innerHTML=`<div>${M}${M}</div><div>${M}${M}</div>`;
+
+function cnt(el){if(el._d)return;el._d=1;const to=+el.dataset.count,t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+(el.dataset.count==='41'?'k':'');if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+setTimeout(()=>$$('[data-count]').forEach(cnt),500);
+
+/* ===== move builder ===== */
+const IC={bed:'<path d="M5 30V12m0 12h32v6M5 20h12v4"/><path d="M17 24v-5h14a6 6 0 0 1 6 5"/>',sofa:'<path d="M7 22v-7a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v7"/><path d="M4 22a3 3 0 0 1 6 0v4h22v-4a3 3 0 0 1 6 0v8H4zM8 30v3M34 30v3"/>',pan:'<circle cx="18" cy="22" r="10"/><path d="M27 18l11-5"/>',shed:'<path d="M5 20L21 8l16 12M9 18v16h24V18M17 34V24h8v10"/>',desk:'<path d="M5 14h32M8 14v18M34 14v18M22 14v10h12"/>'};
+const RM=[['bed','Bedrooms','Beds, wardrobes, drawers',10,1],['sofa','Living rooms','Sofas, TV, shelves',12,1],['pan','Kitchen','Appliances and boxes',8,1],['shed','Garage or shed','Bikes, tools, garden bits',10,0],['desk','Home office','Desk, chair, files',6,0]];
+const q=RM.map(r=>r[4]);let piano=false,pack=false;
+$('#rooms').innerHTML=RM.map(([k,t,s],i)=>`<div class="room"><span class="ic"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="#161514" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">${IC[k]}</svg></span><b>${t}<small>${s}</small></b><span class="stp"><button type="button" data-i="${i}" data-d="-1" aria-label="Fewer ${t}">−</button><span id="q${i}">${q[i]}</span><button type="button" data-i="${i}" data-d="1" aria-label="More ${t}">+</button></span></div>`).join('');
+const pr=$('#pr'),body=$('#vansvg .body'),cab=$('#cab');let shown=0,tok=0;
+function calc(){let vol=0;RM.forEach((r,i)=>{vol+=r[3]*q[i];$('#q'+i).textContent=q[i]});
+  const v=vol<16?['Small van',70,2]:vol<34?['Luton van',110,2]:vol<56?['7.5 tonne lorry',150,3]:['Two lorries',190,4];
+  body.setAttribute('width',v[1]);cab.style.transform=`translateX(${v[1]-120}px)`;$('#vlbl').innerHTML=v[0]+(vol>=56?'<br>(yes, really)':'');
+  const crew=v[2]+(piano?1:0),hrs=Math.max(2,Math.round(2+vol/9+(pack?vol/14:0)));
+  $('#rcrew').textContent=crew;$('#rtime').textContent=hrs+' hrs';$('#rvol').textContent=vol+' m³';
+  const to=vol?Math.round((160+vol*13+(piano?180:0)+(pack?vol*6:0))/10)*10:0,from=shown,my=++tok,t0=performance.now();
+  (function f(t){if(my!==tok)return;const k=Math.max(0,Math.min(1,(t-t0)/450)),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);pr.textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(6,q[i]+ +b.dataset.d));navigator.vibrate&&navigator.vibrate(8);calc()});
+$('#xp').onclick=e=>{piano=!piano;e.currentTarget.classList.toggle('on',piano);calc()};
+$('#xk').onclick=e=>{pack=!pack;e.currentTarget.classList.toggle('on',pack);calc()};
+$$('#sizes .btn').forEach(b=>b.onclick=()=>{const n=+b.dataset.b;q[0]=n;q[1]=n>=3?2:1;q[2]=1;q[3]=n>=3?1:0;q[4]=n>=5?1:0;calc();$('#build').scrollIntoView({behavior:'smooth'})});
+calc();
+
+/* ===== nearest depot (demo lookup: swap for real depot data) ===== */
+const DEP={HA:'Harrow',WD:'Watford',UB:'Uxbridge',NW:'Wembley',W:'Park Royal',N:'Enfield',E:'Stratford',SE:'Greenwich',SW:'Wandsworth',M:'Manchester',B:'Birmingham',LS:'Leeds',BS:'Bristol',G:'Glasgow',L:'Liverpool',S:'Sheffield',NG:'Nottingham',CF:'Cardiff',EH:'Edinburgh',NE:'Newcastle',AL:'Watford',HP:'Watford',SL:'Uxbridge',EN:'Enfield',TW:'Wandsworth'};
+$('#deps').innerHTML=['Watford','Harrow','Uxbridge','Enfield','Stratford','Greenwich','Wandsworth','Birmingham','Manchester','Leeds','Bristol','Cardiff','Glasgow','Newcastle'].map(t=>`<span>${t}</span>`).join('');
+const dp=$('#dp'),dpi=$('#dpi');
+dp.addEventListener('submit',e=>{e.preventDefault();const v=dpi.value.trim().toUpperCase().replace(/\s+/g,''),m=v.match(/^([A-Z]{1,2})(\d[A-Z\d]?)(\d[A-Z]{2})?$/);
+  if(!m){dp.classList.remove('shake');void dp.offsetWidth;dp.classList.add('shake');dpi.focus();return}
+  const out=m[1]+m[2],full=m[3]?out+' '+m[3]:out;dpi.value=full;const d=DEP[m[1]],mi=2+(parseInt(m[2])||3)%7,cr=4+(out.length+mi)%6;
+  $('#dpt').textContent=d?`${d} depot. ${mi} miles away.`:'We cover '+out+' too.';
+  $('#dps').textContent=d?`${cr} crews are free this Saturday. Storage on site if you need it.`:'Your move runs from our nearest depot, with the same crews and the same fixed price.';
+  $('#dpo').classList.add('on');$('#fz').value=full;navigator.vibrate&&navigator.vibrate(12)});
+
+/* ===== services ===== */
+const SV=[['Home removals',5025669,'Flats to five-beds. Wrapped, loaded, placed where you want it.','from one room up'],['Packing',7464230,'We bring the boxes and pack the lot, fragile bits and all.','china? no bother'],['Storage',4481259,'Dry, alarmed storage at every depot. Rent by the week.','14 sites'],['Office moves',6169668,'Desks, servers and filing moved overnight or at the weekend.','back at work Monday'],['Heavy and awkward',7464722,'Sofas round tight corners, pianos, safes, gym kit.','our favourite']];
+$('#svs').innerHTML=SV.map(([t,id,d,n],i)=>`<article class="sv" style="--a:${[-2,1.5,-1,2,-1.5][i%5]}deg"><i class="tape" style="--a:${i%2?4:-5}deg"></i><img src="${IMG(id,700)}" alt="${t}" loading="lazy"><h3 class="d">${t}</h3><p>${d}</p><span class="hw">${n}</span></article>`).join('');
+
+/* ===== checklist ===== */
+$('#cl').innerHTML=[['Free survey','In person or by video. Ten minutes, no hard sell.'],['Fixed price','In writing, same day. No extras on the doorstep.'],['We pack (if you like)','Our boxes, our tape, our problem.'],['Moving day','Same crew start to finish. You get the kettle on.'],['Unpacked and placed','Beds built, sofa where you want it, boxes gone.']].map(([t,d],i)=>`<div class="ci"><span class="tk"><svg viewBox="0 0 38 38"><rect class="box" x="4" y="4" width="30" height="30" rx="5" filter="url(#wob)"/><path class="t" pathLength="1" d="M9 19l8 9L35 3"/></svg></span><div><h3 class="d">${t}</h3><p>${d}</p></div></div>`).join('');
+
+/* ===== reviews (placeholder: swap for real Google reviews) ===== */
+const RV=[['Claire W.','Watford to Leeds','#1f4bff','Four lads, one lorry, 200 miles. Not a single scratch. They even rebuilt the bunk beds.'],['Imran S.','Harrow, 3 bed','#0b8f4d','Quote was the price. Nothing added on the day. That never happens.'],['The Okoros','Bristol office move','#b3261e','60 desks moved over a weekend. Monday morning everyone just sat down and worked.'],['Jean P.','Glasgow, into storage','#7a3fd1','Mum\'s whole house packed, wrapped and stored. They treated her china like their own.'],['Dan & Liv','Enfield, 1 bed','#c77700','Small move, big effort. Got our piano up two flights without a swear word.']];
+$('#rvs').innerHTML=RV.map(([n,m,c,t],i)=>`<article class="rv" style="--a:${[-1.5,1.5,-1,2,-2][i]}deg"><i class="tape" style="--a:${i%2?5:-4}deg"></i><div class="s5">${S5}</div><p>"${t}"</p><div class="who"><span class="av" style="background:${c}">${n.replace('The ','')[0]}</span><div style="flex:1"><b>${n}</b><span>${m}</span></div>${G}</div></article>`).join('');
+
+/* ===== quote form ===== */
+const Q1=['House or flat','Office','Just a few items','Into storage'],Q2=['Within 2 weeks','This month','1 to 3 months','Just pricing'];const ans={};let step=1;
+$('#q1').innerHTML=Q1.map(t=>`<button class="btn" type="button">${t}</button>`).join('');$('#q2').innerHTML=Q2.map(t=>`<button class="btn" type="button">${t}</button>`).join('');
+function qgo(n){$$('.qs').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));step=n;$$('.prog i').forEach((x,i)=>x.classList.toggle('on',i<Math.min(n,3)))}
+[['#q1','what',2],['#q2','when',3]].forEach(([id,k,nx])=>$$(id+' .btn').forEach(b=>b.onclick=()=>{$$(id+' .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');ans[k]=b.textContent;navigator.vibrate&&navigator.vibrate(10);setTimeout(()=>qgo(nx),380)}));
+$$('[data-back]').forEach(b=>b.onclick=()=>qgo(step-1));
+$('#qf').addEventListener('submit',e=>{e.preventDefault();let ok=true;[['fn',v=>v.trim().length>1],['fp',v=>v.replace(/\D/g,'').length>=10],['fz',v=>v.trim().length>=2]].forEach(([id,f])=>{const x=$('#'+id),bad=!f(x.value);x.parentNode.classList.toggle('err',bad);if(bad)ok=false});if(!ok)return;
+  $('#dh').textContent=`Sorted, ${$('#fn').value.trim().split(' ')[0]}!`;$('#dp2').textContent='Your move coordinator will ring within the hour with a fixed price.';
+  // TODO on import: send ans + the move builder totals + name/phone/postcode to the CRM or webhook here
+  qgo(4)});
+
+/* ===== recent moves ===== */
+const PJ=[['Watford to Leeds','4 bed house · 196 miles',[4246202,4554383],[['Crew','4'],['Time','1 day'],['Price','£1,840']],'Packed on the Thursday, loaded Friday morning and unpacked in Leeds by tea time. Bunk beds rebuilt, boxes taken away.'],['Bristol office','60 desks · weekend move',[5025643,6169668],[['Crew','8'],['Time','2 days'],['Price','£4,300']],'Everything labelled by desk on Friday night, moved Saturday, set up Sunday. Staff sat down Monday and carried on.'],['Glasgow, into storage','3 bed house · 6 months stored',[7203788,4481259],[['Crew','3'],['Time','6 hrs'],['Price','£920']],'A full house wrapped, inventoried and stored at our Glasgow depot while the new place was finished.']];
+$('#pjs').innerHTML=PJ.map(([t,l,im,fx,d],i)=>`<article class="pj" data-r style="--a:${[1,-1.5,1.5][i]}deg"><i class="tape" style="--a:${i%2?6:-7}deg"></i><button class="top" type="button"><img src="${IMG(im[0],800)}" alt="${t}" loading="lazy"><span class="cap"><div><b class="d">${t}</b><span>${l}</span></div><span class="pl">+</span></span></button><div class="more"><div><div class="fx">${fx.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div><p>${d}</p><img src="${IMG(im[1],700)}" alt="" loading="lazy"></div></div></article>`).join('');
+$$('.pj').forEach(p=>$('.top',p).onclick=()=>{const o=!p.classList.contains('open');$$('.pj').forEach(x=>x.classList.remove('open'));p.classList.toggle('open',o)});
+
+/* ===== faq ===== */
+$('#fqs').innerHTML=[['Is the price really fixed?','Yes. The price on your quote is the price you pay, unless you add things on the day.'],['Are my things insured?','Fully. Every move is covered up to £50,000 in transit and in storage.'],['Do you use your own crews?','Always. Every mover is employed and trained by Hefty. We never subcontract.'],['How much notice do you need?','Two weeks is ideal, but with 120 vans we can often do next day.'],['Can you store things between homes?','Yes. All 14 depots have alarmed, dry storage you can rent by the week.']].map(([q,a])=>`<div class="fq" data-r><button type="button">${q}<i>+</i></button><div class="a"><div><p>${a}</p></div></div></div>`).join('');
+$$('.fq').forEach(f=>$('button',f).onclick=()=>{const o=!f.classList.contains('open');$$('.fq').forEach(x=>x.classList.remove('open'));f.classList.toggle('open',o)});
+
+$$('[data-r],[data-pop],.ci').forEach(e=>io.observe(e));
+const dock=$('#dock'),qt=$('#quote'),fin=$('.fin');
+function onS(){const H=innerHeight,r=qt.getBoundingClientRect(),f=fin.getBoundingClientRect();dock.classList.toggle('show',scrollY>H*.8&&!(r.top<H*.6&&r.bottom>H*.4)&&f.top>H*.75)}
+addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
+</body>
+</html>
