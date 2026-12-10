@@ -130,7 +130,7 @@ b,strong{font-weight:600}
 .tile{position:relative;border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;text-align:left;background:#fff;transition:border-color .3s,transform .4s var(--ease),box-shadow .3s,background .3s;display:flex;flex-direction:column;gap:12px;min-height:150px}
 .tile:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--line2)}
 .tile.sel{border-color:var(--blue);background:var(--sky)}
-.tile .ic{width:58px;height:58px;color:var(--ink)}
+.tile .ic{width:70px;height:70px;margin:-6px 0 -4px -6px;color:var(--ink)}
 .tile.sel .ic{color:var(--blue)}
 .tile .lb{font-size:15px;font-weight:500;line-height:1.25}
 .tile .sb{font-size:12.5px;color:var(--mute);margin-top:-8px}
@@ -139,7 +139,8 @@ b,strong{font-weight:600}
 .tile .tick svg{opacity:0;transition:.3s}.tile.sel .tick svg{opacity:1}
 .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
 .q-back{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:8px}
-.q-back[hidden]{display:flex;visibility:hidden}
+.q-back[hidden]{display:none}
+.q-nav{justify-content:flex-end}.q-nav .q-back:not([hidden])~.btn{margin-left:auto}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .field{position:relative}
 .field input,.field textarea{width:100%;height:60px;border:1px solid var(--line);border-radius:18px;padding:24px 18px 8px;font-size:16px;background:#fff;outline:none;transition:border-color .3s,box-shadow .3s}
@@ -293,8 +294,10 @@ b,strong{font-weight:600}
 .pc-res.ok{color:#14935B}.pc-res.no{color:var(--hot)}
 .map{position:relative;aspect-ratio:1/1}
 .map svg{width:100%;height:100%}
-.zone{fill:#fff;stroke:var(--line2);stroke-width:1;transition:fill .5s var(--ease)}
-.zone.cov{fill:var(--sky);stroke:#B9C9F5}
+.zone{fill:#fff;stroke:var(--bg);stroke-width:5;stroke-linejoin:round;transition:fill .5s var(--ease)}
+.zone.cov{fill:#D9E3FC}
+.hq{fill:var(--blue)}.hq-p{fill:none;stroke:var(--blue);transform-origin:250px 168px;animation:hqp 2s var(--ease) infinite}
+@keyframes hqp{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .zone.hit{fill:var(--blue)}
 .zl{font-size:13px;fill:var(--ink2);font-family:Onest,sans-serif;font-weight:500;pointer-events:none}
 .zone.hit+.zl{fill:#fff}
@@ -358,6 +361,14 @@ footer{padding:80px 0 120px}
   .svc .ex .mimg{display:block}
   .ft{grid-template-columns:1fr 1fr}
   .unit-stage{max-width:520px;margin:0 auto;width:100%}
+  .diag-left{display:contents}
+  .sym{order:1;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+  .sym::-webkit-scrollbar{display:none}
+  .sym button{flex:none;white-space:nowrap;border-radius:999px;padding:12px 18px}
+  .sym button .ar{display:none}
+  .unit-stage{order:2}
+  .diag-out{order:3;margin-top:0}
+  .diag-grid{gap:22px}
 }
 @media (max-width:760px){
   .nav-links{display:none}
@@ -374,7 +385,7 @@ footer{padding:80px 0 120px}
   .trust div:nth-child(even){border-left:1px solid var(--line);padding-left:20px}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
   .tile{min-height:138px;padding:16px 14px 14px;border-radius:20px}
-  .tile .ic{width:48px;height:48px}
+  .tile .ic{width:60px;height:60px}
   .tile .lb{font-size:14px}
   .fields{grid-template-columns:1fr}
   .q-nav .btn{flex:1}
@@ -591,7 +602,7 @@ footer{padding:80px 0 120px}
         <p class="lead rv">HIUs are what we know best. Pick what your unit is doing and see what our engineers usually check first. No guesswork, no swapping parts that weren't broken.</p>
 
         <div class="diag-grid">
-          <div class="rv">
+          <div class="diag-left">
             <div class="sym" id="sym">
               <button class="on" data-s="0">Running normally <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
               <button data-s="1">No hot water <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
@@ -632,10 +643,10 @@ footer{padding:80px 0 120px}
                   <!-- parts -->
                   <g class="part" id="pStrainer"><rect x="150" y="262" width="40" height="36" rx="8" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M158 272h24M158 280h24M158 288h24" stroke="rgba(255,255,255,.35)"/><rect class="hl" x="144" y="256" width="52" height="48" rx="12"/><text class="tag" x="148" y="246">STRAINER</text></g>
                   <g class="part" id="pPhe"><rect x="200" y="120" width="50" height="120" rx="10" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M208 134h34M208 146h34M208 158h34M208 170h34M208 182h34M208 194h34M208 206h34M208 218h34" stroke="rgba(255,255,255,.25)"/><rect class="hl" x="194" y="114" width="62" height="132" rx="14"/><text class="tag" x="186" y="102">HOT WATER PLATE</text></g>
-                  <g class="part" id="pValve"><circle cx="225" cy="285" r="22" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M225 270v30M210 285h30" stroke="rgba(255,255,255,.35)"/><rect class="hl" x="197" y="257" width="56" height="56" rx="28"/><text class="tag" x="196" y="334">CONTROL VALVE</text></g>
+                  <g class="part" id="pValve"><circle cx="225" cy="285" r="22" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M225 270v30M210 285h30" stroke="rgba(255,255,255,.35)"/><rect class="hl" x="197" y="257" width="56" height="56" rx="28"/><text class="tag" x="256" y="268">CONTROL VALVE</text></g>
                   <g class="part" id="pCtrl"><rect x="40" y="60" width="110" height="70" rx="12" fill="#22355F" stroke="rgba(255,255,255,.18)"/><rect x="52" y="72" width="60" height="26" rx="6" fill="#0B1A3A"/><text x="60" y="91" fill="#8FB0FF" font-size="15" font-family="Onest" id="ctrlTxt">OK</text><circle cx="130" cy="85" r="6" fill="#46E39A" id="ctrlLed"/><rect class="hl" x="34" y="54" width="122" height="82" rx="16"/><text class="tag" x="40" y="44">CONTROLLER</text></g>
                   <g class="part" id="pGauge"><circle cx="95" cy="200" r="26" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M79 210a18 18 0 1 1 32 0" fill="none" stroke="rgba(255,255,255,.25)"/><path id="gNeedle" d="M95 200l10-12" stroke="#fff" stroke-width="2" stroke-linecap="round" style="transform-origin:95px 200px;transition:transform 1s cubic-bezier(.2,.8,.2,1)"/><rect class="hl" x="63" y="168" width="64" height="64" rx="32"/><text class="tag" x="64" y="250">PRESSURE</text></g>
-                  <text class="tag" x="24" y="420">NETWORK IN</text><text class="tag" x="292" y="22">HOT WATER</text><text class="tag" x="306" y="420" style="opacity:0">.</text>
+                  <text class="tag" x="24" y="420">NETWORK IN</text><text class="tag" x="236" y="40">HOT WATER OUT</text><text class="tag" x="268" y="420">HEATING</text>
                 </svg>
               </div>
               <div class="cover">
@@ -767,11 +778,11 @@ footer{padding:80px 0 120px}
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <path class="zone" id="zW" d="M20 120 L150 110 L160 210 L30 250 Z"/><text class="zl" x="62" y="185">West</text>
           <path class="zone cov" id="zN" d="M150 110 L170 20 L300 40 L290 130 L215 150 Z"/><text class="zl" x="208" y="90">North</text>
-          <path class="zone cov" id="zEC" d="M215 150 L290 130 L290 190 L225 205 Z"/><text class="zl" x="234" y="176">EC</text>
+          <path class="zone cov" id="zEC" d="M215 150 L290 130 L290 190 L225 205 Z"/><text class="zl" x="232" y="192">EC</text><circle class="hq-p" cx="250" cy="168" r="6"/><circle class="hq" cx="250" cy="168" r="4"/><text class="zl" x="258" y="166" style="font-size:10px">HQ</text>
           <path class="zone cov" id="zE" d="M290 40 L385 80 L380 230 L290 190 L290 130 Z"/><text class="zl" x="322" y="140">East</text>
           <path class="zone" id="zSW" d="M30 250 L160 210 L190 260 L150 380 L40 340 Z"/><text class="zl" x="80" y="300">South West</text>
           <path class="zone cov" id="zSE" d="M190 260 L225 205 L290 190 L380 230 L360 370 L150 380 Z"/><text class="zl" x="262" y="300">South East</text>
-          <path class="zone" id="zC" d="M150 110 L215 150 L225 205 L190 260 L160 210 Z"/><text class="zl" x="168" y="190">C</text>
+          <path class="zone" id="zC" d="M150 110 L215 150 L225 205 L190 260 L160 210 Z"/><text class="zl" x="160" y="190">Central</text>
           <path class="river" d="M10 230 Q90 205 160 228 T260 226 Q310 214 330 238 T395 236"/>
         </svg>
       </div>
