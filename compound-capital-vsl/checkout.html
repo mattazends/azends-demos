@@ -68,6 +68,7 @@ h1{font-size:clamp(28px,7.4vw,38px);line-height:1.08;letter-spacing:-.033em;font
 .who b{color:var(--ink)}
 .who a{color:var(--gold-3);font-weight:600;text-decoration:none;font-size:13px}
 #whop{min-height:420px;position:relative}
+#whop-embedded-checkout{position:relative;z-index:1}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:14px}
 .loading i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(17,17,17,.15);border-top-color:var(--gold-3);animation:sp .8s linear infinite;margin:0 auto 10px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -121,7 +122,15 @@ footer a{color:var(--ink-3);text-decoration:none;margin:0 7px}
 
     <section class="card pay">
       <div class="who" id="who" hidden><span>Signed up as <b id="whoName"></b></span><a href="index.html">Edit</a></div>
-      <div id="whop"><div class="loading"><div><i></i>Loading secure checkout</div></div></div>
+      <div id="whop"><div class="loading"><div><i></i>Loading secure checkout</div></div>
+        <div id="whop-embedded-checkout" data-whop-checkout-plan-id="plan_GQpxIDObxEP1x" data-whop-checkout-theme="light" data-whop-checkout-theme-accent-color="gold"></div>
+        <script>
+          (function(){ try{ var l = JSON.parse(sessionStorage.getItem('cc_lead')||'{}'); var el = document.getElementById('whop-embedded-checkout');
+            if(l.email) el.setAttribute('data-whop-checkout-prefill-email', l.email);
+            if(l.name) el.setAttribute('data-whop-checkout-prefill-name', l.name); }catch(e){} })();
+        </script>
+        <script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
+      </div>
       <div class="alt">Checkout not loading? <a id="altLink" href="#" rel="noopener">Open it here</a></div>
       <div class="trust">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments by Whop</span>
@@ -155,20 +164,9 @@ const alt = new URL('https://whop.com/checkout/' + CONFIG.WHOP_PLAN_ID);
 if(lead.email) alt.searchParams.set('email', lead.email);
 document.getElementById('altLink').href = alt.toString();
 
-/* embedded Whop checkout */
 const box = document.getElementById('whop');
-const el = document.createElement('div');
-el.setAttribute('data-whop-checkout-plan-id', CONFIG.WHOP_PLAN_ID);
-el.setAttribute('data-whop-checkout-theme', 'light');
-el.setAttribute('data-whop-checkout-theme-accent-color', 'gold');
-if(lead.email) el.setAttribute('data-whop-checkout-prefill-email', lead.email);
-if(lead.name)  el.setAttribute('data-whop-checkout-prefill-name', lead.name);
-box.appendChild(el);
-const s = document.createElement('script');
-s.src = 'https://js.whop.com/static/checkout/loader.js'; s.async = true; s.defer = true;
-document.body.appendChild(s);
 // hide the spinner once Whop's iframe is in
-new MutationObserver((_,o)=>{ if(box.querySelector('iframe')){ const l=box.querySelector('.loading'); l&&l.remove(); o.disconnect(); } }).observe(box,{childList:true,subtree:true});
+(function chk(){ if(box.querySelector('iframe')){ const l=box.querySelector('.loading'); l&&l.remove(); } else setTimeout(chk,250); })();
 setTimeout(()=>{ const l=box.querySelector('.loading'); if(l && !box.querySelector('iframe')) l.innerHTML='<div>Checkout is taking a while. <a href="'+alt+'" style="color:#111;font-weight:600">Open it here</a></div>'; }, 9000);
 
 /* summary toggle on mobile */
