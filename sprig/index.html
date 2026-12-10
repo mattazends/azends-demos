@@ -146,7 +146,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .rc p{font-size:19px;line-height:1.35;font-weight:500;margin-top:12px;flex:1}
 .rc .who{display:flex;align-items:center;gap:10px;border-top:2px dashed rgba(10,22,80,.15);padding-top:14px}
 .rc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
-.rc .who b{display:block;font-size:14.5px}.rc .who span{font-size:12px;color:var(--mute)}
+.rc .who b{display:block;font-size:14.5px}.rc .who span{font-size:12px;color:var(--mute)}.rc .who .av{color:#fff;font-size:16px}
 .rnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
 .rnav button{width:50px;height:50px;border-radius:16px;background:var(--lime);border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy);display:grid;place-items:center;color:var(--deep)}
 .rnav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
@@ -375,7 +375,7 @@ $('#jobs').innerHTML=JB.map(([t],i)=>`<button class="chip${i?'':' on'}" type="bu
 const sz=$('#sz'),pr=$('#pr');let shown=0,tok=0;
 function calc(){const n=+sz.value;$('#szv').textContent=n;$('#szl').textContent=n<30?'Small courtyard':n<90?'Average back garden':n<150?'Big family garden':'Proper big plot';
   const to=Math.round(n*JB[ji][1]/50)*50,from=shown,my=++tok,t0=performance.now();
-  (function f(t){if(my!==tok)return;const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);pr.textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+  (function f(t){if(my!==tok)return;const k=Math.max(0,Math.min(1,(t-t0)/450)),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);pr.textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
 $$('#jobs .chip').forEach((c,i)=>c.onclick=()=>{ji=i;$$('#jobs .chip').forEach((x,j)=>x.classList.toggle('on',j===i));calc()});
 sz.addEventListener('input',calc);calc();
 
