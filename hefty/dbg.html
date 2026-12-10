@@ -1,0 +1,8 @@
+<body style="background:#faf6ee;font:14px monospace"><pre id="o">loading</pre><img id="raw" width="300" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_131213_7200205f-48fe-4f39-ab8f-ec3b23b919c9.png">
+<script>
+const u=document.getElementById('raw').src,im=new Image();im.crossOrigin='anonymous';im.onerror=()=>o.textContent='CORS/ load error';
+im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,c.width,c.height).data;let part=0,zero=0,dark=0,darkA=0,n=p.length/4;const hist={};
+for(let i=0;i<p.length;i+=4){const a=p[i+3];if(a===0)zero++;else if(a<255)part++;if(p[i]<60&&p[i+1]<60&&p[i+2]<60&&a>0){dark++;darkA+=a}}
+const mid=(Math.floor(c.height*0.55)*c.width+Math.floor(c.width*0.6))*4;
+o.textContent=`size ${c.width}x${c.height}\ncorner rgba ${p[0]},${p[1]},${p[2]},${p[3]}\nalpha0 ${(zero/n*100).toFixed(1)}%  partial ${(part/n*100).toFixed(1)}%\ndark px ${(dark/n*100).toFixed(1)}% avg alpha ${(darkA/dark).toFixed(0)}\nsample(60%,55%) ${p[mid]},${p[mid+1]},${p[mid+2]},${p[mid+3]}`};im.src=u;
+</script>
