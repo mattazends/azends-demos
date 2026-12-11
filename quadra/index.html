@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162836_1676ebfd-98be-489d-9f8b-83a52865ba81.png" media="(max-width:899px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162845_f77a78b4-b67c-4869-8431-247fc5db6cae.png" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_d51b771f-570c-4ade-b22b-4197fb7230f5.png" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png" media="(min-width:900px)" fetchpriority="high">
 <style>
 :root{
   --bg:#F4F1EB;--paper:#FBFAF7;--card:#FFFFFF;--ink:#29251F;--ink2:#5B5347;--mute:#8E8373;--taupe:#655949;
@@ -72,19 +72,19 @@ h2 b,h1 b{font-weight:500}
 .hero-media{position:absolute;inset:0;transform-origin:50% 60%;will-change:transform}
 .hero-media img{width:100%;height:100%;object-fit:cover;animation:heroIn 2.4s var(--ease) both}
 @keyframes heroIn{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,13,.42) 0%,rgba(20,17,13,0) 22%,rgba(20,17,13,.08) 38%,rgba(20,17,13,.62) 62%,rgba(20,17,13,.84) 100%);pointer-events:none}
-.hero-c{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-.hero .label{color:rgba(255,255,255,.78)}
-.hero .label:before{background:#fff}
-.hero h1{font-size:clamp(44px,12.4vw,104px);margin:16px 0 18px;max-width:12ch}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln>span{display:block;animation:rise 1.3s var(--ease) both}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-media video.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,.32) 30%,rgba(15,13,10,.32) 65%,rgba(15,13,10,.6) 100%);pointer-events:none}
+.hero-c{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+.hero-in{max-width:900px;transform:translateY(2vh)}
+.hero h1{font-size:clamp(46px,13vw,118px);font-weight:200;letter-spacing:-.045em;line-height:1;margin:0 0 18px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:block;animation:rise 1.4s var(--ease) both}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-.hero p{font-size:16.5px;max-width:440px;color:rgba(255,255,255,.86);animation:fade 1.2s .35s var(--ease) both}
-.hero .ctas{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;animation:fade 1.2s .5s var(--ease) both}
+.hero p{font-size:clamp(16px,1.6vw,19px);font-weight:300;color:rgba(255,255,255,.88);max-width:30ch;margin:0 auto;animation:fade 1.2s .35s var(--ease) both}
+.hero .ctas{display:flex;gap:10px;margin-top:30px;justify-content:center;flex-wrap:wrap;animation:fade 1.2s .5s var(--ease) both}
+.hero .ctas .btn{height:50px;padding:0 24px;font-size:14px;letter-spacing:.02em}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-facts{display:none}
 .scrollcue{position:absolute;z-index:2;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:1px;height:34px;background:rgba(255,255,255,.3);overflow:hidden}
 .scrollcue:after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:cue 2.2s var(--ease2) infinite}
 @keyframes cue{to{top:110%}}
@@ -348,10 +348,6 @@ footer{padding:70px 0 130px}
   :root{--pad:44px}
   .nav-links{display:flex}
   .burger{display:none}
-  .hero-c .wrap{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:40px}
-  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;justify-self:end;width:100%;max-width:460px;border-top:1px solid rgba(255,255,255,.28);animation:fade 1.2s .7s var(--ease) both}
-  .hero-facts div{padding:16px 14px 0 0;font-size:13px;color:rgba(255,255,255,.75);line-height:1.35}
-  .hero-facts b{display:block;font-size:26px;font-weight:300;color:#fff;letter-spacing:-.03em;margin-bottom:4px}
   .sheet{margin-top:-70px;clip-path:inset(0 22px 0 22px round 32px 32px 0 0)}
   .sec{padding:130px 0}
   #start{padding-top:90px}
@@ -509,32 +505,28 @@ footer{padding:70px 0 130px}
 <section class="hero" id="top">
   <div class="hero-media" id="heroMedia">
     <picture>
-      <source media="(min-width:900px)" srcset="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162845_f77a78b4-b67c-4869-8431-247fc5db6cae.png">
-      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162836_1676ebfd-98be-489d-9f8b-83a52865ba81.png" alt="A bespoke limestone new build home at dusk" fetchpriority="high">
+      <source media="(min-width:900px)" srcset="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_d51b771f-570c-4ade-b22b-4197fb7230f5.png" alt="A newly built Quadra home in Northwood" fetchpriority="high">
     </picture>
+    <video id="heroVid" muted loop playsinline autoplay preload="auto" data-d="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002209_49f19b4c-dc8a-4633-a335-e0c56ad60a18.mp4" data-m="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002209_23366e56-72a0-47db-a067-c5478272078a.mp4"></video>
   </div>
   <div class="hero-c" id="heroC">
-    <div class="wrap">
-      <div>
-        <span class="label">Bespoke Homes &amp; Developments</span>
-        <h1><span class="ln"><span>Built on legacy.</span></span><span class="ln"><span><b>Defined by detail.</b></span></span></h1>
-        <p>Bespoke new builds, extensions and developments across Moor Park, Northwood and the Home Counties, delivered by our own in-house team.</p>
-        <div class="ctas">
-          <a href="#start" class="btn btn-white">Start your project</a>
-          <a href="#design" class="btn btn-line">Design your home
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </div>
-      </div>
-      <div class="hero-facts">
-        <div><b>1991</b>Family building heritage</div>
-        <div><b>35 yrs</b>Building experience</div>
-        <div><b>In-house</b>Our own trained team</div>
+    <div class="hero-in">
+      <h1><span class="ln"><span>Defined by detail.</span></span></h1>
+      <p>Bespoke homes across Moor Park, Northwood and the Home Counties.</p>
+      <div class="ctas">
+        <a href="#projects" class="btn btn-line">View projects</a>
+        <a href="#start" class="btn btn-white">Start your project</a>
       </div>
     </div>
   </div>
   <div class="scrollcue"></div>
 </section>
 
+<script>
+(()=>{const v=document.getElementById('heroVid');if(!v)return;const d=matchMedia('(min-width:900px)').matches;
+v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddata',()=>{v.playbackRate=.75});v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.play&&v.play().catch(()=>{});})();
+</script>
 <main class="sheet" id="sheet">
 
   <!-- ============ 3D ENQUIRY (directly under the hero) ============ -->
@@ -755,7 +747,7 @@ footer{padding:70px 0 130px}
           <img src="/quadra/m/p/roofing-01.jpg" alt="" loading="lazy">
           <img src="/quadra/m/p/interiors-01.jpg" alt="" loading="lazy">
           <img src="/quadra/m/p/hmo-01.jpg" alt="" loading="lazy">
-          <img src="/quadra/m/p/commercial-01.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/commercial-07.jpg" alt="" loading="lazy">
         </div>
         <div class="svc-list" id="svcList">
           <div class="svc open"><button class="svc-h"><span class="n">01</span><h3>Bespoke new builds</h3><i class="pl"></i></button><div class="svc-b"><div><p>Larger detached homes designed around how you live, delivered end to end from groundworks to the final finish.</p><a class="svc-more" href="#projects" data-filter="newbuild">See our new builds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/newbuild-01.jpg" alt="Bespoke new builds by Quadra" loading="lazy"></div></div></div>
@@ -764,7 +756,7 @@ footer{padding:70px 0 130px}
           <div class="svc"><button class="svc-h"><span class="n">04</span><h3>Roofing</h3><i class="pl"></i></button><div class="svc-b"><div><p>Pitched, flat and dormer roofs, rooflights and full replacements, built to keep your home dry for decades.</p><a class="svc-more" href="#projects" data-filter="roofing">See our roofing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/roofing-01.jpg" alt="Roofing by Quadra" loading="lazy"></div></div></div>
           <div class="svc"><button class="svc-h"><span class="n">05</span><h3>Interiors &amp; renovations</h3><i class="pl"></i></button><div class="svc-b"><div><p>Kitchens, bathrooms, media walls and full renovations, finished to a standard you can feel.</p><a class="svc-more" href="#projects" data-filter="interiors">See our interiors <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/interiors-01.jpg" alt="Interiors and renovations by Quadra" loading="lazy"></div></div></div>
           <div class="svc"><button class="svc-h"><span class="n">06</span><h3>HMO &amp; property conversions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Houses converted into high-spec HMOs and flats, from structural work and layouts to the final fit-out.</p><a class="svc-more" href="#projects" data-filter="hmo">See our hmo conversions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/hmo-01.jpg" alt="HMO and property conversions by Quadra" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">07</span><h3>Commercial &amp; developments</h3><i class="pl"></i></button><div class="svc-b"><div><p>Commercial buildings, fit-outs and residential developments in the most sought-after areas, managed by one team.</p><a class="svc-more" href="#projects" data-filter="commercial">See our commercial <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/commercial-01.jpg" alt="Commercial and developments by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">07</span><h3>Commercial &amp; developments</h3><i class="pl"></i></button><div class="svc-b"><div><p>Commercial buildings, fit-outs and residential developments in the most sought-after areas, managed by one team.</p><a class="svc-more" href="#projects" data-filter="commercial">See our commercial <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/commercial-07.jpg" alt="Commercial and developments by Quadra" loading="lazy"></div></div></div>
         </div>
       </div>
     </div>
@@ -1369,7 +1361,7 @@ function build(THREE){
 /* ================= FINISHED REELS + PROJECT GALLERY ================= */
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const D={"p":[{"c":"newbuild","n":"newbuild-01","w":480,"h":640,"dup":null},{"c":"newbuild","n":"newbuild-02","w":640,"h":489,"dup":null},{"c":"newbuild","n":"newbuild-03","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-04","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-05","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-06","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-07","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-08","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-09","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-10","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-11","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-12","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-13","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-01","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-02","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-03","w":640,"h":480,"dup":"newbuild-05"},{"c":"loft","n":"loft-04","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-05","w":640,"h":480,"dup":"newbuild-07"},{"c":"loft","n":"loft-06","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-07","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-08","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-09","w":480,"h":640,"dup":null},{"c":"loft","n":"loft-10","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-11","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-01","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-02","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-03","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-04","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-05","w":640,"h":360,"dup":null},{"c":"roofing","n":"roofing-06","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-07","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-08","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-09","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-10","w":640,"h":480,"dup":"loft-10"},{"c":"roofing","n":"roofing-11","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-12","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-13","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-14","w":480,"h":640,"dup":"loft-11"},{"c":"roofing","n":"roofing-15","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-16","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-01","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-02","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-03","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-04","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-05","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-06","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-07","w":640,"h":480,"dup":"newbuild-03"},{"c":"commercial","n":"commercial-08","w":480,"h":640,"dup":"roofing-16"},{"c":"commercial","n":"commercial-09","w":480,"h":640,"dup":"roofing-04"},{"c":"commercial","n":"commercial-10","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-11","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-12","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-13","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-14","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-15","w":480,"h":640,"dup":"roofing-03"},{"c":"commercial","n":"commercial-16","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-17","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-18","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-19","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-20","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-21","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-22","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-23","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-24","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-25","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-26","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-27","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-28","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-29","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-30","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-31","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-32","w":640,"h":480,"dup":null},{"c":"hmo","n":"hmo-01","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-02","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-03","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-04","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-05","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-06","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-07","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-08","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-09","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-10","w":640,"h":424,"dup":null},{"c":"hmo","n":"hmo-11","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-12","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-13","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-14","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-15","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-16","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-17","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-18","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-19","w":360,"h":640,"dup":"loft-04"},{"c":"hmo","n":"hmo-20","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-21","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-22","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-23","w":360,"h":640,"dup":null},{"c":"interiors","n":"interiors-01","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-02","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-03","w":640,"h":480,"dup":null},{"c":"interiors","n":"interiors-04","w":480,"h":640,"dup":null}],"v":[{"c":"interiors","n":"interiors-v1","w":720,"h":960,"v":1,"d":22},{"c":"interiors","n":"interiors-v2","w":720,"h":960,"v":1,"d":7},{"c":"interiors","n":"interiors-v3","w":720,"h":960,"v":1,"d":4},{"c":"interiors","n":"interiors-v4","w":720,"h":1280,"v":1,"d":3},{"c":"hmo","n":"hmo-v1","w":480,"h":848,"v":1,"d":14},{"c":"hmo","n":"hmo-v2","w":480,"h":848,"v":1,"d":13},{"c":"hmo","n":"hmo-v3","w":480,"h":848,"v":1,"d":20},{"c":"hmo","n":"hmo-v4","w":480,"h":848,"v":1,"d":20},{"c":"hmo","n":"hmo-v5","w":480,"h":848,"v":1,"d":8},{"c":"loft","n":"lofts-v1","w":720,"h":960,"v":1,"d":5},{"c":"loft","n":"lofts-v2","w":720,"h":960,"v":1,"d":4},{"c":"loft","n":"lofts-v3","w":480,"h":848,"v":1,"d":7},{"c":"roofing","n":"roofing-v1","w":720,"h":960,"v":1,"d":4},{"c":"roofing","n":"roofing-v2","w":480,"h":848,"v":1,"d":16},{"c":"roofing","n":"roofing-v3","w":480,"h":848,"v":1,"d":12},{"c":"commercial","n":"commercial-v1","w":480,"h":848,"v":1,"d":15},{"c":"commercial","n":"commercial-v2","w":480,"h":848,"v":1,"d":5}]},B='/quadra/m/';
+const D={"p":[{"c":"interiors","n":"interiors-01","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-02","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-03","w":640,"h":480,"dup":null},{"c":"interiors","n":"interiors-04","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-01","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-02","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-03","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-04","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-05","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-06","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-09","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-11","w":480,"h":640,"dup":null},{"c":"newbuild","n":"newbuild-01","w":480,"h":640,"dup":null},{"c":"newbuild","n":"newbuild-02","w":640,"h":489,"dup":null},{"c":"newbuild","n":"newbuild-03","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-04","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-07","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-01","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-03","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-04","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-05","w":640,"h":360,"dup":null},{"c":"roofing","n":"roofing-11","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-15","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-01","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-02","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-03","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-06","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-09","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-07","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-02","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-08","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-10","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-19","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-24","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-27","w":640,"h":480,"dup":null}],"v":[{"c":"interiors","n":"interiors-v1","w":720,"h":960,"v":1,"d":22},{"c":"interiors","n":"interiors-v2","w":720,"h":960,"v":1,"d":7}]},B='/quadra/m/';
 const CATS=[['all','All'],['newbuild','New builds'],['interiors','Interiors'],['loft','Lofts'],['roofing','Roofing'],['hmo','HMO conversions'],['commercial','Commercial']];
 const NAME=Object.fromEntries(CATS);
 // per category: photos, with that category's videos woven in every 4th slot
