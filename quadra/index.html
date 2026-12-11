@@ -271,6 +271,8 @@ section{position:relative}
 .svc-b p{color:var(--ink2);font-size:15.5px;padding:0 0 16px 48px;max-width:520px}
 .svc-b img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:20px;margin-bottom:22px}
 .svc-frame{display:none}
+.svc-more{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:0 0 18px 48px;border-bottom:1px solid var(--line2);padding-bottom:3px}
+.svc-more svg{width:14px;height:14px}
 
 /* ============ BEHIND THE WALLS ============ */
 .btw{display:grid;gap:30px}
@@ -374,7 +376,7 @@ footer{padding:70px 0 130px}
   .cz-spec{margin-top:auto}
   .svc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
   .svc-frame{display:block;position:sticky;top:110px;aspect-ratio:4/4.6;border-radius:26px;overflow:hidden;background:#ddd}
-  .svc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+  .svc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
   .svc-frame img.on{opacity:1;transform:none}
   .svc-b img{display:none}
   .svc-h h3{font-size:34px}
@@ -393,6 +395,57 @@ footer{padding:70px 0 130px}
 }
 @media (max-width:379px){.nav-cta .btn{display:none}}
 @media (max-width:899px){.pin i{width:22px;height:22px}.pin i:before{width:7px;height:7px}.finish{top:12px;bottom:auto;width:86px;border-radius:14px}.finish b{font-size:10.5px}.finish small{display:none}}
+/* ============ FINISHED WORK REELS ============ */
+.reels-head{display:grid;gap:16px}
+.reels{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--pad) 10px}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:none;width:62vw;max-width:300px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;scroll-snap-align:center;background:#d9d2c6;box-shadow:0 30px 50px -34px rgba(41,37,31,.6);transition:transform .6s var(--ease)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(20,17,13,.7));pointer-events:none}
+.reel-cap{position:absolute;left:16px;right:52px;bottom:15px;z-index:2;color:rgba(255,255,255,.78);font-size:12.5px;text-align:left;line-height:1.3}
+.reel-cap b{display:block;color:#fff;font-size:17px;font-weight:500;letter-spacing:-.02em;margin-bottom:2px}
+.reel-snd{position:absolute;right:12px;bottom:14px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink)}
+.reel-snd svg{width:17px;height:17px}
+.reel:active{transform:scale(.98)}
+
+/* ============ PROJECTS GALLERY ============ */
+.gf{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1) 18px;padding:0 var(--pad)}
+.gf::-webkit-scrollbar{display:none}
+.gf button{flex:none;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;font-weight:400;display:flex;align-items:center;gap:8px;transition:all .35s var(--ease)}
+.gf button small{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gf button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gf button.on small{color:rgba(255,255,255,.6)}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gi{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#E4DED3;cursor:zoom-in;opacity:0;transform:translateY(14px);animation:gin .7s var(--ease) forwards}
+@keyframes gin{to{opacity:1;transform:none}}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gi:hover img{transform:scale(1.05)}
+.gi.wide{grid-column:span 2;aspect-ratio:16/10}
+.gi .play{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);color:var(--ink);font-size:11.5px;font-weight:500;padding:6px 10px 6px 8px;border-radius:999px}
+.gi .play svg{width:12px;height:12px;fill:currentColor}
+.gmore{display:flex;justify-content:center;margin-top:26px}
+.gmore[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:90;background:#12100D;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-top{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.75);font-size:13px;letter-spacing:.04em;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.lb-top #lbCat{color:#fff;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.lb-x{margin-left:auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:24px;line-height:1}
+.lb-stage{flex:1;position:relative;display:grid;place-items:center;padding:0 10px calc(24px + env(safe-area-inset-bottom));min-height:0;touch-action:pan-y}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain;animation:lbin .45s var(--ease)}
+@keyframes lbin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb-nav{position:absolute;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;transform:translateY(-50%)}
+.lb-nav svg{width:18px;height:18px}
+.lb-nav.prev{left:12px}.lb-nav.next{right:12px}
+@media (max-width:899px){.lb-nav{display:none}}
+@media (min-width:900px){
+  .reels-head{grid-template-columns:1fr 1fr;align-items:end}
+  .reels{justify-content:center;gap:16px;overflow:visible}
+  .reel{width:calc((min(100vw,1240px) - 88px - 64px)/5);max-width:none}
+  .reel:hover{transform:translateY(-6px)}
+  .gf{margin:0 0 24px;padding:0;flex-wrap:wrap}
+  .gg{grid-template-columns:repeat(4,1fr);gap:12px}
+  .gi{border-radius:18px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -428,7 +481,7 @@ footer{padding:70px 0 130px}
       <svg class="w"><use href="#qw"/></svg>
     </a>
     <nav class="nav-links">
-      <a href="#work">Our work</a>
+      <a href="#projects">Projects</a>
       <a href="#design">Design your home</a>
       <a href="#process">How we build</a>
       <a href="#areas">Areas</a>
@@ -442,7 +495,7 @@ footer{padding:70px 0 130px}
 
 <div class="menu" id="menu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Close menu">&times;</button>
-  <a class="big" href="#work">Our work <span>01</span></a>
+  <a class="big" href="#projects">Projects <span>01</span></a>
   <a class="big" href="#design">Design your home <span>02</span></a>
   <a class="big" href="#process">How we build <span>03</span></a>
   <a class="big" href="#areas">Areas <span>04</span></a>
@@ -614,6 +667,44 @@ footer{padding:70px 0 130px}
     </div>
   </section>
 
+  <!-- ============ FINISHED WORK (client reels) ============ -->
+  <section id="finished" class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head rv reels-head">
+        <div><span class="label">Finished work</span>
+        <h2 style="margin-top:16px">Recent <b>handovers.</b></h2></div>
+        <p class="lede">A few of the spaces we've finished recently. Tap any of them to watch with sound.</p>
+      </div>
+    </div>
+    <div class="reels" id="reels">
+        <button class="reel" data-src="/quadra/m/v/reel-media-wall.mp4" aria-label="Play Media wall video">
+          <video muted loop playsinline preload="none" poster="/quadra/m/v/reel-media-wall.jpg" data-src="/quadra/m/v/reel-media-wall.mp4"></video>
+          <span class="reel-cap"><b>Media wall</b>Bespoke joinery</span>
+          <span class="reel-snd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8v4h3l4 3V5L6 8z"/><path d="M13.5 7.5a3.5 3.5 0 010 5M15.8 5.5a6.5 6.5 0 010 9"/></svg></span>
+        </button>
+        <button class="reel" data-src="/quadra/m/v/reel-bathroom-2.mp4" aria-label="Play Bathroom video">
+          <video muted loop playsinline preload="none" poster="/quadra/m/v/reel-bathroom-2.jpg" data-src="/quadra/m/v/reel-bathroom-2.mp4"></video>
+          <span class="reel-cap"><b>Bathroom</b>Stone and brushed nickel</span>
+          <span class="reel-snd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8v4h3l4 3V5L6 8z"/><path d="M13.5 7.5a3.5 3.5 0 010 5M15.8 5.5a6.5 6.5 0 010 9"/></svg></span>
+        </button>
+        <button class="reel" data-src="/quadra/m/v/reel-kitchen.mp4" aria-label="Play Kitchen extension video">
+          <video muted loop playsinline preload="none" poster="/quadra/m/v/reel-kitchen.jpg" data-src="/quadra/m/v/reel-kitchen.mp4"></video>
+          <span class="reel-cap"><b>Kitchen extension</b>Rooflight and island</span>
+          <span class="reel-snd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8v4h3l4 3V5L6 8z"/><path d="M13.5 7.5a3.5 3.5 0 010 5M15.8 5.5a6.5 6.5 0 010 9"/></svg></span>
+        </button>
+        <button class="reel" data-src="/quadra/m/v/reel-bathroom-1.mp4" aria-label="Play Bathroom video">
+          <video muted loop playsinline preload="none" poster="/quadra/m/v/reel-bathroom-1.jpg" data-src="/quadra/m/v/reel-bathroom-1.mp4"></video>
+          <span class="reel-cap"><b>Bathroom</b>Lit niches and rainfall shower</span>
+          <span class="reel-snd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8v4h3l4 3V5L6 8z"/><path d="M13.5 7.5a3.5 3.5 0 010 5M15.8 5.5a6.5 6.5 0 010 9"/></svg></span>
+        </button>
+        <button class="reel" data-src="/quadra/m/v/reel-utility.mp4" aria-label="Play Utility room video">
+          <video muted loop playsinline preload="none" poster="/quadra/m/v/reel-utility.jpg" data-src="/quadra/m/v/reel-utility.mp4"></video>
+          <span class="reel-cap"><b>Utility room</b>Built-in storage</span>
+          <span class="reel-snd"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8v4h3l4 3V5L6 8z"/><path d="M13.5 7.5a3.5 3.5 0 010 5M15.8 5.5a6.5 6.5 0 010 9"/></svg></span>
+        </button>
+    </div>
+  </section>
+
   <!-- ============ CUSTOMISER ============ -->
   <section id="design">
     <div class="wrap">
@@ -658,29 +749,45 @@ footer{padding:70px 0 130px}
       </div>
       <div class="svc-wrap">
         <div class="svc-frame" id="svcFrame">
-          <img class="on" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162845_f77a78b4-b67c-4869-8431-247fc5db6cae.png" alt="" loading="lazy">
-          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162850_36b17a4b-3eeb-46b8-9562-3b25ac81c4bb.png" alt="" loading="lazy">
-          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162840_877ad1c3-fb9b-4690-bcc6-1fd6f466c967.png" alt="" loading="lazy">
-          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162850_149b9964-02d5-415b-b123-2684b664820d.png" alt="" loading="lazy">
-          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162844_d44b7a3c-50f1-4a6b-9164-d4bf3043ece7.png" alt="" loading="lazy">
-          <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162837_ab75904a-3421-4ef5-8feb-c1aa2b0f238b.png" alt="" loading="lazy">
+          <img class="on" src="/quadra/m/p/newbuild-01.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/hmo-06.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/hmo-05.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/roofing-01.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/interiors-01.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/hmo-01.jpg" alt="" loading="lazy">
+          <img src="/quadra/m/p/commercial-01.jpg" alt="" loading="lazy">
         </div>
         <div class="svc-list" id="svcList">
-          <div class="svc open"><button class="svc-h"><span class="n">01</span><h3>Bespoke new builds</h3><i class="pl"></i></button><div class="svc-b"><div><p>Larger detached homes designed around how you live, delivered end to end from groundworks to the final finish.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162845_f77a78b4-b67c-4869-8431-247fc5db6cae.png" alt="Bespoke limestone new build" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">02</span><h3>Luxury extensions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Light-filled kitchens and living spaces that open your home to the garden and feel like they were always there.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162850_36b17a4b-3eeb-46b8-9562-3b25ac81c4bb.png" alt="Rear extension kitchen with travertine island" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">03</span><h3>Lofts &amp; conversions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Loft conversions and property conversions that add real space, with joinery and detailing to match the rest of your home.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162840_877ad1c3-fb9b-4690-bcc6-1fd6f466c967.png" alt="Loft conversion suite with oak beams" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">04</span><h3>High-end renovations</h3><i class="pl"></i></button><div class="svc-b"><div><p>Full renovations of period and modern homes, reconfigured inside and out and finished to a standard you can feel.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162850_149b9964-02d5-415b-b123-2684b664820d.png" alt="Renovated home with limestone terrace and pool" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">05</span><h3>Developments</h3><i class="pl"></i></button><div class="svc-b"><div><p>Residential and commercial developments in the most sought-after areas, managed with one team from start to finish.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162844_d44b7a3c-50f1-4a6b-9164-d4bf3043ece7.png" alt="New build development under construction" loading="lazy"></div></div></div>
-          <div class="svc"><button class="svc-h"><span class="n">06</span><h3>Commercial fit-outs</h3><i class="pl"></i></button><div class="svc-b"><div><p>Dental surgeries, pharmacies and restaurants fitted out to open on time, with the same care we give a family home.</p><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162837_ab75904a-3421-4ef5-8feb-c1aa2b0f238b.png" alt="Private dental clinic fit-out" loading="lazy"></div></div></div>
+          <div class="svc open"><button class="svc-h"><span class="n">01</span><h3>Bespoke new builds</h3><i class="pl"></i></button><div class="svc-b"><div><p>Larger detached homes designed around how you live, delivered end to end from groundworks to the final finish.</p><a class="svc-more" href="#projects" data-filter="newbuild">See our new builds <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/newbuild-01.jpg" alt="Bespoke new builds by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">02</span><h3>Extensions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Light-filled kitchens and living spaces that open your home to the garden and feel like they were always there.</p><a class="svc-more" href="#projects" data-filter="newbuild">See our extensions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/hmo-06.jpg" alt="Extensions by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">03</span><h3>Lofts &amp; conversions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Loft conversions that add real space, with joinery and detailing to match the rest of your home.</p><a class="svc-more" href="#projects" data-filter="loft">See our lofts <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/hmo-05.jpg" alt="Lofts and conversions by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">04</span><h3>Roofing</h3><i class="pl"></i></button><div class="svc-b"><div><p>Pitched, flat and dormer roofs, rooflights and full replacements, built to keep your home dry for decades.</p><a class="svc-more" href="#projects" data-filter="roofing">See our roofing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/roofing-01.jpg" alt="Roofing by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">05</span><h3>Interiors &amp; renovations</h3><i class="pl"></i></button><div class="svc-b"><div><p>Kitchens, bathrooms, media walls and full renovations, finished to a standard you can feel.</p><a class="svc-more" href="#projects" data-filter="interiors">See our interiors <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/interiors-01.jpg" alt="Interiors and renovations by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">06</span><h3>HMO &amp; property conversions</h3><i class="pl"></i></button><div class="svc-b"><div><p>Houses converted into high-spec HMOs and flats, from structural work and layouts to the final fit-out.</p><a class="svc-more" href="#projects" data-filter="hmo">See our hmo conversions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/hmo-01.jpg" alt="HMO and property conversions by Quadra" loading="lazy"></div></div></div>
+          <div class="svc"><button class="svc-h"><span class="n">07</span><h3>Commercial &amp; developments</h3><i class="pl"></i></button><div class="svc-b"><div><p>Commercial buildings, fit-outs and residential developments in the most sought-after areas, managed by one team.</p><a class="svc-more" href="#projects" data-filter="commercial">See our commercial <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><img src="/quadra/m/p/commercial-01.jpg" alt="Commercial and developments by Quadra" loading="lazy"></div></div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS GALLERY ============ -->
+  <section id="projects" class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label">Our projects</span>
+        <h2>From groundworks <b>to handover.</b></h2>
+        <p class="lede">Real photos and videos from our sites, from the first blocks going down to the finished rooms.</p>
+      </div>
+      <div class="gf rv" id="gFilters"></div>
+      <div class="gg" id="gGrid"></div>
+      <div class="gmore"><button class="btn btn-ghost" id="gMore">Show more</button></div>
     </div>
   </section>
 
   <!-- ============ BEHIND THE WALLS ============ -->
   <section class="sec" style="padding-top:20px">
     <div class="wrap btw" id="btw">
-      <div class="btw-photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261210_162842_093c1dab-f64a-4ee9-874f-a92f4ff78cd9.png" alt="Limestone and bronze window detail" loading="lazy"></div>
+      <div class="btw-photo"><img src="/quadra/m/p/loft-06.jpg" alt="Roof membrane and battens going on during a Quadra build" loading="lazy"></div>
       <div>
         <span class="label">Behind the walls</span>
         <h2 style="margin:16px 0 18px">What you don't see matters <b>just as much.</b></h2>
@@ -790,6 +897,12 @@ footer{padding:70px 0 130px}
   <a href="tel:+447457404088" class="call" aria-label="Call Quadra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
   <a href="#start" class="go">Start your project</a>
 </nav>
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-top"><span id="lbCat"></span><span id="lbCount" class="mono"></span><button class="lb-x" id="lbX" aria-label="Close">&times;</button></div>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
+  <button class="lb-nav next" id="lbNext" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1250,6 +1363,57 @@ function build(THREE){
   focus('overview');
   return {set,focus:k=>{selT=performance.now();focus(k==='light'?'light':k)}};
 }
+})();
+</script>
+<script>
+/* ================= FINISHED REELS + PROJECT GALLERY ================= */
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const D={"p":[{"c":"newbuild","n":"newbuild-01","w":480,"h":640,"dup":null},{"c":"newbuild","n":"newbuild-02","w":640,"h":489,"dup":null},{"c":"newbuild","n":"newbuild-03","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-04","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-05","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-06","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-07","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-08","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-09","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-10","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-11","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-12","w":640,"h":480,"dup":null},{"c":"newbuild","n":"newbuild-13","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-01","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-02","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-03","w":640,"h":480,"dup":"newbuild-05"},{"c":"loft","n":"loft-04","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-05","w":640,"h":480,"dup":"newbuild-07"},{"c":"loft","n":"loft-06","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-07","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-08","w":360,"h":640,"dup":null},{"c":"loft","n":"loft-09","w":480,"h":640,"dup":null},{"c":"loft","n":"loft-10","w":640,"h":480,"dup":null},{"c":"loft","n":"loft-11","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-01","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-02","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-03","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-04","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-05","w":640,"h":360,"dup":null},{"c":"roofing","n":"roofing-06","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-07","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-08","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-09","w":360,"h":640,"dup":null},{"c":"roofing","n":"roofing-10","w":640,"h":480,"dup":"loft-10"},{"c":"roofing","n":"roofing-11","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-12","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-13","w":480,"h":640,"dup":null},{"c":"roofing","n":"roofing-14","w":480,"h":640,"dup":"loft-11"},{"c":"roofing","n":"roofing-15","w":640,"h":480,"dup":null},{"c":"roofing","n":"roofing-16","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-01","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-02","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-03","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-04","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-05","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-06","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-07","w":640,"h":480,"dup":"newbuild-03"},{"c":"commercial","n":"commercial-08","w":480,"h":640,"dup":"roofing-16"},{"c":"commercial","n":"commercial-09","w":480,"h":640,"dup":"roofing-04"},{"c":"commercial","n":"commercial-10","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-11","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-12","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-13","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-14","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-15","w":480,"h":640,"dup":"roofing-03"},{"c":"commercial","n":"commercial-16","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-17","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-18","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-19","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-20","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-21","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-22","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-23","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-24","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-25","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-26","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-27","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-28","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-29","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-30","w":640,"h":480,"dup":null},{"c":"commercial","n":"commercial-31","w":480,"h":640,"dup":null},{"c":"commercial","n":"commercial-32","w":640,"h":480,"dup":null},{"c":"hmo","n":"hmo-01","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-02","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-03","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-04","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-05","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-06","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-07","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-08","w":640,"h":427,"dup":null},{"c":"hmo","n":"hmo-09","w":640,"h":425,"dup":null},{"c":"hmo","n":"hmo-10","w":640,"h":424,"dup":null},{"c":"hmo","n":"hmo-11","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-12","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-13","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-14","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-15","w":480,"h":640,"dup":null},{"c":"hmo","n":"hmo-16","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-17","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-18","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-19","w":360,"h":640,"dup":"loft-04"},{"c":"hmo","n":"hmo-20","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-21","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-22","w":360,"h":640,"dup":null},{"c":"hmo","n":"hmo-23","w":360,"h":640,"dup":null},{"c":"interiors","n":"interiors-01","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-02","w":480,"h":640,"dup":null},{"c":"interiors","n":"interiors-03","w":640,"h":480,"dup":null},{"c":"interiors","n":"interiors-04","w":480,"h":640,"dup":null}],"v":[{"c":"interiors","n":"interiors-v1","w":720,"h":960,"v":1,"d":22},{"c":"interiors","n":"interiors-v2","w":720,"h":960,"v":1,"d":7},{"c":"interiors","n":"interiors-v3","w":720,"h":960,"v":1,"d":4},{"c":"interiors","n":"interiors-v4","w":720,"h":1280,"v":1,"d":3},{"c":"hmo","n":"hmo-v1","w":480,"h":848,"v":1,"d":14},{"c":"hmo","n":"hmo-v2","w":480,"h":848,"v":1,"d":13},{"c":"hmo","n":"hmo-v3","w":480,"h":848,"v":1,"d":20},{"c":"hmo","n":"hmo-v4","w":480,"h":848,"v":1,"d":20},{"c":"hmo","n":"hmo-v5","w":480,"h":848,"v":1,"d":8},{"c":"loft","n":"lofts-v1","w":720,"h":960,"v":1,"d":5},{"c":"loft","n":"lofts-v2","w":720,"h":960,"v":1,"d":4},{"c":"loft","n":"lofts-v3","w":480,"h":848,"v":1,"d":7},{"c":"roofing","n":"roofing-v1","w":720,"h":960,"v":1,"d":4},{"c":"roofing","n":"roofing-v2","w":480,"h":848,"v":1,"d":16},{"c":"roofing","n":"roofing-v3","w":480,"h":848,"v":1,"d":12},{"c":"commercial","n":"commercial-v1","w":480,"h":848,"v":1,"d":15},{"c":"commercial","n":"commercial-v2","w":480,"h":848,"v":1,"d":5}]},B='/quadra/m/';
+const CATS=[['all','All'],['newbuild','New builds'],['interiors','Interiors'],['loft','Lofts'],['roofing','Roofing'],['hmo','HMO conversions'],['commercial','Commercial']];
+const NAME=Object.fromEntries(CATS);
+// per category: photos, with that category's videos woven in every 4th slot
+const by={};CATS.slice(1).forEach(([k])=>{const ph=D.p.filter(x=>x.c===k),vs=D.v.filter(x=>x.c===k),out=[];let vi=0;ph.forEach((x,i)=>{out.push(x);if(i%4===2&&vi<vs.length)out.push(vs[vi++])});while(vi<vs.length)out.push(vs[vi++]);by[k]=out});
+// "All": take turns from each category, skipping photos that appear in two categories
+const all=[];const lists=['interiors','hmo','newbuild','loft','roofing','commercial'].map(k=>by[k].filter(x=>!x.dup));let i=0;while(lists.some(l=>i<l.length)){lists.forEach(l=>{if(l[i])all.push(l[i])});i++}
+by.all=all;
+const grid=$('#gGrid'),more=$('#gMore'),filters=$('#gFilters');
+let cur='all',shown=0;const PAGE=()=>matchMedia('(min-width:900px)').matches?16:10;
+filters.innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" class="${k==='all'?'on':''}">${n}<small>${by[k].length}</small></button>`).join('');
+function tile(x,idx,delay){const big=x.v?B+'v/'+x.n+'.jpg':B+'p/'+x.n+'-t.jpg';
+  return `<button class="gi" data-i="${idx}" style="animation-delay:${delay}ms" aria-label="${x.v?'Play video':'Open photo'}"><img src="${big}" alt="${NAME[x.c]} project by Quadra" loading="lazy" decoding="async">${x.v?`<span class="play"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg>${x.d}s</span>`:''}</button>`}
+function render(reset){const l=by[cur];if(reset){grid.innerHTML='';shown=0}
+  const n=Math.min(l.length,shown+PAGE());let h='';for(let k=shown;k<n;k++)h+=tile(l[k],k,(k-shown)*45);grid.insertAdjacentHTML('beforeend',h);shown=n;
+  more.parentElement.hidden=shown>=l.length;more.textContent=`Show more (${l.length-shown})`}
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;$$('button',filters).forEach(x=>x.classList.toggle('on',x===b));render(true);
+  if(!matchMedia('(min-width:900px)').matches)filters.scrollTo({left:b.offsetLeft-filters.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
+more.onclick=()=>render(false);
+render(true);
+// service rows jump into the gallery, filtered
+$$('.svc-more').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const b=$(`button[data-k="${a.dataset.filter}"]`,filters);b&&b.click();$('#projects').scrollIntoView({behavior:'smooth'})}));
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),stage=$('#lbStage');let list=[],pos=0;
+function show(){const x=list[pos];stage.innerHTML=x.v?`<video src="${x.src||B+'v/'+x.n+'.mp4'}" ${x.reel?'':'muted'} controls autoplay playsinline loop poster="${x.poster||B+'v/'+x.n+'.jpg'}"></video>`:`<img src="${B}p/${x.n}.jpg" alt="${NAME[x.c]} project by Quadra">`;
+  $('#lbCat').textContent=x.reel?x.title:NAME[x.c];$('#lbCount').textContent=list.length>1?`${pos+1} / ${list.length}`:'';
+  const nx=list[pos+1];if(nx&&!nx.v){const im=new Image();im.src=B+'p/'+nx.n+'.jpg'}}
+function open(l,p){list=l;pos=p;show();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';pauseReels(true)}
+function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');stage.innerHTML='';document.documentElement.style.overflow='';pauseReels(false)}
+const step=d=>{if(list.length<2)return;pos=(pos+d+list.length)%list.length;show()};
+grid.addEventListener('click',e=>{const t=e.target.closest('.gi');if(t)open(by[cur],+t.dataset.i)});
+$('#lbX').onclick=close;$('#lbPrev').onclick=()=>step(-1);$('#lbNext').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===stage)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+/* ---------- reels: play only while on screen ---------- */
+const reels=$$('.reel');let paused=false;
+const rio=new IntersectionObserver(es=>es.forEach(e=>{const v=$('video',e.target);if(e.isIntersecting&&!paused){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+reels.forEach(r=>rio.observe(r));
+function pauseReels(p){paused=p;reels.forEach(r=>{const v=$('video',r);if(p)v.pause();else{const b=r.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0&&v.src)v.play().catch(()=>{})}})}
+const reelList=reels.map(r=>({v:1,reel:1,src:r.dataset.src,poster:$('video',r).poster,title:$('.reel-cap b',r).textContent}));
+reels.forEach((r,k)=>r.addEventListener('click',()=>open(reelList,k)));
 })();
 </script>
 </body>
