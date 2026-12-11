@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .ph{animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.12)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,31,.28) 0%,rgba(8,30,31,0) 30%,rgba(8,30,31,.1) 50%,rgba(8,30,31,.78) 100%)}
-.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 74px}
+.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 116px}
 .hc .cap{color:rgba(255,255,255,.8)}
 .h1{font-size:54px;font-weight:200;line-height:.98;letter-spacing:-.04em;margin-top:16px}
 .h1 b{font-weight:500}
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* SHEET */
 .sheet{position:relative;z-index:3;background:var(--paper);border-radius:30px 30px 0 0;margin-top:-44px;padding-top:12px}
 .grab{width:36px;height:3px;border-radius:3px;background:var(--line);margin:0 auto}
-.dive{position:absolute;right:14px;top:-92px;width:150px;z-index:4;animation:drift 6s ease-in-out infinite}
+.dive{position:absolute;right:10px;top:-98px;width:150px;z-index:4;animation:drift 6s ease-in-out infinite}
 @keyframes drift{50%{transform:translateY(8px) rotate(-2deg)}}
 .intro{padding:64px 26px 0}
 .intro p.big{font-size:30px;font-weight:200;line-height:1.18;letter-spacing:-.03em}
@@ -419,7 +419,7 @@ function draw(){const s=SH[sk],L=+len.value,sc=Math.min(11.5,300/Math.max(L,1)),
   set(R('stp'),x+5,y+5,12,ph-10);['wm','ww'].forEach(id=>R(id).setAttribute('fill',FN[fi][1]));$('#stage').style.background=FN[fi][2];
   $('.float').style.width=Math.max(48,Math.min(84,ph*1.5))+'px';$('.float').style.marginLeft=-Math.max(48,Math.min(84,ph*1.5))/2+'px';$('.float').style.opacity=cover?0:1;
   const area=L*s.w+(isL?16:0);$('#lenv').textContent=L;$('#dim').textContent=`${s.l} · ${L} × ${s.w} m`;$('#vol').textContent=Math.round(area*1.4*1000).toLocaleString('en-GB')+' litres';
-  const to=Math.round((46000+area*2300+(cover?14000:0)+(heat?9000:0))/1000)*1000,from=shown,my=++tok,t0=performance.now();
+  const to=Math.round((40000+area*1300+(cover?14000:0)+(heat?9000:0))/1000)*1000,from=shown,my=++tok,t0=performance.now();
   (function f(t){if(my!==tok)return;const k=Math.max(0,Math.min(1,(t-t0)/700)),e=1-Math.pow(1-k,3);shown=Math.round((from+(to-from)*e)/500)*500;pr.textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f);else{shown=to;pr.textContent='£'+to.toLocaleString('en-GB')}})(t0)}
 $$('#shape button').forEach(b=>b.onclick=()=>{sk=b.dataset.k;$$('#shape button').forEach(x=>x.classList.toggle('on',x===b));const s=SH[sk];len.min=s.min;len.max=s.max;len.value=s.def;draw()});
 $$('#finish button').forEach((b,i)=>b.onclick=()=>{fi=i;$$('#finish button').forEach((x,j)=>x.classList.toggle('on',j===i));draw()});
