@@ -1038,7 +1038,7 @@ a.pc{color:inherit}
 <main class="page" data-page="home">
   <section class="hero">
     <div class="frame" id="hero">
-      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="/zjs/media/hero-poster.jpg?v=3"></video>
+      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="/zjs/media/hero-poster.jpg?v=4"></video>
       <div class="shade"></div>
       <div class="copy">
         <div class="lbl l">An independent design &amp; build studio · Odiham, Hampshire</div>
@@ -1878,7 +1878,7 @@ setTimeout(()=>{if(!document.body.classList.contains('ready')){$('#ld').classLis
 (function(){const h=$('#heroH');h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^\s<>]+)/g,(m,t,w)=>t?t:`<span class="w"><span>${w}</span></span>`);$$('#heroH .w span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s')})();
 
 /* hero video */
-function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;if(sq)v.poster='/zjs/media/hero-poster-sq.jpg?v=3';v.src=sq?'/zjs/media/hero-sq.mp4?v=3':'/zjs/media/hero-wide.mp4?v=3';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
+function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;if(sq)v.poster='/zjs/media/hero-poster-sq.jpg?v=4';v.src=sq?'/zjs/media/hero-sq.mp4?v=4':'/zjs/media/hero-wide.mp4?v=4';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
 
 
 /* ================= v5: Dec 2026 feedback ================= */
