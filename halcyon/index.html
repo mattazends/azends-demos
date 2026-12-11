@@ -164,7 +164,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .rn i{flex:1;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
 .rn i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
 .rn i.on:after{animation:rfill 6s linear forwards}
-.rn i.done:after{transform:none}
+.rn i.dn:after{transform:none}
 @keyframes rfill{to{transform:none}}
 
 /* ENQUIRE */
@@ -448,7 +448,7 @@ $('#ps').innerHTML=[['Design visit','We walk the garden, take levels and listen.
 const RV=[['Charlotte H.','Outdoor pool, Cobham','Finished two days early and exactly on the price. The tiling is the best work anyone has done at this house.'],['James & Olivia R.','Indoor pool, Henley','They thought of things we never would have. The pool room is now where the whole family ends up.'],['Dr A. Mehta','Lap pool, Guildford','One site manager from first dig to first swim. Photos every Friday, no surprises.'],['Sophie W.','Infinity pool, Haslemere','Three years on they still service it themselves. It looks like the day it was filled.']];
 const rq=$('#rq'),rn=$('#rn');rq.innerHTML=RV.map(([n,m,t])=>`<article><p>"${t}"</p><div class="who"><div><b>${n}</b><span>${m}</span></div><span class="gi">${G}</span></div></article>`).join('');rn.innerHTML=RV.map(()=>'<i></i>').join('');
 const ra=$$('article',rq),rb=$$('i',rn);let ri=-1,rt;
-function rgo(i){ri=(i+RV.length)%RV.length;ra.forEach((a,j)=>a.classList.toggle('on',j===ri));rb.forEach((b,j)=>{b.classList.remove('on','done');if(j<ri)b.classList.add('done');if(j===ri){void b.offsetWidth;b.classList.add('on')}});clearTimeout(rt);rt=setTimeout(()=>rgo(ri+1),6000)}
+function rgo(i){ri=(i+RV.length)%RV.length;ra.forEach((a,j)=>a.classList.toggle('on',j===ri));rb.forEach((b,j)=>{b.classList.remove('on','dn');if(j<ri)b.classList.add('dn');if(j===ri){void b.offsetWidth;b.classList.add('on')}});clearTimeout(rt);rt=setTimeout(()=>rgo(ri+1),6000)}
 rgo(0);let sx=null;rq.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});rq.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)rgo(ri+(dx<0?1:-1));sx=null});rq.addEventListener('click',()=>rgo(ri+1));
 
 /* ===== enquiry ===== */
