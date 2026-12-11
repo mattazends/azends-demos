@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stats div{padding:22px 0 0}
 .stats div+div{padding-left:16px;border-left:1px solid var(--line)}
 .stats b{display:block;font-size:38px;font-weight:200;letter-spacing:-.04em;line-height:1}
-.stats span{display:block;font-size:11.5px;line-height:1.4;color:var(--soft);margin-top:8px}
+.stats span{display:block;font-size:11.5px;line-height:1.4;color:var(--soft);margin-top:8px;padding-right:10px}
 .mq{overflow:hidden;white-space:nowrap;display:flex;margin-top:64px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mq div{display:flex;flex-shrink:0;animation:mq 44s linear infinite}
 .mq span{display:inline-flex;align-items:center;gap:22px;padding-left:22px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fin button.on i{box-shadow:0 0 0 3px var(--white),0 0 0 4px var(--ink);transform:scale(.92)}
 .lenrow{display:flex;justify-content:space-between;align-items:baseline}
 .lenrow b{font-size:26px;font-weight:300;letter-spacing:-.03em}
-.lenrow span{font-size:12.5px;color:var(--soft)}
+.lenrow>span{font-size:12.5px;color:var(--soft)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);margin:18px 0 6px;outline:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:1px solid var(--ink);box-shadow:0 4px 12px -4px rgba(15,61,62,.5)}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--white);border:1px solid var(--ink)}
@@ -417,7 +417,7 @@ function draw(){const s=SH[sk],L=+len.value,sc=Math.min(11.5,300/Math.max(L,1)),
   set(R('cm'),x-c,y-c,pw+2*c,ph+2*c);set(R('wm'),x,y,pw,ph);set(R('sm'),x,y,pw,ph);
   const wx=x+pw-4*sc,wy=y+ph-8;[['cw',wx-c,wy,4*sc+2*c,(isL?wing+8+c:0)],['ww',wx,wy,4*sc,isL?wing+8:0],['sw',wx,wy,4*sc,isL?wing+8:0]].forEach(([id,a,b,w,h])=>{set(R(id),a,b,w,h);R(id).style.opacity=isL?1:0});
   set(R('stp'),x+5,y+5,12,ph-10);['wm','ww'].forEach(id=>R(id).setAttribute('fill',FN[fi][1]));$('#stage').style.background=FN[fi][2];
-  $('.float').style.width=Math.max(48,Math.min(84,ph*1.5))+'px';$('.float').style.marginLeft=-Math.max(48,Math.min(84,ph*1.5))/2+'px';$('.float').style.opacity=cover?0:1;
+  const fw=Math.max(70,Math.min(124,ph*2.3));$('.float').style.width=fw+'px';$('.float').style.margin=(-fw*.56-(isL?wing/2:0))+'px 0 0 '+(-fw/2)+'px';$('.float').style.opacity=cover?0:1;
   const area=L*s.w+(isL?16:0);$('#lenv').textContent=L;$('#dim').textContent=`${s.l} · ${L} × ${s.w} m`;$('#vol').textContent=Math.round(area*1.4*1000).toLocaleString('en-GB')+' litres';
   const to=Math.round((40000+area*1300+(cover?14000:0)+(heat?9000:0))/1000)*1000,from=shown,my=++tok,t0=performance.now();
   (function f(t){if(my!==tok)return;const k=Math.max(0,Math.min(1,(t-t0)/700)),e=1-Math.pow(1-k,3);shown=Math.round((from+(to-from)*e)/500)*500;pr.textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f);else{shown=to;pr.textContent='£'+to.toLocaleString('en-GB')}})(t0)}
