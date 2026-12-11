@@ -1002,6 +1002,15 @@ a.pc{color:inherit}
 @media (max-width:1180px){.fin-grid{grid-template-columns:1fr}.fin-stage{aspect-ratio:16/10;min-height:0}}
 @media (max-width:820px){.fin-stage{aspect-ratio:16/11}}
 
+/* ---- v7: new wide hero video, house clear of the headline on phones ---- */
+.hv{transform:none}
+@media (max-aspect-ratio:1/1){
+  .hero .hv{height:38%;bottom:auto}
+  .hero .shade{background:linear-gradient(180deg,rgba(13,22,17,.45),rgba(13,22,17,0) 12%),linear-gradient(0deg,#1d2b23 0,#1d2b23 62%,rgba(29,43,35,0) 68%)}
+}
+@media (min-aspect-ratio:1/1) and (min-width:900px){.hero .copy{bottom:clamp(200px,28vh,290px)}}
+@media (min-aspect-ratio:1/1) and (min-width:900px){.hero .shade{background:linear-gradient(180deg,rgba(13,22,17,.5),rgba(13,22,17,0) 24%),linear-gradient(0deg,rgba(13,22,17,.6),rgba(13,22,17,.12) 30%,rgba(13,22,17,0) 46%),linear-gradient(90deg,rgba(13,22,17,.62),rgba(13,22,17,.28) 38%,rgba(13,22,17,0) 62%)}}
+
 </style>
 </head>
 <body data-route="home">
@@ -1029,7 +1038,7 @@ a.pc{color:inherit}
 <main class="page" data-page="home">
   <section class="hero">
     <div class="frame" id="hero">
-      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/58fc9bd6-b3fb-400f-9017-1a3c5fc3f16c.jpg"></video>
+      <video id="hv" class="hv" muted playsinline autoplay loop preload="auto" poster="/zjs/media/hero-poster.jpg?v=3"></video>
       <div class="shade"></div>
       <div class="copy">
         <div class="lbl l">An independent design &amp; build studio · Odiham, Hampshire</div>
@@ -1040,7 +1049,7 @@ a.pc{color:inherit}
           <a href="#/home/consult" class="pill ghost">Book a design consultation <span>→</span></a>
         </div>
       </div>
-      <div class="hmeta"><span><i></i>Plot to home · a ZJS new build</span><span class="sc">Scroll</span></div>
+      <div class="hmeta"><span><i></i>From plot to finished home</span><span class="sc">Scroll</span></div>
     </div>
   </section>
 
@@ -1869,7 +1878,7 @@ setTimeout(()=>{if(!document.body.classList.contains('ready')){$('#ld').classLis
 (function(){const h=$('#heroH');h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^\s<>]+)/g,(m,t,w)=>t?t:`<span class="w"><span>${w}</span></span>`);$$('#heroH .w span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s')})();
 
 /* hero video */
-function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;v.src=sq?'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/707402ab-d6bc-42a0-a3bc-0d1320c8dc7a.mp4':'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/d4f47491-fc8f-4793-aeed-1a9d6e0716c9.mp4';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
+function startHero(){const v=$('#hv');if(!v||v.dataset.on)return;v.dataset.on=1;const sq=matchMedia('(max-aspect-ratio: 1/1)').matches;if(sq)v.poster='/zjs/media/hero-poster-sq.jpg?v=3';v.src=sq?'/zjs/media/hero-sq.mp4?v=3':'/zjs/media/hero-wide.mp4?v=3';v.playbackRate=.85;const p=v.play();if(p)p.catch(()=>{});v.addEventListener('loadeddata',()=>v.playbackRate=.85)}
 
 
 /* ================= v5: Dec 2026 feedback ================= */
