@@ -300,7 +300,7 @@ main{padding-top:60px}
 /* ================= SETTINGS ================= */
 const CONFIG = {
   // Vertical VSL: an .mp4 URL, or a Vimeo / YouTube / Loom embed URL. Empty shows the poster.
-  VSL_SRC: "",
+  VSL_SRC: "vsl.mp4",
   // GHL / LeadConnector inbound webhook for the lead. Empty skips it.
   WEBHOOK_URL: "",
   CHECKOUT_PAGE: "checkout.html",
@@ -328,7 +328,7 @@ const isFile=s=>/\.(mp4|webm|mov)(\?|$)/i.test(s);
 function mount(sound){
   const src=CONFIG.VSL_SRC.trim();if(!src)return false;
   if(isFile(src)){
-    const v=document.createElement('video');v.src=src;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.muted=!sound;
+    const v=document.createElement('video');v.poster='vsl-poster.jpg';v.src=src;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.muted=!sound;
     vsl.prepend(v);ph.remove();
     const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play();});
     if(v.muted)unmute.style.display='inline-flex';
