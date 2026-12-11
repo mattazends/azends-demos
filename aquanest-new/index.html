@@ -382,6 +382,29 @@ footer .logo small{color:rgba(234,241,248,.4)}
 
 /* area checker */
 .area{padding:130px 0 120px}
+.pc{margin-top:44px;max-width:760px}
+.pc-in{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 0 0 1px var(--line),0 24px 50px -36px rgba(19,33,58,.45);transition:box-shadow .3s}
+.pc-in:focus-within{box-shadow:0 0 0 2px var(--blue),0 24px 50px -36px rgba(19,33,58,.45)}
+.pc-in svg{width:20px;height:20px;color:var(--blue);flex:none}
+.pc-in input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);height:48px;text-transform:uppercase;letter-spacing:.04em}
+.pc-in input::placeholder{text-transform:none;letter-spacing:0;color:var(--ink-faint)}
+.pc-in .btn{height:48px;padding:0 24px}
+.btn-dark{background:var(--ink);color:#fff}
+.pc-out{display:none;margin-top:14px;background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:20px 22px;animation:pcIn .5s var(--out)}
+.pc-out.on{display:block}
+@keyframes pcIn{from{opacity:0;transform:translateY(8px)}}
+.pc-res{display:flex;align-items:flex-start;gap:14px}
+.pc-dot{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#e3f4ea;color:#1f8a4c}
+.pc-dot.no{background:#f7e2d8;color:var(--accent)}
+.pc-dot svg{width:15px;height:15px}
+.pc-res b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.pc-res p{font-size:14.5px;color:var(--ink-soft);margin-top:3px;line-height:1.55}
+.pc-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-left:44px}
+.pc-acts .btn{height:46px;padding:0 22px;font-size:14.5px}
+.stage .who{display:inline-block;margin-left:10px;font-size:11.5px;font-weight:500;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:rgba(143,182,236,.14);color:#b9d0f2;vertical-align:3px}
+.filtr-sub{font-size:14.5px;opacity:.6;margin-top:14px;max-width:440px;line-height:1.55}
+@media (max-width:560px){.pc-in{border-radius:20px;flex-wrap:wrap;padding:10px 10px 10px 16px}.pc-in input{flex:1 1 60%}.pc-in .btn{width:100%}.pc-acts{padding-left:0}.pc-acts .btn{flex:1 1 100%;justify-content:center}}
+
 .ar-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4vw;margin-top:56px;align-items:start}
 .ar-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ar-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:15.5px;font-weight:500;text-align:left;transition:transform .4s var(--snap),box-shadow .3s,background .3s,color .3s}
@@ -726,14 +749,15 @@ footer .logo small{color:rgba(234,241,248,.4)}
       <div>
         <div class="eyebrow" style="color:rgba(234,241,248,.45)">What a system actually does</div>
         <h2 style="margin-top:18px">Five stages to <span class="thin">a glass</span> <span class="blue">you trust.</span></h2>
+        <p class="filtr-sub">Keep scrolling and watch the glass clear, one stage at a time. Each one has a single job.</p>
         <div class="stages" id="stages">
-          <div class="stage" data-i="1"><div class="num">01</div><div><b>Sediment</b><p>Catches the grit first: sand, silt and rust flakes that cloud water and wear out fixtures.</p><div class="removed"><span>sand</span><span>silt</span><span>rust flakes</span></div></div></div>
-          <div class="stage" data-i="2"><div class="num">02</div><div><b>Carbon</b><p>Takes out the chlorine taste and smell from treated city water, so it tastes like nothing at all.</p><div class="removed"><span>chlorine taste</span><span>odour</span></div></div></div>
-          <div class="stage" data-i="3"><div class="num">03</div><div><b>Softener</b><p>Swaps the hardness minerals that leave scale on taps, kettles and water heaters.</p><div class="removed"><span>calcium</span><span>magnesium</span><span>scale</span></div></div></div>
-          <div class="stage" data-i="4"><div class="num">04</div><div><b>Reverse osmosis</b><p>At the kitchen tap, a fine membrane reduces dissolved solids for drinking and cooking water.</p><div class="removed"><span>dissolved solids</span><span>metals</span></div></div></div>
-          <div class="stage" data-i="5"><div class="num">05</div><div><b>UV for wells</b><p>For private wells, ultraviolet light treats bacteria without adding chemicals.</p><div class="removed"><span>bacteria</span><span>no chemicals</span></div></div></div>
+          <div class="stage" data-i="1"><div class="num">01</div><div><b>Sediment<span class="who">Every home</span></b><p>Catches the grit first: sand, silt and rust flakes that cloud water and wear out fixtures.</p><div class="removed"><span>sand</span><span>silt</span><span>rust flakes</span></div></div></div>
+          <div class="stage" data-i="2"><div class="num">02</div><div><b>Carbon<span class="who">City water</span></b><p>Takes out the chlorine taste and smell from treated city water, so it tastes like nothing at all.</p><div class="removed"><span>chlorine taste</span><span>odour</span></div></div></div>
+          <div class="stage" data-i="3"><div class="num">03</div><div><b>Softener<span class="who">Hard water</span></b><p>Swaps the hardness minerals that leave scale on taps, kettles and water heaters.</p><div class="removed"><span>calcium</span><span>magnesium</span><span>scale</span></div></div></div>
+          <div class="stage" data-i="4"><div class="num">04</div><div><b>Reverse osmosis<span class="who">Drinking water</span></b><p>At the kitchen tap, a fine membrane reduces dissolved solids for drinking and cooking water.</p><div class="removed"><span>dissolved solids</span><span>metals</span></div></div></div>
+          <div class="stage" data-i="5"><div class="num">05</div><div><b>UV for wells<span class="who">Private wells</span></b><p>For private wells, ultraviolet light treats bacteria without adding chemicals.</p><div class="removed"><span>bacteria</span><span>no chemicals</span></div></div></div>
         </div>
-        <div class="filtr-note">Not every home needs every stage. Your test results decide what goes in.</div>
+        <div class="filtr-note">Not every home needs every stage. Your free water test decides what goes in, and we only quote for what your water needs.</div>
       </div>
     </div>
   </div>
@@ -802,8 +826,16 @@ footer .logo small{color:rgba(234,241,248,.4)}
   <div class="wrap">
     <div class="cmp-head fade">
       <div><div class="eyebrow">Your area</div><h2 style="margin-top:20px">What's in the water <span class="thin">where</span> <span class="blue">you live?</span></h2></div>
-      <p class="lead">Every town we cover gets its water from somewhere different. Pick yours to see what that usually means at the tap.</p>
+      <p class="lead">Every town we cover gets its water from somewhere different. Pop in your postal code, or pick your town, to see the city's own test averages.</p>
     </div>
+    <form class="pc fade" id="pcForm" novalidate>
+      <div class="pc-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <input id="pcInput" placeholder="Your postal code, e.g. L9T 2X5" autocomplete="postal-code" maxlength="7" aria-label="Postal code">
+        <button class="btn btn-dark" type="submit">Check my area</button>
+      </div>
+      <div class="pc-out" id="pcOut" aria-live="polite"></div>
+    </form>
     <div class="ar-grid">
       <div class="fade">
         <div class="ar-list" id="arList"></div>
@@ -950,6 +982,16 @@ footer .logo small{color:rgba(234,241,248,.4)}
       rs=rs.filter(p=>p.a>0);requestAnimationFrame(loop);})();
   })();
 
+  // ===== where this visitor came from (saved with the enquiry) =====
+  const visit=(()=>{
+    try{const saved=JSON.parse(sessionStorage.getItem('aq_visit')||'null');if(saved)return saved;}catch(e){}
+    const q=new URLSearchParams(location.search),v={landing_page:location.pathname+location.search,referrer:document.referrer||''};
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid','fbclid'].forEach(k=>{const x=q.get(k);if(x)v[k]=x.slice(0,200);});
+    try{sessionStorage.setItem('aq_visit',JSON.stringify(v));}catch(e){}
+    return v;
+  })();
+  const area={postal:'',town:''};
+
   // ===== quote form =====
   const state={concern:null,source:null,bathrooms:null,time:'Afternoon',kit:false};
   let step=1;const steps=[...document.querySelectorAll('.qstep')];
@@ -986,12 +1028,12 @@ footer .logo small{color:rgba(234,241,248,.4)}
     const lead={id:'w'+Date.now(),name:name.value.trim(),phone:phone.value.trim(),concern:state.concern,source:state.source,bathrooms:state.bathrooms,time:state.time,kit:state.kit,address:document.getElementById('fAddr').value.trim(),created:Date.now(),channel:'Website form'};
     // save the enquiry to the Aquanest lead board
     try{fetch('/api/apps/6b0714717c5076548dae7cd0/entities/Lead',{method:'POST',headers:{'Content-Type':'application/json','X-App-Id':'6b0714717c5076548dae7cd0'},body:JSON.stringify({
-      name:lead.name,phone:lead.phone,concern:lead.concern||'',water_source:lead.source||'',bathrooms:lead.bathrooms||'',best_time:lead.time||'',wants_kit:!!lead.kit,address:lead.address||'',page:location.href,status:'new'})}).catch(()=>{});}catch(e){}
+      name:lead.name,phone:lead.phone,concern:lead.concern||'',water_source:lead.source||'',bathrooms:lead.bathrooms||'',best_time:lead.time||'',wants_kit:!!lead.kit,address:lead.address||'',page:location.href,status:'new',postal_code:area.postal,town:area.town,...visit})}).catch(()=>{});}catch(e){}
     // and email it to Aquanest's inbox
     try{fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
       _subject:'New website enquiry: '+lead.name+(lead.kit?' (wants a free test kit)':''),_template:'table',_captcha:'false',
       Name:lead.name,Phone:lead.phone,'Main concern':lead.concern,'Water source':lead.source,Bathrooms:lead.bathrooms,'Best time to call':lead.time,
-      'Free test kit':lead.kit?'Yes':'No','Address for kit':lead.address||'-',Page:location.href})}).catch(()=>{});}catch(e){}
+      'Free test kit':lead.kit?'Yes':'No','Address for kit':lead.address||'-','Postal code':area.postal||'-',Town:area.town||'-',Page:location.href})}).catch(()=>{});}catch(e){}
     document.getElementById('qsteps').style.display='none';
     document.getElementById('qfoot').style.display='none';
     document.querySelector('.qprog').style.visibility='hidden';
@@ -1075,12 +1117,12 @@ footer .logo small{color:rgba(234,241,248,.4)}
   // area checker
   (function(){
     const A=[
-      {n:'Milton',s:'Lake and groundwater',v:null,t:"Parts of Milton get lake water and parts get groundwater, which tends to be harder. Worth testing to know which you're on.",r:'Test first, then filter or softener',src:'Halton Region'},
-      {n:'Halton Hills',s:'Groundwater',v:null,well:1,t:"Georgetown and Acton run on groundwater, which is generally harder than lake water. Scale, spotty glasses and dry skin are common here.",r:'Water softener + filter',src:'Halton Region'},
-      {n:'North Oakville',s:'Lake Ontario',v:null,t:"Treated lake water. It's safe, but it's disinfected with chloramine, which is what most people taste and smell at the tap.",r:'Whole home carbon filter',src:'Halton Region distribution system data'},
-      {n:'North Burlington',s:'Lake and wells',v:null,t:"Most homes get the same treated lake water as Oakville. Out towards the escarpment, some properties are on private wells.",r:'Whole home carbon filter',src:'Halton Region distribution system data'},
-      {n:'Caledon',s:'Private wells',v:null,well:1,t:"Many Caledon homes are on private wells. Ontario's free public test only checks for bacteria, not minerals like iron or hardness.",r:'UV + iron filter + softener',src:'Government of Ontario, private well testing'},
-      {n:'King',s:'Private wells',v:null,well:1,t:"Rural King runs largely on private wells. Nobody tests your well but you, so the free kit is the place to start.",r:'UV + iron filter + softener',src:'Government of Ontario, private well testing'}
+      {n:'Milton',s:'Lake and groundwater',v:318,v2:126,l1:'well-fed parts',l2:'lake-fed parts',t:"Milton runs on two supplies that don't mix. The well-fed parts average about 318 mg/L of hardness, very hard. The lake-fed parts are around 126 mg/L. Most homes see scale either way.",r:'Water softener + carbon filter',src:'Source: Halton Region, 2025 distribution water averages'},
+      {n:'Halton Hills',s:'Mostly groundwater',v:342,v2:324,l1:'Georgetown wells',l2:'Acton',well:1,t:"Georgetown's wells average about 342 mg/L and Acton about 324 mg/L, some of the hardest water in Halton. Part of Georgetown moved to lake water in late 2024 (about 125 mg/L).",r:'Water softener + filter',src:'Source: Halton Region, 2025 distribution water averages'},
+      {n:'North Oakville',s:'Lake Ontario',v:124,t:"Treated lake water at about 124 mg/L, moderately hard. It's safe, but it's disinfected with chloramine, which is what most people taste and smell at the tap.",r:'Whole home carbon filter',src:'Source: Halton Region, 2025 distribution water averages'},
+      {n:'North Burlington',s:'Lake and wells',v:124,t:"Most homes get treated lake water at about 124 mg/L, the same as Oakville. Out towards the escarpment, some properties are on private wells, which need their own test.",r:'Whole home carbon filter',src:'Source: Halton Region, 2025 distribution water averages'},
+      {n:'Caledon',s:'Lake, village wells, private wells',v:null,well:1,t:"Bolton and south Caledon get lake water. The villages run on municipal wells, and many rural homes are on private wells. Ontario's free well test only checks for bacteria, not iron or hardness.",r:'UV + iron filter + softener',src:'Source: Peel Region water quality reports; Government of Ontario'},
+      {n:'King',s:'Lake and groundwater',v:264,v2:131,l1:'Nobleton and Schomberg',l2:'King City',well:1,t:"Nobleton and Schomberg run on groundwater at about 264 mg/L, with iron in Nobleton. King City gets lake water at about 131 mg/L. Rural King is mostly private wells.",r:'Softener + iron filter, UV on wells',src:'Source: York Region, 2026 hardness averages'}
     ];
     const list=document.getElementById('arList'),card=document.getElementById('arCard'),pin=document.getElementById('arPin');
     list.innerHTML=A.map((a,i)=>`<button class="ar-btn${a.well?' well':''}${i?'':' on'}" data-i="${i}">${a.n}<i></i></button>`).join('');
@@ -1089,11 +1131,11 @@ footer .logo small{color:rgba(234,241,248,.4)}
       const apply=()=>{
         document.getElementById('arName').innerHTML='<b>'+a.n+'</b>';
         const sup=document.getElementById('arSup');sup.textContent=a.s;sup.classList.toggle('well',!!a.well);
-        document.getElementById('arRead').innerHTML=a.v?`<span class="v"><b>${(a.v/17.1).toFixed(1)}</b></span><small>grains per gallon<br>${a.v} mg/L</small>`:`<span class="v" style="font-size:clamp(30px,3vw,40px)">Test <b>to know</b></span><small>no single number<br>for this area</small>`;
+        document.getElementById('arRead').innerHTML=a.v?`<span class="v"><b>${(a.v/17.1).toFixed(1)}</b></span><small>${a.v2?`grains per gallon, ${a.l1}<br>${a.l2}: ${(a.v2/17.1).toFixed(1)}`:`grains per gallon<br>${a.v} mg/L`}</small>`:`<span class="v" style="font-size:clamp(30px,3vw,40px)">Test <b>to know</b></span><small>no single number<br>for this area</small>`;
         document.getElementById('arTxt').textContent=a.t;
         document.getElementById('arRec').textContent=a.r;
         document.getElementById('arCta').textContent='Free test for '+a.n;
-        document.getElementById('arSrc').textContent='Source: '+a.src;
+        document.getElementById('arSrc').textContent=a.src;
         if(a.v){pin.classList.remove('unk');pin.style.left=Math.min(96,a.v/250*100)+'%';}else{pin.classList.add('unk');}
         card.classList.remove('chg');
       };
@@ -1102,6 +1144,43 @@ footer .logo small{color:rgba(234,241,248,.4)}
     }
     list.addEventListener('click',e=>{const b=e.target.closest('.ar-btn');if(!b)return;show(+b.dataset.i);if(innerWidth<900)card.scrollIntoView({behavior:'smooth',block:'start'});});
     show(0,true);
+    window.__arShow=(n)=>{const i=A.findIndex(a=>a.n===n);if(i>-1)show(i);};window.__arData=A;
+  })();
+
+  // ===== postal code checker =====
+  (function(){
+    const FSA={L9T:'Milton',L9E:'Milton',L0P:'Milton',L7G:'Halton Hills',L7J:'Halton Hills',L6H:'North Oakville',L6M:'North Oakville',L7M:'North Burlington',L7P:'North Burlington',L7C:'Caledon',L7E:'Caledon',L7K:'Caledon',L0N:'Caledon',L7B:'King',L0G:'King'};
+    const NEAR=['L6J','L6K','L6L','L7L','L7N','L7R','L7S','L7T','L6P','L6R','L6S','L6T','L6V','L6W','L6X','L6Y','L6Z','L7A','L4H','L4L','L6A','L4G','L3X','L3Y','L4J','L4K'];
+    const form=document.getElementById('pcForm'),inp=document.getElementById('pcInput'),out=document.getElementById('pcOut');
+    const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const dash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg>';
+    const call='<a href="tel:+14168994655" class="btn btn-ghost call-link"><svg><use href="#i-phone"/></svg>(416) 899-4655</a>';
+    inp.addEventListener('input',()=>{let v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);inp.value=v.length>3?v.slice(0,3)+' '+v.slice(3):v;});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=inp.value.toUpperCase().replace(/\s/g,'');
+      if(!/^[A-Z]\d[A-Z](\d[A-Z]\d)?$/.test(raw)){inp.parentNode.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:320});inp.focus();return;}
+      const fsa=raw.slice(0,3),town=FSA[fsa];
+      area.postal=raw.length===6?raw.slice(0,3)+' '+raw.slice(3):raw;
+      if(town){
+        area.town=town;
+        const a=(window.__arData||[]).find(x=>x.n===town)||{};
+        const hard=a.v?` City tests average about <b style="display:inline;font-size:inherit">${(a.v/17.1).toFixed(1)} grains per gallon</b>${a.v2?` in ${a.l1}`:''}.`:' Water varies a lot street to street here, so the free test is the place to start.';
+        out.innerHTML=`<div class="pc-res"><span class="pc-dot">${tick}</span><div><b>Yes, we cover ${fsa==='L0P'?'rural Milton and Halton Hills':town}.</b><p>${a.s?a.s+'.':''}${hard}</p></div></div><div class="pc-acts"><a href="#quote" class="btn btn-primary" data-go="clean">Clean your water<svg><use href="#i-arrow"/></svg></a><a href="#quote" class="btn btn-ghost" data-go="kit">Get a free water test</a>${call}</div>`;
+        window.__arShow&&window.__arShow(town);
+      }else if(NEAR.includes(fsa)){
+        area.town='';
+        out.innerHTML=`<div class="pc-res"><span class="pc-dot">${tick}</span><div><b>You're close to our area.</b><p>We may well reach you. Call or leave your details and we'll tell you straight away.</p></div></div><div class="pc-acts"><a href="#quote" class="btn btn-primary" data-go="clean">Clean your water<svg><use href="#i-arrow"/></svg></a>${call}</div>`;
+      }else{
+        area.town='';
+        out.innerHTML=`<div class="pc-res"><span class="pc-dot no">${dash}</span><div><b>We're not in ${fsa} yet.</b><p>We cover Milton, Halton Hills, North Oakville, North Burlington, Caledon and King. Leave your details and we'll let you know when we reach you.</p></div></div><div class="pc-acts"><a href="#quote" class="btn btn-ghost" data-go="clean">Leave my details</a></div>`;
+      }
+      out.classList.add('on');
+    });
+    out.addEventListener('click',e=>{
+      const b=e.target.closest('[data-go]');if(!b)return;
+      if(b.dataset.go==='kit'&&!state.kit){state.kit=true;kitT.classList.add('sel');addr.classList.add('open');}
+    });
   })();
 
   // faq
