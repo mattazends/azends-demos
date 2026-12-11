@@ -1,0 +1,39 @@
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(/abdy/fonts/instrument-sans.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/abdy/fonts/fraunces-italic.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url(/abdy/fonts/dm-mono.woff2) format('woff2')}
+@font-face{font-family:'Sig';font-weight:400;font-display:swap;src:url(/abdy/fonts/mrs-saint-delafield.woff2) format('woff2')}
+:root{--paper:#ECE7DB;--paper2:#F4F0E7;--ink:#131824;--grey:#6B6F78;--line:rgba(19,24,36,.12);--yellow:#FFE600;--green:#22A46A;--blue:#2B44E6;--amber:#EFAE2B;--coral:#EF5F40;
+--sans:'Instrument Sans',system-ui,-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper2);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.top a{text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+h1{font-size:clamp(40px,7.4vw,76px);line-height:1;letter-spacing:-.045em;font-weight:600;margin:14px 0 18px}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:0 0 14px}
+h3{font-size:20px;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.sub{font-size:clamp(17px,2.2vw,20px);color:#3c404a;max-width:640px;margin:0 0 26px}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .08em}
+.circ{position:relative;white-space:nowrap;display:inline-block}
+.circ svg{position:absolute;left:-5%;top:-18%;width:110%;height:136%;overflow:visible;pointer-events:none}
+.circ path{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s .4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sig{font-family:'Sig',cursive;color:var(--blue);font-size:44px;line-height:1;display:inline-block;transform:rotate(-4deg)}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(19,24,36,.04),0 30px 60px -40px rgba(19,24,36,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.light{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink)}
+.pill.TOF{background:#E3E7FF;color:#1d2fa8}.pill.MOF{background:#FCEFCF;color:#7a5200}.pill.BOF{background:#D9F2E5;color:#11603b}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:7px 0}
+.foot{padding:60px 0 80px;color:var(--grey);font-size:14px}
+.reveal{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+code,pre{font-family:var(--mono)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.circ path{animation:none;stroke-dashoffset:0}}
