@@ -245,6 +245,60 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dock .btn:first-child{flex:0 0 auto;padding:0 18px;--bg:var(--white)}
 .dock .btn:last-child{flex:1;color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],[data-pop],.h1 span{opacity:1!important;transform:none!important}.ul path,.circ path,.ci .tk .t{stroke-dashoffset:0!important}}
+
+/* ===== laptop and desktop ===== */
+@media(min-width:960px){
+:root{--px:max(40px,calc(50vw - 580px))}
+body{max-width:none}
+.wrap{padding:0}
+.h2{font-size:clamp(58px,5.4vw,78px)}
+.lead{font-size:18px;max-width:420px}
+.lab{font-size:24px}
+.nav .lg{width:214px;margin:-46px 0 -54px -18px}
+.nav .btn{height:52px;font-size:17px;padding:0 20px}
+.hero{padding:20px var(--px) 160px;display:grid;grid-template-columns:1fr 440px;column-gap:70px;align-items:start}
+.nav{grid-column:1/-1}
+.kick{grid-column:1;justify-self:start;font-size:25px;margin-top:56px}
+.h1{grid-column:1;font-size:clamp(100px,9.4vw,146px)}
+.hsub{grid-column:1;font-size:20px;max-width:440px}
+.hstats{grid-column:1;margin-top:44px;max-width:540px;gap:30px}
+.hstats b{font-size:50px}.hstats span{font-size:15px}
+.hstart{grid-column:2;grid-row:2/6;align-self:end;margin-top:0;padding:26px 24px 28px}
+.hstart h2{font-size:34px}.hstart p{font-size:16px}
+.hch{right:calc(var(--px) + 70px);top:92px;width:300px}
+.hnote{right:calc(var(--px) + 372px);top:150px;font-size:22px}
+.sheet{border-radius:56px 56px 0 0;margin-top:-84px;padding:20px 0 120px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.grab{display:none}
+.mq{grid-column:1/-1;min-width:0}
+.mq span{font-size:34px}
+.sheet>.wrap{padding-left:var(--px);margin-top:0!important}
+.mb{margin:170px var(--px) 0 30px!important;padding:26px 26px 28px}
+.sec{padding:130px var(--px) 0!important}
+.dk{margin-top:130px;padding:110px var(--px) 100px}
+#depots{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-items:center}
+.dp{grid-column:2;grid-row:1/3;margin:110px 0 0!important;padding:28px 26px}
+.deps{grid-column:1;margin:30px 0 0;align-self:start}
+.svch{right:var(--px);top:60px;width:220px}
+.svs,.rvs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:28px;overflow:visible;padding:56px 0 30px}
+.clch{right:var(--px);top:70px;width:190px}
+.cl{margin:50px 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0 28px;padding:22px 28px}
+.ci{flex-direction:column;gap:12px;border-bottom:0}
+.rvch{right:var(--px);top:-116px;width:210px}
+#quote{display:grid;grid-template-columns:1fr 520px;column-gap:80px;align-items:center}
+.qt{margin:130px 0 0!important;padding:28px 26px}
+#pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:start;margin-top:50px!important}
+.pj{margin:0}
+#faq{display:grid;grid-template-columns:.8fr 1fr;column-gap:90px;align-items:start}
+#fqs{margin-top:0!important}
+.fq{margin:0}
+.fq button{font-size:24px;padding:22px 0}
+.fq .a p{font-size:16px}
+.fin{margin-top:130px;padding:96px var(--px) 80px;border-radius:56px 56px 0 0}
+.fin h2{font-size:clamp(80px,8vw,116px)}
+.fin .btn{width:auto;min-width:300px;margin:30px 8px 0}
+.fin .ft{font-size:14px}
+.dock{display:none}
+}
 </style>
 </head>
 <body>

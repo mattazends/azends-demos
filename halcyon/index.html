@@ -240,6 +240,71 @@ footer p{font-size:12.5px;line-height:1.8;color:var(--soft);margin-top:18px;font
 .dock.show{transform:translate(-50%,0)}
 .dock .btn{height:46px;padding:0 20px;font-size:13px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],.fd{opacity:1!important;transform:none!important}[data-w] .w>span{transform:none!important}}
+
+/* ===== laptop and desktop ===== */
+@media(min-width:960px){
+:root{--px:max(48px,calc(50vw - 580px))}
+body{max-width:none}
+.wrap{padding:0}
+.cap{font-size:12px}
+.h2{font-size:clamp(54px,5vw,72px)}
+.lead{font-size:17px;max-width:400px}
+.nav{padding:18px var(--px) 10px}
+.nav .lg{width:150px}
+.nav .btn{height:46px;font-size:14px;padding:0 24px}
+.hero{margin:6px 24px 0;height:calc(100vh - 120px);max-height:880px;min-height:600px;border-radius:40px}
+.hc{padding:0 calc(var(--px) - 24px) 110px}
+.h1{font-size:clamp(88px,8.4vw,132px)}
+.hsub{font-size:19px;max-width:420px}
+.hcta{max-width:420px;margin-top:30px}
+.sheet{border-radius:44px 44px 0 0;margin-top:-56px;padding-top:20px}
+.grab{display:none}
+.dive{right:calc(var(--px) + 20px);top:-150px;width:230px}
+.intro{padding:90px var(--px) 0}
+.intro p.big{font-size:clamp(44px,4.4vw,62px);max-width:920px}
+.gline{font-size:15px;margin-top:30px}
+.stats{margin:64px var(--px) 0}
+.stats div{padding-top:30px}.stats div+div{padding-left:30px}
+.stats b{font-size:68px}.stats span{font-size:14px}
+.mq{margin-top:96px;padding:24px 0}.mq span{font-size:13px}
+.sec{padding:150px var(--px) 0!important}
+.ds{margin:60px 0 0;display:grid;grid-template-columns:1.35fr 1fr;border-radius:40px}
+.stage{height:auto;min-height:560px}
+.stage svg{inset:auto;left:0;top:50%;width:100%;height:auto;aspect-ratio:340/270;transform:translateY(-50%)}
+.float{zoom:1.9}
+.dim{left:28px;top:26px;font-size:12px}
+.dsb{padding:40px 40px 44px}
+.tys{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;overflow:visible;padding:60px 0 10px}
+#near{display:grid;grid-template-columns:1fr 520px;column-gap:90px;align-items:end}
+.cv{margin:0}
+.cv .pin{right:0;top:-196px;width:170px}
+.arch{right:var(--px);top:150px;width:180px}
+.ps{margin:60px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;border-top:0}
+.p{display:block;border-top:1px solid var(--line);border-bottom:0;padding:26px 0 0}
+.p i{display:block;padding:0 0 16px}
+.rv{margin:150px 24px 0;border-radius:40px;padding:90px calc(var(--px) - 24px) 80px;display:grid;grid-template-columns:.8fr 1.2fr;column-gap:80px}
+.rv .cap{grid-column:1}
+.rv .big{grid-column:1;align-self:start}
+.rv .big b{font-size:140px}.rv .big span{font-size:15px}
+.rq{grid-column:2;grid-row:1/3;margin-top:0;min-height:300px}
+.rq p{font-size:38px}
+.rq .who{font-size:15px}
+.rn{grid-column:2}
+#enquire{display:grid;grid-template-columns:1fr 540px;column-gap:90px;align-items:center}
+.en{margin:0;padding:40px 36px;border-radius:40px}
+#work,#faq{display:grid;grid-template-columns:.8fr 1fr;column-gap:90px;align-items:start}
+#pjs,#fqs{margin-top:0!important}
+.pj,.fq{margin:0}
+.pj .tt b{font-size:24px}
+.fq button{font-size:20px;padding:26px 0}
+.fq .a p{font-size:16px}
+.end{margin:150px 24px 0;border-radius:40px;min-height:640px}
+.end .c{padding:60px calc(var(--px) - 24px)}
+.end .btn{width:auto;min-width:280px;margin:30px 10px 0 0!important}
+footer{padding:80px var(--px) 70px}
+footer img{width:220px}
+.dock{display:none}
+}
 </style>
 </head>
 <body>
@@ -383,6 +448,10 @@ footer p{font-size:12.5px;line-height:1.8;color:var(--soft);margin-top:18px;font
 
 <div class="dock" id="dock"><a class="btn bo" href="tel:01483000000">Call</a><a class="btn bi" href="#enquire">Request a design visit</a></div>
 
+<script>
+/* sharper hero media on big screens */
+if(matchMedia('(min-width:960px)').matches){document.querySelectorAll('.hero .ph,.end img').forEach(i=>i.src=i.src.replace('w=900','w=1900'));const v=document.querySelector('.hero video');if(v){v.poster=v.poster.replace('w=900','w=1900');const so=v.querySelector('source'),old=so.src;so.onerror=()=>{so.onerror=null;so.src=old;v.load()};so.src=old.replace('-720','-1080');v.load()}}
+</script>
 <script>
 (function(){
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
