@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OTTO | Car Detailing, Ceramic Coating and Paint Protection</title>
+<meta name="description" content="Six detailing studios across London and the Home Counties. Paint correction, ceramic coating and paint protection film, done by one technician start to finish.">
+<meta name="theme-color" content="#ffd02e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf5e6;--ink:#171412;--red:#ff5436;--yel:#ffd02e;--white:#fffdf7;--soft:#6a6259;--line:#e3d8bd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ece3cc;color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;padding-bottom:104px}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.96}
+h2{font-size:clamp(38px,11vw,50px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.hw{font-family:'Shantell Sans','Comic Sans MS',sans-serif;font-weight:500;letter-spacing:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.sec{padding:74px 22px 0;position:relative}
+.eb{display:inline-block;color:var(--red);font-size:17px;transform:rotate(-2deg);margin-bottom:10px}
+.lead{color:var(--soft);font-size:17px;margin-top:14px;max-width:30ch}
+
+/* wobbly marker box: border on a filtered pseudo layer, text stays crisp */
+.bx{position:relative;z-index:0;--bg:var(--white);--rd:22px}
+.bx:before{content:"";position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:var(--rd);background:var(--bg);filter:url(#wob)}
+.bx.sh:after{content:"";position:absolute;inset:7px -7px -8px 7px;z-index:-2;border-radius:var(--rd);background:var(--ink);filter:url(#wob)}
+.btn{--bb:var(--yel);position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 22px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;border:0;background:none;cursor:pointer;color:var(--ink);white-space:nowrap}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;border:3.5px solid var(--ink);border-radius:16px;background:var(--bb);filter:url(#wob)}
+.btn:after{content:"";position:absolute;inset:5px -5px -6px 5px;z-index:-2;border-radius:16px;background:var(--ink);filter:url(#wob);transition:inset .12s}
+.btn:active{transform:translate(3px,4px)}.btn:active:after{inset:1px -1px -1px 1px}
+.btn.r{--bb:var(--red);color:#fff}.btn.w{--bb:var(--white)}.btn.k{--bb:var(--ink);color:#fff}
+.btn.k:after{background:var(--red)}
+.btn.sm{padding:11px 16px;font-size:15px}
+.btn.full{display:flex;width:100%}
+
+/* marker underline */
+.ul{position:relative;display:inline-block;z-index:0}
+.ul svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.34em;z-index:-1;overflow:visible}
+.ul path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s .3s;vector-effect:non-scaling-stroke}
+.in .ul path{stroke-dashoffset:0}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{background:var(--yel);padding:16px 22px 62px;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.nav .lg{height:50px;width:auto}
+.hero h1{font-size:clamp(58px,17vw,82px)}
+.hero p{font-size:18px;line-height:1.4;margin-top:18px;max-width:27ch;font-weight:500}
+.cta{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+.hart{position:relative;margin:22px -14px 0}
+.hart img{width:100%}
+.hart .nt{position:absolute;left:18px;top:8px;font-size:16px;transform:rotate(-7deg);line-height:1.15}
+.hart .nt svg{display:block;margin:2px 0 0 34px}
+
+/* sheet */
+.sheet{background:var(--paper);border-radius:30px 30px 0 0;margin-top:-30px;position:relative;z-index:2;padding:40px 22px 0}
+.sheet:before{content:"";position:absolute;inset:0 -9px auto -9px;height:70px;border:3.5px solid var(--ink);border-bottom:0;border-radius:34px 34px 0 0;filter:url(#wob);pointer-events:none}
+.big{font-size:clamp(30px,8.6vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.big em{font-style:normal;color:var(--red)}
+.goo{display:flex;align-items:center;gap:8px;margin-top:20px;font-weight:700;font-size:15px}
+.goo .s5{display:flex}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.st{padding:16px 8px 14px;text-align:center}
+.st b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.st span{display:block;font-size:12.5px;line-height:1.25;color:var(--soft);margin-top:6px;font-weight:500}
+.st:nth-child(2){--bg:var(--yel)}.st:nth-child(2) span{color:var(--ink)}
+.mq{background:var(--ink);color:var(--yel);margin:44px -30px 0;transform:rotate(-2deg);padding:13px 0;overflow:hidden;white-space:nowrap}
+.mq>div{display:inline-flex;animation:mq 26s linear infinite}
+.mq span{font-weight:800;font-size:17px;padding:0 16px;display:inline-flex;align-items:center;gap:32px}
+.mq span:after{content:"✦";color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* builder */
+.bld{margin-top:28px;padding:0 0 20px}
+.stage{position:relative;padding:20px 16px 12px;border-bottom:3.5px solid var(--ink);background:#fff3bf;border-radius:19px 19px 0 0;margin:3px 3px 0}
+.stage svg{display:block;width:100%;overflow:visible}
+.stage .ot{position:absolute;right:4px;top:-64px;width:112px;transform:rotate(6deg);pointer-events:none}
+.sp{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .35s}
+.sp.on{opacity:1;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.6) rotate(20deg)}}
+#sw{transition:opacity .4s}
+#cb{transition:fill .3s}
+.meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px}
+.meter i{flex:1;height:16px;border:3px solid var(--ink);border-radius:10px;background:var(--white);overflow:hidden;display:block}
+.meter i b{display:block;height:100%;width:40%;background:var(--red);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter em{font-style:normal;font-weight:800;min-width:42px;text-align:right}
+.ctl{padding:18px 18px 0}
+.lb{display:block;font-size:16px;color:var(--red);margin:18px 0 10px}
+.lb:first-child{margin-top:0}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{position:relative;z-index:0;border:0;background:none;padding:13px 8px;font-weight:700;font-size:15px;cursor:pointer}
+.chip:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:14px;background:var(--white);filter:url(#wob);transition:background .15s}
+.chip.on:before{background:var(--yel)}
+.chip.on{font-weight:800}
+.dots{display:flex;gap:12px}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--c);cursor:pointer;padding:0;position:relative;transition:transform .15s}
+.dot.on{transform:scale(1.14)}
+.dot.on:after{content:"";position:absolute;inset:-8px;border:3px dashed var(--ink);border-radius:50%}
+.rng{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rng b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.rng span{font-size:15px;color:var(--soft);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:none;margin:6px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--ink);border-radius:6px}
+input[type=range]::-moz-range-track{height:6px;background:var(--ink);border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--yel);border:3.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--yel);border:3.5px solid var(--ink)}
+.xs{display:grid;gap:10px}
+.x{position:relative;z-index:0;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:13px 14px;text-align:left;cursor:pointer}
+.x:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:14px;background:var(--white);filter:url(#wob);transition:background .15s}
+.x.on:before{background:var(--yel)}
+.x .tk{flex:none;width:26px;height:26px;border:3px solid var(--ink);border-radius:8px;background:var(--white);display:grid;place-items:center}
+.x .tk svg{width:18px;height:18px;opacity:0;transform:scale(.4);transition:.2s}
+.x.on .tk svg{opacity:1;transform:none}
+.x .nm{flex:1;font-weight:700;font-size:16px;line-height:1.15}
+.x .nm small{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:2px}
+.x .pr{font-weight:800;font-size:15px}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 0 16px;gap:12px}
+.tot .l{font-size:14px;color:var(--soft);line-height:1.3;font-weight:500}
+.tot .l b{display:block;color:var(--ink);font-size:18px;font-weight:800}
+.tot .p{font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:.9}
+
+/* checker */
+.chk{margin-top:26px;padding:22px 18px 22px;--bg:var(--yel)}
+.chk .ot{position:absolute;right:-6px;top:-92px;width:128px;transform:rotate(8deg);pointer-events:none}
+.pcr{display:flex;gap:12px}
+.fi{position:relative;z-index:0;flex:1;min-width:0}
+.fi:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:14px;background:var(--white);filter:url(#wob)}
+.fi input{width:100%;border:0;background:none;outline:0;padding:15px 14px;font:inherit;font-weight:700;font-size:18px;color:var(--ink)}
+.fi input::placeholder{color:#b9ae9a;font-weight:500}
+.res{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.res.open{grid-template-rows:1fr}
+.res>div{overflow:hidden}
+.res h3{margin-top:20px;font-size:25px}
+.res p{margin:8px 0 16px;font-size:16px;font-weight:500}
+
+/* services */
+.sv{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -22px 0;padding:10px 22px 22px;scrollbar-width:none}
+.sv::-webkit-scrollbar{display:none}
+.sc{flex:none;width:76%;scroll-snap-align:center}
+.sc:nth-child(odd) .ph{transform:rotate(-2deg)}.sc:nth-child(even) .ph{transform:rotate(2deg)}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.ph:after{content:"";position:absolute;inset:-1px;border:3.5px solid var(--ink);border-radius:21px;filter:url(#wob);pointer-events:none}
+.ph .tg{position:absolute;left:12px;bottom:12px;background:var(--yel);border:3px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:15px;transform:rotate(-3deg)}
+.sc h3{margin-top:18px}
+.sc p{color:var(--soft);font-size:15.5px;margin-top:6px}
+
+/* before after */
+.ba{position:relative;margin-top:28px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:20px;pointer-events:none}
+.ba .b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0);border-radius:20px;overflow:hidden}
+.ba .b img{filter:saturate(.35) brightness(.78) contrast(.78)}
+.ba .b svg{position:absolute;inset:0;width:100%;height:100%}
+.ba:after{content:"";position:absolute;inset:-1px;border:3.5px solid var(--ink);border-radius:21px;filter:url(#wob);pointer-events:none}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:var(--ink)}
+.ba .h i{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--yel);border:3.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.ba .t{position:absolute;top:12px;background:var(--white);border:3px solid var(--ink);border-radius:10px;padding:3px 10px;font-size:15px}
+.ba .t.l{left:12px;transform:rotate(-3deg)}.ba .t.r{right:12px;transform:rotate(3deg);background:var(--yel)}
+
+/* steps */
+.stp{margin-top:30px;position:relative}
+.stp:before{content:"";position:absolute;left:25px;top:20px;bottom:40px;border-left:3.5px dashed var(--ink)}
+.s{display:flex;gap:18px;padding-bottom:28px;position:relative}
+.s .n{flex:none;width:54px;height:54px;display:grid;place-items:center;font-weight:800;font-size:24px;--rd:50%;--bg:var(--yel)}
+.s:nth-child(even) .n{--bg:var(--red);color:#fff}
+.s h3{padding-top:6px}
+.s p{color:var(--soft);margin-top:6px;font-size:16px}
+.s small{display:inline-block;margin-top:8px;font-size:15px;color:var(--red)}
+.stpo{position:absolute;right:-4px;top:-108px;width:132px;transform:rotate(7deg);pointer-events:none}
+
+/* reviews */
+.rvw{background:var(--red);margin-top:74px;padding:60px 0 56px;position:relative}
+.rvw:before,.rvw:after{content:"";position:absolute;left:-9px;right:-9px;height:0;border-top:3.5px solid var(--ink);filter:url(#wob)}
+.rvw:before{top:0}.rvw:after{bottom:0}
+.rvw .hd{padding:0 22px;color:#fff}
+.rvw .eb{color:var(--yel)}
+.rvw .ul path{stroke:var(--yel)}
+.rvw .goo{color:#fff}
+.rs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 14px;scrollbar-width:none}
+.rs::-webkit-scrollbar{display:none}
+.rc{flex:none;width:82%;scroll-snap-align:center;padding:20px 18px 18px}
+.rc .s5{display:flex;margin-bottom:10px}
+.rc p{font-size:17px;line-height:1.4;font-weight:500}
+.rc .who{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--soft);line-height:1.25}
+.rc .who .av{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--ink)}
+.rc .who b{display:block;color:var(--ink);font-size:16px}
+
+/* form */
+.fm{margin-top:28px;padding:22px 18px 22px}
+.fm .pg{display:flex;gap:8px;margin-bottom:18px;align-items:center}
+.fm .pg i{flex:1;height:10px;border:3px solid var(--ink);border-radius:8px;background:var(--white)}
+.fm .pg i.on{background:var(--red)}
+.fm .pg span{font-size:15px;margin-left:4px}
+.fs{display:none}.fs.on{display:block;animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateX(16px)}}
+.fs h3{font-size:26px;margin-bottom:16px}
+.fs .chips{grid-template-columns:1fr}
+.fs .chip{text-align:left;padding:15px 16px;font-size:16.5px}
+.fld{display:grid;gap:12px}
+.bk{display:flex;gap:12px;margin-top:16px}
+.bk .btn.w{flex:none;padding:16px 18px}
+.bk .btn.r{flex:1}
+.fn{font-size:13.5px;color:var(--soft);text-align:center;margin-top:14px;font-weight:500}
+.dn{text-align:center;position:relative;padding:8px 0 4px}
+.dn img{width:210px;margin:0 auto}
+.dn h3{font-size:32px;margin:6px 0 8px}
+.dn p{color:var(--soft);font-weight:500}
+.cf{position:absolute;top:30%;left:50%;width:10px;height:14px;border:2.5px solid var(--ink);border-radius:3px;animation:cf 1.3s cubic-bezier(.1,.7,.3,1) forwards;opacity:0}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* faq */
+.fq{margin-top:26px;display:grid;gap:12px}
+.q{--rd:16px}
+.q button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;border:0;background:none;padding:17px 16px;text-align:left;font-weight:800;font-size:18px;letter-spacing:-.02em;cursor:pointer;line-height:1.15}
+.q button i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);position:relative;transition:transform .3s}
+.q button i:before,.q button i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:3px;margin:-1.5px -6px;background:var(--ink);border-radius:2px}
+.q button i:after{transform:rotate(90deg)}
+.q.open button i{transform:rotate(45deg);background:var(--red)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.q.open .a{grid-template-rows:1fr}
+.q .a>p{overflow:hidden;padding:0 16px;color:var(--soft);font-size:16px}
+.q.open .a>p{padding-bottom:18px}
+
+/* end */
+.end{background:var(--yel);margin-top:80px;padding:54px 22px 44px;position:relative;text-align:center}
+.end:before{content:"";position:absolute;left:-9px;right:-9px;top:0;border-top:3.5px solid var(--ink);filter:url(#wob)}
+.end img{width:200px;margin:0 auto 6px}
+.end h2{font-size:clamp(46px,13.5vw,62px)}
+.end p{font-size:17px;font-weight:500;margin:14px auto 24px;max-width:26ch}
+.end .tel{display:block;margin-top:20px;font-weight:800;font-size:20px;text-decoration:none}
+.ft{padding:40px 22px 10px;text-align:center}
+.ft img{height:58px;margin:0 auto 16px}
+.ft p{font-size:13.5px;color:var(--soft);line-height:1.6}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+.dock>div{max-width:452px;margin:0 auto;display:flex;gap:12px;pointer-events:auto}
+.dock .btn.w{flex:none}.dock .btn.r{flex:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="app" id="top">
+
+<header class="hero">
+  <div class="nav">
+    <a href="#top" aria-label="OTTO home"><img class="lg" data-ch="logo" alt="OTTO"></a>
+    <a class="btn k sm" href="#book">Book a detail</a>
+  </div>
+  <div class="rv in">
+    <h1>Eight arms.<br><span class="ul">Zero swirls.</span></h1>
+    <p>Paint correction, ceramic coating and protection film. Six studios, and one very thorough octopus.</p>
+    <div class="cta"><a class="btn r" href="#build">Build my detail</a><a class="btn w" href="#near">Do you collect?</a></div>
+  </div>
+  <div class="hart">
+    <span class="nt hw">that's Otto.<svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="#171412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3c4 16 16 24 36 24M30 19l10 8-11 5"/></svg></span>
+    <img data-ch="hero" alt="Otto the octopus polishing a yellow sports car">
+  </div>
+</header>
+
+<main>
+<section class="sheet">
+  <div class="rv">
+    <p class="big">We wash, correct, coat and wrap cars for people who <em>notice the difference.</em></p>
+    <div class="goo"><span class="gi"></span><span class="s5"></span>4.9 from 2,140 Google reviews</div>
+  </div>
+  <div class="stats rv">
+    <div class="st bx"><b data-count="38" data-suf="k">0</b><span>cars detailed since 2014</span></div>
+    <div class="st bx"><b data-count="6">0</b><span>studios, all indoors</span></div>
+    <div class="st bx"><b data-count="0">0</b><span>automatic car washes. Ever.</span></div>
+  </div>
+  <div class="mq" id="mq"></div>
+</section>
+
+<section class="sec" id="build">
+  <div class="rv"><span class="eb hw">the detail builder</span><h2>Build your <span class="ul">detail.</span></h2><p class="lead">Pick the car and what it needs. Otto does the sums.</p></div>
+  <div class="bld bx sh rv">
+    <div class="stage">
+      <img class="ot" data-ch="foam" alt="">
+      <svg id="car" viewBox="0 0 300 120" fill="none" stroke="#171412" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" filter="url(#wob)">
+        <path d="M6 110H294" stroke-width="3.5"/>
+        <path id="cb" fill="#ffd02e"/><path id="cg" fill="#cfeaff"/>
+        <g id="sw" stroke="#fff" stroke-width="2.5" opacity=".8"><path d="M58 78q12-11 24 0M112 82q14-11 28 0M168 78q12-10 24 0M214 82q10-9 20 0M88 68q9-8 18 0M150 70q9-8 18 0"/></g>
+        <circle id="w1" cy="92" fill="#171412"/><circle id="h1" cy="92" r="5" fill="#fffdf7" stroke="none"/>
+        <circle id="w2" cy="92" fill="#171412"/><circle id="h2" cy="92" r="5" fill="#fffdf7" stroke="none"/>
+        <g fill="#171412" stroke="none"><path class="sp" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10z" transform="translate(40 30)"/><path class="sp" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8z" transform="translate(262 26)"/><path class="sp" d="M0-7C1-2 2-1 7 0 2 1 1 2 0 7-1 2-2 1-7 0-2-1-1-2 0-7z" transform="translate(22 60)"/><path class="sp" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10z" transform="translate(284 50)"/><path class="sp" d="M0-6C1-2 2-1 6 0 2 1 1 2 0 6-1 2-2 1-6 0-2-1-1-2 0-6z" transform="translate(236 8)"/><path class="sp" d="M0-6C1-2 2-1 6 0 2 1 1 2 0 6-1 2-2 1-6 0-2-1-1-2 0-6z" transform="translate(70 10)"/></g>
+      </svg>
+      <div class="meter"><span class="hw">shine-o-meter</span><i><b id="mt"></b></i><em id="mp">40%</em></div>
+    </div>
+    <div class="ctl">
+      <span class="lb hw">your car</span>
+      <div class="chips" id="cars"></div>
+      <span class="lb hw">paint colour</span>
+      <div class="dots" id="cols"></div>
+      <span class="lb hw">paint correction</span>
+      <div class="rng"><b id="stn"></b><span class="hw" id="std"></span></div>
+      <input type="range" id="stg" min="0" max="3" step="1" value="1" aria-label="Paint correction level">
+      <span class="lb hw">the extras</span>
+      <div class="xs" id="xs"></div>
+      <div class="tot"><div class="l">In the studio<b id="days"></b></div><div class="p" id="price">£0</div></div>
+      <a class="btn r full" href="#book">Book this detail</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="near">
+  <div class="rv"><span class="eb hw">we come to you</span><h2>Do we collect <span class="ul">near you?</span></h2><p class="lead">Your car travels in a covered transporter. Nobody drives it, nobody eats in it.</p></div>
+  <div class="chk bx sh rv" style="margin-top:96px">
+    <img class="ot" data-ch="pin" alt="">
+    <form class="pcr" id="pcf"><label class="fi"><input id="pc" placeholder="Your postcode" autocomplete="postal-code" aria-label="Postcode"></label><button class="btn k" type="submit">Check</button></form>
+    <div class="res" id="res"><div><h3 id="rh"></h3><p id="rp"></p><a class="btn w full" href="#book">Book a collection</a></div></div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="rv"><span class="eb hw">what otto does</span><h2>Five ways to <span class="ul">get the wow back.</span></h2></div>
+  <div class="sv" id="sv"></div>
+</section>
+
+<section class="sec" style="padding-top:50px">
+  <div class="rv"><span class="eb hw">drag it. go on.</span><h2>Same bonnet. <span class="ul">One afternoon.</span></h2></div>
+  <div class="ba rv" id="ba">
+    <img id="baa" alt="Polished paintwork after correction">
+    <div class="b"><img id="bab" alt=""><svg viewBox="0 0 400 330" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1.6" opacity=".5"><path d="M40 90c30-40 90-40 120 0s90 40 120 0M20 170c40-50 110-50 150 0s110 50 150 0M60 250c30-40 90-40 120 0s90 40 120 0M90 40c20 30 60 30 80 0M230 130c20 30 60 30 80 0M120 210c20 30 60 30 80 0M260 280c20 30 60 30 80 0M30 300c20-30 60-30 80 0"/></svg></div>
+    <span class="t l hw">before</span><span class="t r hw">after</span>
+    <span class="h"><i><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#171412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L3 7l5 5M18 2l5 5-5 5"/></svg></i></span>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="rv"><span class="eb hw">how it goes</span><h2>Drop it off dull. <span class="ul">Pick it up daft.</span></h2></div>
+  <div class="stp rv" style="margin-top:100px">
+    <img class="stpo" data-ch="clip" alt="">
+    <div class="s"><span class="n bx">1</span><div><h3>We collect it</h3><p>Covered transporter to your door, or drop in at any studio. Loan cars if you need one.</p><small class="hw">day one, morning</small></div></div>
+    <div class="s"><span class="n bx">2</span><div><h3>We measure it</h3><p>Paint depth readings on every panel and photos of every mark, sent to your phone before we touch it.</p><small class="hw">day one, lunchtime</small></div></div>
+    <div class="s"><span class="n bx">3</span><div><h3>One person details it</h3><p>The same technician from first wash to final wipe. No conveyor belt, no handovers.</p><small class="hw">one to four days</small></div></div>
+    <div class="s"><span class="n bx">4</span><div><h3>You see it under the lights</h3><p>We walk you round it in the inspection bay, then send you home with an aftercare kit.</p><small class="hw">handover</small></div></div>
+  </div>
+</section>
+
+<section class="rvw">
+  <div class="hd rv"><span class="eb hw">don't take otto's word for it</span><h2>People get <span class="ul">a bit emotional.</span></h2><div class="goo"><span class="gi"></span><span class="s5"></span>4.9 from 2,140 reviews</div></div>
+  <div class="rs" id="rs"></div>
+</section>
+
+<section class="sec" id="book">
+  <div class="rv"><span class="eb hw">three quick questions</span><h2>Book Otto <span class="ul">in.</span></h2></div>
+  <div class="fm bx sh rv">
+    <div class="pg" id="pg"><i class="on"></i><i></i><i></i><span class="hw" id="pgt">1 of 3</span></div>
+    <div class="fs on" data-s="0"><h3>What are we working on?</h3><div class="chips" data-k="car"><button type="button" class="chip">A city car or hatchback</button><button type="button" class="chip">A saloon or estate</button><button type="button" class="chip">An SUV or 4x4</button><button type="button" class="chip">Something low and loud</button></div></div>
+    <div class="fs" data-s="1"><h3>What does it need?</h3><div class="chips" data-k="need"><button type="button" class="chip">A proper wash</button><button type="button" class="chip">The swirls gone</button><button type="button" class="chip">Ceramic or film</button><button type="button" class="chip">The full Otto</button></div><div class="bk"><button type="button" class="btn w" data-back aria-label="Back">←</button></div></div>
+    <form class="fs" data-s="2" id="bf"><h3>Where do we reach you?</h3><div class="fld"><label class="fi"><input id="fn" placeholder="Your name" autocomplete="name" required></label><label class="fi"><input id="fp" placeholder="Phone number" type="tel" autocomplete="tel" required></label><label class="fi"><input id="fz" placeholder="Postcode" autocomplete="postal-code"></label></div><div class="bk"><button type="button" class="btn w" data-back aria-label="Back">←</button><button class="btn r" type="submit">Book my detail</button></div><p class="fn">A real person calls back within the hour, 8 to 6.</p></form>
+    <div class="fs" data-s="3"><div class="dn" id="dn"><img data-ch="party" alt="Otto celebrating"><h3 id="dnh">Sorted!</h3><p>We'll ring you within the hour to pick a date. Otto is already warming up the polisher.</p></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="rv"><span class="eb hw">asked a lot</span><h2>Fair <span class="ul">questions.</span></h2></div>
+  <div class="fq" id="fq"></div>
+</section>
+
+<section class="end">
+  <div class="rv">
+    <img data-ch="phone" alt="Otto on the phone">
+    <h2>Let Otto <span class="ul">at it.</span></h2>
+    <p>Collections every weekday from all six studios. Most cars are booked in within the week.</p>
+    <a class="btn r" href="#book">Book a detail</a>
+    <a class="tel" href="tel:02000000000">or call 020 0000 0000</a>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <img data-ch="logo" alt="OTTO">
+  <p>OTTO Detailing Ltd · Chelsea, Hampstead, Watford, St Albans, Guildford, Sevenoaks<br>Monday to Saturday, 8 to 6<br>© 2026 OTTO Detailing Ltd.</p>
+</footer>
+
+<div class="dock"><div><a class="btn w" href="tel:02000000000">Call</a><a class="btn r" href="#book">Book a detail</a></div></div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Mascot art is hot-linked from Higgsfield. Save these into the repo before real use. */
+const HF='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_';
+const CH={logo:HF+'111027_aee8a087-00cd-498f-a47b-f1dad0cc9194.png',hero:HF+'111105_4787334b-a93e-41b4-b647-cd1dc2c71429.png',pin:HF+'111108_f12e80e4-c76e-485c-9bd5-3db958caec95.png',clip:HF+'111110_7f586b67-d44c-4283-82b0-1b450b8e793a.png',party:HF+'111113_2b477464-fc4d-42e4-b501-8034cb1458db.png',foam:HF+'111115_62074a9b-e447-40f5-a476-98cbe553a704.png',phone:HF+'111116_c48d5b9e-fb30-4311-a8fc-dac088db3682.png'};
+/* knock out the flat background (skips art that is already transparent) */
+function cut(url){return new Promise(done=>{const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>done(url);im.onload=()=>{try{const W=720,H=Math.round(W*im.height/im.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data;if(p[3]<16){done(url);return}const r0=p[0],g0=p[1],b0=p[2];
+  for(let i=0;i<p.length;i+=4){const df=Math.max(Math.abs(p[i]-r0),Math.abs(p[i+1]-g0),Math.abs(p[i+2]-b0));if(df<10)p[i+3]=0;else if(df<34){const a=(df-10)/24;p[i+3]=Math.round(255*a);p[i]=Math.round((p[i]-r0*(1-a))/a);p[i+1]=Math.round((p[i+1]-g0*(1-a))/a);p[i+2]=Math.round((p[i+2]-b0*(1-a))/a)}}
+  x.putImageData(d,0,0);done(c.toDataURL('image/png'))}catch(e){done(url)}};im.src=url})}
+const cache={};$$('[data-ch]').forEach(i=>{const k=i.dataset.ch;i.style.visibility='hidden';(cache[k]=cache[k]||cut(CH[k])).then(u=>{i.src=u;i.style.visibility=''})});
+const IMG=(id,w=800)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const P={wash:6873088,corr:5233261,cer:6872572,ppf:6872163,inte:4870705,ba:337909};
+const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
+const S5=Array(5).fill('<svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FBBC04" stroke="#171412" stroke-width="1.6" stroke-linejoin="round"/></svg>').join('');
+$$('.gi').forEach(e=>e.innerHTML=G);$$('.s5').forEach(e=>e.innerHTML=S5);
+$$('.ul').forEach(e=>e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12C40 4 82 16 120 9s58-3 77 2"/></svg>'));
+
+const M=['Paint depth measured','One technician per car','Indoor studios','Covered collection','Insured to £2m','No automatic brushes'].map(t=>`<span>${t}</span>`).join('');
+$('#mq').innerHTML=`<div>${M}${M}</div>`;
+
+function cnt(el){if(el._d)return;el._d=1;const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(cnt);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+$$('.rv:not(.in)').forEach(e=>io.observe(e));
+
+/* ===== detail builder (demo pricing) ===== */
+const CARS={
+  city:{n:'City car',m:1,base:180,b:'M40 92V70q2-12 20-16l32-24q8-6 20-6h64q14 0 22 10l16 22 26 6q16 4 16 18v12z',g:'M76 54l24-20h74q10 0 16 8l10 12z',w:[84,214],r:17},
+  saloon:{n:'Saloon',m:1.1,base:220,b:'M22 92V72q2-10 22-14l40-4 28-22q8-6 20-6h54q12 0 20 6l26 22 30 6q16 4 16 18v14z',g:'M98 54l22-18h64q10 0 16 6l16 12z',w:[72,232],r:17},
+  suv:{n:'SUV',m:1.25,base:260,b:'M22 92V46q0-14 18-16l32-2q6-12 22-12h100q14 0 22 12l18 24 30 6q16 4 16 18v16z',g:'M46 50V38l34-4 6-8h106q10 0 16 8l14 18z',w:[76,230],r:20},
+  super:{n:'Supercar',m:1.4,base:340,b:'M14 92V78q2-10 26-14l56-6 32-18q10-6 24-6l38 2q14 2 24 12l18 12 38 6q18 4 18 16v10z',g:'M108 58l26-14h54q12 2 20 8l12 8z',w:[70,238],r:17}};
+const COLS=['#ffd02e','#ff5436','#2b2a2e','#fffdf7','#7fd3c5'];
+const ST=[['None','leave the swirls be'],['One stage','light swirls gone'],['Two stage','deep swirls gone'],['Three stage','basically a mirror']];
+const XS=[['cer','Ceramic coating','Five year, 9H, slick as anything',600,12,1],['ppf','Front-end film','Bumper, bonnet, wings, mirrors',1400,3,1.5],['int','Interior deep clean','Steam, leather feed, the lot',220,0,.25],['whl','Wheels-off detail','Barrels, calipers, arches',280,3,.25]];
+const s={car:'saloon',col:COLS[0],st:1,x:{}};let shown=0,tok=0;
+$('#cars').innerHTML=Object.entries(CARS).map(([k,c])=>`<button type="button" class="chip" data-k="${k}">${c.n}</button>`).join('');
+$('#cols').innerHTML=COLS.map(c=>`<button type="button" class="dot" style="--c:${c}" data-c="${c}" aria-label="Paint colour"></button>`).join('');
+$('#xs').innerHTML=XS.map(([k,n,d])=>`<button type="button" class="x" data-k="${k}"><span class="tk"><svg viewBox="0 0 18 18" fill="none" stroke="#171412" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4 5 8-11"/></svg></span><span class="nm">${n}<small>${d}</small></span><span class="pr" data-p></span></button>`).join('');
+const r10=v=>Math.round(v/10)*10;
+function draw(){const c=CARS[s.car];
+  $('#cb').setAttribute('d',c.b);$('#cg').setAttribute('d',c.g);$('#cb').setAttribute('fill',s.col);
+  [['#w1','#h1',c.w[0]],['#w2','#h2',c.w[1]]].forEach(([w,h,x])=>{$(w).setAttribute('cx',x);$(w).setAttribute('r',c.r);$(h).setAttribute('cx',x)});
+  $$('#cars .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===s.car));
+  $$('#cols .dot').forEach(b=>b.classList.toggle('on',b.dataset.c===s.col));
+  $('#sw').setAttribute('stroke',s.col==='#fffdf7'||s.col==='#ffd02e'?'#b8a36a':'#fff');
+  $('#stn').textContent=ST[s.st][0];$('#std').textContent=ST[s.st][1];
+  let price=c.base+r10([0,350,650,950][s.st]*c.m),shine=40+s.st*14,days=.5+s.st*.75;
+  XS.forEach(([k,,,p,sh,d])=>{const on=!!s.x[k],el=$(`#xs [data-k="${k}"]`),pp=r10(p*c.m);el.classList.toggle('on',on);$('[data-p]',el).textContent='+£'+pp.toLocaleString('en-GB');if(on){price+=pp;shine+=sh;days+=d}});
+  shine=Math.min(100,shine);
+  $('#sw').style.opacity=(3-s.st)/3*.85;
+  $('#mt').style.width=shine+'%';$('#mp').textContent=shine+'%';
+  const n=Math.round((shine-40)/60*6);$$('#car .sp').forEach((e,i)=>e.classList.toggle('on',i<n));
+  const dd=Math.ceil(days);$('#days').textContent=days<1?'Same day':dd+(dd>1?' days':' day');
+  const from=shown,my=++tok,t0=performance.now();(function f(t){if(my!==tok)return;const k=Math.max(0,Math.min(1,(t-t0)/450)),e=1-Math.pow(1-k,3);shown=Math.round(from+(price-from)*e);$('#price').textContent='£'+shown.toLocaleString('en-GB');if(k<1)requestAnimationFrame(f)})(t0)}
+$('#cars').onclick=e=>{const b=e.target.closest('.chip');if(b){s.car=b.dataset.k;draw()}};
+$('#cols').onclick=e=>{const b=e.target.closest('.dot');if(b){s.col=b.dataset.c;draw()}};
+$('#xs').onclick=e=>{const b=e.target.closest('.x');if(b){s.x[b.dataset.k]=!s.x[b.dataset.k];draw()}};
+$('#stg').oninput=e=>{s.st=+e.target.value;draw()};
+draw();
+
+/* ===== collection checker (demo areas) ===== */
+const AR={SW:'Chelsea',W:'Chelsea',WC:'Chelsea',EC:'Chelsea',NW:'Hampstead',N:'Hampstead',WD:'Watford',HA:'Watford',UB:'Watford',AL:'St Albans',EN:'St Albans',HP:'St Albans',GU:'Guildford',KT:'Guildford',TW:'Guildford',TN:'Sevenoaks',BR:'Sevenoaks',SE:'Sevenoaks'};
+$('#pcf').onsubmit=e=>{e.preventDefault();const v=$('#pc').value.trim().toUpperCase(),m=v.match(/^([A-Z]{1,2})\d/);if(!m){$('#pc').focus();return}
+  const st=AR[m[1]],out=v.replace(/\s+/g,'').slice(0,-3)||m[0];
+  if(st){const d=new Date();d.setDate(d.getDate()+3);if(d.getDay()===0)d.setDate(d.getDate()+1);$('#rh').textContent='Yes! Otto collects in '+out+'.';$('#rp').textContent=`Your nearest studio is ${st}. The next free collection slot is ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}.`}
+  else{$('#rh').textContent='Not quite yet.';$('#rp').textContent=`We don't collect in ${out} yet, but plenty of people drive in. Book anyway and we'll sort the nearest studio.`}
+  $('#res').classList.add('open');const z=$('#fz');if(z&&!z.value)z.value=v};
+
+/* ===== services ===== */
+$('#sv').innerHTML=[['wash','Signature wash','Snow foam, two buckets, clay, iron fallout. The proper way.','from £180'],['corr','Paint correction','Machine polishing that removes swirls instead of hiding them.','from £350'],['cer','Ceramic coating','A hard glassy layer that beads water for five years.','from £600'],['ppf','Protection film','Invisible, self-healing film where stone chips happen.','from £1,400'],['inte','Wheels-off detail','Wheels off, barrels, calipers and arches cleaned and sealed.','from £280']].map(([k,t,d,p])=>`<article class="sc"><div class="ph"><img loading="lazy" src="${IMG(P[k],700)}" alt="${t}"><span class="tg hw">${p}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+/* ===== before / after ===== */
+$('#baa').src=$('#bab').src=IMG(P.ba,900);
+(function(){const el=$('#ba');let on=false;const set=x=>{const r=el.getBoundingClientRect();el.style.setProperty('--p',Math.max(6,Math.min(94,(x-r.left)/r.width*100))+'%')};
+  el.addEventListener('pointerdown',e=>{on=true;set(e.clientX)});addEventListener('pointermove',e=>{if(on)set(e.clientX)});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>on=false));
+  const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500);if(!on)el.style.setProperty('--p',(50+Math.sin(k*Math.PI*2)*26)+'%');if(k<1)requestAnimationFrame(f)})(t0)}},{threshold:.6});o.observe(el)})();
+
+/* ===== reviews ===== */
+$('#rs').innerHTML=[['I sat in the inspection bay and just stared at it. Eleven years old and it looks better than the day I bought it.','Marcus T.','Porsche 911, Guildford'],['They sent paint readings for every panel before starting. Nobody has ever been that careful with my car.','Priya S.','Range Rover, Hampstead'],['Collected Monday, back Thursday, not one swirl left. The ceramic is ridiculous in the rain.','Dan W.','BMW M3, St Albans'],['Booked the full Otto before selling. The dealer offered me more than I was asking.','Helen R.','Audi RS6, Sevenoaks']].map(([q,n,w])=>`<article class="rc bx sh"><span class="s5">${S5}</span><p>"${q}"</p><div class="who"><span class="av">${n[0]}</span><span><b>${n}</b>${w}</span></div></article>`).join('');
+
+/* ===== booking form (demo: nothing is sent) ===== */
+const F={};let fs=0;
+function go(i){fs=i;$$('.fm .fs').forEach(e=>e.classList.toggle('on',+e.dataset.s===i));$$('#pg i').forEach((e,j)=>e.classList.toggle('on',j<=Math.min(i,2)));$('#pgt').textContent=i>2?'done':(i+1)+' of 3';$('#pg').style.display=i>2?'none':''}
+$$('.fm .chips').forEach(c=>c.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',c).forEach(x=>x.classList.toggle('on',x===b));F[c.dataset.k]=b.textContent;setTimeout(()=>go(fs+1),220)});
+$$('[data-back]').forEach(b=>b.onclick=()=>go(fs-1));
+$('#bf').onsubmit=e=>{e.preventDefault();/* TODO: post F + name/phone/postcode to the CRM webhook */
+  const nm=$('#fn').value.trim().split(' ')[0];$('#dnh').textContent=nm?`Sorted, ${nm}!`:'Sorted!';go(3);
+  const d=$('#dn'),cs=['#ffd02e','#ff5436','#fffdf7','#171412'];for(let i=0;i<26;i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,r=90+Math.random()*120;c.style.cssText=`background:${cs[i%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-40}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s`;d.appendChild(c);setTimeout(()=>c.remove(),1700)}};
+
+/* ===== faq ===== */
+$('#fq').innerHTML=[['What does a detail cost?','A signature wash starts at £180. Most people who want swirls removed and a ceramic coating spend between £900 and £1,800. The builder above gives you a fair guide.'],['How long do you need my car?','A wash is same day. Correction and coating is usually two to three days, because coatings need time to cure indoors.'],['Do you really collect it?','Yes, in a covered transporter, within about 15 miles of any studio. It is free on any job over £600.'],['Is ceramic coating worth it?','If you like your car clean and hate cleaning it, yes. Water and dirt slide off and washing takes half the time.'],['Is my car insured with you?','Fully, up to £2m per vehicle, from the moment it is on our transporter. Every studio is indoors and alarmed.']].map(([q,a])=>`<div class="q bx"><button type="button" aria-expanded="false">${q}<i></i></button><div class="a"><p>${a}</p></div></div>`).join('');
+$('#fq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentNode,o=!q.classList.contains('open');$$('#fq .q').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(o){q.classList.add('open');b.setAttribute('aria-expanded','true')}};
+</script>
+</body>
+</html>
