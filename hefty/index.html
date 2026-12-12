@@ -299,9 +299,12 @@ body{max-width:none}
 .fin .ft{font-size:14px}
 .dock{display:none}
 }
+.showall .rv,.showall [data-r],.showall [data-pop],.showall .fd,.showall [data-w] .w>span,.showall [data-split] .w>span{opacity:1!important;transform:none!important;transition:none!important}.showall [data-clip]{clip-path:none!important}
 </style>
 </head>
 <body>
+<script>if(/[?&]all/.test(location.search))document.documentElement.classList.add('showall')</script>
+
 <svg width="0" height="0" style="position:absolute"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header class="hero" id="top">

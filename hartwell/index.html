@@ -324,9 +324,12 @@ main>.sec:first-of-type{display:grid;grid-template-columns:1fr 1fr;column-gap:90
 footer{padding:70px var(--px) 60px;font-size:14.5px}
 .dock{display:none}
 }
+.showall .rv,.showall [data-r],.showall [data-pop],.showall .fd,.showall [data-w] .w>span,.showall [data-split] .w>span{opacity:1!important;transform:none!important;transition:none!important}.showall [data-clip]{clip-path:none!important}
 </style>
 </head>
 <body>
+<script>if(/[?&]all/.test(location.search))document.documentElement.classList.add('showall')</script>
+
 
 <!-- HERO -->
 <header class="hero" id="top">

@@ -276,9 +276,12 @@ body{max-width:none}
 .fin .ft{font-size:14px}
 .dock{display:none}
 }
+.showall .rv,.showall [data-r],.showall [data-pop],.showall .fd,.showall [data-w] .w>span,.showall [data-split] .w>span{opacity:1!important;transform:none!important;transition:none!important}.showall [data-clip]{clip-path:none!important}
 </style>
 </head>
 <body>
+<script>if(/[?&]all/.test(location.search))document.documentElement.classList.add('showall')</script>
+
 
 <header class="hero" id="top">
   <nav class="nav">
