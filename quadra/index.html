@@ -508,7 +508,8 @@ footer{padding:70px 0 130px}
   .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;padding:0 22px;max-width:1440px;margin:0 auto}
   .gal .g img{aspect-ratio:4/5}
   .gal .g.wide{grid-column:span 2}
-  .gal .g.wide img{aspect-ratio:8/5}
+  .gal .g.wide img{aspect-ratio:auto;height:calc((100vw - 92px)/4 * 1.25)}
+  @media(min-width:1440px){.gal .g.wide img{height:calc((1440px - 92px)/4 * 1.25)}}
   .cov{padding:120px 0}
   .cov-list{grid-template-columns:repeat(4,1fr);column-gap:30px}
   .cov-list li{font-size:16px}
