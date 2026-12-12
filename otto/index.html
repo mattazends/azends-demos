@@ -13,7 +13,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:#ece3cc;color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.app{max-width:480px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;padding-bottom:104px}
+.app{max-width:480px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;overflow:clip;padding-bottom:104px}
 img{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.96}
@@ -42,15 +42,15 @@ button{font:inherit;color:inherit}
 /* marker underline */
 .ul{position:relative;display:inline-block;z-index:0}
 .ul svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.34em;z-index:-1;overflow:visible}
-.ul path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s .3s;vector-effect:non-scaling-stroke}
+.ul path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s .3s}
 .in .ul path{stroke-dashoffset:0}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 /* hero */
 .hero{background:var(--yel);padding:16px 22px 62px;position:relative}
-.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
-.nav .lg{height:50px;width:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.nav .lg{height:92px;width:auto;margin:-18px 0 -18px -14px}
 .hero h1{font-size:clamp(58px,17vw,82px)}
 .hero p{font-size:18px;line-height:1.4;margin-top:18px;max-width:27ch;font-weight:500}
 .cta{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
@@ -236,7 +236,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .end p{font-size:17px;font-weight:500;margin:14px auto 24px;max-width:26ch}
 .end .tel{display:block;margin-top:20px;font-weight:800;font-size:20px;text-decoration:none}
 .ft{padding:40px 22px 10px;text-align:center}
-.ft img{height:58px;margin:0 auto 16px}
+.ft img{height:120px;margin:-10px auto 0}
 .ft p{font-size:13.5px;color:var(--soft);line-height:1.6}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
 .dock>div{max-width:452px;margin:0 auto;display:flex;gap:12px;pointer-events:auto}
