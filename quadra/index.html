@@ -77,7 +77,9 @@ h2 b,h1 b{font-weight:500}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,.32) 30%,rgba(15,13,10,.32) 65%,rgba(15,13,10,.6) 100%);pointer-events:none}
 .hero-c{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px}
 .hero-in{max-width:900px;transform:translateY(2vh)}
-.hero h1{font-size:clamp(46px,13vw,118px);font-weight:200;letter-spacing:-.045em;line-height:1;margin:0 0 18px}
+.hero h1{font-size:clamp(30px,8.1vw,92px);font-weight:200;letter-spacing:-.045em;line-height:1.02;margin:0 0 20px}
+.hero p.tag{font-size:clamp(18px,2.1vw,24px);font-weight:400;color:#fff;max-width:none;letter-spacing:-.01em}
+.hero p.where{margin-top:12px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.75);max-width:none}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .ln>span{display:block;animation:rise 1.4s var(--ease) both}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
@@ -487,6 +489,30 @@ footer{padding:70px 0 130px}
   .faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* gallery */
+.gal-sec{padding-bottom:70px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gal .g{flex:0 0 82%;scroll-snap-align:center;margin:0}
+.gal .g img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:#e9e4da}
+.gal figcaption{font-size:13px;color:var(--taupe,#655949);margin-top:12px;letter-spacing:.01em}
+.gal-note{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(41,37,31,.4);margin-top:22px}
+/* areas */
+.cov{padding:70px 0 80px}
+.cov-lede{font-size:clamp(26px,5.6vw,50px);font-weight:300;letter-spacing:-.035em;line-height:1.12;max-width:22ch;margin:18px 0 34px}
+.cov-lede b{font-weight:500}
+.cov-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(41,37,31,.12)}
+.cov-list li{padding:16px 0;border-bottom:1px solid rgba(41,37,31,.12);font-size:15px;color:#29251F}
+@media(min-width:900px){
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;padding:0 22px;max-width:1440px;margin:0 auto}
+  .gal .g img{aspect-ratio:4/5}
+  .gal .g.wide{grid-column:span 2}
+  .gal .g.wide img{aspect-ratio:8/5}
+  .cov{padding:120px 0}
+  .cov-list{grid-template-columns:repeat(4,1fr);column-gap:30px}
+  .cov-list li{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -554,8 +580,9 @@ footer{padding:70px 0 130px}
   </div>
   <div class="hero-c" id="heroC">
     <div class="hero-in">
-      <h1><span class="ln"><span>Defined by detail.</span></span></h1>
-      <p>Bespoke homes across London &amp; the Home Counties.</p>
+      <h1><span class="ln"><span>Quadra Bespoke Homes</span></span><span class="ln"><span>&amp; Developments</span></span></h1>
+      <p class="tag">Built on Legacy. Defined by Detail.</p>
+      <p class="where">Across London &amp; the Home Counties</p>
       <div class="ctas">
         <a href="#services" class="btn btn-line">Our services</a>
         <a href="#start" class="btn btn-white">Start your project</a>
@@ -699,6 +726,16 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         </div>
   </section>
 
+
+  <!-- ============ GALLERY ============ -->
+  <section id="work" class="sec gal-sec">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="label">The finish</span><h2>Built to be <b>lived in.</b></h2></div>
+    </div>
+    <div class="gal rv"><figure class="g wide"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164918_d2d27ef4-5587-463f-b8bd-b493d3db389b.png" alt="Entrance hall" loading="lazy"><figcaption>Entrance hall</figcaption></figure><figure class="g "><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png" alt="Kitchen" loading="lazy"><figcaption>Kitchen</figcaption></figure><figure class="g "><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164921_5d339211-dfd7-4aeb-95b1-0b4b10dd3ebc.png" alt="Detached new build" loading="lazy"><figcaption>Detached new build</figcaption></figure><figure class="g "><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_43ad7a1c-302c-4be3-8764-5ff3dcdbb4a9.png" alt="Family snug" loading="lazy"><figcaption>Family snug</figcaption></figure><figure class="g wide"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png" alt="Rear extension" loading="lazy"><figcaption>Rear extension</figcaption></figure><figure class="g "><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164918_2fcce96f-cde7-4ccc-ad51-57ce5db9a66e.png" alt="Principal bathroom" loading="lazy"><figcaption>Principal bathroom</figcaption></figure></div>
+    <div class="wrap"><p class="gal-note">Design visualisations</p></div>
+  </section>
+
   <!-- ============ PROCESS ============ -->
   <section id="process" class="sec" style="padding-top:30px">
     <div class="wrap proc-wrap">
@@ -717,13 +754,23 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     </div>
   </section>
 
+
+  <!-- ============ AREAS ============ -->
+  <section id="areas" class="sec cov">
+    <div class="wrap">
+      <span class="label rv">Areas we cover</span>
+      <p class="cov-lede rv">Undertaking residential construction projects across <b>London, Hertfordshire and Buckinghamshire.</b></p>
+      <ul class="cov-list rv"><li>Northwood</li><li>Moor Park</li><li>Pinner</li><li>Ruislip</li><li>Stanmore</li><li>Harrow</li><li>Rickmansworth</li><li>Chorleywood</li><li>Radlett</li><li>Gerrards Cross</li><li>Beaconsfield</li><li>The Chalfonts</li></ul>
+    </div>
+  </section>
+
   <!-- ============ FAQ ============ -->
   <section id="faq" class="sec" style="padding-top:10px">
     <div class="wrap faq-wrap">
       <div class="sec-head rv"><span class="label">FAQ</span><h2>Questions<b>.</b></h2></div>
       <div class="fqs rv">
         <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke builds, luxury interiors and high-end commercial fit-outs.</p></div></div></div>
-        <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>London and the Home Counties, including Moor Park, Northwood, Ruislip, Bushey, Radlett, Harrow, Stanmore, Surrey and Farnham Common.</p></div></div></div>
+        <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>We undertake residential construction projects across London, Hertfordshire and Buckinghamshire, including Northwood, Moor Park, Pinner, Ruislip, Stanmore, Harrow, Rickmansworth, Chorleywood, Radlett, Gerrards Cross, Beaconsfield and the Chalfonts.</p></div></div></div>
         <div class="fq"><button class="fq-h">Do you use your own team?<i></i></button><div class="fq-b"><div><p>Yes. We invest in our own highly trained in-house team, which gives us far more control over quality, consistency and the finish.</p></div></div></div>
         <div class="fq"><button class="fq-h">How much will my project cost?<i></i></button><div class="fq-b"><div><p>Every project is different. Once we have seen the site and understood what you want, we give you a detailed, itemised quotation rather than a rough square-foot guess.</p></div></div></div>
         <div class="fq"><button class="fq-h">How long will my project take?<i></i></button><div class="fq-b"><div><p>It depends on the size and complexity of the work. We agree a programme with you before anything starts and keep you updated throughout.</p></div></div></div>
@@ -734,7 +781,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
 
   <!-- ============ CTA ============ -->
   <section class="cta" id="cta">
-    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png" alt="A newly built Quadra home" loading="lazy">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164918_eeef924f-0b2e-4d2a-9626-0d4d753cee6a.png" alt="Open plan kitchen and living space at dusk" loading="lazy">
     <div class="in">
       <h2>Your next <b>project.</b></h2>
       <p>Tell us what you're planning and we'll arrange a design consultation at your property.</p>
@@ -764,7 +811,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <div class="f-cols">
           <div><h5>Contact</h5><a href="tel:+447457404088">07457 404088</a><a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a><a href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Instagram</a></div>
           <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
-          <div><h5>Areas</h5><p>Moor Park, Northwood, Ruislip, Bushey, Radlett, Harrow, Stanmore, Surrey, Farnham Common</p></div>
+          <div><h5>Areas</h5><p>London, Hertfordshire &amp; Buckinghamshire</p></div>
         </div>
       </div>
       <div class="f-bot"><span>&copy; <span id="yr">2026</span> Quadra Bespoke Homes &amp; Developments</span><span>Built on legacy. Defined by detail.</span></div>
