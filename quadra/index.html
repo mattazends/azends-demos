@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quadra Bespoke Homes &amp; Developments | Bespoke new builds in Moor Park, Northwood &amp; the Home Counties</title>
-<meta name="description" content="Bespoke new builds, luxury extensions, renovations, developments and commercial fit-outs across Moor Park, Northwood, Ruislip and the Home Counties. Family building heritage since 1991.">
+<title>Quadra Bespoke Homes &amp; Developments | Bespoke builds across London &amp; the Home Counties</title>
+<meta name="description" content="Bespoke builds, luxury interiors and commercial fit-outs across London and the Home Counties. Family building heritage since 1991.">
 <meta name="theme-color" content="#F4F1EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +123,7 @@ section{position:relative}
 .tile span{font-size:14.5px;font-weight:400;letter-spacing:-.01em;line-height:1.2;transform:translateZ(12px)}
 .tile small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .tile:after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);transition:all .35s var(--ease)}
+.tiles3 .tile:last-child{grid-column:span 2}
 .tile.on{background:var(--ink);color:#fff;transform:translateZ(26px) rotateX(4deg);box-shadow:0 26px 40px -22px rgba(41,37,31,.7)}
 .tile.on svg{color:#fff}
 .tile.on small{color:rgba(255,255,255,.6)}
@@ -355,6 +356,7 @@ footer{padding:70px 0 130px}
   .q-intro{position:sticky;top:120px}
   .q-card{padding:30px 28px 24px}
   .tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+  .tiles3 .tile:last-child{grid-column:auto}
   .tile{min-height:140px;padding:16px}
   .facts{grid-template-columns:repeat(4,1fr)}
   .fact{border-bottom:0;padding:28px 20px 0 0!important;border-right:1px solid var(--line)}
@@ -520,7 +522,6 @@ footer{padding:70px 0 130px}
     </a>
     <nav class="nav-links">
       <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
       <a href="#process">How we work</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -534,10 +535,9 @@ footer{padding:70px 0 130px}
 <div class="menu" id="menu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Close menu">&times;</button>
   <a class="big" href="#services">Services <span>01</span></a>
-  <a class="big" href="#projects">Projects <span>02</span></a>
-  <a class="big" href="#process">How we work <span>03</span></a>
-  <a class="big" href="#faq">FAQ <span>04</span></a>
-  <a class="big" href="#start">Start a project <span>05</span></a>
+  <a class="big" href="#process">How we work <span>02</span></a>
+  <a class="big" href="#faq">FAQ <span>03</span></a>
+  <a class="big" href="#start">Start a project <span>04</span></a>
   <div class="mfoot">
     <a href="tel:+447457404088">07457 404088</a>
     <a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a>
@@ -557,7 +557,7 @@ footer{padding:70px 0 130px}
       <h1><span class="ln"><span>Defined by detail.</span></span></h1>
       <p>Bespoke homes across London &amp; the Home Counties.</p>
       <div class="ctas">
-        <a href="#projects" class="btn btn-line">View projects</a>
+        <a href="#services" class="btn btn-line">Our services</a>
         <a href="#start" class="btn btn-white">Start your project</a>
       </div>
     </div>
@@ -588,31 +588,19 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
             <!-- Step 1 -->
             <div class="q-card now" data-step="0">
               <h3>What are you planning?</h3>
-              <p class="sub">Pick the one closest to your project.</p>
-              <div class="tiles" data-key="project">
-                <button type="button" class="tile" data-v="Bespoke new build">
+              <p class="sub">Pick the one that fits.</p>
+              <div class="tiles tiles3" data-key="project">
+                <button type="button" class="tile" data-v="Bespoke Build">
                   <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M4 43H60"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M14 43V21H50V43"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M11 21H53"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M14 32H50"/><rect class="f lit" x="18" y="24" width="9" height="5"/><rect class="f lit" style="animation-delay:.3s" x="37" y="24" width="9" height="5"/><rect class="f lit" style="animation-delay:.5s" x="18" y="35" width="9" height="8"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M38 43V35H44V43"/></svg>
-                  <span>Bespoke new build<small>A home built from the ground</small></span>
+                  <span>Bespoke Builds<small>New homes built from the ground up</small></span>
                 </button>
-                <button type="button" class="tile" data-v="Extension">
-                  <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M4 43H60"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M8 43V17L21 8L34 17V43"/><g class="slide"><path d="M34 27H56V43"/><path d="M39 31V43M45 31V43M51 31V43" stroke-width="1"/><path d="M34 25H57"/></g></svg>
-                  <span>Extension<small>Rear, side or wraparound</small></span>
-                </button>
-                <button type="button" class="tile" data-v="Loft conversion">
-                  <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M4 43H60"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M12 43V24L32 9L52 24V43"/><g class="riseup"><path d="M30 18V12H45V22"/><rect class="f" x="33" y="14" width="9" height="4" opacity=".85"/></g><rect class="f lit" x="20" y="30" width="8" height="6"/><rect class="f lit" style="animation-delay:.3s" x="36" y="30" width="8" height="6"/></svg>
-                  <span>Loft conversion<small>Turn the roof into rooms</small></span>
-                </button>
-                <button type="button" class="tile" data-v="Full renovation">
+                <button type="button" class="tile" data-v="Luxury Interiors">
                   <svg viewBox="0 0 64 48"><rect class="d" pathLength="100" x="7" y="7" width="50" height="36" rx="1"/><path class="mv" d="M27 7V26"/><path class="mv" d="M27 32V43" style="animation-delay:.1s"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M7 25H18"/><circle class="f glow" cx="44" cy="18" r="2.4"/><circle class="f glow" style="animation-delay:.5s" cx="40" cy="33" r="1.8"/></svg>
-                  <span>Full renovation<small>Remodel and reconfigure</small></span>
+                  <span>Luxury Interiors<small>Joinery, finishes and lighting</small></span>
                 </button>
-                <button type="button" class="tile" data-v="Development">
-                  <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M2 43H62"/><g class="riseup"><path d="M5 43V27L12 22L19 27V43"/></g><g class="riseup" style="animation-delay:.25s"><path d="M23 43V22L32 15L41 22V43"/></g><g class="riseup" style="animation-delay:.5s"><path d="M45 43V27L52 22L59 27V43"/></g><rect class="f lit" x="29" y="27" width="6" height="5" style="animation-delay:.6s"/></svg>
-                  <span>Development<small>Residential or commercial</small></span>
-                </button>
-                <button type="button" class="tile" data-v="Commercial fit-out">
+                <button type="button" class="tile" data-v="Commercial">
                   <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M6 9H58"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M6 43H58"/><path d="M18 9V15M32 9V15M46 9V15" stroke-width="1"/><circle class="f glow" cx="18" cy="17" r="2.2"/><circle class="f glow" style="animation-delay:.3s" cx="32" cy="17" r="2.2"/><circle class="f glow" style="animation-delay:.6s" cx="46" cy="17" r="2.2"/><path class="d" pathLength="100" style="animation-delay:.35s" d="M14 43V31Q14 27 18 27H30V35H40"/><path class="d" pathLength="100" style="animation-delay:.5s" d="M44 43V32H54V43"/></svg>
-                  <span>Commercial fit-out<small>Clinics, pharmacies, restaurants</small></span>
+                  <span>Commercial<small>High-end fit-outs</small></span>
                 </button>
               </div>
             </div>
@@ -690,14 +678,14 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <!-- ============ SERVICES (three, Artico-style) ============ -->
   <section id="services" class="svc3">
     <a class="sv sv-wide" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115224_efdc2add-f624-44fd-b4a6-61aa79e6eed4.png')">
-      <div class="sv-in rv"><h3>Bespoke Builds</h3><p>New builds, extensions and loft conversions, delivered from groundworks to handover by our own in-house team.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+      <div class="sv-in rv"><h3>Bespoke Builds</h3><p>Ground-up homes, delivered from start to finish by our own in-house team.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
     </a>
     <div class="sv-pair">
       <a class="sv" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115222_ed829623-ceb7-4776-b3dc-e3f4b24f4e5e.png')">
-        <div class="sv-in rv"><h3>Luxury Interiors</h3><p>Joinery, kitchens, bathrooms and lighting, finished to a standard you can feel.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+        <div class="sv-in rv"><h3>Luxury Interiors</h3><p>Joinery, finishes and lighting, completed to a standard you can feel.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
       </a>
       <a class="sv" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115223_c2f23eb7-1531-4c06-8d0e-a06d4fbd695c.png')">
-        <div class="sv-in rv"><h3>Commercial</h3><p>Dental surgeries, pharmacies and restaurants, fitted out on programme and to specification.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+        <div class="sv-in rv"><h3>Commercial</h3><p>High-end commercial fit-outs, delivered on programme and to specification.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
       </a>
     </div>
   </section>
@@ -709,23 +697,6 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
       <p class="big" id="statement" style="margin-top:20px">For us, it's not simply about delivering an exceptional home. It's about providing an equally exceptional construction experience.</p>
       <a class="ig-link rv" href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Follow the builds on Instagram <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
-  </section>
-
-  <!-- ============ PROJECTS (one per category) ============ -->
-  <section id="projects" class="sec">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <span class="label">Our projects</span>
-        <h2>Projects<b>.</b></h2>
-        <p class="lede">A few of our recent builds. Follow the progress of the projects on site over on our Instagram.</p>
-      </div>
-      <div class="pjs">
-        <button class="pj rv" data-src="/quadra/m/p/newbuild-01.jpg" data-t="New Builds"><img src="/quadra/m/p/newbuild-01.jpg" alt="New Builds project by Quadra" loading="lazy" style="object-position:50% 20%"><span>New Builds</span></button>
-        <button class="pj rv" data-src="/quadra/m/p/hmo-05.jpg" data-t="Loft Conversions"><img src="/quadra/m/p/hmo-05.jpg" alt="Loft Conversions project by Quadra" loading="lazy"><span>Loft Conversions</span></button>
-        <button class="pj rv" data-src="/quadra/m/p/interiors-01.jpg" data-t="Interiors"><img src="/quadra/m/p/interiors-01.jpg" alt="Interiors project by Quadra" loading="lazy"><span>Interiors</span></button>
-        <button class="pj rv" data-src="/quadra/m/p/commercial-07.jpg" data-t="Commercial"><img src="/quadra/m/p/commercial-07.jpg" alt="Commercial project by Quadra" loading="lazy"><span>Commercial</span></button>
-      </div>
-    </div>
   </section>
 
   <!-- ============ PROCESS ============ -->
@@ -751,7 +722,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     <div class="wrap faq-wrap">
       <div class="sec-head rv"><span class="label">FAQ</span><h2>Questions<b>.</b></h2></div>
       <div class="fqs rv">
-        <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke new builds, extensions, loft conversions, high-end interiors and commercial fit-outs such as dental surgeries, pharmacies and restaurants.</p></div></div></div>
+        <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke builds, luxury interiors and high-end commercial fit-outs.</p></div></div></div>
         <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>London and the Home Counties, including Moor Park, Northwood, Ruislip, Bushey, Radlett, Harrow, Stanmore, Surrey and Farnham Common.</p></div></div></div>
         <div class="fq"><button class="fq-h">Do you use your own team?<i></i></button><div class="fq-b"><div><p>Yes. We invest in our own highly trained in-house team, which gives us far more control over quality, consistency and the finish.</p></div></div></div>
         <div class="fq"><button class="fq-h">How much will my project cost?<i></i></button><div class="fq-b"><div><p>Every project is different. Once we have seen the site and understood what you want, we give you a detailed, itemised quotation rather than a rough square-foot guess.</p></div></div></div>
@@ -792,7 +763,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         </svg>
         <div class="f-cols">
           <div><h5>Contact</h5><a href="tel:+447457404088">07457 404088</a><a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a><a href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Instagram</a></div>
-          <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Loft Conversions</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
+          <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
           <div><h5>Areas</h5><p>Moor Park, Northwood, Ruislip, Bushey, Radlett, Harrow, Stanmore, Surrey, Farnham Common</p></div>
         </div>
       </div>
@@ -805,12 +776,6 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <a href="tel:+447457404088" class="call" aria-label="Call Quadra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
   <a href="#start" class="go">Start your project</a>
 </nav>
-<div class="lb" id="lb" aria-hidden="true">
-  <div class="lb-top"><span id="lbCat"></span><span id="lbCount" class="mono"></span><button class="lb-x" id="lbX" aria-label="Close">&times;</button></div>
-  <div class="lb-stage" id="lbStage"></div>
-  <button class="lb-nav prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
-  <button class="lb-nav next" id="lbNext" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -949,22 +914,7 @@ onScroll();
 </script>
 
 <script>
-/* ================= PROJECT LIGHTBOX + FAQ ================= */
-(()=>{
-const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const lb=$('#lb'),stage=$('#lbStage'),tiles=$$('.pj');let pos=0;
-function show(){const t=tiles[pos];stage.innerHTML=`<img src="${t.dataset.src}" alt="${t.dataset.t} project by Quadra">`;$('#lbCat').textContent=t.dataset.t;$('#lbCount').textContent=`${pos+1} / ${tiles.length}`}
-function open(i){pos=i;show();lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden'}
-function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');stage.innerHTML='';document.documentElement.style.overflow=''}
-const step=d=>{pos=(pos+d+tiles.length)%tiles.length;show()};
-tiles.forEach((t,i)=>t.addEventListener('click',()=>open(i)));
-$('#lbX').onclick=close;$('#lbPrev').onclick=()=>step(-1);$('#lbNext').onclick=()=>step(1);
-lb.addEventListener('click',e=>{if(e.target===stage)close()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)});
-$$('.fq-h').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=f.classList.contains('open');$$('.fq').forEach(x=>x.classList.remove('open'));if(!o)f.classList.add('open')}));
-})();
+document.querySelectorAll('.fq-h').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=f.classList.contains('open');document.querySelectorAll('.fq').forEach(x=>x.classList.remove('open'));if(!o)f.classList.add('open')}));
 </script>
 </body>
 </html>
