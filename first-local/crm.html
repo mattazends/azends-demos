@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Local OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#0a2540;--muted:#425466;--soft:#8193aa;--line:#e8ecf2;--line2:#f0f3f7;--bg:#f6f8fb;--panel:#fff;
+ --violet:#635bff;--violet-50:#f1f0ff;--cyan:#00b8f0;--cyan-50:#e6f8ff;--green:#00a86b;--green-50:#e3f8f0;--amber:#f59e0b;--amber-50:#fff6e0;--red:#ef3b5d;--red-50:#ffeef2;--pink:#ec4fae;--pink-50:#fdeef7;
+ --shadow:0 24px 48px -16px rgba(50,50,93,.18),0 12px 24px -12px rgba(0,0,0,.1);
+ --shadow-sm:0 4px 12px -4px rgba(50,50,93,.14),0 2px 4px -2px rgba(0,0,0,.05);
+ --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+b,strong{font-weight:600}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#d9dfe8;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+
+/* sidebar */
+.side{background:#fbfcfe;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.logo{display:flex;align-items:center;gap:10px;padding:18px 18px 14px}
+.logo i{width:32px;height:32px;border-radius:10px;background:conic-gradient(from 210deg,var(--violet),var(--cyan),var(--pink),var(--violet));box-shadow:0 6px 14px -4px rgba(99,91,255,.55);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;font-size:13px}
+.logo b{font-size:15px;display:block;letter-spacing:-.01em}.logo small{font-size:11.5px;color:var(--soft)}
+.nav{flex:1;overflow-y:auto;padding:4px 10px 10px}
+.grp{font-size:11px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;padding:14px 10px 6px;display:flex;align-items:center;gap:7px}
+.grp:before{content:"";width:7px;height:7px;border-radius:3px;background:var(--c)}
+.nv{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:500;font-size:13.5px;transition:background .2s,color .2s;position:relative}
+.nv svg{width:17px;height:17px;flex:none;opacity:.85}
+.nv:hover{background:#f0f2f7;color:var(--ink)}
+.nv.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.nv.on:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--c)}
+.nv .ct{margin-left:auto;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:#eef1f6;color:var(--muted)}
+.nv .ct.hot{background:var(--red-50);color:var(--red)}
+.nv .ct.ai{background:var(--violet-50);color:var(--violet)}
+.me{margin:8px 12px 14px;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:12px;flex:none}
+.me b{font-size:13px;display:block}.me small{font-size:11.5px;color:var(--soft)}
+.sysok{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--green);margin-left:auto}
+.sysok i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-50);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(0,168,107,.08)}}
+
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:0 26px;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.crumb{font-size:13px;color:var(--soft)}.crumb b{color:var(--ink);font-size:15px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;width:360px;padding:9px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--soft);cursor:text;transition:border .2s}
+.search:hover{border-color:#cfd6e2}
+.search svg{width:16px;height:16px}
+.search kbd{margin-left:auto;font-family:inherit;font-size:11px;padding:2px 6px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.ibtn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--muted);position:relative;transition:background .2s}
+.ibtn:hover{background:var(--bg)}
+.ibtn svg{width:18px;height:18px}
+.ibtn .badge{position:absolute;top:6px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;border:2px solid #fff}
+.aibtn{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#7a73ff,#635bff 60%,#4f46e5);color:#fff;font-weight:500;box-shadow:0 8px 18px -8px rgba(99,91,255,.8);transition:transform .25s var(--spring)}
+.aibtn:hover{transform:translateY(-1px)}
+.aibtn svg{width:16px;height:16px}
+.view{flex:1;overflow-y:auto;padding:26px 28px 40px;min-height:0}
+.view.full{padding:0;overflow:hidden;display:flex}
+.page-in{animation:pin .45s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+
+/* building blocks */
+h1{font-size:26px;font-weight:300;letter-spacing:-.03em}
+h1 b{font-weight:600}
+.sub{color:var(--muted);margin-top:4px;font-size:14px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm)}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+.ch h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.ch small{color:var(--soft);font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:11px;font-weight:500;font-size:13px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:all .2s var(--spring)}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.v{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 8px 18px -8px rgba(99,91,255,.7)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:9px}
+.btn svg{width:15px;height:15px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-v{background:var(--violet-50);color:var(--violet)}.t-c{background:var(--cyan-50);color:#0284c7}.t-g{background:var(--green-50);color:#047857}.t-a{background:var(--amber-50);color:#b45309}.t-r{background:var(--red-50);color:#d61f45}.t-p{background:var(--pink-50);color:#c2268a}.t-n{background:#eef1f6;color:var(--muted)}
+.ai-tag{background:linear-gradient(135deg,#f1f0ff,#e6f8ff);color:var(--violet)}
+.ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}.ic svg{width:17px;height:17px}
+small svg{width:14px;height:14px;flex:none}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{padding:16px 18px;position:relative;overflow:hidden}
+.kpi small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:30px;font-weight:300;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;margin-top:2px;color:var(--green);font-weight:500}
+.kpi .d.n{color:var(--soft);font-weight:400}
+.kpi .spark{position:absolute;right:16px;top:18px;width:84px;height:32px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11.5px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);background:#fcfdfe;position:sticky;top:0;z-index:1}
+td{padding:12px 16px;border-bottom:1px solid var(--line2);font-size:13.5px;vertical-align:middle}
+tr.click{cursor:pointer;transition:background .15s}
+tr.click:hover td{background:#fafbff}
+td .two b{display:block;font-weight:500}td .two small{color:var(--soft);font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;padding:4px;border-radius:11px;background:#eef1f6;gap:2px}
+.seg button{padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.prog{height:6px;border-radius:9px;background:#eef1f6;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.empty{color:var(--soft);text-align:center;padding:30px}
+.tog{width:36px;height:21px;border-radius:99px;background:#d6dde8;position:relative;transition:background .3s;flex:none}
+.tog:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--spring)}
+.tog.on{background:var(--green)}.tog.on:after{transform:translateX(15px)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:500}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+
+/* dashboard */
+.dash{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.brief{padding:20px 22px;background:linear-gradient(135deg,#ffffff 0%,#f6f5ff 55%,#eefbff 100%);position:relative;overflow:hidden}
+.brief:after{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(99,91,255,.18),transparent 70%)}
+.brief p{color:var(--muted);line-height:1.6;margin-top:8px;font-size:14px;position:relative;z-index:1}
+.brief p b{color:var(--ink)}
+.brief .acts{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap}
+.feed{padding:4px 12px 12px;display:flex;flex-direction:column;gap:6px;max-height:380px;overflow-y:auto}
+.fi{display:flex;gap:11px;padding:9px 8px;border-radius:12px;align-items:flex-start;animation:pin .4s var(--ease) both}
+.fi:hover{background:var(--bg)}
+.fi .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+.fi .ic svg{width:15px;height:15px}
+.fi p{font-size:13px;line-height:1.45}
+.fi p small{display:block;color:var(--soft);font-size:11.5px;margin-top:1px}
+.engs{padding:4px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.eng{display:flex;align-items:center;gap:11px}
+.eng .two{flex:1}.eng .two b{font-size:13px;display:block}.eng .two small{font-size:12px;color:var(--soft)}
+
+/* inbox */
+.inbox{display:grid;grid-template-columns:320px 1fr 300px;width:100%;height:100%}
+.ilist{border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+.ilist .hd{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.ilist .items{overflow-y:auto;flex:1}
+.conv{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .15s;position:relative}
+.conv:hover{background:#fafbff}
+.conv.on{background:var(--violet-50)}
+.conv.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--violet)}
+.conv .two{flex:1;min-width:0}
+.conv .two b{font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.conv .two b time{font-weight:400;font-size:11.5px;color:var(--soft)}
+.conv .two p{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}
+.ch-ic{position:absolute;left:38px;top:36px;width:17px;height:17px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}
+.ch-ic svg{width:9px;height:9px}
+.thread{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.thread .hd{padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.thread .hd b{font-size:15px}.thread .hd small{color:var(--soft);font-size:12px;display:block}
+.msgs{flex:1;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:68%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;animation:pin .35s var(--ease) both}
+.msg.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.out{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg.out.ai{background:linear-gradient(135deg,#6f67ff,#5850ec)}
+.msg .meta{font-size:10.5px;opacity:.65;margin-top:4px;display:flex;gap:6px;align-items:center}
+.msg.sys{align-self:center;background:transparent;color:var(--soft);font-size:12px;padding:2px}
+.compose{padding:14px 20px;background:#fff;border-top:1px solid var(--line)}
+.compose .sug{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--violet-50);font-size:13px;color:var(--ink);margin-bottom:10px}
+.compose .sug svg{width:15px;height:15px;color:var(--violet);flex:none}
+.compose .row{display:flex;gap:10px}
+.compose input{flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);outline:none;background:var(--bg)}
+.compose input:focus{border-color:#c9c5ff;background:#fff}
+.ctx{border-left:1px solid var(--line);background:#fff;overflow-y:auto;padding:18px}
+.ctx h4{font-size:11.5px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 8px}
+.ctx h4:first-child{margin-top:0}
+.kv{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-bottom:1px solid var(--line2)}
+.kv span{color:var(--soft)}
+.aisum{padding:12px 13px;border-radius:12px;background:linear-gradient(135deg,#f6f5ff,#effbff);font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* pipeline */
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.kcol{background:#eef1f6;border-radius:16px;padding:10px;min-height:520px;transition:background .2s}
+.kcol.over{background:#e4e2ff}
+.kcol h4{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;padding:4px 6px 10px}
+.kcol h4 span{font-weight:500;color:var(--soft)}
+.kc{background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;box-shadow:var(--shadow-sm);border:1px solid var(--line);cursor:grab;transition:transform .2s var(--spring),box-shadow .2s}
+.kc:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.kc.drag{opacity:.4}
+.kc b{font-size:13px;display:block}.kc small{font-size:12px;color:var(--soft);display:block;margin:2px 0 8px}
+.kc .ft{display:flex;justify-content:space-between;align-items:center}
+.kc .val{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* dispatch */
+.disp{display:grid;grid-template-columns:1fr 380px;gap:16px}
+.gantt{overflow-x:auto}
+.gt{min-width:820px}
+.ghead{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line)}
+.hours{display:grid;grid-template-columns:repeat(12,1fr);font-size:11.5px;color:var(--soft)}
+.hours span{padding:10px 0 8px 6px;border-left:1px solid var(--line2)}
+.grow{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line2);min-height:64px}
+.grow .who{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.grow .who b{font-size:13px;display:block}.grow .who small{font-size:11.5px;color:var(--soft)}
+.lane{position:relative;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--line2) calc(100%/12 - 1px),var(--line2) calc(100%/12))}
+.blk{position:absolute;top:10px;bottom:10px;border-radius:10px;padding:6px 9px;font-size:11.5px;line-height:1.3;overflow:hidden;cursor:pointer;transition:left .9s var(--ease),width .9s var(--ease),transform .2s var(--spring);border:1px solid rgba(0,0,0,.04)}
+.blk:hover{transform:scale(1.03);z-index:2}
+.blk b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{opacity:.8;white-space:nowrap}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3}
+.now.nb:before{display:none}.now:before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.mapc{position:relative;height:420px;overflow:hidden;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#f3f7fd,#eaf3fb)}
+.mapc svg{width:100%;height:100%}
+.van{transition:transform 2.4s var(--ease)}
+
+/* drawer + overlays */
+.scrim{position:fixed;inset:0;background:rgba(10,37,64,.25);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:480px;background:#fff;border-radius:22px;box-shadow:0 40px 80px -20px rgba(10,37,64,.4);z-index:70;transform:translateX(110%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.drawer .dh{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.drawer .db{flex:1;overflow-y:auto;padding:18px 22px 24px}
+.x{margin-left:auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--soft)}
+.x:hover{background:var(--bg)}
+.x svg{width:16px;height:16px}
+.tline{position:relative;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.tline:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl{position:relative;font-size:13px;line-height:1.45}
+.tl:before{content:"";position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--c,var(--violet))}
+.tl small{display:block;color:var(--soft);font-size:11.5px}
+
+/* AI chat */
+.chat{position:fixed;top:12px;right:12px;bottom:12px;width:420px;background:#fff;border-radius:22px;box-shadow:0 40px 80px -20px rgba(10,37,64,.4);z-index:80;transform:translateX(110%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.chat.on{transform:none}
+.chat .dh{padding:18px 20px;background:linear-gradient(135deg,#7a73ff,#635bff 55%,#00b8f0);color:#fff;display:flex;gap:12px;align-items:center}
+.chat .dh .orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.3) 40%,transparent 70%),conic-gradient(from 0deg,#a5f3ff,#c4b5fd,#fbcfe8,#a5f3ff);animation:spin 6s linear infinite;box-shadow:0 0 20px rgba(255,255,255,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chat .dh b{font-size:15px;display:block}.chat .dh small{font-size:12px;opacity:.85}
+.chat .dh .x{color:#fff}.chat .dh .x:hover{background:rgba(255,255,255,.15)}
+.cbody{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.cm{max-width:88%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:pin .35s var(--ease) both}
+.cm.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.cm.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.cm.a ul{margin:6px 0 0 16px}.cm.a li{margin:3px 0}
+.cm .mini{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cm .mini div{display:flex;justify-content:space-between;padding:7px 10px;font-size:12.5px;border-bottom:1px solid var(--line2)}
+.cm .mini div:last-child{border:0}
+.cm .done{margin-top:8px;display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--green);font-weight:500}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 16px 0;background:#fff;border-top:1px solid var(--line)}
+.chips button{padding:7px 11px;border-radius:99px;background:var(--violet-50);color:var(--violet);font-size:12px;font-weight:500;transition:transform .2s var(--spring)}
+.chips button:hover{transform:translateY(-1px)}
+.cin{padding:12px 16px 16px;background:#fff;display:flex;gap:8px}
+.cin input{flex:1;padding:12px 14px;border-radius:13px;border:1px solid var(--line);outline:none;background:var(--bg)}
+.cin input:focus{border-color:#c9c5ff;background:#fff}
+.cin button{width:44px;border-radius:13px;background:var(--violet);color:#fff;display:grid;place-items:center}
+.cin button svg{width:17px;height:17px}
+.dots{display:flex;gap:4px;padding:4px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#b8c2d3;animation:bl 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.3;transform:translateY(-2px)}}
+
+/* toasts + notifications */
+.toasts{position:fixed;top:76px;right:20px;z-index:90;transition:right .45s var(--ease);display:flex;flex-direction:column;gap:10px;width:360px;pointer-events:none}
+.toast{pointer-events:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 14px;display:flex;gap:11px;animation:tin .5s var(--spring) both}
+.toast.out{animation:tout .35s var(--ease) both}
+@keyframes tin{from{opacity:0;transform:translateX(30px) scale(.96)}}
+@keyframes tout{to{opacity:0;transform:translateX(30px)}}
+.toast .ic,.np .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.toast .ic svg,.np .ic svg{width:16px;height:16px}
+.toast .who{font-size:12px;display:block;color:var(--soft);font-weight:500;margin-bottom:2px}
+.toast p{font-size:13px;line-height:1.45}
+.toast .ta{display:flex;gap:6px;margin-top:8px}
+.drawer.on~.toasts{right:512px}.chat.on~.toasts{right:452px}
+.npanel{position:fixed;top:68px;right:180px;width:400px;max-height:70vh;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);z-index:85;display:none;flex-direction:column;overflow:hidden}
+.npanel.on{display:flex;animation:pin .3s var(--ease)}
+.npanel .hd{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.npanel .items{overflow-y:auto}
+.np{display:flex;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line2);font-size:13px;line-height:1.45}
+.np small{display:block;color:var(--soft);font-size:11.5px}
+
+/* agents */
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agc{padding:18px;display:flex;flex-direction:column;gap:12px}
+.agc .top2{display:flex;align-items:center;gap:12px}
+.agc .top2 .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.agc .top2 .ic svg{width:20px;height:20px}
+.agc .top2 b{font-size:15px;display:block}.agc .top2 small{font-size:12px;color:var(--soft)}
+.agc .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.agc .stats div{background:var(--bg);border-radius:11px;padding:9px 10px}
+.agc .stats b{font-size:17px;font-weight:500;display:block;font-variant-numeric:tabular-nums}
+.agc .stats small{font-size:11px;color:var(--soft)}
+.agc .now2{font-size:12.5px;color:var(--muted);padding:9px 11px;border-radius:11px;border:1px dashed var(--line);display:flex;gap:8px;align-items:center}
+.sup{grid-column:span 3;display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden}
+.sup .l{padding:22px;background:linear-gradient(135deg,#f6f5ff,#eefaff)}
+.sup .r{padding:6px 10px}
+
+/* automations */
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;font-size:12px;font-weight:500;background:var(--bg);border:1px solid var(--line)}
+.fn.tr{background:var(--amber-50);border-color:#ffe2a8;color:#92400e}
+.fn.ai{background:var(--violet-50);border-color:#dcd9ff;color:var(--violet)}
+.fa{color:var(--soft);font-size:12px}
+.builder{position:relative;height:440px;background:radial-gradient(#dfe4ec 1px,transparent 1px) 0 0/20px 20px,#fbfcfe;border-radius:0 0 18px 18px;overflow:hidden}
+.bn{position:absolute;width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:11px 13px;font-size:12.5px;animation:pin .5s var(--spring) both}
+.bn b{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:3px}
+.bn small{color:var(--soft);line-height:1.4;display:block}
+.bn .k{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.bn.run{box-shadow:0 0 0 4px rgba(99,91,255,.18),var(--shadow);border-color:var(--violet)}
+
+/* reports */
+.bars{display:flex;flex-direction:column;gap:10px;padding:6px 18px 18px}
+.br{display:grid;grid-template-columns:130px 1fr 70px;gap:12px;align-items:center;font-size:13px}
+.br span{color:var(--muted)}
+.br .tr{height:10px;border-radius:9px;background:#eef1f6;overflow:hidden}
+.br .tr i{display:block;height:100%;border-radius:9px;width:0;transition:width 1s var(--ease)}
+.br b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.funnel{padding:8px 18px 18px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.fs{height:40px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;font-size:13px;font-weight:500;transition:width 1s var(--ease)}
+
+/* reviews */
+.rv{padding:16px 18px;border-bottom:1px solid var(--line2)}
+.rv:last-child{border:0}
+.stars{color:#f5b301;letter-spacing:1px;font-size:13px}
+.reply{margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--bg);font-size:13px;line-height:1.5;color:var(--muted);border-left:3px solid var(--violet)}
+.reply.sent{border-left-color:var(--green)}
+
+/* learning */
+.lr{padding:18px;display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:center}
+.ab{display:flex;flex-direction:column;gap:7px}
+.ab div{display:grid;grid-template-columns:70px 1fr 44px;gap:8px;align-items:center;font-size:12px}
+.ab .tr{height:8px;border-radius:9px;background:#eef1f6;overflow:hidden}
+.ab .tr i{display:block;height:100%;border-radius:9px}
+
+@media (max-width:1280px){.grid4{grid-template-columns:repeat(2,1fr)}.agrid{grid-template-columns:repeat(2,1fr)}.sup{grid-column:span 2}.inbox{grid-template-columns:280px 1fr}.ctx{display:none}.disp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i>FL</i><div><b>First Local OS</b><small>Drainage · Bournemouth</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div style="margin:0 12px 8px;padding:9px 11px;border-radius:12px;background:#f1fbf6;border:1px solid #cdeedd;font-size:11.5px;color:#047857;display:flex;gap:7px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Backed up to Google Sheets · 2 min ago</div>
+    <div class="me"><div class="av" style="background:linear-gradient(135deg,#34506f,#0a2540)">J</div><div><b>Jake</b><small>Owner</small></div><div class="sysok"><i></i>All systems</div></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb" id="crumb"></div>
+      <div class="search" id="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search or ask anything…<kbd>⌘K</kbd></div>
+      <button class="ibtn" id="bell" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="nbadge">3</span></button>
+      <button class="aibtn" id="aiOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Ask First Local AI</button>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="chat" id="chat">
+  <div class="dh"><div class="orb"></div><div><b>First Local AI</b><small>Knows every lead, job, call and invoice</small></div><button class="x" id="aiClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="cbody" id="cbody"></div>
+  <div class="chips" id="chips"></div>
+  <form class="cin" id="cform"><input id="cinput" placeholder="Ask about leads, jobs, money, engineers…" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
+</div>
+<div class="npanel" id="npanel"><div class="hd"><b>Agent alerts</b><button class="btn sm" id="nclear">Mark all read</button></div><div class="items" id="nitems"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const P={
+ home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+ pipe:'<rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/>',
+ van:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ quote:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ bld:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',
+ pound:'<path d="M18 7c0-5-8-5-8 0v10M6 13h8M6 21h12"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ bot:'<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4M8 13h.01M16 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/>',
+ bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+ brain:'<path d="M12 5a3 3 0 1 0-6 0 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 1 0 6 0zM12 5a3 3 0 1 1 6 0 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 1 1-6 0z"/>',
+ star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ wa:'<path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+ eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>',
+ cam:'<path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/>',
+ spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+ play:'<path d="M5 3l14 9-14 9z"/>',
+ map:'<path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z"/><path d="M8 2v16M16 6v16"/>'
+};
+const ico=(k,c='currentColor',w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const TONE={v:['var(--violet-50)','var(--violet)'],c:['var(--cyan-50)','#0284c7'],g:['var(--green-50)','#047857'],a:['var(--amber-50)','#b45309'],r:['var(--red-50)','#d61f45'],p:['var(--pink-50)','#c2268a'],n:['#eef1f6','#425466']};
+const icb=(k,t)=>`<div class="ic" style="background:${TONE[t][0]};color:${TONE[t][1]}">${ico(k)}</div>`;
+const tag=(t,txt,dot)=>`<span class="tag t-${t}">${dot?'<i></i>':''}${txt}</span>`;
+const AVC=['#635bff','#00b8f0','#00a86b','#f59e0b','#ec4fae','#0a2540','#7c3aed','#0891b2'];
+const av=(n,s=32)=>{const h=[...n].reduce((a,c)=>a+c.charCodeAt(0),0);return `<div class="av" style="width:${s}px;height:${s}px;background:${AVC[h%AVC.length]};font-size:${s*.38}px">${n.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>`};
+const spark=(pts,col='#635bff')=>{const mx=Math.max(...pts),mn=Math.min(...pts);const xy=pts.map((p,i)=>`${(i/(pts.length-1)*90).toFixed(1)},${(32-(p-mn)/(mx-mn||1)*28).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 90 34"><polyline points="${xy}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+
+/* ============ data ============ */
+const ENG=[
+ {id:'dan',n:'Dan Hughes',z:'Christchurch · Highcliffe',c:'#635bff',st:'On job',job:'Blocked gully, BH23 1JD'},
+ {id:'mike',n:'Mike Rowe',z:'Bournemouth central · on call',c:'#ef3b5d',st:'Driving',job:'To Winton, 6 min away'},
+ {id:'lee',n:'Lee Barnes',z:'Poole · Parkstone',c:'#00a86b',st:'On job',job:'Jetting, BH14 0DX'},
+ {id:'sam',n:'Sam Cole',z:'Ferndown · Wimborne',c:'#f59e0b',st:'On job',job:'Soakaway check, BH22'},
+ {id:'ryan',n:'Ryan Price',z:'CCTV surveys · all areas',c:'#00b8f0',st:'Break',job:'Back on at 1:30pm'}
+];
+const JOBS={ // hour offsets from 7:00, durations in hours
+ dan:[[0.5,1.5,'Blocked drain','BH23 4QL','v'],[2.3,1,'Gully clear','BH23 1JD','v'],[4,1.2,'Toilet blockage','BH23 3PT','v'],[6,1.5,'Drain repair','BH25 5RR','a'],[8.2,1,'Survey follow-up','BH23 2AA','c']],
+ mike:[[0,1,'Sewage backup (EMERG)','BH9 2LP','r'],[1.5,1.3,'Blocked sink','BH8 9QT','v'],[3.3,1,'Manhole lift','BH1 4AA','v'],[5,2,'Collapsed pipe','BH3 7HU','a'],[7.6,1,'Gully clear','BH9 1PX','v']],
+ lee:[[0.3,2,'High-pressure jetting','BH14 0DX','g'],[2.8,1,'Blocked drain','BH12 4HN','v'],[4.6,1.5,'Commercial kitchen','BH15 1HP','p'],[6.8,1.2,'Toilet blockage','BH13 7HU','v']],
+ sam:[[0.8,1.4,'Soakaway check','BH22 8SE','g'],[3,1,'Blocked drain','BH21 1BW','v'],[4.5,2,'Pipe relining','BH21 4LT','a'],[7,1,'Gully clear','BH22 0NY','v']],
+ ryan:[[0.2,2,'CCTV survey','BH5 1EE','c'],[2.5,1.5,'CCTV · pre-purchase','BH6 3TT','c'],[6.5,2,'CCTV · 12 flats','BH5 2BQ','c']]
+};
+const LEADS=[
+ {id:1,n:'Sarah Harris',pc:'BH23 1JD',area:'Christchurch',job:'Blocked drain + sink',src:'Google Ads',ch:'wa',v:185,stage:'Booked',ai:true,t:'09:43'},
+ {id:2,n:'James Weller',pc:'BH9 2LP',area:'Winton',job:'Sewage backing up inside',src:'Phone',ch:'phone',v:340,stage:'Booked',ai:false,t:'07:12',em:true},
+ {id:3,n:'Priya Shah (Coast Lettings)',pc:'BH5 1EE',area:'Boscombe',job:'CCTV survey, 40-flat portfolio',src:'Website',ch:'mail',v:4800,stage:'Qualified',ai:false,t:'10:15'},
+ {id:4,n:'Rahul Patel',pc:'BH1 4AA',area:'Bournemouth',job:'Toilet blocked',src:'Checkatrade',ch:'sms',v:145,stage:'Quoted',ai:true,t:'08:58'},
+ {id:5,n:'Kate Moss',pc:'BH14 0DX',area:'Parkstone',job:'Gully overflowing',src:'Google Ads',ch:'wa',v:165,stage:'Done',ai:true,t:'Yesterday'},
+ {id:6,n:'Tom Bose',pc:'BH21 1BW',area:'Wimborne',job:'Pre-purchase CCTV',src:'Google',ch:'mail',v:295,stage:'Quoted',ai:true,t:'11:02'},
+ {id:7,n:'Laura Grant',pc:'BH6 3TT',area:'Southbourne',job:'Drain smell in garden',src:'Facebook',ch:'wa',v:150,stage:'New',ai:true,t:'12:31'},
+ {id:8,n:'Harbour Kitchen',pc:'BH13 7HU',area:'Sandbanks',job:'Grease trap + jetting',src:'Returning',ch:'phone',v:620,stage:'Booked',ai:false,t:'02:14'},
+ {id:9,n:'Chris Wood',pc:'BH12 4HN',area:'Poole',job:'Blocked kitchen sink',src:'Google Ads',ch:'sms',v:125,stage:'Paid',ai:true,t:'Yesterday'},
+ {id:10,n:'Anna Clarke',pc:'BH2 5RR',area:'Westbourne',job:'Jetting, slow drains',src:'Google',ch:'wa',v:210,stage:'Paid',ai:true,t:'Mon'},
+ {id:11,n:'Dorset Homes Ltd',pc:'BH15 1HP',area:'Poole',job:'Annual maintenance, 22 units',src:'Referral',ch:'mail',v:6200,stage:'Quoted',ai:false,t:'Tue'},
+ {id:12,n:'Ben Fenn',pc:'BH7 6PL',area:'Boscombe',job:'Manhole cover broken',src:'Google Ads',ch:'phone',v:240,stage:'Done',ai:true,t:'Yesterday'},
+ {id:13,n:'Grace Lin',pc:'BH22 8SE',area:'Ferndown',job:'Soakaway flooding',src:'Facebook',ch:'wa',v:390,stage:'New',ai:true,t:'12:44'},
+ {id:14,n:'Oliver Hart',pc:'BH8 9QT',area:'Charminster',job:'Blocked toilet',src:'Google Ads',ch:'sms',v:145,stage:'New',ai:true,t:'12:50'},
+ {id:15,n:'Mia Turner',pc:'BH25 5RR',area:'New Milton',job:'Drain repair',src:'Google',ch:'phone',v:480,stage:'Booked',ai:true,t:'10:40'},
+ {id:16,n:'Seaview Hotel',pc:'BH1 2BU',area:'East Cliff',job:'Kitchen drains, quarterly plan',src:'Website',ch:'mail',v:1800,stage:'Qualified',ai:false,t:'Mon'}
+];
+const STAGES=['New','Qualified','Quoted','Booked','Done','Paid'];
+const SRC_T={'Google Ads':'v','Google':'c','Facebook':'p','Checkatrade':'a','Phone':'n','Website':'g','Referral':'g','Returning':'g'};
+let INV=[
+ {no:2241,n:'Chris Wood',amt:125,due:'Paid',days:0,st:'Paid'},
+ {no:2238,n:'Anna Clarke',amt:210,due:'Paid',days:0,st:'Paid'},
+ {no:2236,n:'Kate Moss',amt:165,due:'Today',days:0,st:'Sent'},
+ {no:2231,n:'Ben Fenn',amt:240,due:'21 days overdue',days:21,st:'Overdue'},
+ {no:2229,n:'Coast Lettings',amt:1240,due:'9 days overdue',days:9,st:'Overdue'},
+ {no:2227,n:'M. Okafor',amt:310,due:'14 days overdue',days:14,st:'Overdue'},
+ {no:2225,n:'Seaview Hotel',amt:450,due:'In 3 days',days:0,st:'Sent'},
+ {no:2219,n:'R. Daniels',amt:185,due:'32 days overdue',days:32,st:'Overdue'},
+ {no:2214,n:'Harbour Kitchen',amt:620,due:'Paid',days:0,st:'Paid'},
+ {no:2210,n:'Dorset Homes Ltd',amt:2860,due:'In 12 days',days:0,st:'Sent'}
+];
+const CONVS=[
+ {id:1,n:'Laura Grant',ch:'wa',t:'12:31',st:'ai',prev:'There\'s a really bad smell coming from the drain in the garden',msgs:[['in','Hi, there\'s a really bad smell coming from the drain in our back garden, been like it for a week','12:31'],['ai','Hi Laura, thanks for messaging First Local. Sorry about the smell. Is the water in the drain sitting high, or does it look clear?','12:31'],['in','It looks like it\'s sitting quite high actually','12:33'],['ai','Thanks, that usually means a partial blockage further down. I can get an engineer to you tomorrow in Southbourne: 9:00am or 11:30am?','12:33']],f:{pc:'BH6 3TT',job:'Drain smell / partial blockage',urg:'Standard',val:'£150 est.',src:'Facebook'},sum:'Partial blockage likely. AI offered two slots tomorrow with Dan. Waiting on customer.'},
+ {id:2,n:'Priya Shah',sub:'Coast Lettings',ch:'mail',t:'10:15',st:'human',prev:'We manage 40 flats across Boscombe and Southbourne…',msgs:[['in','Hi, we manage 40 flats across Boscombe and Southbourne. We need a CCTV drain survey at one block before a refurb, and possibly ongoing maintenance.','10:15'],['ai','Hi Priya, thank you. I\'ve booked a call with Laura, who looks after our commercial clients, for tomorrow at 10am, and sent a short form for the block\'s access details.','10:16'],['sys','Supervisor: high-value lead (est. £4,800/yr). Routed to Laura.',''],['out','Hi Priya, Laura here. Looking forward to tomorrow. I\'ll bring examples of the survey reports we send to agents.','10:40']],f:{pc:'BH5 1EE',job:'CCTV survey + maintenance',urg:'Planned',val:'£4,800/yr est.',src:'Website'},sum:'Portfolio opportunity: 40 units. Call booked with Laura tomorrow 10am. Site form sent, not returned yet.'},
+ {id:3,n:'Rahul Patel',ch:'sms',t:'08:58',st:'ai',prev:'How much would it be to unblock a toilet?',msgs:[['in','How much would it be to unblock a toilet?','08:58'],['ai','Hi Rahul, a standard toilet unblock is a fixed £145, no call-out charge. I can book you in today at 3pm or tomorrow at 10am. Want me to reserve one?','08:58'],['sys','Follow-up 1 of 3 sent at 11:00',''],['ai','Hi Rahul, just checking in. Today\'s 3pm slot is still free if you need it.','11:00']],f:{pc:'BH1 4AA',job:'Toilet blockage',urg:'Standard',val:'£145',src:'Checkatrade'},sum:'Quoted £145. Follow-up 1 of 3 sent. AI predicts 62% chance to book.'},
+ {id:4,n:'Grace Lin',ch:'wa',t:'12:44',st:'ai',prev:'Our soakaway keeps flooding the lawn when it rains',msgs:[['in','Our soakaway keeps flooding the lawn every time it rains. Can someone take a look?','12:44'],['ai','Hi Grace, that sounds like the soakaway may be silted up or failing. Sam covers Ferndown and can do a soakaway check on Thursday at 1pm. Shall I book that?','12:44']],f:{pc:'BH22 8SE',job:'Soakaway failure',urg:'Standard',val:'£390 est.',src:'Facebook'},sum:'Possible soakaway failure. Upsell to CCTV survey likely. Slot offered Thursday 1pm.'},
+ {id:5,n:'James Weller',ch:'phone',t:'07:12',st:'done',prev:'Emergency handled by Mike',msgs:[['sys','Voice agent answered at 07:12 · flagged EMERGENCY',''],['in','(call) Sewage is coming up through our downstairs toilet','07:12'],['ai','(call) I\'m treating this as an emergency and connecting you to Mike, our on-call engineer, right now.','07:12'],['sys','Transferred to Mike · job created · owner notified',''],['out','Mike here, I\'m 10 minutes away. Please don\'t run any taps.','07:14']],f:{pc:'BH9 2LP',job:'Sewage backup (internal)',urg:'EMERGENCY',val:'£340',src:'Phone'},sum:'Emergency resolved at 08:05. Invoice sent. Review request scheduled after payment.'},
+ {id:6,n:'Oliver Hart',ch:'sms',t:'12:50',st:'ai',prev:'Booked ✅ Tomorrow 2pm',msgs:[['in','Toilet blocked, Charminster, can you come tomorrow?','12:50'],['ai','Hi Oliver, yes. Mike is in Charminster tomorrow: 2pm or 4pm?','12:50'],['in','2pm','12:51'],['ai','Booked ✅ Tomorrow 2pm. You\'ll get a reminder in the morning and a text when Mike is on his way.','12:51']],f:{pc:'BH8 9QT',job:'Toilet blockage',urg:'Standard',val:'£145',src:'Google Ads'},sum:'Booked in 61 seconds, no human needed.'}
+];
+const CALLS=[
+ ['13:02','07700 900 118','Blocked drain, Poole','Booked · Lee, tomorrow 9am','g','1:48','Positive'],
+ ['12:20','01202 555 041','Price question, toilet','Quoted £145 · follow-up set','a','0:56','Neutral'],
+ ['11:47','07700 900 552','Seaview Hotel, quarterly plan','Transferred to Laura','v','2:31','Positive'],
+ ['10:40','07700 900 909','Drain repair, New Milton','Booked · Dan, Fri 11am','g','2:05','Positive'],
+ ['09:15','07700 900 333','Complaint: engineer late','Escalated to Chloe','r','1:12','Frustrated'],
+ ['07:12','07700 900 412','Sewage inside, Winton','EMERGENCY · Mike transferred','r','0:48','Urgent'],
+ ['02:14','01202 555 777','Harbour Kitchen, sewage','EMERGENCY · on-call','r','1:05','Urgent']
+];
+const AGENTS=[
+ {k:'chat',t:'v',n:'Reception agent',d:'WhatsApp, SMS, web chat, email',a:142,s:96,c:94,now:'Replying to Laura Grant (Southbourne)'},
+ {k:'phone',t:'c',n:'Voice agent',d:'Inbound and callback calls',a:38,s:93,c:91,now:'On a call · 07700 900 118'},
+ {k:'cal',t:'g',n:'Booking agent',d:'Diaries, zones, routes',a:71,s:98,c:97,now:'Filling Sam\'s Thursday afternoon'},
+ {k:'quote',t:'a',n:'Quotes agent',d:'Prices and follow-ups',a:29,s:91,c:88,now:'Follow-up 2 of 3 to Tom Bose'},
+ {k:'pound',t:'p',n:'Accounts agent',d:'Invoices, chasers, Xero',a:24,s:99,c:99,now:'Syncing 6 payments to Xero'},
+ {k:'star',t:'a',n:'Reviews agent',d:'Reviews and repeat work',a:11,s:97,c:95,now:'Drafting reply to 5★ review'}
+];
+let AUTOS=[
+ ['Missed call text-back',['Missed call'],['Text in 10s','Log lead'],48,true,'capture'],
+ ['24/7 lead reply',['New message'],['AI qualifies','Offer 2 slots','Book'],142,true,'capture'],
+ ['Emergency triage',['Keywords: sewage, flooding'],['Page on-call','Transfer call','Alert owner'],3,true,'convert'],
+ ['Quote follow-up',['Quote sent'],['2h nudge','1 day','3 days','Mark lost'],29,true,'convert'],
+ ['Booking confirmations',['Job booked'],['Confirm text','Day-before reminder','On my way'],71,true,'schedule'],
+ ['Late engineer reshuffle',['Engineer 20+ min late'],['AI reshuffle','Text customers'],2,true,'schedule'],
+ ['CCTV report delivery',['Survey complete'],['Build PDF','Email customer','Attach to job'],4,true,'job'],
+ ['Invoice on job done',['Job marked done'],['Invoice + pay link','Sync to Xero'],19,true,'paid'],
+ ['Payment chasers',['Invoice overdue'],['Day 3','Day 7','Day 14','Flag Chloe'],9,true,'paid'],
+ ['Review request',['Invoice paid'],['Wait 2h','Ask for review','AI drafts reply'],11,true,'grow'],
+ ['Annual maintenance',['12 months since jetting'],['Reminder','Offer slot'],6,true,'grow'],
+ ['Daily owner briefing',['Every day 6pm'],['Summarise day','Send to Jake'],1,true,'owner']
+];
+let LEARN=[
+ {t:'Ask for parking details in flats',w:'Engineers lost 11 min per flat job finding parking in BH1 and BH5.',a:[['Before',71],['After',92]],m:'on-time arrivals',st:'Live'},
+ {t:'Follow up quotes at 2 hours, not next day',w:'Tested on 50% of quotes for 14 days.',a:[['Next day',34],['2 hours',46]],m:'quotes accepted',st:'Live'},
+ {t:'Ask insurance customers for a claim number first',w:'Insurance jobs stalled 3.2 days on average waiting for claim details.',a:[['Current',100],['Suggested',38]],m:'days to start (relative)',st:'Needs approval'},
+ {t:'Offer CCTV survey on repeat blockages',w:'Customers with 2+ blockages in 12 months book a survey 41% of the time when offered.',a:[['Not offered',6],['Offered',41]],m:'surveys booked',st:'Needs approval'}
+];
+let REVIEWS=[
+ {n:'Kate M.',s:5,t:'Lee was brilliant. Booked on WhatsApp in a minute, he turned up early and sorted the gully in 20 minutes.',r:'Thanks so much Kate! Glad Lee got it sorted quickly. We\'ll pass your kind words on.',sent:false,ago:'2 hours ago',src:'Google'},
+ {n:'Anna C.',s:5,t:'Really easy from start to finish. Got reminders, a text when he was on the way, and paid by link.',r:'Thank you Anna, that\'s exactly how we want it to feel. Hope the drains stay clear!',sent:false,ago:'Yesterday',src:'Google'},
+ {n:'R. Daniels',s:3,t:'Job done fine but engineer was 40 minutes late.',r:'Thanks for the honest feedback, and sorry about the wait. We\'ve since added automatic texts so you\'ll always know if an engineer is running late.',sent:false,ago:'3 days ago',src:'Google'},
+ {n:'Chris W.',s:5,t:'Fast, friendly and fair price. Will use again.',r:'Thanks Chris! Great to hear.',sent:true,ago:'4 days ago',src:'Facebook'}
+];
+
+/* ============ nav ============ */
+const NAV=[
+ ['Overview','#635bff',[['home','home','Command centre'],['inbox','inbox','Inbox',['5','ai']],['pipeline','pipe','Leads pipeline',['16','']]]],
+ ['Operations','#00b8f0',[['dispatch','van','Dispatch & map'],['emerg','alert','Emergencies',['1','hot']],['quotes','quote','Quotes']]],
+ ['Customers','#00a86b',[['customers','users','Customers'],['commercial','bld','Commercial & agents']]],
+ ['Money','#ec4fae',[['invoices','pound','Invoices & payments',['4','hot']]]],
+ ['Team','#0891b2',[['team','users','Team & HR',['2','']],['rota','cal','Saturdays & van checks'],['feedback','star','Feedback & ratings']]],
+ ['AI','#7c3aed',[['agents','bot','AI agents'],['calls','phone','Voice agent calls'],['autos','bolt','Automations'],['learn','brain','Learning',['2','ai']]]],
+ ['Growth','#f59e0b',[['reviews','star','Reviews'],['reports','chart','Reports']]]
+];
+const TITLES={};
+$('#nav').innerHTML=NAV.map(([g,c,items])=>`<div class="grp" style="--c:${c}">${g}</div>`+items.map(([id,ic,t,ct])=>{TITLES[id]=[g,t];return `<button class="nv" data-p="${id}" style="--c:${c}">${ico(ic)}${t}${ct?`<span class="ct ${ct[1]}">${ct[0]}</span>`:''}</button>`}).join('')).join('');
+$$('.nv').forEach(b=>b.onclick=()=>go(b.dataset.p));
+let page='home';
+function go(p){
+  page=p;$$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  const [g,t]=TITLES[p];$('#crumb').innerHTML=`${g} / <b>${t}</b>`;
+  const v=$('#view');v.className='view'+(p==='inbox'?' full':'');v.scrollTop=0;
+  v.innerHTML=`<div class="page-in" style="${p==='inbox'?'width:100%;height:100%;display:flex':''}">${PAGES[p]()}</div>`;
+  (AFTER[p]||(()=>{}))();
+  history.replaceState(null,'','#'+p);
+}
+const PAGES={},AFTER={};
+
+/* ============ pages ============ */
+let leadsToday=118,bookedToday=71;
+PAGES.home=()=>{
+  const hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  return `<div class="hrow"><div><h1>${gr}, <b>Jake.</b></h1><p class="sub">Here's First Local right now. The agents have handled <b>${leadsToday}</b> enquiries today.</p></div><div style="display:flex;gap:8px"><span class="live"><i></i>Live</span></div></div>
+  <div class="grid4">
+   <div class="card kpi"><small>${ico('inbox')} Leads today</small><div class="v num" id="kLeads">${leadsToday}</div><div class="d">↑ 14% vs last Saturday</div>${spark([60,72,68,90,84,96,101,118])}</div>
+   <div class="card kpi"><small>${ico('cal')} Booked today</small><div class="v num" id="kBooked">${bookedToday}</div><div class="d">60% booked by AI alone</div>${spark([40,44,50,47,58,62,66,71],'#00a86b')}</div>
+   <div class="card kpi"><small>${ico('clock')} Avg first reply</small><div class="v num">11s</div><div class="d">was 3h 40m on spreadsheets</div>${spark([30,22,18,15,14,12,12,11],'#00b8f0')}</div>
+   <div class="card kpi"><small>${ico('pound')} Revenue this week</small><div class="v num">£18,420</div><div class="d n">£4,860 outstanding · 4 overdue</div>${spark([8,9.5,11,12.4,14,15.1,17,18.4],'#ec4fae')}</div>
+  </div>
+  <div class="dash">
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card brief"><div style="display:flex;align-items:center;gap:8px;position:relative;z-index:1">${tag('v','AI briefing')}<small style="color:var(--soft)">updated 2 min ago</small></div>
+     <p><b>Busy but under control.</b> 118 enquiries, 0 missed. Mike's 07:12 sewage emergency in Winton is resolved. Lee is 25 minutes ahead in Poole, so the Booking agent moved a 3pm job forward. <b>Coast Lettings (40 flats)</b> is the biggest opportunity this week: Laura's call is tomorrow at 10am. <b>4 invoices are overdue (£1,975)</b>, the chasers are running and R. Daniels has been flagged to Chloe.</p>
+     <div class="acts"><button class="btn v sm" onclick="openAI('What needs my attention today?')">${ico('spark')}What needs me today?</button><button class="btn sm" onclick="go('invoices')">View overdue</button><button class="btn sm" onclick="go('dispatch')">Open dispatch</button></div></div>
+    <div class="card"><div class="ch"><h3>Leads vs booked · last 14 days</h3><div class="seg"><button class="on">14 days</button><button>30 days</button><button>Year</button></div></div><div style="padding:0 14px 14px" id="mainChart"></div></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card"><div class="ch"><h3>Agent activity</h3><span class="live"><i></i>Live</span></div><div class="feed" id="homeFeed"></div></div>
+    <div class="card"><div class="ch"><h3>Engineers now</h3><button class="btn sm" onclick="go('dispatch')">${ico('map')}Map</button></div><div class="engs">${ENG.map(e=>`<div class="eng">${av(e.n,34)}<div class="two"><b>${e.n}</b><small>${e.job}</small></div>${tag(e.st==='On job'?'g':e.st==='Driving'?'c':'n',e.st,1)}</div>`).join('')}</div></div>
+   </div>
+  </div>`;
+};
+let FEED=[
+ ['chat','v','Reception agent booked <b>Oliver Hart</b> (BH8) in 61 seconds','Booking agent · 12:51'],
+ ['shield','a','QA agent scored 142 conversations today · average <b>96/100</b>','QA agent · 12:45'],
+ ['van','c','Lee is 25 min ahead. <b>3pm job moved to 2:30pm</b>, customer agreed by text','Supervisor · 12:20'],
+ ['pound','p','<b>£1,240</b> chaser sent to Coast Lettings (9 days overdue)','Accounts agent · 12:00'],
+ ['star','a','New <b>5★ review</b> from Kate M. Reply drafted for approval','Reviews agent · 11:48'],
+ ['alert','r','Complaint call from R. Daniels <b>escalated to Chloe</b> with full history','Voice agent · 09:15'],
+ ['phone','r','<b>EMERGENCY</b> sewage in Winton. Mike transferred in 6 seconds','Voice agent · 07:12']
+];
+function renderFeed(){const el=$('#homeFeed');if(el)el.innerHTML=FEED.slice(0,9).map(f=>`<div class="fi">${icb(f[0],f[1])}<p>${f[2]}<small>${f[3]}</small></p></div>`).join('')}
+AFTER.home=()=>{
+  renderFeed();
+  const L=[61,72,58,80,77,91,66,84,98,102,88,95,109,118],B=[38,44,35,49,47,56,40,52,61,64,55,59,67,71];
+  const W=760,H=220,pad=30,mx=130,x=i=>pad+i*(W-pad*2)/13,y=v=>H-24-v/mx*(H-50);
+  const line=a=>a.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const area=a=>line(a)+`L${x(13)} ${H-24}L${x(0)} ${H-24}Z`;
+  const days=['29','30','1','2','3','4','5','6','7','8','9','10','11','12'];
+  $('#mainChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#635bff" stop-opacity=".22"/><stop offset="1" stop-color="#635bff" stop-opacity="0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00b8f0" stop-opacity=".18"/><stop offset="1" stop-color="#00b8f0" stop-opacity="0"/></linearGradient></defs>
+   ${[0,40,80,120].map(v=>`<line x1="${pad}" x2="${W-pad}" y1="${y(v)}" y2="${y(v)}" stroke="#eef1f6"/><text x="${pad-8}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#8193aa">${v}</text>`).join('')}
+   ${days.map((d,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#8193aa">${d}</text>`).join('')}
+   <path d="${area(L)}" fill="url(#ga)"/><path d="${area(B)}" fill="url(#gb)"/>
+   <path d="${line(L)}" fill="none" stroke="#635bff" stroke-width="2.4" stroke-linecap="round" class="draw"/><path d="${line(B)}" fill="none" stroke="#00b8f0" stroke-width="2.4" stroke-linecap="round" class="draw"/>
+   <circle cx="${x(13)}" cy="${y(118)}" r="5" fill="#635bff" stroke="#fff" stroke-width="2"/><circle cx="${x(13)}" cy="${y(71)}" r="5" fill="#00b8f0" stroke="#fff" stroke-width="2"/>
+   <g font-size="11.5" fill="#425466"><circle cx="${pad+6}" cy="14" r="4" fill="#635bff"/><text x="${pad+16}" y="18">Leads</text><circle cx="${pad+76}" cy="14" r="4" fill="#00b8f0"/><text x="${pad+86}" y="18">Booked</text></g></svg>`;
+  $$('#mainChart .draw').forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.animate([{strokeDashoffset:l},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})});
+};
+
+/* inbox */
+let convSel=1;
+const CHI={wa:['wa','#25d366'],sms:['chat','#635bff'],mail:['mail','#00b8f0'],phone:['phone','#f59e0b']};
+PAGES.inbox=()=>`<div class="inbox">
+ <div class="ilist"><div class="hd"><h3 style="font-size:16px;font-weight:600">Inbox</h3><div class="seg" style="margin-top:10px"><button class="on">All</button><button>AI handling</button><button>Needs you</button></div></div><div class="items" id="convList"></div></div>
+ <div class="thread" id="thread"></div>
+ <div class="ctx" id="ctx"></div></div>`;
+function renderConvList(){$('#convList').innerHTML=CONVS.map(c=>`<div class="conv ${c.id===convSel?'on':''}" data-id="${c.id}">${av(c.n,36)}<span class="ch-ic" style="background:${CHI[c.ch][1]}">${ico(CHI[c.ch][0],'#fff',3)}</span><div class="two"><b><span>${c.n}</span><time>${c.t}</time></b><p>${c.prev}</p>${c.st==='ai'?tag('v','AI handling',1):c.st==='human'?tag('a','With Laura',1):tag('g','Resolved',1)}</div></div>`).join('');
+ $$('.conv').forEach(e=>e.onclick=()=>{convSel=+e.dataset.id;renderConvList();renderThread()})}
+function renderThread(){
+ const c=CONVS.find(x=>x.id===convSel);
+ $('#thread').innerHTML=`<div class="hd">${av(c.n,38)}<div><b>${c.n}</b><small>${c.sub?c.sub+' · ':''}${{wa:'WhatsApp',sms:'SMS',mail:'Email',phone:'Phone call'}[c.ch]} · ${c.f.pc}</small></div><div style="margin-left:auto;display:flex;gap:8px;align-items:center">${c.st==='ai'?`<span class="live" style="color:var(--violet)"><i style="background:var(--violet)"></i>AI is handling this</span><button class="btn sm" id="takeover">Take over</button>`:''}<button class="btn sm" onclick="openDrawerLead('${c.n}')">Open profile</button></div></div>
+ <div class="msgs" id="msgs">${c.msgs.map(m=>m[0]==='sys'?`<div class="msg sys">— ${m[1]} —</div>`:`<div class="msg ${m[0]==='in'?'in':'out'} ${m[0]==='ai'?'ai':''}">${m[1]}<div class="meta">${m[0]==='ai'?ico('spark','currentColor',2).replace('<svg','<svg width="11" height="11"')+' AI agent · ':m[0]==='out'?'Team · ':''}${m[2]}</div></div>`).join('')}</div>
+ <div class="compose">${c.st!=='done'?`<div class="sug">${ico('spark')}<span><b>Suggested next:</b> ${c.id===3?'Send follow-up 2 at 2pm with today\'s last free slot.':c.id===2?'Send Priya the agent portal demo before tomorrow\'s call.':'Confirm the slot and send a booking link.'}</span><button class="btn sm v" style="margin-left:auto" id="useSug">Use</button></div>`:''}<form class="row" id="cmp"><input id="cmpIn" placeholder="Reply as First Local… (AI pauses while you type)"><button class="btn p">Send</button></form></div>`;
+ const m=$('#msgs');m.scrollTop=m.scrollHeight;
+ $('#ctx').innerHTML=`<h4>AI summary</h4><div class="aisum">${c.sum}</div><h4>Captured by AI</h4>${[['Postcode',c.f.pc],['Job',c.f.job],['Urgency',c.f.urg],['Value',c.f.val],['Source',c.f.src]].map(([k,v])=>`<div class="kv"><span>${k}</span><b style="${v==='EMERGENCY'?'color:var(--red)':''}">${v}</b></div>`).join('')}<h4>Quick actions</h4><div style="display:flex;flex-direction:column;gap:8px"><button class="btn sm" onclick="toast('Booking agent','Slot held for ${c.n.split(' ')[0]} · confirmation ready','cal','g')">${ico('cal')}Hold a slot</button><button class="btn sm" onclick="toast('Quotes agent','Quote drafted from your price list','quote','a')">${ico('quote')}Draft quote</button><button class="btn sm" onclick="toast('Supervisor','Assigned to Chloe with full history','users','v')">${ico('users')}Assign to a person</button></div>`;
+ const tk=$('#takeover');if(tk)tk.onclick=()=>{c.st='human';c.msgs.push(['sys','Jake took over · AI paused','']);renderConvList();renderThread();toast('Supervisor','AI paused on this chat. It will resume if no reply in 15 min.','eye','v')};
+ const us=$('#useSug');if(us)us.onclick=()=>{$('#cmpIn').value=c.id===3?'Hi Rahul, our last free slot today is 3pm. Want me to pop you in?':c.id===2?'Hi Priya, ahead of tomorrow here\'s a quick look at the portal our agents use to track every property.':'Great, that\'s booked in. You\'ll get a confirmation text now.';$('#cmpIn').focus()};
+ $('#cmp').onsubmit=e=>{e.preventDefault();const v=$('#cmpIn').value.trim();if(!v)return;c.msgs.push(['out',v,'now']);c.prev=v;renderThread();renderConvList()};
+}
+AFTER.inbox=()=>{renderConvList();renderThread()};
+
+/* pipeline */
+PAGES.pipeline=()=>`<div class="hrow"><div><h1>Leads <b>pipeline</b></h1><p class="sub">Drag a card to move it. Every move is logged and the right automation fires.</p></div><div style="display:flex;gap:8px"><div class="seg" id="srcSeg"><button class="on" data-s="all">All sources</button><button data-s="Google Ads">Google Ads</button><button data-s="Facebook">Facebook</button><button data-s="Website">Website</button></div></div></div>
+ <div class="kanban" id="kanban"></div>`;
+let srcF='all';
+function renderKanban(){
+ $('#kanban').innerHTML=STAGES.map(s=>{const ls=LEADS.filter(l=>l.stage===s&&(srcF==='all'||l.src===srcF));return `<div class="kcol" data-s="${s}"><h4>${s}<span>${ls.length} · ${gbp(ls.reduce((a,l)=>a+l.v,0))}</span></h4>${ls.map(l=>`<div class="kc" draggable="true" data-id="${l.id}"><div style="display:flex;justify-content:space-between;gap:6px"><b>${l.n}</b>${l.em?tag('r','EMERG'):''}</div><small>${l.job} · ${l.area}</small><div class="ft">${tag(SRC_T[l.src]||'n',l.src)}<span class="val">${gbp(l.v)}</span></div>${l.ai?`<div style="margin-top:7px">${tag('v','AI managed')}</div>`:''}</div>`).join('')}</div>`}).join('');
+ $$('.kc').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('id',c.dataset.id);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag');c.onclick=()=>openDrawerLead(LEADS.find(l=>l.id==c.dataset.id).n)});
+ $$('.kcol').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const l=LEADS.find(x=>x.id==e.dataTransfer.getData('id'));if(!l||l.stage===col.dataset.s)return;l.stage=col.dataset.s;renderKanban();const msg={Quoted:'Quote follow-up sequence started',Booked:'Confirmation + reminders scheduled',Done:'Invoice and payment link sent',Paid:'Synced to Xero · review request in 2h',Qualified:'Assigned to the right engineer zone',New:'Back in the AI reply queue'}[l.stage];toast('Automation',`${l.n} → ${l.stage}. ${msg}.`,'bolt','v')}});
+}
+AFTER.pipeline=()=>{renderKanban();$$('#srcSeg button').forEach(b=>b.onclick=()=>{srcF=b.dataset.s;$$('#srcSeg button').forEach(x=>x.classList.toggle('on',x===b));renderKanban()})};
+
+/* dispatch */
+PAGES.dispatch=()=>`<div class="hrow"><div><h1>Dispatch <b>& map</b></h1><p class="sub">Today · 5 engineers · 23 jobs · AI keeps every van in its zone.</p></div><div style="display:flex;gap:8px"><button class="btn" onclick="toast('Booking agent','Next free emergency slot: Mike, 3:40pm','cal','g')">${ico('cal')}Find a slot</button><button class="btn v" id="optimise">${ico('spark')}AI optimise routes</button></div></div>
+ <div class="disp">
+  <div class="card gantt"><div class="gt"><div class="ghead"><div></div><div class="hours">${Array.from({length:12},(_,i)=>`<span>${(7+i)%12||12}${7+i<12?'am':'pm'}</span>`).join('')}</div></div>
+   ${ENG.map(e=>`<div class="grow"><div class="who">${av(e.n,30)}<div><b>${e.n.split(' ')[0]}</b><small>${e.z.split(' · ')[0]}</small></div></div><div class="lane" id="lane-${e.id}"></div></div>`).join('')}</div></div>
+  <div class="card"><div class="ch"><h3>Live map · Bournemouth & Poole</h3><span class="live"><i></i>GPS</span></div><div class="mapc" id="mapc"></div></div>
+ </div>`;
+const BT={v:['#f1f0ff','#4f46e5'],a:['#fff6e0','#b45309'],g:['#e3f8f0','#047857'],c:['#e6f8ff','#0369a1'],r:['#ffeef2','#d61f45'],p:['#fdeef7','#be185d']};
+function renderLanes(shift){
+ ENG.forEach(e=>{const ln=$('#lane-'+e.id);if(!ln)return;ln.innerHTML=(JOBS[e.id]||[]).map((j,i)=>{let st=j[0];if(shift&&shift[e.id]&&shift[e.id][i]!=null)st=shift[e.id][i];return `<div class="blk" style="left:${st/12*100}%;width:${j[1]/12*100}%;background:${BT[j[4]][0]};color:${BT[j[4]][1]}" onclick="toast('${e.n}','${j[2]} · ${j[3]}','van','c')"><b>${j[2]}</b><small>${j[3]}</small></div>`}).join('')});
+ const now=6.1/12*100;ENG.forEach((e,i)=>{const ln=$('#lane-'+e.id);if(ln)ln.insertAdjacentHTML('beforeend',`<div class="now ${i?'nb':''}" style="left:${now}%"></div>`)});
+}
+function renderMap(){
+ const zones=[['Wimborne',95,70,62,'#f59e0b'],['Ferndown',215,80,58,'#f59e0b'],['Poole',90,205,72,'#00a86b'],['Bournemouth',230,215,78,'#ef3b5d'],['Christchurch',330,200,58,'#635bff']];
+ const vans=[['dan',345,195,'#635bff'],['mike',255,180,'#ef3b5d'],['lee',110,215,'#00a86b'],['sam',210,95,'#f59e0b'],['ryan',265,250,'#00b8f0']];
+ $('#mapc').innerHTML=`<svg viewBox="0 0 380 420"><defs><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".25"/></filter></defs>
+  <path d="M0 300 C60 290 90 330 140 318 C190 306 220 290 270 296 C320 302 350 280 380 286 L380 420 L0 420Z" fill="#cfe9f7"/>
+  <path d="M0 300 C60 290 90 330 140 318 C190 306 220 290 270 296 C320 302 350 280 380 286" fill="none" stroke="#a9d6ef" stroke-width="2"/>
+  <text x="190" y="370" text-anchor="middle" font-size="11" fill="#5b8fb0" letter-spacing="3">POOLE BAY</text>
+  ${zones.map(z=>`<circle cx="${z[1]}" cy="${z[2]}" r="${z[3]}" fill="${z[4]}" fill-opacity=".07" stroke="${z[4]}" stroke-opacity=".35" stroke-dasharray="4 5"/><text x="${z[1]}" y="${z[2]-z[3]+16}" text-anchor="middle" font-size="11" font-weight="600" fill="#425466">${z[0]}</text>`).join('')}
+  <path d="M110 215 C150 210 190 200 255 180 S330 190 345 195" fill="none" stroke="#c7cfdc" stroke-width="1.5" stroke-dasharray="3 5"/>
+  ${vans.map(v=>`<g class="van" id="van-${v[0]}" style="transform:translate(${v[1]}px,${v[2]}px)"><circle r="16" fill="${v[3]}" fill-opacity=".15"><animate attributeName="r" values="12;20;12" dur="2.4s" repeatCount="indefinite"/></circle><circle r="10" fill="${v[3]}" filter="url(#sh)"/><text y="4" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">${v[0][0].toUpperCase()}</text></g>`).join('')}
+  <g transform="translate(16,394)" font-size="10.5" fill="#425466">${ENG.map((e,i)=>`<circle cx="${i*72}" cy="0" r="4" fill="${e.c}"/><text x="${i*72+8}" y="4">${e.n.split(' ')[0]}</text>`).join('')}</g></svg>`;
+}
+let vanT;
+AFTER.dispatch=()=>{renderLanes();renderMap();
+ clearInterval(vanT);vanT=setInterval(()=>{if(page!=='dispatch'){clearInterval(vanT);return}const m=$('#van-mike');if(m){const t=Date.now()/2400;m.style.transform=`translate(${250+Math.sin(t)*14}px,${170+Math.cos(t)*10}px)`}},2400);
+ $('#optimise').onclick=async()=>{const b=$('#optimise');b.innerHTML=ico('refresh')+'Optimising…';await sleep(900);renderLanes({dan:[0.5,2.0,3.4,5.0,7.0],mike:[0,1.3,2.8,4.1,6.4],lee:[0.3,2.4,3.6,5.4]});b.innerHTML=ico('check')+'Optimised';toast('Booking agent','Routes re-ordered by postcode. <b>47 min less driving</b> today, 2 customers moved 30 min earlier and notified.','van','g');addAlert('van','g','Booking agent','Routes optimised: 47 min of driving saved today.')};
+};
+
+/* emergencies */
+PAGES.emerg=()=>`<div class="hrow"><div><h1><b>Emergencies</b></h1><p class="sub">Flooding, sewage and commercial shutdowns go straight to whoever is on call, day or night.</p></div><div style="display:flex;gap:8px;align-items:center">${tag('g','Average transfer time 6s',1)}</div></div>
+ <div class="grid3" style="margin-bottom:16px">
+  <div class="card kpi"><small>Live now</small><div class="v">1</div><div class="d n">Mike en route, 6 min</div></div>
+  <div class="card kpi"><small>This month</small><div class="v">23</div><div class="d">all answered in under 10s</div></div>
+  <div class="card kpi"><small>On call tonight</small><div class="v" style="font-size:22px;margin-top:10px">Mike Rowe</div><div class="d n">then Lee from 7am</div></div>
+ </div>
+ <div class="card" style="overflow:hidden">
+  <div class="ch"><h3>Emergency log</h3><small>AI detects: sewage, flooding, overflowing, commercial kitchen down</small></div>
+  <table><tr><th>When</th><th>Customer</th><th>Problem</th><th>Detected by</th><th>Handed to</th><th>Status</th></tr>
+  ${[['Now','Ellie Park · BH10','Water rising in basement','WhatsApp keywords','Mike · 6 min away','r','Live'],['07:12','James Weller · BH9','Sewage through toilet','Voice agent','Mike · 6s transfer','g','Resolved 08:05'],['02:14','Harbour Kitchen · BH13','Kitchen drains backing up','Voice agent (night)','On-call · 9s','g','Resolved 03:40'],['Thu 22:40','Seaview Hotel · BH1','Car park flooding','Voice agent (night)','Lee · 11s','g','Resolved'],['Thu 18:05','Unit 4, Nuffield · BH17','Collapsed drain, unit closed','Web chat','Mike · 8s','g','Resolved']].map(r=>`<tr><td class="num">${r[0]}</td><td><b style="font-weight:500">${r[1]}</b></td><td>${r[2]}</td><td>${tag('v',r[3])}</td><td>${r[4]}</td><td>${tag(r[5],r[6],1)}</td></tr>`).join('')}</table>
+ </div>`;
+
+/* quotes */
+PAGES.quotes=()=>`<div class="hrow"><div><h1><b>Quotes</b></h1><p class="sub">Standard jobs are priced instantly from your price list. The AI predicts which quotes will win.</p></div><button class="btn v" onclick="toast('Quotes agent','Follow-ups sent to 3 open quotes','quote','a')">${ico('bolt')}Nudge all open</button></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Open quotes</small><div class="v">14</div><div class="d n">£15,980 total</div></div>
+  <div class="card kpi"><small>Win rate (30 days)</small><div class="v">46%</div><div class="d">↑ from 34% since 2h follow-up</div></div>
+  <div class="card kpi"><small>Instant quotes today</small><div class="v">22</div><div class="d n">from your price list</div></div>
+  <div class="card kpi"><small>Waiting on a person</small><div class="v">2</div><div class="d n">large commercial</div></div>
+ </div>
+ <div class="card" style="overflow:hidden"><table><tr><th>Customer</th><th>Job</th><th>Value</th><th>Follow-up</th><th>AI win chance</th><th>Owner</th></tr>
+ ${[['Rahul Patel','Toilet blockage','£145','1 of 3 · next 2pm',62,'AI'],['Tom Bose','Pre-purchase CCTV','£295','2 of 3 · today',71,'AI'],['Dorset Homes Ltd','Annual maintenance, 22 units','£6,200','Laura · call Tue',58,'Laura'],['Seaview Hotel','Quarterly kitchen drains','£1,800','Proposal sent',66,'Laura'],['Grace Lin','Soakaway check','£390','Slot offered',78,'AI'],['Neil Ford','Drain relining, 6m','£1,450','3 of 3 · tomorrow',29,'AI'],['Ruth Allen','Gully + jetting','£210','1 of 3 · next 4pm',55,'AI']].map(r=>`<tr class="click" onclick="openDrawerLead('${r[0]}')"><td><div class="two"><b>${r[0]}</b></div></td><td>${r[1]}</td><td class="num"><b style="font-weight:500">${r[2]}</b></td><td>${r[3]}</td><td style="width:180px"><div style="display:flex;align-items:center;gap:8px"><div class="prog" style="flex:1"><i style="width:${r[4]}%;background:${r[4]>65?'linear-gradient(90deg,#3ee0a3,#00a86b)':r[4]>45?'linear-gradient(90deg,#8f88ff,#635bff)':'linear-gradient(90deg,#ffc56b,#f59e0b)'}"></i></div><span class="num" style="font-size:12px;width:32px">${r[4]}%</span></div></td><td>${r[5]==='AI'?tag('v','AI agent'):tag('a',r[5])}</td></tr>`).join('')}</table></div>`;
+
+/* customers */
+const CUST=[['Sarah Harris','BH23 1JD · Christchurch','Domestic',2,'£370','Today'],['Coast Lettings','BH5 · 40 properties','Letting agent',14,'£8,940','Today'],['Harbour Kitchen','BH13 7HU · Sandbanks','Commercial',6,'£3,210','Today'],['Kate Moss','BH14 0DX · Parkstone','Domestic',3,'£495','Yesterday'],['Seaview Hotel','BH1 2BU · East Cliff','Commercial',9,'£5,600','Mon'],['James Weller','BH9 2LP · Winton','Domestic',1,'£340','Today'],['Dorset Homes Ltd','BH15 · 22 units','Housing',4,'£2,860','Tue'],['Anna Clarke','BH2 5RR · Westbourne','Domestic',2,'£420','Mon'],['Ben Fenn','BH7 6PL · Boscombe','Domestic',1,'£240','Yesterday'],['Tom Bose','BH21 1BW · Wimborne','Domestic',0,'£0','Today']];
+PAGES.customers=()=>`<div class="hrow"><div><h1><b>Customers</b></h1><p class="sub">2,846 customers imported from 6 spreadsheets, de-duplicated by AI.</p></div><div style="display:flex;gap:8px"><div class="search" style="width:260px;margin:0">${ico('eye')}Filter customers…</div></div></div>
+ <div class="card" style="overflow:hidden"><table><tr><th>Customer</th><th>Type</th><th>Jobs</th><th>Lifetime value</th><th>Last contact</th><th></th></tr>
+ ${CUST.map(c=>`<tr class="click" onclick="openDrawerLead('${c[0]}')"><td><div style="display:flex;gap:11px;align-items:center">${av(c[0],32)}<div class="two"><b>${c[0]}</b><small>${c[1]}</small></div></div></td><td>${tag(c[2]==='Domestic'?'n':c[2]==='Commercial'?'p':'c',c[2])}</td><td class="num">${c[3]}</td><td class="num"><b style="font-weight:500">${c[4]}</b></td><td>${c[5]}</td><td style="text-align:right;color:var(--soft)">›</td></tr>`).join('')}</table></div>`;
+
+/* commercial */
+PAGES.commercial=()=>`<div class="hrow"><div><h1>Commercial <b>& agents</b></h1><p class="sub">Contracts, properties and scheduled maintenance for your bigger accounts. Each one gets its own live portal.</p></div><button class="btn v" onclick="toast('Supervisor','Portal invite sent to Coast Lettings','home','v')">${ico('bld')}Send portal invite</button></div>
+ <div class="grid3">${[['Coast Lettings','Letting agent · Boscombe & Southbourne',40,'£8,940','CCTV at Block C · Tue','c',82],['Seaview Hotel','Hotel · East Cliff',1,'£5,600','Quarterly kitchen jetting · 14 Jan','p',100],['Harbour Kitchen','Restaurant · Sandbanks',1,'£3,210','Grease trap service · 3 Jan','a',64],['Dorset Homes Ltd','Housing association · Poole',22,'£2,860','Annual survey proposal · Tue','g',35],['Bay Property Co.','Block management · Westbourne',18,'£4,120','Gully clearance round · 20 Dec','v',90],['Nuffield Units','Industrial estate · BH17',12,'£3,780','Interceptor check · Feb','n',55]].map(a=>`<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:12px;align-items:center">${icb('bld',a[5])}<div><b style="font-size:15px">${a[0]}</b><div style="font-size:12px;color:var(--soft)">${a[1]}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="background:var(--bg);border-radius:11px;padding:9px 11px"><small style="color:var(--soft);font-size:11px">Properties</small><b style="display:block;font-size:17px;font-weight:500">${a[2]}</b></div><div style="background:var(--bg);border-radius:11px;padding:9px 11px"><small style="color:var(--soft);font-size:11px">This year</small><b style="display:block;font-size:17px;font-weight:500">${a[3]}</b></div></div><div style="font-size:12.5px;color:var(--muted)">${ico('cal').replace('<svg','<svg width="13" height="13" style="vertical-align:-2px;margin-right:5px"')}Next: ${a[4]}</div><div><div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft);margin-bottom:5px"><span>Maintenance plan done</span><span>${a[6]}%</span></div><div class="prog"><i style="width:${a[6]}%"></i></div></div></div>`).join('')}</div>`;
+
+/* invoices */
+PAGES.invoices=()=>{const od=INV.filter(i=>i.st==='Overdue');return `<div class="hrow"><div><h1>Invoices <b>& payments</b></h1><p class="sub">Invoices go out when a job is marked done. Synced to Xero every 15 minutes.</p></div><div style="display:flex;gap:8px;align-items:center">${tag('g','Xero synced 3 min ago',1)}<button class="btn v" id="chaseAll">${ico('bolt')}Chase all overdue</button></div></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Paid this week</small><div class="v">£18,420</div><div class="d">84% paid by link</div></div>
+  <div class="card kpi"><small>Outstanding</small><div class="v">£${INV.filter(i=>i.st!=='Paid').reduce((a,i)=>a+i.amt,0).toLocaleString('en-GB')}</div><div class="d n">${INV.filter(i=>i.st!=='Paid').length} invoices</div></div>
+  <div class="card kpi"><small>Overdue</small><div class="v" style="color:${od.length?'var(--red)':'var(--green)'}" id="odAmt">£${od.reduce((a,i)=>a+i.amt,0).toLocaleString('en-GB')}</div><div class="d n" id="odN">${od.length} overdue · chasers running</div></div>
+  <div class="card kpi"><small>Average days to pay</small><div class="v">2.4</div><div class="d">was 19 days</div></div>
+ </div>
+ <div class="card" style="overflow:hidden"><table><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Due</th><th>Chaser</th><th>Status</th></tr>
+ ${INV.map(i=>`<tr><td class="num">#${i.no}</td><td><b style="font-weight:500">${i.n}</b></td><td class="num">${gbp(i.amt)}</td><td>${i.due}</td><td>${i.st==='Overdue'?(i.days>28?tag('r','Flagged to Chloe'):tag('a',`Day ${i.days>14?14:i.days>7?7:3} sent`)):i.st==='Sent'?tag('n','Scheduled'):'<span style="color:var(--soft)">·</span>'}</td><td>${tag(i.st==='Paid'?'g':i.st==='Overdue'?'r':'c',i.st,1)}</td></tr>`).join('')}</table></div>`};
+AFTER.invoices=()=>{$('#chaseAll').onclick=async()=>{const b=$('#chaseAll');b.innerHTML=ico('refresh')+'Sending…';await sleep(900);b.innerHTML=ico('check')+'Chasers sent';toast('Accounts agent','Polite chasers sent to <b>4 customers</b> with payment links. Ben Fenn paid £240 just now.','pound','p');const bf=INV.find(i=>i.no===2231);bf.st='Paid';bf.due='Paid';setTimeout(()=>go('invoices'),1600)}};
+
+/* agents */
+PAGES.agents=()=>`<div class="hrow"><div><h1>AI <b>agents</b></h1><p class="sub">Six specialist agents do the work. A QA agent checks everything. A supervisor manages them all.</p></div><span class="live"><i></i>All agents running</span></div>
+ <div class="agrid">
+  <div class="card sup"><div class="l"><div style="display:flex;gap:12px;align-items:center">${icb('eye','v')}<div><b style="font-size:17px">Supervisor agent</b><div style="font-size:12.5px;color:var(--soft)">Manages, corrects and escalates</div></div></div>
+   <div class="grid3" style="margin-top:16px;gap:10px">${[['Interventions today','7'],['Escalated to people','3'],['Mistakes caught','2']].map(s=>`<div style="background:#fff;border-radius:12px;padding:10px 12px;box-shadow:var(--shadow-sm)"><small style="font-size:11.5px;color:var(--soft)">${s[0]}</small><b style="display:block;font-size:22px;font-weight:400">${s[1]}</b></div>`).join('')}</div>
+   <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-top:14px">The supervisor reads every QA score. If an agent is unsure, wrong or a customer is unhappy, it steps in, fixes it, and tells the right person.</p></div>
+   <div class="r"><div class="feed" style="max-height:260px">${[['shield','a','QA scored a chat 62/100: Reception said Ferndown wasn\'t covered. <b>Supervisor fixed the area map</b> and re-checked 6 chats.','09:41'],['van','c','Mike running 40 min late. <b>Reshuffled 2 jobs</b> and texted both customers.','11:30'],['quote','a','Quotes agent unsure on a 12-unit job. <b>Handed to Laura</b> with a summary.','12:11'],['alert','r','Frustrated caller detected. <b>Escalated to Chloe</b> in 4 seconds.','09:15']].map(f=>`<div class="fi">${icb(f[0],f[1])}<p>${f[2]}<small>${f[3]}</small></p></div>`).join('')}</div></div></div>
+  ${AGENTS.map((a,i)=>`<div class="card agc"><div class="top2">${icb(a.k,a.t)}<div><b>${a.n}</b><small>${a.d}</small></div><button class="tog on" style="margin-left:auto" data-i="${i}"></button></div>
+   <div class="stats"><div><b>${a.a}</b><small>actions today</small></div><div><b>${a.s}</b><small>QA score</small></div><div><b>${a.c}%</b><small>confidence</small></div></div>
+   <div class="now2"><span class="live" style="flex:none"><i></i></span><span id="agnow-${i}">${a.now}</span></div></div>`).join('')}
+ </div>`;
+AFTER.agents=()=>{$$('.agc .tog').forEach(t=>t.onclick=()=>{t.classList.toggle('on');const a=AGENTS[+t.dataset.i];const on=t.classList.contains('on');$('#agnow-'+t.dataset.i).textContent=on?a.now:'Paused · work routed to the office team';toast('Supervisor',`${a.n} ${on?'resumed':'paused'}. ${on?'':'Its work is now going to the team.'}`,'eye','v')})};
+
+/* calls */
+PAGES.calls=()=>`<div class="hrow"><div><h1>Voice agent <b>calls</b></h1><p class="sub">Every call answered, recorded, transcribed and summarised. Callers are told they're speaking to an AI assistant.</p></div></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Calls today</small><div class="v">38</div><div class="d">0 missed</div></div>
+  <div class="card kpi"><small>Booked on the call</small><div class="v">21</div><div class="d">55% of calls</div></div>
+  <div class="card kpi"><small>Out of hours</small><div class="v">6</div><div class="d n">2 emergencies</div></div>
+  <div class="card kpi"><small>Average call</small><div class="v">1:42</div><div class="d n">no hold time</div></div>
+ </div>
+ <div class="card" style="overflow:hidden"><table><tr><th>Time</th><th>Caller</th><th>About</th><th>Outcome</th><th>Length</th><th>Mood</th><th></th></tr>
+ ${CALLS.map((c,i)=>`<tr class="click" onclick="openCall(${i})"><td class="num">${c[0]}</td><td class="num">${c[1]}</td><td>${c[2]}</td><td>${tag(c[4],c[3],1)}</td><td class="num">${c[5]}</td><td>${c[6]}</td><td><button class="btn sm">${ico('play')}Listen</button></td></tr>`).join('')}</table></div>`;
+
+/* automations */
+let autoSel=1;
+PAGES.autos=()=>`<div class="hrow"><div><h1><b>Automations</b></h1><p class="sub">${AUTOS.filter(a=>a[4]).length} workflows live · ${AUTOS.reduce((s,a)=>s+a[3],0)} runs today · 99.6% success</p></div><button class="btn v" onclick="toast('Automation builder','Describe a workflow in plain English and the AI builds it','bolt','v')">${ico('spark')}New with AI</button></div>
+ <div class="card" style="overflow:hidden;margin-bottom:16px"><div class="ch"><h3 id="bTitle"></h3><button class="btn sm" id="bRun">${ico('play')}Test run</button></div><div class="builder" id="builder"></div></div>
+ <div class="card" style="overflow:hidden"><table><tr><th>Workflow</th><th>Flow</th><th>Runs today</th><th>On</th></tr>
+ ${AUTOS.map((a,i)=>`<tr class="click" data-i="${i}"><td><b style="font-weight:500">${a[0]}</b></td><td><div class="flow">${a[1].map(t=>`<span class="fn tr">${ico('bolt').replace('<svg','<svg width="12" height="12"')}${t}</span>`).join('')}<span class="fa">→</span>${a[2].map(s=>`<span class="fn ${/AI/.test(s)?'ai':''}">${s}</span>`).join('<span class="fa">→</span>')}</div></td><td class="num">${a[3]}</td><td><button class="tog ${a[4]?'on':''}" data-t="${i}"></button></td></tr>`).join('')}</table></div>`;
+function renderBuilder(){
+ const a=AUTOS[autoSel];$('#bTitle').textContent=a[0];
+ const steps=[['Trigger',a[1][0],'When this happens','a']].concat(a[2].map(s=>[/AI/.test(s)?'AI step':'Action',s,/AI/.test(s)?'Claude reads the message and decides':/text|Text|nudge|Confirm|Reminder|Ask|day|Day|On my way|Offer|Email/.test(s)?'Sends via SMS / WhatsApp':/Xero/.test(s)?'Accounts sync':'Updates the CRM',/AI/.test(s)?'v':'n']));
+ const W=$('#builder').clientWidth||900,n=steps.length,gap=Math.min(250,(W-80)/n);
+ const nw=Math.min(210,gap-30);
+ $('#builder').innerHTML=`<svg id="bsvg" style="position:absolute;inset:0;width:100%;height:100%"></svg>`+steps.map((s,i)=>`<div class="bn" id="bn${i}" style="left:${40+i*gap}px;top:${(i%2?220:120)}px;animation-delay:${i*.08}s;width:${nw}px"><div class="k" style="color:${TONE[s[3]][1]}">${s[0]}</div><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')+`<div style="position:absolute;left:24px;bottom:18px;font-size:12px;color:var(--soft)">${a[3]} runs today · last run 2 min ago · avg 4.2s</div>`;
+ let d='';for(let k=0;k<n-1;k++){const A=$('#bn'+k),B=$('#bn'+(k+1));const x1=A.offsetLeft+A.offsetWidth,y1=A.offsetTop+A.offsetHeight/2,x2=B.offsetLeft,y2=B.offsetTop+B.offsetHeight/2,mx=(x1+x2)/2;d+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="#b9c1d0" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${x2}" cy="${y2}" r="4" fill="#635bff"/>`}
+ $('#bsvg').innerHTML=d;
+}
+AFTER.autos=()=>{renderBuilder();$$('tr[data-i]').forEach(r=>r.onclick=e=>{if(e.target.closest('.tog'))return;autoSel=+r.dataset.i;renderBuilder()});
+ $$('[data-t]').forEach(t=>t.onclick=()=>{const i=+t.dataset.t;AUTOS[i][4]=!AUTOS[i][4];t.classList.toggle('on');toast('Automation',`${AUTOS[i][0]} ${AUTOS[i][4]?'switched on':'paused'}`,'bolt','v')});
+ $('#bRun').onclick=async()=>{const n=$$('.bn');for(const b of n){b.classList.add('run');await sleep(450);b.classList.remove('run')}toast('Test run','All steps passed in 3.8s. Nothing was sent to a real customer.','check','g')}};
+
+/* learning */
+PAGES.learn=()=>`<div class="hrow"><div><h1>The system <b>is learning</b></h1><p class="sub">It spots patterns across every call and chat, tests changes on a share of leads, and asks before anything goes live.</p></div></div>
+ <div style="display:flex;flex-direction:column;gap:14px" id="learnList"></div>`;
+function renderLearn(){$('#learnList').innerHTML=LEARN.map((l,i)=>`<div class="card lr"><div><div style="display:flex;gap:10px;align-items:center">${icb('brain',l.st==='Live'?'g':'v')}<b style="font-size:15px">${l.t}</b>${l.st==='Live'?tag('g','Live',1):tag('a','Needs approval',1)}</div><p style="color:var(--muted);font-size:13.5px;margin:10px 0 0 42px;line-height:1.5">${l.w}</p>${l.st!=='Live'?`<div style="display:flex;gap:8px;margin:12px 0 0 42px"><button class="btn sm v" data-ok="${i}">${ico('check')}Approve</button><button class="btn sm" data-no="${i}">Not now</button></div>`:''}</div>
+ <div class="ab"><small style="font-size:11.5px;color:var(--soft)">${l.m}</small>${l.a.map((x,j)=>`<div><span style="color:var(--muted)">${x[0]}</span><div class="tr"><i style="width:${x[1]}%;background:${j?'linear-gradient(90deg,#8f88ff,#635bff)':'#c9cfdb'}"></i></div><b class="num">${x[1]}${l.m.includes('relative')?'':'%'}</b></div>`).join('')}</div></div>`).join('');
+ $$('[data-ok]').forEach(b=>b.onclick=()=>{LEARN[+b.dataset.ok].st='Live';renderLearn();toast('Supervisor','Change approved. Rolling out to 100% of leads.','brain','g')});
+ $$('[data-no]').forEach(b=>b.onclick=()=>{LEARN.splice(+b.dataset.no,1);renderLearn();toast('Supervisor','Suggestion dismissed. The system won\'t suggest it again for 30 days.','brain','n')});}
+AFTER.learn=renderLearn;
+
+/* reviews */
+PAGES.reviews=()=>`<div class="hrow"><div><h1><b>Reviews</b></h1><p class="sub">Requests go out after payment. The AI drafts every reply for a one-tap approve.</p></div></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Google rating</small><div class="v">4.9 <span class="stars" style="font-size:16px">★★★★★</span></div><div class="d">↑ from 4.6</div></div>
+  <div class="card kpi"><small>Reviews this month</small><div class="v">47</div><div class="d">was 6 a month</div></div>
+  <div class="card kpi"><small>Request → review</small><div class="v">31%</div><div class="d n">sent 2h after payment</div></div>
+  <div class="card kpi"><small>Replied</small><div class="v">100%</div><div class="d n">average 40 min</div></div>
+ </div>
+ <div class="card" id="revList"></div>`;
+function renderRev(){$('#revList').innerHTML=REVIEWS.map((r,i)=>`<div class="rv"><div style="display:flex;gap:11px;align-items:center">${av(r.n,34)}<div><b>${r.n}</b> <span class="stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</span><div style="font-size:12px;color:var(--soft)">${r.src} · ${r.ago}</div></div>${r.s<4?`<span style="margin-left:auto">${tag('a','Flagged to Jake')}</span>`:''}</div><p style="margin:10px 0 0 45px;line-height:1.5">${r.t}</p><div class="reply ${r.sent?'sent':''}" style="margin-left:45px"><b style="font-size:11.5px;color:${r.sent?'var(--green)':'var(--violet)'}">${r.sent?'Reply posted':'AI draft reply'}</b><br>${r.r}${!r.sent?`<div style="display:flex;gap:6px;margin-top:9px"><button class="btn sm v" data-post="${i}">Post reply</button><button class="btn sm">Edit</button></div>`:''}</div></div>`).join('');
+ $$('[data-post]').forEach(b=>b.onclick=()=>{REVIEWS[+b.dataset.post].sent=true;renderRev();toast('Reviews agent','Reply posted to Google','star','a')})}
+AFTER.reviews=renderRev;
+
+/* reports */
+PAGES.reports=()=>`<div class="hrow"><div><h1><b>Reports</b></h1><p class="sub">Last 30 days · everything pulled live from the CRM.</p></div><div class="seg"><button>7 days</button><button class="on">30 days</button><button>Quarter</button></div></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Leads</small><div class="v">3,412</div><div class="d">0 missed</div></div>
+  <div class="card kpi"><small>Booked</small><div class="v">1,987</div><div class="d">58% conversion</div></div>
+  <div class="card kpi"><small>Revenue</small><div class="v">£71,840</div><div class="d">↑ 22% vs last month</div></div>
+  <div class="card kpi"><small>Office hours handled by AI</small><div class="v">1,180</div><div class="d n">about 8 full-time roles</div></div>
+ </div>
+ <div class="grid3" style="grid-template-columns:1fr 1fr 1fr">
+  <div class="card"><div class="ch"><h3>Lead sources</h3><small>leads · booked %</small></div><div class="bars">${[['Google Ads',1240,61,'#635bff'],['Google search',780,58,'#00b8f0'],['Facebook',520,49,'#ec4fae'],['Phone (direct)',410,66,'#f59e0b'],['Checkatrade',260,44,'#0a2540'],['Referrals',202,72,'#00a86b']].map(r=>`<div class="br"><span>${r[0]}</span><div class="tr"><i data-w="${r[1]/1240*100}" style="background:${r[3]}"></i></div><b>${r[1]}<small style="color:var(--soft);font-weight:400"> ${r[2]}%</small></b></div>`).join('')}</div></div>
+  <div class="card"><div class="ch"><h3>Revenue by area</h3><small>£ · 30 days</small></div><div class="bars">${[['Bournemouth',21400],['Poole',17900],['Christchurch',11200],['Ferndown',7800],['Wimborne',6900],['Commercial',6640]].map((r,i)=>`<div class="br"><span>${r[0]}</span><div class="tr"><i data-w="${r[1]/21400*100}" style="background:linear-gradient(90deg,#8f88ff,${['#635bff','#00b8f0','#00a86b','#f59e0b','#ec4fae','#0a2540'][i]})"></i></div><b>${gbp(r[1])}</b></div>`).join('')}</div></div>
+  <div class="card"><div class="ch"><h3>Lead to paid</h3><small>30 days</small></div><div class="funnel">${[['Leads',3412,'#635bff'],['Replied in 60s',3412,'#5a6bff'],['Qualified',2610,'#3b82f6'],['Booked',1987,'#0ea5e9'],['Paid',1902,'#00a86b']].map(f=>`<div class="fs" data-w="${f[1]/3412*100}" style="width:20%;background:${f[2]}"><span>${f[0]}</span><span>${f[1].toLocaleString('en-GB')}</span></div>`).join('')}</div></div>
+ </div>`;
+AFTER.reports=()=>{setTimeout(()=>{$$('.br .tr i').forEach(i=>i.style.width=i.dataset.w+'%');$$('.fs').forEach(f=>f.style.width=Math.max(48,f.dataset.w)+'%')},60)};
+
+
+/* ============ team & HR ============ */
+const STAFF=[['Abby','Operations manager','Office','14 Mar','4 yrs','g'],['Chloe Price','Escalations lead','Office','2 Jan','3 yrs','g'],['Laura West','Commercial and accounts','Office','22 Dec','2 yrs','g'],['Dan Hughes','Engineer · Christchurch','Field','15 Dec','5 yrs','g'],['Mike Rowe','Engineer · on call','Field','8 Feb','6 yrs','g'],['Lee Barnes','Engineer · Poole','Field','30 Apr','1 yr','g'],['Sam Cole','Engineer · Ferndown','Field','19 Jun','New starter','a'],['Ryan Price','CCTV specialist','Field','3 Sep','New starter','a']];
+let NOTICES=[['Emergency jobs need a photo before leaving site','From Monday',[1,1,1,1,1,0,1,0]],['Christmas party: Friday 18th, The Larder House','Reminder',[1,1,1,1,1,1,1,1]],['New van check process: 3 photos every morning','Process',[1,1,1,1,1,1,0,1]]];
+PAGES.team=()=>`<div class="hrow"><div><h1>Team <b>& HR</b></h1><p class="sub">Everyone in one place. Birthdays fill in automatically and the HR agent reminds you before each one.</p></div><button class="btn v" onclick="toast('HR agent','New starter invite sent. They\\'ll get the app, the handbook and their first Saturday picks.','users','v')">${ico('users')}Add a starter</button></div>
+ <div class="grid3" style="margin-bottom:16px">
+  <div class="card" style="padding:18px;background:linear-gradient(135deg,#fff,#fdeef7)"><small style="color:var(--muted);font-size:12.5px">Next birthday</small><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${av('Dan Hughes',44)}<div><b style="font-size:17px">Dan Hughes</b><div style="font-size:12.5px;color:var(--soft)">Tuesday 15 Dec · turning 34</div></div></div><button class="btn sm" style="margin-top:14px" onclick="toast('HR agent','Card and cake added to Abby\\'s list for Monday','star','p')">🎂 Plan something</button></div>
+  <div class="card kpi"><small>Team</small><div class="v">8</div><div class="d n">3 office · 5 field</div></div>
+  <div class="card kpi"><small>New starters onboarding</small><div class="v">2</div><div class="d n">Sam 80% · Ryan 55%</div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px">
+  <div class="card" style="overflow:hidden"><div class="ch"><h3>Staff</h3><small>birthdays auto-filled from onboarding</small></div><table><tr><th>Name</th><th>Role</th><th>Birthday</th><th>With us</th></tr>${STAFF.map(p=>`<tr class="click" onclick="toast('HR agent','${p[0]}: contract, ID and training records on file','users','v')"><td><div style="display:flex;gap:10px;align-items:center">${av(p[0],30)}<b style="font-weight:500">${p[0]}</b></div></td><td>${p[1]}</td><td>${p[3]==='15 Dec'?tag('p','🎂 '+p[3]):p[3]}</td><td>${p[4]==='New starter'?tag('a','New starter'):p[4]}</td></tr>`).join('')}</table></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="card"><div class="ch"><h3>New starters</h3><small>onboarding checklist</small></div><div style="padding:0 18px 16px;display:flex;flex-direction:column;gap:14px">${[['Sam Cole',80,'Handbook ✓ · Van training ✓ · Shadow days 4/5'],['Ryan Price',55,'Handbook ✓ · CCTV kit sign-off · Shadow days 2/5']].map(x=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><b style="font-weight:500">${x[0]}</b><span style="color:var(--soft)">${x[1]}%</span></div><div class="prog"><i style="width:${x[1]}%"></i></div><small style="font-size:11.5px;color:var(--soft);display:block;margin-top:5px">${x[2]}</small></div>`).join('')}</div></div>
+   <div class="card"><div class="ch"><h3>Notices</h3><small>must be acknowledged</small></div><div style="padding:0 18px 16px;display:flex;flex-direction:column;gap:10px">${NOTICES.map(nt=>{const k=nt[2].filter(Boolean).length;return `<div style="padding:11px 12px;border-radius:12px;background:var(--bg)"><div style="font-size:13px;font-weight:500">${nt[0]}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px;color:var(--soft)"><span>${nt[1]}</span>${k===8?tag('g','All 8 acknowledged'):tag('a',k+'/8 · waiting on '+STAFF.filter((_,i)=>!nt[2][i]).map(x=>x[0].split(' ')[0]).join(', '))}</div></div>`}).join('')}<button class="btn sm" onclick="toast('Supervisor','New notice will pop up for everyone at their next login','alert','a')">+ New notice</button></div></div>
+  </div>
+ </div>`;
+
+PAGES.rota=()=>`<div class="hrow"><div><h1>Saturdays <b>& van checks</b></h1><p class="sub">Everyone works 2 Saturdays a month and picks them when they log in. Van photos are mandatory before the app unlocks.</p></div></div>
+ <div class="card" style="overflow:hidden;margin-bottom:16px"><div class="ch"><h3>Saturday rota · January</h3><small>picked in the app · synced to Google Sheets</small></div>
+ <table><tr><th>Name</th>${['2 Jan','9 Jan','16 Jan','23 Jan','30 Jan'].map(d=>`<th style="text-align:center">${d}</th>`).join('')}<th>Status</th></tr>
+ ${[['Dan Hughes',[1,0,1,0,0]],['Mike Rowe',[0,1,0,1,0]],['Lee Barnes',[1,0,0,1,0]],['Sam Cole',[0,0,0,0,0]],['Ryan Price',[0,1,0,0,1]],['Chloe Price',[0,0,1,0,1]]].map(([nm,d])=>{const c=d.filter(Boolean).length;return `<tr><td><div style="display:flex;gap:10px;align-items:center">${av(nm,28)}${nm}</div></td>${d.map(x=>`<td style="text-align:center">${x?'<span style="display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--violet-50);color:var(--violet);font-weight:600">✓</span>':'<span style="color:#d0d6e0">·</span>'}</td>`).join('')}<td>${c>=2?tag('g','2 picked',1):tag('a','Will be asked at login',1)}</td></tr>`}).join('')}</table></div>
+ <div class="card" style="overflow:hidden"><div class="ch"><h3>Van checks · today</h3><small>mileage · outside · inside</small></div>
+ <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:4px 18px 18px">${[['Dan Hughes','48,213','07:41',1],['Mike Rowe','61,904','07:12',1],['Lee Barnes','22,580','07:55',1],['Sam Cole','35,116','08:02',1],['Ryan Price','—','',0]].map(v=>`<div style="border:1px solid var(--line);border-radius:14px;padding:12px;${v[3]?'':'background:#fff7f8;border-color:#ffd3dc'}"><div style="display:flex;gap:8px;align-items:center">${av(v[0],26)}<b style="font-size:13px;font-weight:500">${v[0].split(' ')[0]}</b></div><div style="display:flex;gap:5px;margin:10px 0">${['#1f2937','#cbd5e1','#94a3b8'].map(c=>`<div style="flex:1;height:38px;border-radius:8px;background:${v[3]?c:'#f1f3f7'};display:grid;place-items:center;color:${v[3]?'#fff':'#c3cad6'};font-size:10px">${v[3]?'📷':'—'}</div>`).join('')}</div><div style="font-size:12px;color:var(--muted)">${v[3]?`Mileage <b>${v[1]}</b><br><span style="color:var(--soft)">done ${v[2]}</span>`:'<b style="color:var(--red)">Not done</b><br><span style="color:var(--soft)">app locked until done</span>'}</div></div>`).join('')}</div></div>`;
+
+let FB=[['Kate M.','Lee Barnes',5,'Lee was brilliant, really tidy.','Google'],['Oliver H.','Mike Rowe',5,'Spot on, explained everything.','Google'],['R. Daniels','Mike Rowe',3,'Engineer was 40 minutes late.','Private'],['Anna C.','Dan Hughes',5,'Easy from start to finish.','Google'],['Ben F.','Sam Cole',4,'Good job but left a bit of mess by the drain.','Private'],['Chris W.','Lee Barnes',5,'Fast and friendly.','Google']];
+PAGES.feedback=()=>`<div class="hrow"><div><h1>Feedback <b>& ratings</b></h1><p class="sub">Every customer rates the job and the engineer. 5 stars go to your Google page. Anything less comes privately to you.</p></div></div>
+ <div class="grid4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Requests sent this month</small><div class="v">412</div><div class="d n">2 hours after each job</div></div>
+  <div class="card kpi"><small>5★ sent to Google</small><div class="v">128</div><div class="d">rating up from 4.6 to 4.9</div></div>
+  <div class="card kpi"><small>Private feedback</small><div class="v">9</div><div class="d n">all reviewed by Abby</div></div>
+  <div class="card kpi"><small>Response rate</small><div class="v">34%</div><div class="d n">of customers reply</div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:16px">
+  <div class="card"><div class="ch"><h3>Engineer ratings</h3><small>last 30 days</small></div><div style="padding:0 18px 16px;display:flex;flex-direction:column;gap:12px">${[['Lee Barnes',4.97,61],['Dan Hughes',4.94,72],['Ryan Price',4.91,23],['Sam Cole',4.82,38],['Mike Rowe',4.76,80]].map((e,i)=>`<div style="display:flex;gap:11px;align-items:center"><span style="width:18px;font-size:12px;color:var(--soft);font-weight:600">${i+1}</span>${av(e[0],32)}<div style="flex:1"><b style="font-size:13px;font-weight:500">${e[0]}</b><div class="prog" style="margin-top:5px"><i style="width:${(e[1]-4)*100}%"></i></div></div><div style="text-align:right"><b style="font-size:14px">${e[1].toFixed(2)}★</b><small style="display:block;font-size:11px;color:var(--soft)">${e[2]} ratings</small></div></div>`).join('')}</div></div>
+  <div class="card" style="overflow:hidden"><div class="ch"><h3>Latest feedback</h3><small>where it went</small></div><table><tr><th>Customer</th><th>Engineer</th><th>Rating</th><th>Comment</th><th>Sent to</th></tr>${FB.map(f=>`<tr><td>${f[0]}</td><td>${f[1].split(' ')[0]}</td><td><span style="color:#f5b301">${'★'.repeat(f[2])}</span><span style="color:#dfe4ec">${'★'.repeat(5-f[2])}</span></td><td style="color:var(--muted);font-size:13px">${f[3]}</td><td>${f[4]==='Google'?tag('g','Google page',1):tag('a','Private · to you',1)}</td></tr>`).join('')}</table></div>
+ </div>`;
+
+/* ============ drawer ============ */
+function openDrawer(html){$('#drawer').innerHTML=html;$('#drawer').classList.add('on');$('#scrim').classList.add('on');$$('#drawer .x').forEach(x=>x.onclick=closeAll)}
+function closeAll(){$('#drawer').classList.remove('on');$('#chat').classList.remove('on');$('#scrim').classList.remove('on');$('#npanel').classList.remove('on')}
+$('#scrim').onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openAI()}});
+function openDrawerLead(name){
+ const l=LEADS.find(x=>x.n.startsWith(name.split(' (')[0]))||{n:name,pc:'BH',area:'Bournemouth',job:'Drainage',src:'Google',v:0};
+ openDrawer(`<div class="dh">${av(l.n,46)}<div><b style="font-size:17px">${l.n}</b><div style="font-size:12.5px;color:var(--soft)">${l.pc} · ${l.area}</div></div><button class="x">${ico('x')}</button></div>
+ <div class="db"><div class="aisum">${ico('spark').replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;margin-right:6px;color:var(--violet)"')}<b style="color:var(--ink)">AI summary:</b> ${l.job}. Came in through ${l.src}. ${l.ai?'Handled end to end by the AI so far.':'A person is looking after this one.'} Prefers WhatsApp. No outstanding balance.</div>
+ <div class="grid3" style="gap:10px;margin:16px 0">${[['Jobs',l.v>1000?14:2],['Lifetime',gbp(l.v>1000?l.v*1.8:l.v+185)],['Rating',l.v>1000?'Account':'5★']].map(s=>`<div style="background:var(--bg);border-radius:12px;padding:10px 12px"><small style="font-size:11.5px;color:var(--soft)">${s[0]}</small><b style="display:block;font-size:18px;font-weight:500">${s[1]}</b></div>`).join('')}</div>
+ <h4 style="font-size:11.5px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px">Timeline</h4>
+ <div class="tline">${[['Enquiry via '+l.src,'Today '+(l.t||''),'var(--violet)'],['AI replied in 9 seconds','Reception agent','var(--violet)'],['Postcode matched to '+l.area+' zone','Booking agent','var(--cyan)'],['Slot booked and confirmed','Confirmation + reminder scheduled','var(--green)'],['Previous job: gully clear, paid by link','March 2026 · £165','var(--soft)'],['Left a 5★ Google review','March 2026','var(--amber)']].map(t=>`<div class="tl" style="--c:${t[2]}">${t[0]}<small>${t[1]}</small></div>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button class="btn v sm" onclick="closeAll();go('inbox')">${ico('chat')}Open conversation</button><button class="btn sm" onclick="toast('Booking agent','Next slot offered to ${l.n.split(' ')[0]}','cal','g')">${ico('cal')}Book job</button><button class="btn sm" onclick="toast('Quotes agent','Quote sent','quote','a')">${ico('quote')}Send quote</button></div></div>`);
+}
+function openCall(i){const c=CALLS[i];
+ openDrawer(`<div class="dh">${icb('phone',c[4])}<div><b style="font-size:16px">${c[2]}</b><div style="font-size:12.5px;color:var(--soft)">${c[0]} · ${c[1]} · ${c[5]}</div></div><button class="x">${ico('x')}</button></div>
+ <div class="db"><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg)"><button class="btn v sm" id="cplay">${ico('play')}Play</button><div id="cwave" style="display:flex;gap:2px;align-items:center;height:30px;flex:1">${Array.from({length:48},()=>`<i style="width:3px;border-radius:2px;background:#c9c5ff;height:${6+Math.random()*22}px;transition:background .2s"></i>`).join('')}</div><span class="num" style="font-size:12px;color:var(--soft)">${c[5]}</span></div>
+ <div class="aisum" style="margin-top:14px"><b style="color:var(--ink)">Summary:</b> ${c[2]}. Outcome: ${c[3]}. Caller mood: ${c[6].toLowerCase()}. ${c[4]==='r'?'Flagged by keywords and tone, transferred straight to a person.':'Everything logged to the customer record.'}</div>
+ <h4 style="font-size:11.5px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.07em;margin:18px 0 10px">Transcript</h4>
+ <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.5">${[['AI','First Local Drainage, I\'m the AI assistant. How can I help?'],['Caller','Hi, I\'ve got a problem with my drains, it\'s about '+c[2].toLowerCase()+'.'],['AI','Sorry to hear that. Can I take your postcode so I can check which engineer covers you?'],['Caller','Yes, it\'s BH'+(10+i)+'.'],['AI',c[4]==='r'?'Thank you. I\'m treating this as urgent and connecting you to a member of the team now.':'Thanks. I have a slot available. Shall I book that in and text you a confirmation?'],['Caller','Yes please, thank you.']].map(t=>`<div style="display:flex;gap:12px"><b style="width:52px;flex:none;font-size:12px;color:${t[0]==='AI'?'var(--violet)':'var(--soft)'};padding-top:2px">${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div></div>`);
+ $('#cplay').onclick=async()=>{const bars=$$('#cwave i');for(let k=0;k<bars.length;k++){bars[k].style.background='#635bff';await sleep(45)}};
+}
+
+/* ============ toasts + alerts ============ */
+function toast(who,txt,k='spark',t='v',actions){
+ const el=document.createElement('div');el.className='toast';el.innerHTML=`${icb(k,t)}<div style="flex:1"><span class="who">${who}</span><p>${txt}</p>${actions?`<div class="ta">${actions}</div>`:''}</div>`;
+ $('#toasts').prepend(el);while($('#toasts').children.length>3)$('#toasts').lastChild.remove();
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),350)},5200);
+}
+let NOTES=[['alert','r','Supervisor','R. Daniels invoice 32 days overdue. Flagged to Chloe.','12:05'],['brain','v','Learning','2 improvements are waiting for your approval.','11:30'],['star','a','Reviews agent','3-star review needs your eyes.','10:12']],unread=3;
+function addAlert(k,t,who,txt){NOTES.unshift([k,t,who,txt,'now']);unread++;$('#nbadge').textContent=unread;$('#nbadge').style.display='grid';renderNotes()}
+function renderNotes(){$('#nitems').innerHTML=NOTES.map(n=>`<div class="np">${icb(n[0],n[1])}<div><b>${n[2]}</b> ${n[3]}<small>${n[4]}</small></div></div>`).join('')}
+renderNotes();
+$('#bell').onclick=e=>{e.stopPropagation();$('#npanel').classList.toggle('on');unread=0;$('#nbadge').style.display='none'};
+$('#nclear').onclick=()=>{$('#npanel').classList.remove('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('#npanel')&&!e.target.closest('#bell'))$('#npanel').classList.remove('on')});
+const LIVE=[
+ ['chat','v','Reception agent','New WhatsApp lead from <b>Ellie Park</b> (BH10). Replied in 8 seconds.',()=>{leadsToday++;FEED.unshift(['chat','v','New lead <b>Ellie Park</b> (BH10) answered in 8s','Reception agent · now'])}],
+ ['alert','r','Supervisor','<b>Emergency:</b> water rising in a basement, BH10. Mike paged and on the way.',()=>{FEED.unshift(['alert','r','<b>EMERGENCY</b> BH10 basement. Mike paged in 6 seconds','Supervisor · now'])}],
+ ['cal','g','Booking agent','<b>Grace Lin</b> booked Thursday 1pm with Sam. Confirmation sent.',()=>{bookedToday++;FEED.unshift(['cal','g','<b>Grace Lin</b> booked Thursday 1pm with Sam','Booking agent · now'])}],
+ ['pound','p','Accounts agent','<b>Coast Lettings</b> paid £1,240 by link. Synced to Xero.',()=>{const c=INV.find(i=>i.no===2229);if(c){c.st='Paid';c.due='Paid'}FEED.unshift(['pound','p','<b>£1,240</b> received from Coast Lettings','Accounts agent · now'])}],
+ ['shield','a','QA agent','Reply to a price question scored 71/100 (too long). <b>Supervisor tightened the template.</b>',()=>{}],
+ ['van','c','Supervisor','Sam is 20 min behind. <b>Next customer texted</b> a new arrival time.',()=>{}],
+ ['star','a','Reviews agent','New <b>5★ review</b> from Oliver H. Reply drafted.',()=>{REVIEWS.unshift({n:'Oliver H.',s:5,t:'Booked by text in a minute and Mike was spot on. Great service.',r:'Thanks Oliver! Glad Mike sorted it. Here if you ever need us again.',sent:false,ago:'Just now',src:'Google'})}],
+ ['chat','v','Reception agent','<b>Rahul Patel</b> said yes to 3pm. Moved to Booked.',()=>{const l=LEADS.find(x=>x.id===4);if(l)l.stage='Booked';bookedToday++}]
+];
+let liveI=0;
+setInterval(()=>{const a=LIVE[liveI++%LIVE.length];a[4]();toast(a[2],a[3],a[0],a[1],a[2]==='Supervisor'&&a[0]==='alert'?`<button class="btn sm" onclick="go('emerg')">View</button>`:'');addAlert(a[0],a[1],a[2],a[3].replace(/<[^>]+>/g,''));
+ if(page==='home'){renderFeed();const k=$('#kLeads');if(k)k.textContent=leadsToday;const b=$('#kBooked');if(b)b.textContent=bookedToday}},14000);
+
+/* ============ AI chat ============ */
+const CHIPS=['What needs my attention today?','Who hasn\'t picked their Saturdays?','Any birthdays coming up?','Who owes us money?','Where is Mike right now?','How did we do this week?','Chase all overdue invoices','Book Grace Lin in','Which ads bring the best jobs?'];
+function openAI(q){$('#chat').classList.add('on');$('#scrim').classList.add('on');if(!$('#cbody').children.length)aiSay(`Hi Jake 👋 I can see every lead, call, job, engineer and invoice. Ask me anything, or tell me to do something.`);if(q)setTimeout(()=>ask(q),350);else setTimeout(()=>$('#cinput').focus(),400)}
+$('#aiOpen').onclick=()=>openAI();$('#search').onclick=()=>openAI();$('#aiClose').onclick=closeAll;
+$('#chips').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');$$('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#cform').onsubmit=e=>{e.preventDefault();const v=$('#cinput').value.trim();if(v){$('#cinput').value='';ask(v)}};
+function aiSay(html){const d=document.createElement('div');d.className='cm a';d.innerHTML=html;$('#cbody').appendChild(d);$('#cbody').scrollTop=1e6}
+async function ask(q){
+ const u=document.createElement('div');u.className='cm u';u.textContent=q;$('#cbody').appendChild(u);
+ const t=document.createElement('div');t.className='cm a';t.innerHTML='<div class="dots"><i></i><i></i><i></i></div>';$('#cbody').appendChild(t);$('#cbody').scrollTop=1e6;
+ await sleep(900+Math.random()*500);t.remove();aiSay(answer(q.toLowerCase()));
+}
+function answer(q){
+ const od=INV.filter(i=>i.st==='Overdue');
+ if(/attention|today|need me|priorit/.test(q))return `Three things need you today:<ul><li><b>Coast Lettings call</b> with Laura tomorrow 10am. Worth about £4,800 a year. I've prepped a summary.</li><li><b>R. Daniels</b> invoice is 32 days overdue and they left a 3★ review. Chloe has it, but a call from you would help.</li><li><b>2 learning suggestions</b> to approve (insurance claim numbers, CCTV upsell).</li></ul>Everything else is running on its own. 0 missed leads today.`;
+ if(/owe|overdue|unpaid|debt/.test(q)&&!/chase/.test(q))return `${od.length} invoices are overdue, <b>${gbp(od.reduce((a,i)=>a+i.amt,0))}</b> in total:<div class="mini">${od.map(i=>`<div><span>${i.n}</span><b>${gbp(i.amt)} · ${i.days}d</b></div>`).join('')}</div>Chasers are running on all of them. Want me to send another round now?`;
+ if(/chase/.test(q)){const n=od.length;od.forEach(i=>{if(i.no===2231){i.st='Paid';i.due='Paid'}});setTimeout(()=>toast('Accounts agent',`Chasers sent to ${n} customers with payment links`,'pound','p'),300);if(page==='invoices')setTimeout(()=>go('invoices'),800);return `Done. I've sent polite chasers with payment links to <b>${n} customers</b>. Ben Fenn has already paid £240.<div class="done">${ico('check').replace('<svg','<svg width="13" height="13"')} 4 messages sent · logged on each customer</div>`}
+ if(/mike|where.*(dan|lee|sam|ryan)|engineer/.test(q)){const nm=['dan','lee','sam','ryan','mike'].find(n=>q.includes(n))||'mike';const e=ENG.find(x=>x.id===nm);return `<b>${e.n}</b> is ${e.st.toLowerCase()}: ${e.job}. Covering ${e.z}. ${nm==='mike'?'He\'s on call tonight and has 2 jobs left today, both in BH9.':'He\'s on schedule for the rest of the day.'} <a href="#" onclick="closeAll();go('dispatch');return false" style="color:var(--violet)">Open the map →</a>`}
+ if(/week|how did we|revenue|money in|perform/.test(q))return `A strong week:<div class="mini"><div><span>Leads</span><b>742</b></div><div><span>Booked</span><b>431 (58%)</b></div><div><span>Revenue</span><b>£18,420</b></div><div><span>Avg first reply</span><b>11 seconds</b></div><div><span>Missed leads</span><b>0</b></div></div>Revenue is up 14% on last week, mostly from Poole and two commercial jobs.`;
+ if(/book|grace/.test(q)){const l=LEADS.find(x=>x.id===13);l.stage='Booked';setTimeout(()=>toast('Booking agent','Grace Lin booked Thursday 1pm with Sam','cal','g'),300);return `Booked <b>Grace Lin</b> (BH22, soakaway) for <b>Thursday 1pm with Sam</b>, who's already in Ferndown that day. Confirmation sent by WhatsApp and a reminder is set for the morning before.<div class="done">${ico('check').replace('<svg','<svg width="13" height="13"')} Job created · diary updated · customer notified</div>`}
+ if(/ads|source|best jobs|marketing/.test(q))return `Over the last 30 days:<div class="mini"><div><span>Google Ads</span><b>1,240 leads · 61% booked</b></div><div><span>Referrals</span><b>202 · 72% booked</b></div><div><span>Phone (direct)</span><b>410 · 66% booked</b></div><div><span>Facebook</span><b>520 · 49% booked</b></div></div>Google Ads brings the most volume. Referrals and commercial accounts bring the highest job values. I'd put more into the letting agent portal.`;
+ if(/saturday|rota/.test(q))return `<b>Sam Cole</b> hasn't picked his January Saturdays yet. The app will ask him first thing when he logs in tomorrow. Everyone else has 2 booked.`;
+ if(/birthday/.test(q))return `<b>Dan Hughes</b> turns 34 on Tuesday 15 Dec. I've put a card and cake on Abby's list for Monday. Next after that: Laura on 22 Dec.`;
+ if(/van|mileage/.test(q))return `4 of 5 van checks are in. <b>Ryan hasn't done his yet</b>, so his app is locked until he does. Mike's mileage is up 412 miles on last week, which is more than usual.`;
+ if(/emergenc/.test(q))return `1 live emergency right now: <b>Ellie Park, BH10</b>, water rising in a basement. Mike was paged in 6 seconds and is on the way. 23 emergencies this month, all answered in under 10 seconds.`;
+ if(/staff|team|save|saving/.test(q))return `The agents handled about <b>1,180 hours</b> of office work in the last 30 days. That's roughly 8 full-time roles. Your team of 3 spent their time on emergencies, commercial accounts and checking the AI.`;
+ if(/hi|hello|hey/.test(q))return `Hi Jake! Everything's running smoothly. 118 leads today, 0 missed. Want the quick briefing?`;
+ return `Here's what I found for "<i>${q}</i>": I've searched leads, jobs, calls and invoices. In the full system I'd answer this from your live data. Try asking about <b>overdue invoices</b>, <b>an engineer</b>, <b>this week's numbers</b> or tell me to <b>book a job</b>.`;
+}
+
+/* start */
+setTimeout(()=>toast('Supervisor','Good afternoon Jake. All 8 agents are running and 0 leads were missed today.','eye','v'),1200);
+const h=location.hash.slice(1);go(PAGES[h]?h:'home');
+</script>
+</body>
+</html>
