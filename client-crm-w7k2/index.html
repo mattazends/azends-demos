@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What a client CRM actually is</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --card:#FFFFFF; --ink:#0B0D12; --mute:#6B7280; --line:#E6E8EC;
+  --blue:#2F6BFF; --blue-soft:#EAF0FF; --green:#16A34A; --green-soft:#E8F7EE;
+  --amber:#D97706; --amber-soft:#FEF3E2; --red:#DC2626; --red-soft:#FDECEC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding-left:22px;padding-right:22px}
+section{padding:56px 0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:14px}
+h1{font-size:clamp(36px,8vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:300}
+h2{font-size:clamp(26px,5.6vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:300;margin-bottom:12px}
+h1 b,h2 b{font-weight:600}
+.lead{font-size:18px;color:var(--mute);margin-top:18px;max-width:560px}
+.sub{color:var(--mute);font-size:16px;max-width:560px}
+
+/* hero */
+.hero{padding-top:72px;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.01em;margin-bottom:56px}
+.brand i{width:7px;height:7px;border-radius:50%;background:#F5C518;box-shadow:0 0 12px #F5C51888;display:inline-block}
+
+/* phone-ish CRM mock */
+.mock{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(15,23,42,.25),0 2px 6px rgba(15,23,42,.04);overflow:hidden}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mock-top .t{font-weight:600;font-size:14px}
+.mock-top .pill{font-size:11px;font-weight:500;background:var(--green-soft);color:var(--green);padding:4px 10px;border-radius:999px}
+.board{display:flex;gap:10px;padding:16px;overflow-x:auto;scrollbar-width:none}
+.board::-webkit-scrollbar{display:none}
+.col{min-width:150px;flex:1;background:var(--bg);border-radius:14px;padding:10px}
+.col h4{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;margin:2px 4px 10px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px;font-size:12.5px;opacity:0;transform:translateY(8px);animation:in .5s ease forwards}
+.lc .n{font-weight:600;font-size:13px}
+.lc .m{color:var(--mute);font-size:11.5px;margin-top:2px}
+.lc .v{margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.tag{font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:999px}
+.tag.b{background:var(--blue-soft);color:var(--blue)} .tag.g{background:var(--green-soft);color:var(--green)} .tag.a{background:var(--amber-soft);color:var(--amber)}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%}
+.panel ul{list-style:none}
+.panel li{font-size:14.5px;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.panel li:first-child{border-top:0}
+.x{color:var(--red);font-weight:600} .ok{color:var(--green);font-weight:600}
+
+/* inside grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:18px;height:18px}
+.tile h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.tile p{font-size:13.5px;color:var(--mute);margin-top:4px}
+
+/* automations */
+.flow{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.step:first-child{border-top:0}
+.trig{font-size:11px;font-weight:600;background:var(--ink);color:#fff;padding:5px 10px;border-radius:999px;white-space:nowrap;margin-top:1px}
+.step p{font-size:15px}
+.step span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+
+/* money card */
+.money{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.money .lbl{font-size:12px;color:var(--amber);font-weight:600;background:var(--amber-soft);display:inline-block;padding:4px 10px;border-radius:999px}
+.money .big{font-size:clamp(40px,10vw,60px);font-weight:300;letter-spacing:-.04em;margin-top:14px;line-height:1}
+.money .big b{font-weight:600}
+.money .cap{color:var(--mute);font-size:14.5px;margin-top:8px}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{font-weight:600}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* compare */
+.cmp{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:14px;border-top:1px solid var(--line)}
+.cmp-row:first-child{border-top:0;background:var(--bg);font-weight:600;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.cmp-row div{padding:13px 14px}
+.cmp-row div:nth-child(3){color:var(--ink);font-weight:500}
+
+/* end */
+.end{text-align:center;padding:72px 0 90px}
+.end h2{max-width:520px;margin:0 auto 12px}
+.end .sub{margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;font-size:15px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding-bottom:40px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+@media (max-width:560px){
+  .ba{grid-template-columns:1fr}
+  .grid{gap:10px}
+  .tile{padding:15px}
+  .tile p{font-size:12.5px}
+  .tile h3{font-size:14.5px}
+  section{padding:44px 0}
+  .cmp-row{grid-template-columns:1.1fr 1fr 1fr;font-size:13px}
+  .cmp-row div{padding:12px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="brand"><i></i>Azends</div>
+  <div class="eyebrow">Free resource</div>
+  <h1>What a client CRM <b>actually is</b></h1>
+  <p class="lead">One private system where every lead, quote, job and invoice lives. Built around how the business really runs, on their own brand.</p>
+
+  <div class="mock reveal" aria-hidden="true">
+    <div class="mock-top"><span class="t">Pipeline</span><span class="pill">3 new today</span></div>
+    <div class="board">
+      <div class="col"><h4>New <span>3</span></h4>
+        <div class="lc" style="animation-delay:.2s"><div class="n">Kitchen refit</div><div class="m">Website form · 4 min ago</div><div class="v"><span>£14,500</span><span class="tag b">New</span></div></div>
+        <div class="lc" style="animation-delay:.35s"><div class="n">Roof repair</div><div class="m">Missed call · texted back</div><div class="v"><span>£2,200</span><span class="tag b">New</span></div></div>
+      </div>
+      <div class="col"><h4>Quoted <span>2</span></h4>
+        <div class="lc" style="animation-delay:.5s"><div class="n">Rear extension</div><div class="m">Follow-up sent day 2</div><div class="v"><span>£48,000</span><span class="tag a">Chasing</span></div></div>
+      </div>
+      <div class="col"><h4>Booked <span>4</span></h4>
+        <div class="lc" style="animation-delay:.65s"><div class="n">Driveway</div><div class="m">Starts Mon 12th</div><div class="v"><span>£6,800</span><span class="tag g">Won</span></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap reveal">
+  <div class="eyebrow">The problem it solves</div>
+  <h2>Most businesses run on <b>five apps and memory</b></h2>
+  <p class="sub">Enquiries come in from everywhere and nothing connects them. That's where jobs go missing.</p>
+  <div class="ba">
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--red)"></span>Without one</h3>
+      <ul>
+        <li><span class="x">✕</span>Leads spread across WhatsApp, email, texts, a notebook</li>
+        <li><span class="x">✕</span>Quotes sent and never chased</li>
+        <li><span class="x">✕</span>Missed calls go to the competitor</li>
+        <li><span class="x">✕</span>Finished work invoiced late, or never</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3><span class="dot" style="background:var(--green)"></span>With one</h3>
+      <ul>
+        <li><span class="ok">✓</span>Every enquiry lands in one inbox, instantly</li>
+        <li><span class="ok">✓</span>Quotes follow themselves up</li>
+        <li><span class="ok">✓</span>Missed calls get a text back in seconds</li>
+        <li><span class="ok">✓</span>Every job ends with an invoice and a review</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="eyebrow">What's inside</div>
+  <h2>Six parts. <b>One login.</b></h2>
+  <div class="grid">
+    <div class="tile"><div class="ic" style="background:var(--blue-soft);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></div><h3>Leads inbox</h3><p>Website, calls, ads and socials all in one list.</p></div>
+    <div class="tile"><div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></div><h3>Pipeline</h3><p>See every deal and what stage it's at.</p></div>
+    <div class="tile"><div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Quotes</h3><p>Built in minutes, sent branded, tracked.</p></div>
+    <div class="tile"><div class="ic" style="background:var(--blue-soft);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Jobs + calendar</h3><p>Who's where, on what day, for which job.</p></div>
+    <div class="tile"><div class="ic" style="background:var(--amber-soft);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>Invoices</h3><p>One click from a finished job to a PDF.</p></div>
+    <div class="tile"><div class="ic" style="background:var(--green-soft);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Customer portal</h3><p>Their customer sees progress, photos and payments.</p></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="eyebrow">Running in the background</div>
+  <h2>The automations <b>do the chasing</b></h2>
+  <div class="flow">
+    <div class="step"><span class="trig">Missed call</span><p>Text goes out in seconds<span>"Sorry we missed you, what's the job?"</span></p></div>
+    <div class="step"><span class="trig">New enquiry</span><p>Owner gets an alert with the details<span>No more checking five inboxes</span></p></div>
+    <div class="step"><span class="trig">Quote sent</span><p>Follow-ups on day 2 and day 5<span>Stops the moment they reply</span></p></div>
+    <div class="step"><span class="trig">Job done</span><p>Invoice drafted, review request sent<span>Every job becomes a review</span></p></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="eyebrow">The part owners love</div>
+  <h2>It shows them <b>money they forgot</b></h2>
+  <div class="money">
+    <span class="lbl">Dashboard alert</span>
+    <div class="big"><b>£4,860</b></div>
+    <p class="cap">of finished work not invoiced yet</p>
+    <div class="rows">
+      <div class="row"><span>Bathroom, Watford</span><span>£2,340</span></div>
+      <div class="row"><span>Fencing, Harrow</span><span>£1,120</span></div>
+      <div class="row"><span>Patio, St Albans</span><span>£1,400</span></div>
+    </div>
+    <p class="note">Example figures</p>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="eyebrow">Why custom</div>
+  <h2>Built around them, <b>not a template</b></h2>
+  <div class="cmp">
+    <div class="cmp-row"><div></div><div>Off the shelf</div><div>Custom</div></div>
+    <div class="cmp-row"><div>Fits how they work</div><div>They adapt to it</div><div>Built around them</div></div>
+    <div class="cmp-row"><div>Monthly tools</div><div>4 to 6 apps</div><div>One system</div></div>
+    <div class="cmp-row"><div>Branding</div><div>Someone else's</div><div>Their logo, their domain</div></div>
+    <div class="cmp-row"><div>Setup for the team</div><div>Weeks of training</div><div>Only what they use</div></div>
+  </div>
+</section>
+
+<section class="wrap end reveal">
+  <h2>That's what it is. <b>Now how it's built.</b></h2>
+  <p class="sub">Head back to the DMs, the next message is waiting for you.</p>
+  <div class="chip"><i></i>Check your DMs</div>
+</section>
+
+<footer>Azends · azendsmarketing.com</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
