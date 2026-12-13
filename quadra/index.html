@@ -519,6 +519,26 @@ footer{padding:70px 0 130px}
 .gal.gal2{display:grid;grid-template-columns:1fr;gap:22px;overflow:visible;padding:0 22px}
 .gal.gal2 .g img{aspect-ratio:4/3}
 @media(min-width:900px){.gal.gal2{grid-template-columns:1fr 1fr;gap:16px}.gal.gal2 .g img{aspect-ratio:4/3;height:auto}}
+
+/* mixed gallery */
+.mason{columns:2;column-gap:10px;padding:0 10px;max-width:1440px;margin:0 auto}
+.mason .mg{break-inside:avoid;margin:0 0 18px}
+.mason img{width:100%;height:auto;display:block;border-radius:16px;background:#e9e4da}
+.mason figcaption{font-size:12.5px;color:#655949;margin-top:8px}
+.mason figcaption em{font-style:normal;color:rgba(41,37,31,.4);margin-left:6px}
+/* on site strip */
+.onsite{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px -22px 0;padding:0 22px;scrollbar-width:none}
+.onsite::-webkit-scrollbar{display:none}
+.onsite figure{flex:0 0 78%;margin:0;scroll-snap-align:center}
+.onsite img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.onsite figcaption{font-size:12.5px;color:#655949;margin-top:8px}
+@media(min-width:900px){
+  .mason{columns:3;column-gap:16px;padding:0 22px}
+  .mason .mg{margin-bottom:24px}
+  .mason img{border-radius:20px}
+  .onsite{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:60px 0 0;padding:0;overflow:visible}
+  .onsite img{border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -710,11 +730,11 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
 
   <!-- ============ SERVICES (three, Artico-style) ============ -->
   <section id="services" class="svc3">
-    <a class="sv sv-wide" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115224_efdc2add-f624-44fd-b4a6-61aa79e6eed4.png')">
+    <a class="sv sv-wide" href="#start" style="--img:url('/quadra/m/exterior-glazing.jpg')">
       <div class="sv-in rv"><h3>Bespoke Builds</h3><p>Ground-up homes, delivered from start to finish by our own in-house team.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
     </a>
     <div class="sv-pair">
-      <a class="sv" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115222_ed829623-ceb7-4776-b3dc-e3f4b24f4e5e.png')">
+      <a class="sv" href="#start" style="--img:url('/quadra/m/media-wall.jpg')">
         <div class="sv-in rv"><h3>Luxury Interiors</h3><p>Joinery, finishes and lighting, completed to a standard you can feel.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
       </a>
       <a class="sv" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115223_c2f23eb7-1531-4c06-8d0e-a06d4fbd695c.png')">
@@ -738,8 +758,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     <div class="wrap">
       <div class="sec-head rv"><span class="label">The finish</span><h2>Built to be <b>lived in.</b></h2></div>
     </div>
-    <div class="gal gal2 rv"><figure class="g"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png" alt="Kitchen" loading="lazy"><figcaption>Kitchen</figcaption></figure><figure class="g"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png" alt="Rear extension" loading="lazy"><figcaption>Rear extension</figcaption></figure></div>
-    <div class="wrap"><p class="gal-note">Design visualisations</p></div>
+    <div class="mason rv"><figure class="mg"><img src="/quadra/m/open-plan.jpg" alt="Open plan living" loading="lazy"><figcaption>Open plan living</figcaption></figure><figure class="mg"><img src="/quadra/m/bathroom.jpg" alt="Bathroom" loading="lazy"><figcaption>Bathroom</figcaption></figure><figure class="mg"><img src="/quadra/m/house-front.jpg" alt="New build" loading="lazy"><figcaption>New build</figcaption></figure><figure class="mg"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png" alt="Kitchen" loading="lazy"><figcaption>Kitchen <em>Visualisation</em></figcaption></figure><figure class="mg"><img src="/quadra/m/bedroom.jpg" alt="Principal bedroom" loading="lazy"><figcaption>Principal bedroom</figcaption></figure><figure class="mg"><img src="/quadra/m/hallway.jpg" alt="Hallway" loading="lazy"><figcaption>Hallway</figcaption></figure><figure class="mg"><img src="/quadra/m/bathroom-niche.jpg" alt="Lit shower niches" loading="lazy"><figcaption>Lit shower niches</figcaption></figure><figure class="mg"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png" alt="Rear extension" loading="lazy"><figcaption>Rear extension <em>Visualisation</em></figcaption></figure><figure class="mg"><img src="/quadra/m/loft-bedroom.jpg" alt="Bedroom" loading="lazy"><figcaption>Bedroom</figcaption></figure></div>
   </section>
 
   <!-- ============ PROCESS ============ -->
@@ -756,6 +775,12 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <div class="step"><span class="dot"></span><span class="n">02</span><h3>Detailed quotation</h3><p>A clear, itemised quotation, so you know exactly what you are investing in before anything starts.</p></div>
         <div class="step"><span class="dot"></span><span class="n">03</span><h3>Considered build</h3><p>Our own in-house team on site, with dedicated project oversight and proactive problem-solving at every stage.</p></div>
         <div class="step"><span class="dot"></span><span class="n">04</span><h3>Handover &amp; beyond</h3><p>We hand over a home built to last, and we stay on hand long after the keys are yours.</p></div>
+      </div>
+    
+      <div class="onsite rv">
+        <figure><img src="/quadra/m/site-roof.jpg" alt="Roof structure going up" loading="lazy"><figcaption>Roof structure</figcaption></figure>
+        <figure><img src="/quadra/m/site-brickwork.jpg" alt="Brickwork complete" loading="lazy"><figcaption>Brickwork</figcaption></figure>
+        <figure><img src="/quadra/m/site-insulation.jpg" alt="Floor insulation laid" loading="lazy"><figcaption>Insulation</figcaption></figure>
       </div>
     </div>
   </section>
