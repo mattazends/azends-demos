@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J1 Plumbing & Renovations | Growth Plan</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F3EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F3EF;--stone:#ECE8E1;--ink:#121110;--mute:#6E6A64;--line:rgba(18,17,16,.12);--cu:#B4652E;--cu2:#DE9A62;--ok:#2E7D4F;--bad:#B23B2E;--pad:clamp(22px,5vw,64px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+b{font-weight:700}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:20px;height:1px;background:var(--cu)}
+h1{font-size:clamp(40px,8vw,88px);font-weight:200;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(32px,5.5vw,58px);font-weight:200;letter-spacing:-.04em;line-height:1.04;margin:14px 0 14px}
+h1 b,h2 b{font-weight:700}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:560px}
+section{padding:clamp(64px,10vw,120px) 0;border-top:1px solid var(--line)}
+.up{opacity:0;transform:translateY(24px);transition:1s var(--ease)}
+.up.in{opacity:1;transform:none}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,243,239,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px var(--pad);max-width:980px;margin:0 auto}
+.bar-in::-webkit-scrollbar{display:none}
+.bar a{flex:none;text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;color:var(--mute);transition:.3s}
+.bar a.on{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,110px) 0 clamp(54px,8vw,90px);border:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:14px;color:var(--mute)}
+.hero .meta b{color:var(--ink)}
+.tldr{margin-top:40px;border-top:1px solid var(--line)}
+.tldr div{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.9vw,19px);align-items:baseline}
+.tldr span{font-size:13px;font-weight:700;color:var(--cu)}
+
+/* now */
+.now{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.now div{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.now i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff}
+.now .g i{background:var(--ok)}.now .r i{background:var(--bad)}
+.now h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.now p{color:var(--mute);font-size:15.5px;margin-top:4px}
+
+/* bars */
+.chart{margin-top:34px}
+.chart h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:26px 0 12px}
+.row{display:grid;grid-template-columns:118px 1fr 42px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tr{height:12px;background:var(--stone);border-radius:6px;overflow:hidden}
+.row .fl{display:block;height:100%;width:0;background:#cfc8bd;border-radius:6px;transition:width 1.4s var(--ease)}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.row.j1 .fl{background:var(--cu)}
+.row.j1 .nm{color:var(--cu)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.call{margin-top:34px;padding:26px;border-radius:6px;background:var(--ink);color:var(--paper)}
+.call small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);font-weight:700}
+.call p{font-size:clamp(20px,2.6vw,28px);font-weight:300;letter-spacing:-.02em;line-height:1.3;margin-top:10px}
+.call p b{font-weight:700}
+
+/* phases */
+.phase{margin-top:42px;padding-top:30px;border-top:2px solid var(--ink)}
+.ph-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.ph-head .n{font-size:13px;font-weight:700;color:var(--cu);letter-spacing:.1em;text-transform:uppercase}
+.ph-head h3{font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.035em;line-height:1.05;width:100%;margin-top:6px}
+.ph-head h3 b{font-weight:700}
+.when{font-size:13px;font-weight:700;background:var(--stone);padding:6px 12px;border-radius:999px}
+.ph-why{color:var(--mute);margin-top:10px;font-size:16px;max-width:620px}
+.steps{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--cu);margin-top:7px}
+.steps b{display:block;font-size:17px;letter-spacing:-.01em}
+.steps span{color:var(--mute);font-size:15px}
+.demo{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:700;color:var(--cu);text-decoration:none;font-size:15px}
+
+/* google ad mock */
+.gad{margin-top:22px;background:#fff;border-radius:8px;padding:20px 18px;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(0,0,0,.4);font-family:Arial,Helvetica,sans-serif}
+.gad .sp{font-size:12px;font-weight:700;color:#202124}
+.gad .url{display:flex;align-items:center;gap:10px;margin-top:8px}
+.gad .fav{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.gad .url div{font-size:13px;color:#202124;line-height:1.3}
+.gad .url div small{display:block;color:#4d5156;font-size:12px}
+.gad h5{font-size:19px;color:#1a0dab;font-weight:400;margin-top:10px;line-height:1.3}
+.gad p{font-size:14px;color:#4d5156;margin-top:6px;line-height:1.5}
+.gad .sl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:#1a0dab}
+.gad-cap{font-size:13px;color:var(--mute);margin-top:10px}
+
+/* camps */
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.camp{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff}
+.camp .t{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--cu)}
+.camp h4{font-size:21px;letter-spacing:-.02em;margin:6px 0 12px}
+.camp dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px}
+.camp dt{color:var(--mute)}
+.camp dd{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12.5px;padding:6px 10px;border-radius:999px;background:var(--stone);font-weight:600}
+.chips.neg span{background:#f6e5e2;color:var(--bad);text-decoration:line-through}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid var(--line)}
+.num{padding:24px 16px 24px 0;border-bottom:1px solid var(--line)}
+.num .big{font-size:clamp(34px,5vw,52px);font-weight:200;letter-spacing:-.045em;line-height:1}
+.num .big b{font-weight:700}
+.num .l{font-size:14px;color:var(--mute);margin-top:8px}
+.funnel{margin-top:30px;display:grid;gap:8px}
+.fn{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:6px;background:var(--ink);color:var(--paper);font-weight:600;transform-origin:left;transition:transform 1.2s var(--ease)}
+.fn em{font-style:normal;font-weight:800;font-size:18px}
+.funnel .fn:nth-child(1){width:100%}.funnel .fn:nth-child(2){width:82%;background:#3a3633}.funnel .fn:nth-child(3){width:64%;background:#7E4219}.funnel .fn:nth-child(4){width:48%;background:var(--cu)}
+.funnel:not(.in) .fn{transform:scaleX(.2)}
+
+/* timeline */
+.tl{margin-top:30px;position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cu),var(--stone))}
+.tl div{position:relative;padding:0 0 28px}
+.tl div:before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--cu)}
+.tl small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cu)}
+.tl p{font-size:17px;margin-top:4px}
+
+/* need */
+.need{list-style:none;margin-top:28px;counter-reset:n;border-top:1px solid var(--line)}
+.need li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.need li:before{content:counter(n,decimal-leading-zero);font-weight:700;color:var(--cu);font-size:14px;padding-top:2px}
+.need span{display:block;color:var(--mute);font-size:14.5px}
+
+.end{background:var(--ink);color:var(--paper);border:0;text-align:left}
+.end h2{color:var(--paper)}
+.end .sub{color:rgba(245,243,239,.65)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 26px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;margin-top:28px;background:var(--cu);color:#fff}
+.src{font-size:12px;color:rgba(245,243,239,.45);margin-top:56px;line-height:1.7}
+.src a{color:inherit}
+
+@media (max-width:720px){
+  .camps{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .num:nth-child(odd){padding-right:14px;border-right:1px solid var(--line)}
+  .num:nth-child(even){padding-left:16px}
+  .row{grid-template-columns:112px 1fr 36px;gap:10px;font-size:13px}
+  .funnel .fn{font-size:14px;padding:14px}
+  .funnel .fn:nth-child(4){width:76%}
+  .funnel .fn:nth-child(3){width:84%}
+  .funnel .fn:nth-child(2){width:92%}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="bar-in" id="bar">
+  <a href="#top">Summary</a><a href="#now">Today</a><a href="#rivals">Competition</a><a href="#p1">1 · Website</a><a href="#p2">2 · Free traffic</a><a href="#p3">3 · Google Ads</a><a href="#numbers">Numbers</a><a href="#timeline">Timeline</a><a href="#need">What we need</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Growth plan · J1 Plumbing & Renovations</div>
+    <h1 style="margin-top:18px">More <b>bathroom jobs</b><br>from Google.</h1>
+    <p class="sub" style="margin-top:20px">Free traffic first, then paid ads on top. Built around who you're actually up against in Harrogate.</p>
+    <div class="meta"><span>For <b>Joe</b></span><span>By <b>Azends</b></span><span><b>December 2026</b></span><span>2 minute read</span></div>
+    <div class="tldr up">
+      <div><span>01</span><p><b>New website</b> with a page for every service and every town, so Google has something to rank.</p></div>
+      <div><span>02</span><p><b>Free traffic:</b> Google Maps profile, a steady flow of reviews and a page for every finished bathroom.</p></div>
+      <div><span>03</span><p><b>Google Ads</b> on bathroom searches once tracking works, so every £ is measured.</p></div>
+    </div>
+  </div>
+</header>
+
+<section id="now">
+  <div class="wrap">
+    <div class="eyebrow">Where you are today</div>
+    <h2>Great work. <b>Hard to find.</b></h2>
+    <div class="now up">
+      <div class="g"><i>✓</i><div><h3>47 reviews, all five stars</h3><p>That's real trust. Most of the job is getting more people to see it.</p></div></div>
+      <div class="g"><i>✓</i><div><h3>High-end bathroom work</h3><p>Marble, walk-in showers, full refits. That's the highest value work in your trade.</p></div></div>
+      <div class="r"><i>✕</i><div><h3>Your website is one page</h3><p>Every link jumps down the same page. Google gets one page to rank for bathrooms, boilers, emergencies and five towns at once. It can't win all of those.</p></div></div>
+      <div class="r"><i>✕</i><div><h3>Three photos of your work</h3><p>People buying a £10k bathroom want to see lots of finished jobs before they call.</p></div></div>
+      <div class="r"><i>✕</i><div><h3>No ads, no tracking</h3><p>Right now there's no way to tell where an enquiry came from, so nothing can be improved.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rivals">
+  <div class="wrap">
+    <div class="eyebrow">Who you're up against</div>
+    <h2>Don't fight them on boilers. <b>Win bathrooms.</b></h2>
+    <p class="sub">Reviews are the biggest thing Google and homeowners look at. Here's the field around Harrogate.</p>
+    <div class="chart" id="chart">
+      <h4>Plumbing & heating</h4>
+      <div class="row"><span class="nm">HP Plumbing</span><span class="tr"><span class="fl" data-v="671"></span></span><span class="v">671</span></div>
+      <div class="row"><span class="nm">Barlows</span><span class="tr"><span class="fl" data-v="286"></span></span><span class="v">286</span></div>
+      <div class="row"><span class="nm">Tante Gas</span><span class="tr"><span class="fl" data-v="208"></span></span><span class="v">208</span></div>
+      <div class="row"><span class="nm">Atp Plumbing</span><span class="tr"><span class="fl" data-v="166"></span></span><span class="v">166</span></div>
+      <div class="row"><span class="nm">PAX Plumbing</span><span class="tr"><span class="fl" data-v="110"></span></span><span class="v">110</span></div>
+      <h4>Bathrooms</h4>
+      <div class="row"><span class="nm">Bates Plumbers</span><span class="tr"><span class="fl" data-v="182"></span></span><span class="v">182</span></div>
+      <div class="row"><span class="nm">Watertight</span><span class="tr"><span class="fl" data-v="117"></span></span><span class="v">117</span></div>
+      <div class="row"><span class="nm">Adam Wiles</span><span class="tr"><span class="fl" data-v="63"></span></span><span class="v">63</span></div>
+      <div class="row j1"><span class="nm">J1 (you)</span><span class="tr"><span class="fl" data-v="47"></span></span><span class="v">47</span></div>
+      <div class="row"><span class="nm">Magic Bathrooms</span><span class="tr"><span class="fl" data-v="14"></span></span><span class="v">14</span></div>
+      <p class="note">Competitor numbers are their Checkatrade review counts. Yours is the 47 on your profile. Different sites, so treat it as a rough guide.</p>
+    </div>
+    <div class="call up">
+      <small>The opening</small>
+      <p>Plumbing and boilers are crowded with firms on <b>100 to 600+ reviews.</b> Bathrooms are thinner, and the biggest name, Watertight, is a <b>Leeds company</b> with a new Harrogate showroom. You're the <b>local HG1 bathroom specialist who does the work himself.</b> That's what we lead with everywhere.</p>
+    </div>
+  </div>
+</section>
+
+<section id="p1">
+  <div class="wrap">
+    <div class="eyebrow">The plan</div>
+    <div class="phase up">
+      <div class="ph-head"><span class="n">Phase 1</span><span class="when">Weeks 1 to 3</span><h3>A website Google <b>can rank.</b></h3></div>
+      <p class="ph-why">Everything else plugs into this, so it goes first.</p>
+      <ul class="steps">
+        <li><div><b>The new site</b><span>Built for phones first, quote form in the first scroll, call button always on screen.</span><a class="demo" href="https://azends-demos.vercel.app/j1-plumbing/">See your new site →</a></div></li>
+        <li><div><b>A page for each service</b><span>Bathroom renovations, walk-in showers & wet rooms, tiling, boiler installs, emergency plumbing.</span></div></li>
+        <li><div><b>A page for each town</b><span>Harrogate, Knaresborough, Ripon, Wetherby, Boroughbridge. Each one written around real jobs in that town. No copy-paste pages, which Google punishes.</span></div></li>
+        <li><div><b>Tracking on everything</b><span>Every call, form and quote is logged with where it came from, so you know what's working.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p2" style="border-top:0;padding-top:0">
+  <div class="wrap">
+    <div class="phase up">
+      <div class="ph-head"><span class="n">Phase 2 · Organic</span><span class="when">Month 1 onwards</span><h3>Free traffic <b>that keeps growing.</b></h3></div>
+      <p class="ph-why">This is the cheapest leads you'll ever get. It's slower to start, but it compounds.</p>
+      <ul class="steps">
+        <li><div><b>Google Maps profile, sorted</b><span>Bathrooms as the main focus, plumbing, heating and tiling added. Every service listed, 30+ real job photos, all five towns as service areas.</span></div></li>
+        <li><div><b>A review engine</b><span>An automatic text after every finished job with a one-tap review link. Target: <b>47 to 100 reviews</b> in about 6 months (around 2 a week).</span></div></li>
+        <li><div><b>One finished bathroom = one new page</b><span>Every 2 weeks, a real project: photos, the town, what was done. This is what ranks for "bathroom fitter Knaresborough" and wins the trust of £10k customers.</span></div></li>
+        <li><div><b>Weekly Google post</b><span>A finished job, straight from your phone. Keeps the profile active.</span></div></li>
+        <li><div><b>Listings tidied up</b><span>Same name, number and area on Facebook, MyBuilder, Yell, Bing and Apple Maps, so Google trusts the details.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p3" style="border-top:0;padding-top:0">
+  <div class="wrap">
+    <div class="phase up">
+      <div class="ph-head"><span class="n">Phase 3 · Paid</span><span class="when">Month 2 onwards</span><h3>Google Ads, <b>only on buyers.</b></h3></div>
+      <p class="ph-why">Ads go on once the site and tracking are live. You only show for people searching for the job right now, in your towns.</p>
+
+      <div class="gad up" aria-label="Example Google ad">
+        <div class="sp">Sponsored</div>
+        <div class="url"><span class="fav">J1</span><div>J1 Plumbing & Renovations<small>j1harrogate.co.uk › bathrooms</small></div></div>
+        <h5>Bathroom Fitters In Harrogate | 47 Five-Star Reviews | Free Written Quote</h5>
+        <p>Full bathroom refits, walk-in showers and tiling. Deal with Joe directly, start to finish. One team handles every trade.</p>
+        <div class="sl"><span>Walk-In Showers</span><span>Our Work</span><span>Reviews</span><span>Get A Quote</span></div>
+      </div>
+      <p class="gad-cap">What your ad would look like on Google.</p>
+
+      <div class="camps">
+        <div class="camp up">
+          <div class="t">Main campaign</div>
+          <h4>Bathrooms</h4>
+          <dl><dt>Budget</dt><dd>£15 a day</dd><dt>Max per click</dt><dd>£8</dd><dt>Goal</dt><dd>Quote requests + calls</dd></dl>
+          <div class="chips"><span>bathroom fitters harrogate</span><span>bathroom renovation</span><span>walk in shower installation</span><span>wet room fitters</span><span>bathroom fitter near me</span></div>
+        </div>
+        <div class="camp up">
+          <div class="t">Small add-on</div>
+          <h4>Emergency plumber</h4>
+          <dl><dt>Budget</dt><dd>£5 a day</dd><dt>Max per click</dt><dd>£4</dd><dt>Goal</dt><dd>Phone calls</dd></dl>
+          <div class="chips"><span>emergency plumber harrogate</span><span>burst pipe</span><span>leak repair</span><span>plumber near me</span></div>
+        </div>
+      </div>
+
+      <ul class="steps">
+        <li><div><b>Only your five towns</b><span>Shown to people actually in Harrogate, Knaresborough, Ripon, Wetherby and Boroughbridge. Leeds and York switched off.</span></div></li>
+        <li><div><b>Exact searches only</b><span>No loose matching, so your money doesn't go on unrelated searches.</span></div></li>
+        <li><div><b>Time-wasters blocked</b><span>Searches like these never show your ad:</span><div class="chips neg"><span>plumber jobs</span><span>diy</span><span>b&q</span><span>wickes</span><span>bathroom suite for sale</span><span>courses</span></div></div></li>
+        <li><div><b>Checked twice a week at first</b><span>Bad searches blocked, winners pushed, weekly after that.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="eyebrow">What to expect from ads</div>
+    <h2>The <b>simple maths.</b></h2>
+    <p class="sub">Honest ranges from UK trade averages. We check the real search numbers for your towns before launch.</p>
+    <div class="nums up">
+      <div class="num"><div class="big"><b>£600</b></div><div class="l">Ad spend a month, paid straight to Google</div></div>
+      <div class="num"><div class="big">£3<b>–7</b></div><div class="l">Typical cost per click on bathroom searches</div></div>
+      <div class="num"><div class="big"><b>4–10</b></div><div class="l">Bathroom enquiries a month, once it's dialled in</div></div>
+      <div class="num"><div class="big">£7k<b>+</b></div><div class="l">What a bathroom job is typically worth</div></div>
+    </div>
+    <div class="funnel" id="funnel">
+      <div class="fn"><span>£450 on bathroom ads</span><em>£</em></div>
+      <div class="fn"><span>Around 65 to 150 clicks</span><em>↓</em></div>
+      <div class="fn"><span>4 to 10 enquiries</span><em>↓</em></div>
+      <div class="fn"><span>1 won job pays for months</span><em>✓</em></div>
+    </div>
+    <div class="call up" style="margin-top:30px">
+      <small>And the free side</small>
+      <p>SEO takes longer. Expect <b>first movement in 2 to 3 months</b> and real momentum by <b>month 6</b>. Once you rank, those leads cost nothing per click.</p>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="eyebrow">Month by month</div>
+    <h2>The <b>first 6 months.</b></h2>
+    <div class="tl up">
+      <div><small>Month 1</small><p><b>New site live,</b> service and town pages, tracking, Google Maps profile sorted.</p></div>
+      <div><small>Month 2</small><p><b>Google Ads switched on.</b> Review texts start going out. First project pages.</p></div>
+      <div><small>Month 3</small><p><b>First proper report.</b> Once 15+ tracked enquiries are in, Google starts bidding on who's most likely to enquire.</p></div>
+      <div><small>Months 4 to 6</small><p><b>Scale what works.</b> More budget on the best searches, more towns if they pay, around 100 reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="need">
+  <div class="wrap">
+    <div class="eyebrow">What we need from you</div>
+    <h2>Five things, <b>then we're off.</b></h2>
+    <ol class="need up">
+      <li><div>Your domain login<span>So the new site can go live on j1harrogate.co.uk.</span></div></li>
+      <li><div>Google Maps profile access<span>Add us as a manager. Takes 30 seconds.</span></div></li>
+      <li><div>A Google Ads account in your name<span>Your card on it, so you pay Google directly and always own it. We'll talk you through setting it up.</span></div></li>
+      <li><div>Your best job photos<span>10+ per finished bathroom. Phone photos are fine.</span></div></li>
+      <li><div>A list of recent jobs by town<span>Just the town and what you did. This is what makes each town page unique.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="eyebrow" style="color:rgba(245,243,239,.5)">Next step</div>
+    <h2>Say yes and we <b>start Phase 1 this week.</b></h2>
+    <p class="sub">Any questions, just reply to Matt.</p>
+    <a class="btn" href="https://azends-demos.vercel.app/j1-plumbing/">See your new website</a>
+    <p class="src">Sources: competitor review counts from Checkatrade Harrogate listings. Click costs and bathroom job values from UK trade guides by <a href="https://www.trade2base.com/blog/google-ads-for-trade-businesses-uk">Trade2Base</a> and <a href="https://whito.co.uk/research/uk-builder-marketing-costs/">Whito</a> (2026). Figures are estimates, not guarantees.</p>
+  </div>
+</section>
+
+<script>
+(()=>{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  if(e.target.id==='chart'){const max=671;e.target.querySelectorAll('.fl').forEach((f,i)=>setTimeout(()=>f.style.width=Math.max(2,f.dataset.v/max*100)+'%',i*70))}
+  io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.up,#chart,#funnel').forEach(e=>io.observe(e));
+const links=[...document.querySelectorAll('#bar a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let t=false,last=0;addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{t=false;let i=0;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<140)i=j});
+  if(i===last)return;last=i;links.forEach((a,j)=>a.classList.toggle('on',j===i));const a=links[i];const bar=document.getElementById('bar');bar.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})})},{passive:true});
+links[0].classList.add('on');
+})();
+</script>
+</body>
+</html>

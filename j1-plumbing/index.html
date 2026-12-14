@@ -18,6 +18,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -336,6 +338,18 @@ section{position:relative;z-index:2}
 .rv-up{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv-up.in{opacity:1;transform:none}
 
+/* ---------- JOE ---------- */
+.joe{padding:clamp(70px,9vw,140px) 0;background:var(--stone)}
+.joe-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
+.joe-img{border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:#d8d3cb}
+.joe-img img{width:100%;height:100%;object-fit:cover}
+.joe-txt{font-size:clamp(19px,1.7vw,24px);line-height:1.45;letter-spacing:-.015em;margin-top:22px;max-width:560px}
+.joe-row{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.nav-call{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;border:1px solid currentColor;opacity:.9}
+.nav-call svg{width:18px;height:18px}
+.swipe-hint{display:none}
+.sv .mimg{display:none}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1080px){
   .menu{display:none}.nav-tel{display:none}.burger{display:flex}
@@ -372,6 +386,38 @@ section{position:relative;z-index:2}
   .foot>div:first-child{grid-column:1/-1}
   .mbar{display:flex}
   .final{padding-bottom:110px}
+  .nav-call{display:flex}
+  .nav-cta{gap:10px}
+  .hero-img img{object-position:62% 50%}
+  .hero-btns{width:100%}
+  .hero-btns .btn{flex:1;justify-content:center;padding:0 14px}
+  .proof{font-size:13px}
+  .q-steps{scroll-margin-top:84px}
+  .q-head{margin-bottom:26px}
+  .q-meta{gap:8px 16px;font-size:13px}
+  .q-nav .btn{width:100%;justify-content:center}
+  .q-nav{flex-direction:column;align-items:stretch;gap:12px;text-align:center}
+  .q-back{order:3}
+  .sv{grid-template-columns:34px 1fr 56px;padding:20px 0;gap:12px}
+  .sv .thumb{width:56px;height:56px}
+  .sv.act .thumb{display:none}
+  .sv.act>div{grid-column:2/4}
+  .sv.act{padding-left:0}
+  .sv .mimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;max-height:0;opacity:0;margin-top:0;transition:max-height .6s var(--ease),opacity .5s,margin .5s}
+  .sv.act .mimg{max-height:260px;opacity:1;margin-top:14px}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:40px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;gap:14px;scroll-padding-inline:var(--pad)}
+  .swipe::-webkit-scrollbar{display:none}
+  .work-grid.swipe>div{flex:0 0 80%;scroll-snap-align:start}
+  .work-grid.swipe .shot{aspect-ratio:3/4!important;margin-top:0!important}
+  .swipe-hint{display:inline;font-size:13px;font-weight:600;color:var(--mute);margin-right:auto}
+  .rv-grid.swipe{border-top:0}
+  .rv-grid.swipe .rv{flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line)!important;border-radius:4px;padding:26px 22px!important;background:#fff}
+  .joe-grid{grid-template-columns:1fr}
+  .joe-img{aspect-ratio:4/3.4}
+  .joe-row .btn{flex:1;justify-content:center}
+  .final-row .btn{flex:1;justify-content:center}
+  .towns li{font-size:26px;padding:15px 0}
+  .pc input{font-size:19px}
 }
 @media (max-width:560px){
   .tiles,.tiles.t4{grid-template-columns:1fr 1fr}
@@ -413,6 +459,7 @@ section{position:relative;z-index:2}
     <div class="nav-cta">
       <a class="nav-tel" href="tel:07462447702"><i></i>07462 447 702</a>
       <a class="btn" href="#quote">Free quote</a>
+      <a class="nav-call" href="tel:07462447702" aria-label="Call J1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
       <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
     </div>
   </div>
@@ -426,7 +473,7 @@ section{position:relative;z-index:2}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-img">
-    <img src="https://images.pexels.com/photos/8082230/pexels-photo-8082230.jpeg?auto=compress&cs=tinysrgb&w=2200" alt="Marble bathroom with freestanding bath and walk-in shower" fetchpriority="high">
+    <img src="https://images.pexels.com/photos/8082230/pexels-photo-8082230.jpeg?auto=compress&cs=tinysrgb&w=2200" srcset="https://images.pexels.com/photos/8082230/pexels-photo-8082230.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8082230/pexels-photo-8082230.jpeg?auto=compress&cs=tinysrgb&w=1500 1500w, https://images.pexels.com/photos/8082230/pexels-photo-8082230.jpeg?auto=compress&cs=tinysrgb&w=2200 2200w" sizes="100vw" alt="Marble bathroom with freestanding bath and walk-in shower" fetchpriority="high">
   </div>
   <div class="hero-tag">Harrogate · HG1 · North Yorkshire</div>
   <div class="hero-in">
@@ -650,9 +697,10 @@ section{position:relative;z-index:2}
           <div class="eyebrow" style="margin-bottom:18px">Recent work</div>
           <h2 class="h2">Real jobs. <b>Real finish.</b></h2>
         </div>
+        <span class="swipe-hint">Swipe →</span>
         <a class="ig" href="https://www.instagram.com/j1harrogate/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>More on @j1harrogate</a>
       </div>
-      <div class="work-grid">
+      <div class="work-grid swipe">
         <div>
           <div class="shot s1 reveal-mask"><img data-par src="https://j1harrogate.co.uk/_astro/3cabe8e1-ec83-4209-8de5-1f7e46115e72.CjVzUBfo_Z132qGu.webp" alt="Marble shower room with porthole window and chrome rainfall shower" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/12329135/pexels-photo-12329135.jpeg?auto=compress&cs=tinysrgb&w=1200'"></div>
           <div class="shot-cap"><b>Porthole shower room</b><span>Harrogate</span></div>
@@ -664,6 +712,22 @@ section{position:relative;z-index:2}
         <div>
           <div class="shot s3 reveal-mask"><img data-par src="https://j1harrogate.co.uk/_astro/d8dfcca1-5b6f-459b-bf8d-d4a0b89a576b.CGKztLO0_ZXXz2Y.webp" alt="Joe from J1 fitting a marble bathroom with walk-in shower" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6492399/pexels-photo-6492399.jpeg?auto=compress&cs=tinysrgb&w=1200'"></div>
           <div class="shot-cap"><b>Bath & shower, mid-fit</b><span>Joe on site</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET JOE -->
+  <section class="joe" data-joint="JOE">
+    <div class="wrap joe-grid">
+      <div class="joe-img"><img src="https://j1harrogate.co.uk/_astro/d8dfcca1-5b6f-459b-bf8d-d4a0b89a576b.CGKztLO0_ZXXz2Y.webp" alt="Joe from J1 on site fitting a marble bathroom" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px">Who you'll deal with</div>
+        <h2 class="h2">Hi, I'm <b>Joe.</b></h2>
+        <p class="joe-txt">I've spent nearly ten years in plumbing, heating and gas, six of them learning from some of the best tradespeople in the industry. When you book J1, I'm the one who visits, quotes and sees your job through to the last tile.</p>
+        <div class="joe-row">
+          <a class="btn btn-ink" href="tel:07462447702"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Joe</a>
+          <a class="btn btn-line" href="#quote">Get a quote</a>
         </div>
       </div>
     </div>
@@ -698,7 +762,7 @@ section{position:relative;z-index:2}
           <p>Across <b>47 reviews</b>, homeowners keep saying the same thing: <b>honest advice, and a finish worth the money.</b></p>
         </div>
       </div>
-      <div class="rv-grid">
+      <div class="rv-grid swipe">
         <div class="rv rv-up"><blockquote>“Prompt quote, thoughtful product suggestions, and a bathroom result that felt well worth the investment.”</blockquote><cite><span class="av">CH</span><span><b>Carolyn Harrison</b><span>Google review</span></span><svg class="g" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg></cite></div>
         <div class="rv rv-up"><blockquote>“Reliable communication, honest advice, and quick help when plumbing issues needed sorting without drama.”</blockquote><cite><span class="av">LW</span><span><b>Lucy Westley</b><span>Google review</span></span><svg class="g" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg></cite></div>
         <div class="rv rv-up"><blockquote>“Clean, careful installation work and a finish that looked considered rather than rushed.”</blockquote><cite><span class="av">MB</span><span><b>Mark Bradley</b><span>Google review</span></span><svg class="g" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg></cite></div>
@@ -786,6 +850,7 @@ const svNames=['Bathroom renovations','Walk-in showers & wet rooms','Tiling','Bo
 const media=$('#svMedia');
 svImgs.forEach((u,i)=>{const im=new Image();im.src=u;im.alt=svNames[i];im.loading='lazy';if(i===0)im.className='on';media.appendChild(im)});
 $$('.sv .thumb').forEach(t=>{t.src=svImgs[+t.dataset.src].replace('w=1400','w=200');t.loading='lazy'});
+$$('.sv').forEach((s,i)=>{const m=new Image();m.className='mimg';m.alt='';m.loading='lazy';m.src=svImgs[i].replace('w=1400','w=900');s.children[1].appendChild(m)});
 const svs=$$('.sv');
 function act(i){svs.forEach((s,j)=>s.classList.toggle('act',j===i));media.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',j===i));$('#svCap').textContent=svNames[i];requestAnimationFrame(()=>setTimeout(buildPipe,650))}
 svs.forEach((s,i)=>{s.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)act(i)});s.addEventListener('click',()=>act(i))});
@@ -816,6 +881,7 @@ function go(n){
   back.classList.toggle('show',n>1);
   if(n<4){const g=$(`.q-panel[data-step="${n}"] .tiles`);setNext(!!ans[g.dataset.name],ans[g.dataset.name]?'':'Pick one to continue');next.innerHTML='Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}
   else{next.innerHTML='Send to Joe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';checkForm()}
+  if(innerWidth<=860){const t=$('#qSteps');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'})}
   setTimeout(buildPipe,80);
 }
 function checkForm(){const ok=$('#fn').value.trim()&&$('#fp').value.replace(/\D/g,'').length>=10&&$('#fc').value.trim().length>=3;setNext(!!ok,ok?'Joe replies the same day':'Name, phone and postcode please')}
