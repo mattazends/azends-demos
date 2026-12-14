@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CoreFlow London | Plumbing, HIU and Ventilation Specialists</title>
-<meta name="description" content="CoreFlow London. HIU breakdowns, servicing and replacements, plumbing, internal drain unblocking and MVHR / MEV servicing for homeowners, landlords and managing agents across North, East, Central and South East London, Ilford, Romford and surrounding Essex.">
+<title>Coreflow London Limited | Specialist HIU, Heating &amp; Plumbing Engineers</title>
+<meta name="description" content="Coreflow London. HIU breakdowns, servicing and replacements, plumbing, internal drain unblocking and MVHR / MEV servicing for homeowners, landlords and managing agents across North, North West, East, Central and South East London, Ilford and Romford.">
 <meta name="theme-color" content="#F2F4F8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +78,8 @@ b,strong{font-weight:600}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(70,227,154,0)}100%{box-shadow:0 0 0 0 rgba(70,227,154,0)}}
 .h1{font-size:clamp(44px,7.6vw,108px);line-height:.96;letter-spacing:-.045em;font-weight:200}
 .h1 b{font-weight:600}
+.hero-meta{font-size:13px;color:rgba(255,255,255,.65);margin-top:22px;font-weight:300;line-height:1.6}
+.h1-long{font-size:clamp(40px,6vw,88px)}
 .hero-p{font-size:clamp(16px,1.4vw,18px);color:rgba(255,255,255,.8);max-width:470px;margin-top:22px;font-weight:300}
 .cta-row{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 .btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -298,12 +300,24 @@ b,strong{font-weight:600}
 .f-pc{grid-column:1/-1;font-size:13.5px;margin-top:-4px;padding-left:6px;min-height:0}
 .f-pc.ok{color:#14935B}.f-pc.no{color:var(--hot)}
 .fields .full{grid-column:1/-1}
+#fDate+label{top:9px;font-size:11.5px;color:var(--blue)}
 .dq{margin-top:22px}.fields .dq{margin-top:4px}
 .dq h4{font-size:14px;font-weight:400;color:var(--ink2);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14px;background:#fff;color:var(--ink);transition:border-color .3s,background .3s,color .3s}
 .chip:hover{border-color:var(--line2)}
 .chip.sel{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.tiles-sm .tile{min-height:0;padding:14px 14px 13px;gap:8px}.tiles-sm .ic{width:52px;height:52px}
+.q-note{margin-top:18px;font-size:13.5px;color:var(--ink2);background:var(--bg);border-radius:14px;padding:12px 14px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.price{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.price small{font-size:13px;color:var(--mute)}.price h4{font-size:16px;font-weight:500;margin-top:6px;line-height:1.3}
+.price .amt{font-size:30px;font-weight:200;letter-spacing:-.03em;margin-top:14px}.price .amt b{font-weight:600}
+.price-note{font-size:14px;color:var(--mute);font-weight:300;margin-top:22px;max-width:760px}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.brands span{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--ink2)}
+@media (max-width:980px){.prices{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.prices{grid-template-columns:1fr}.tiles-sm .lb{font-size:13.5px}}
 .q-tip{margin-top:18px;font-size:13.5px;color:var(--hot);background:#FFF4EF;border-radius:14px;padding:12px 14px}
 #qDetail .field{margin-top:22px}
 .upl{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:18px;padding:16px 18px;font-size:14px;color:var(--ink2);cursor:pointer;background:#fff}
@@ -475,30 +489,32 @@ footer{padding:80px 0 120px}
     <div class="hero-shade"></div>
 
     <nav class="nav fade" style="--d:100ms">
-      <a href="#top" class="logo" aria-label="CoreFlow London home">
+      <a href="#top" class="logo" aria-label="Coreflow London home">
         <svg style="color:#fff"><use href="#mark"/></svg>
         <span>COREFLOW<small>LONDON</small></span>
       </a>
       <div class="nav-links">
-        <a href="#hiu">HIU</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a>
+        <a href="#hiu">HIU</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a>
         <a href="tel:02030516485">0203 051 6485</a>
-        <a href="#quote" class="btn btn-p">Book an engineer</a>
+        <a href="#quote" class="btn btn-p">Request an engineer</a>
       </div>
       <div class="nav-r">
-        <a class="icon-btn" href="tel:02030516485" aria-label="Call CoreFlow"><svg width="17" height="17"><use href="#phone"/></svg></a>
+        <a class="icon-btn" href="tel:02030516485" aria-label="Call Coreflow"><svg width="17" height="17"><use href="#phone"/></svg></a>
         <button class="icon-btn" id="menuBtn" aria-label="Open menu"><span class="burger"><i></i><i></i></span></button>
       </div>
     </nav>
 
     <div class="hero-c">
       <div>
-        <div class="hero-eyebrow fade" style="--d:200ms"><span class="dot"></span>Same day appointments across London</div>
-        <h1 class="h1" data-split data-delay="300"><span class="thin">London's</span> <b>HIU &amp; plumbing</b> <span class="thin">specialists.</span></h1>
-        <p class="hero-p fade" style="--d:900ms">Breakdowns, diagnostics, servicing and replacements. Fully insured engineers for homeowners, landlords and managing agents who need it fixed properly the first time.</p>
+        <div class="hero-eyebrow fade" style="--d:200ms"><span class="dot"></span>Keep London Flowing</div>
+        <h1 class="h1 h1-long" data-split data-delay="300"><span class="thin">London's specialist</span> <b>HIU, heating &amp; plumbing</b> <span class="thin">engineers.</span></h1>
+        <p class="hero-p fade" style="--d:900ms">Professional HIU repairs, servicing, replacements, underfloor heating, ventilation and plumbing solutions for homeowners, landlords and property management companies across London.</p>
         <div class="cta-row fade" style="--d:1050ms">
-          <a href="#quote" class="btn btn-p">Book an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
+          <a href="#quote" class="btn btn-p">Request an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
+          <a href="#services" class="btn btn-glass">View our services</a>
           <a href="tel:02030516485" class="btn btn-glass"><svg width="16" height="16"><use href="#phone"/></svg>0203 051 6485</a>
         </div>
+        <p class="hero-meta fade" style="--d:1200ms">Covering North, North West, East, Central &amp; South East London, Ilford and Romford<br>Emergency and out of hours appointments, subject to availability</p>
       </div>
       <div class="readout fade" style="--d:1250ms" aria-hidden="true">
         <div class="ro-top"><span>HIU check · Flat 12</span><span class="live"><i></i>Healthy</span></div>
@@ -528,10 +544,10 @@ footer{padding:80px 0 120px}
     <div class="wrap">
       <div class="q-head">
         <div>
-          <div class="eyebrow rv">Book in 60 seconds</div>
+          <div class="eyebrow rv">Request in 60 seconds</div>
           <h2 class="h2 rv"><span class="thin">What's</span> <b>going on?</b></h2>
         </div>
-        <p class="lead rv" style="margin-top:0">A few quick taps and an engineer calls you back to confirm a time. The more we know up front, the more likely we fix it on the first visit.</p>
+        <p class="lead rv" style="margin-top:0">A few quick taps and our team reviews your requirements, then contacts you about availability and a formal quotation. The more we know up front, the better.</p>
       </div>
 
       <div class="q-card rv" id="qCard">
@@ -540,31 +556,49 @@ footer{padding:80px 0 120px}
         <!-- step 1 -->
         <div class="q-step on" data-step="1" data-key="Problem">
           <h3><span class="thin">How can</span> <b>we help?</b></h3>
-          <div class="tiles">
+          <div class="tiles tiles-sm">
             <button class="tile" data-v="No hot water"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h22a6 6 0 0 1 6 6v4"/><path d="M10 13v10"/><path d="M20 18v-6h-6M17 12h6"/><path d="M35 28h6"/><path class="a-drop" d="M38 34c0 0-3 3.6-3 5.6a3 3 0 0 0 6 0c0-2-3-5.6-3-5.6z"/><path d="M14 48h30" opacity=".4"/></svg>
               <span class="lb">No hot water</span><span class="sb">Cold taps, cold shower</span></button>
-            <button class="tile" data-v="No heating (radiators or underfloor)"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+            <button class="tile" data-v="No heating"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="28" width="40" height="18" rx="3"/><path d="M17 28v18M25 28v18M33 28v18M41 28v18"/><path class="a-wave" d="M19 22c-3-3 3-6 0-10M29 22c-3-3 3-6 0-10M39 22c-3-3 3-6 0-10"/></svg>
-              <span class="lb">No heating</span><span class="sb">Radiators or underfloor heating cold or patchy</span></button>
-            <button class="tile" data-v="HIU breakdown, annual service or repairs"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">No heating</span><span class="sb">Radiators or underfloor cold</span></button>
+            <button class="tile" data-v="No heating or hot water"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M29 13v32M15 21l28 16M15 37l28-16"/><path d="M25 15l4 4 4-4M25 43l4-4 4 4"/></svg>
+              <span class="lb">No heating or hot water</span><span class="sb">Both off at once</span></button>
+            <button class="tile" data-v="HIU leaking"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="34" height="42" rx="4"/><circle cx="29" cy="31" r="9"/><path class="a-needle" d="M29 31V24"/><path d="M20 50v4M38 50v4M24 50v4M34 50v4"/><path d="M19 15h8" opacity=".5"/></svg>
-              <span class="lb">HIU</span><span class="sb">Breakdown, annual service package or repairs</span></button>
-            <button class="tile" data-v="Leak"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">HIU leaking</span><span class="sb">Water from the unit</span></button>
+            <button class="tile" data-v="HIU annual service"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="40" height="36" rx="5"/><path d="M9 22h40M19 8v8M39 8v8"/><rect class="a-win" x="16" y="28" width="6" height="6"/><rect class="a-win d2" x="26" y="28" width="6" height="6"/><rect class="a-win d3" x="36" y="28" width="6" height="6"/><rect class="a-win d4" x="16" y="38" width="6" height="6"/></svg>
+              <span class="lb">HIU annual service</span><span class="sb">Yearly service package</span></button>
+            <button class="tile" data-v="HIU replacement"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M47 29a18 18 0 1 1-5.3-12.7"/><path d="M42 8v9h-9"/><path class="a-draw" d="M22 29l5 5 10-10"/></svg>
+              <span class="lb">HIU replacement</span><span class="sb">Quotation required</span></button>
+            <button class="tile" data-v="Underfloor heating issue"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 40h32"/><path class="a-flow" d="M16 18h24a4 4 0 0 1 0 8H18a4 4 0 0 0 0 8h24"/></svg>
+              <span class="lb">Underfloor heating</span><span class="sb">Cold zones or no heat</span></button>
+            <button class="tile" data-v="Radiator issue"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M25 14a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M29 22v15"/></svg>
+              <span class="lb">Radiator issue</span><span class="sb">Cold, patchy or leaking</span></button>
+            <button class="tile" data-v="Plumbing leak"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h18M34 20h18"/><rect x="24" y="15" width="10" height="10" rx="2"/><path class="a-drop" d="M29 30c0 0-3 3.6-3 5.6a3 3 0 0 0 6 0c0-2-3-5.6-3-5.6z"/><path class="a-drop" style="animation-delay:.9s" d="M29 30c0 0-3 3.6-3 5.6a3 3 0 0 0 6 0c0-2-3-5.6-3-5.6z"/><ellipse cx="29" cy="50" rx="10" ry="2" opacity=".4"/></svg>
-              <span class="lb">Leak or burst pipe</span><span class="sb">Water where it shouldn't be</span></button>
-            <button class="tile" data-v="Internal blocked drain"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">Plumbing leak</span><span class="sb">Pipes, taps, toilets</span></button>
+            <button class="tile" data-v="Drainage issue"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="31" r="18"/><path class="a-spiral" d="M29 31m-10 0a10 10 0 1 1 10 10M29 31m-5 0a5 5 0 1 0 5-5"/></svg>
-              <span class="lb">Internal blocked drain</span><span class="sb">Sinks, showers and toilets inside the property</span></button>
-            <button class="tile" data-v="Ventilation MVHR / MEV"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">Internal drainage</span><span class="sb">Blocked sinks, showers, toilets</span></button>
+            <button class="tile" data-v="MVHR or MEV service"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="42" height="42" rx="6"/><g class="a-spin"><path d="M29 29c0-7 4-11 8-9s0 8-8 9zM29 29c7 0 11 4 9 8s-8 0-9-8zM29 29c0 7-4 11-8 9s0-8 8-9zM29 29c-7 0-11-4-9-8s8 0 9 8z"/></g><circle cx="29" cy="29" r="2"/></svg>
               <span class="lb">MVHR / MEV service</span><span class="sb">Ventilation units</span></button>
-            <button class="tile" data-v="Block servicing"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+            <button class="tile" data-v="Emergency appointment"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle class="a-pulse" cx="29" cy="29" r="14"/><circle cx="29" cy="29" r="14"/><path d="M31 18l-7 13h7l-2 10 7-14h-7z"/></svg>
+              <span class="lb">Emergency appointment</span><span class="sb">Subject to availability</span></button>
+            <button class="tile" data-v="Residential block servicing"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 50V12h24v38M36 22h12v28M6 50h46"/><rect class="a-win" x="17" y="17" width="5" height="5"/><rect class="a-win d2" x="26" y="17" width="5" height="5"/><rect class="a-win d3" x="17" y="27" width="5" height="5"/><rect class="a-win d4" x="26" y="37" width="5" height="5"/><rect class="a-win d2" x="40" y="29" width="4" height="4"/></svg>
-              <span class="lb">Block servicing</span><span class="sb">For agents &amp; developments</span></button>
-            <button class="tile" data-v="Something else"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">Block servicing</span><span class="sb">Agents and developments</span></button>
+            <button class="tile" data-v="Other enquiries"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="30" height="40" rx="4"/><path d="M23 10v-3h12v3"/><path class="a-draw" d="M21 31l5 5 11-11"/></svg>
-              <span class="lb">Something else</span><span class="sb">Tell us on the next step</span></button>
+              <span class="lb">Other enquiries</span><span class="sb">Tell us on the next step</span></button>
           </div>
         </div>
 
@@ -576,56 +610,46 @@ footer{padding:80px 0 120px}
 
         <!-- step 3 -->
         <div class="q-step" data-step="3" data-key="Property">
-          <h3><span class="thin">What kind of</span> <b>property is it?</b></h3>
-          <div class="tiles">
-            <button class="tile" data-v="Flat or apartment"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
-              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="30" height="42" rx="2"/><rect class="a-win" x="20" y="15" width="6" height="6"/><rect class="a-win d3" x="32" y="15" width="6" height="6"/><rect class="a-win d2" x="20" y="27" width="6" height="6"/><rect class="a-win d4" x="32" y="27" width="6" height="6"/><path d="M26 50v-8h6v8"/></svg>
-              <span class="lb">Flat or apartment</span><span class="sb">Most HIUs live here</span></button>
-            <button class="tile" data-v="House"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
-              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 27L29 10l20 17"/><path d="M14 23v27h30V23"/><path d="M25 50V38h8v12"/><path class="a-wave" d="M38 10c-2-2 2-4 0-6"/><path d="M36 16v-6h4v9"/></svg>
-              <span class="lb">House</span><span class="sb">Homeowner</span></button>
-            <button class="tile" data-v="Rental I manage"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
-              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="29" r="9"/><path d="M29 29h22M45 29v7M51 29v5"/><g class="a-hand"><circle cx="20" cy="29" r="3"/></g></svg>
-              <span class="lb">Rental property</span><span class="sb">I'm the landlord</span></button>
-            <button class="tile" data-v="Block or portfolio"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
-              <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50V20h14v30M20 50V10h18v40M38 50V26h14v24M2 50h54"/><rect class="a-win" x="25" y="16" width="3" height="3"/><rect class="a-win d3" x="31" y="16" width="3" height="3"/><rect class="a-win d2" x="25" y="24" width="3" height="3"/><rect class="a-win d4" x="31" y="32" width="3" height="3"/><rect class="a-win d2" x="11" y="27" width="3" height="3"/><rect class="a-win" x="43" y="33" width="3" height="3"/></svg>
-              <span class="lb">Block or portfolio</span><span class="sb">Agent or developer</span></button>
-          </div>
+          <h3><span class="thin">About the</span> <b>property.</b></h3>
+          <div class="dq"><h4>Property type</h4><div class="chips" data-k="Property"><button type="button" class="chip">Flat or apartment</button><button type="button" class="chip">House</button><button type="button" class="chip">Residential block</button><button type="button" class="chip">Commercial</button></div></div>
+          <div class="dq"><h4>You are the</h4><div class="chips" data-k="Role"><button type="button" class="chip">Homeowner</button><button type="button" class="chip">Tenant</button><button type="button" class="chip">Landlord</button><button type="button" class="chip">Managing agent</button></div></div>
         </div>
 
-        <!-- step 3 -->
-        <div class="q-step" data-step="4" data-key="When">
+        <!-- step 4 -->
+        <div class="q-step" data-step="4" data-key="When" data-noauto>
           <h3><span class="thin">How soon</span> <b>do you need us?</b></h3>
           <div class="tiles">
-            <button class="tile" data-v="Out of hours appointment (subject to availability)"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+            <button class="tile" data-v="Emergency or out of hours"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 15a15 15 0 1 0 11 24 12 12 0 0 1-11-24z"/><path class="a-pulse" d="M41 14v4M39 16h4"/></svg>
-              <span class="lb">Out of hours appointment</span><span class="sb">Subject to availability</span></button>
-            <button class="tile" data-v="Today"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">Emergency or out of hours</span><span class="sb">Subject to availability</span></button>
+            <button class="tile" data-v="As soon as possible"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="30" r="18"/><path class="a-hand" d="M29 30V18"/><path d="M29 30l7 5"/></svg>
-              <span class="lb">Today</span><span class="sb">Same day if possible</span></button>
-            <button class="tile" data-v="This week"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
+              <span class="lb">As soon as possible</span><span class="sb">Next available slot</span></button>
+            <button class="tile" data-v="On a preferred date"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="40" height="36" rx="5"/><path d="M9 22h40M19 8v8M39 8v8"/><rect class="a-win" x="16" y="28" width="6" height="6"/><rect class="a-win d2" x="26" y="28" width="6" height="6"/><rect class="a-win d3" x="36" y="28" width="6" height="6"/><rect class="a-win d4" x="16" y="38" width="6" height="6"/></svg>
-              <span class="lb">This week</span><span class="sb">Pick a time that suits</span></button>
+              <span class="lb">On a preferred date</span><span class="sb">Pick a date below</span></button>
             <button class="tile" data-v="Planned servicing"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
               <svg class="ic" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M47 29a18 18 0 1 1-5.3-12.7"/><path d="M42 8v9h-9"/><path class="a-draw" d="M22 29l5 5 10-10"/></svg>
-              <span class="lb">Planned servicing</span><span class="sb">Annual or schedule</span></button>
+              <span class="lb">Planned servicing</span><span class="sb">Annual or scheduled</span></button>
           </div>
+          <div class="field" style="margin-top:16px;max-width:320px"><input id="fDate" type="date" placeholder=" "><label for="fDate">Preferred date (optional)</label></div>
         </div>
 
         <!-- step 4 -->
         <div class="q-step" data-step="5">
           <h3><span class="thin">Where should we</span> <b>call you back?</b></h3>
           <div class="q-summary" id="qSummary"></div>
-          <!-- TODO: wire this form to CoreFlow's CRM / webhook before go-live -->
+          <!-- TODO: wire this form to Coreflow's CRM / webhook before go-live -->
           <form id="qForm" class="fields" novalidate>
             <div class="field"><input id="fName" placeholder=" " required autocomplete="name"><label for="fName">Your name</label></div>
             <div class="field"><input id="fPhone" type="tel" placeholder=" " required autocomplete="tel"><label for="fPhone">Phone number</label></div>
-            <div class="field"><input id="fEmail" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email, for your confirmation</label></div>
+            <div class="field"><input id="fEmail" type="email" placeholder=" " required autocomplete="email"><label for="fEmail">Email address</label></div>
+            <div class="field full"><input id="fAddr" placeholder=" " required autocomplete="street-address"><label for="fAddr">Full property address</label></div>
             <div class="field"><input id="fPc" placeholder=" " required autocomplete="postal-code" style="text-transform:uppercase"><label for="fPc">Postcode</label></div>
             <div class="f-pc" id="fPcRes" aria-live="polite"></div>
             <div class="dq full"><h4>Best time to call you</h4><div class="chips" id="fTime"><button type="button" class="chip">Morning</button><button type="button" class="chip">Afternoon</button><button type="button" class="chip">Evening</button><button type="button" class="chip sel">Any time</button></div></div>
-            <div class="field full"><textarea id="fNote" placeholder=" "></textarea><label for="fNote">Access notes: flat number, concierge, parking</label></div>
-            <label class="upl full"><input type="file" id="fPhoto" accept="image/*" multiple hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="fPhotoTxt"><b>Add a photo</b> of the unit or the problem (optional)</span></label>
+            <div class="field full"><textarea id="fNote" placeholder=" "></textarea><label for="fNote">Anything else? Access, concierge, parking</label></div>
+            <label class="upl full"><input type="file" id="fPhoto" accept="image/*" multiple hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="fPhotoTxt"><b>Add photos</b> of the unit or fault (optional)</span></label>
           </form>
         </div>
 
@@ -633,7 +657,7 @@ footer{padding:80px 0 120px}
           <div class="q-done">
             <svg viewBox="0 0 84 84" fill="none"><circle class="ring" cx="42" cy="42" r="38" stroke="#2558E8" stroke-width="2"/><path class="chk" d="M27 43l10 10 20-21" stroke="#2558E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3><span class="thin">Thanks,</span> <b id="doneName">we've got it.</b></h3>
-            <p>An engineer will call you shortly to confirm a time. If it's urgent, call us now on <a href="tel:02030516485" style="color:var(--blue)">0203 051 6485</a>.</p>
+            <p>Thank you for submitting your enquiry. Our team will review your requirements and contact you regarding availability and a formal quotation. Please note that appointments are only confirmed once the required payment has been received and a booking confirmation has been issued.</p>
           </div>
         </div>
 
@@ -723,7 +747,7 @@ footer{padding:80px 0 120px}
           <div class="svc on rv" data-i="0">
             <span class="no">01</span>
             <div><h3><b>HIU</b> <span class="thin">services</span></h3>
-              <div class="ex"><div><p>Breakdowns, diagnostics, servicing, repairs and full replacements on heat interface units. We find the actual cause before anything gets swapped.</p><ul><li>Breakdowns</li><li>Annual servicing</li><li>Repairs</li><li>Replacements</li><li>Diagnostics</li></ul><div class="mimg"><img src="/core-flow/img/danfoss-hiu-service-coreflow.jpg" alt="Danfoss HIU opened up for a service by CoreFlow London" loading="lazy"></div></div></div></div>
+              <div class="ex"><div><p>Breakdowns, diagnostics, servicing, repairs and full replacements on heat interface units. We find the actual cause before anything gets swapped.</p><ul><li>Breakdowns</li><li>Annual servicing</li><li>Repairs</li><li>Replacements</li><li>Diagnostics</li></ul><div class="mimg"><img src="/core-flow/img/danfoss-hiu-service-coreflow.jpg" alt="Danfoss HIU opened up for a service by Coreflow London" loading="lazy"></div></div></div></div>
             <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span>
           </div>
           <div class="svc rv" data-i="1">
@@ -741,18 +765,18 @@ footer{padding:80px 0 120px}
           <div class="svc rv" data-i="3">
             <span class="no">04</span>
             <div><h3><b>MVHR</b> <span class="thin">/ MEV</span></h3>
-              <div class="ex"><div><p>Annual servicing packages for mechanical ventilation units. Filters, fans and airflow checked, so the air in the flat stays fresh and the unit stays quiet.</p><ul><li>Annual packages</li><li>Filter changes</li><li>Airflow checks</li></ul><div class="mimg"><img src="/core-flow/img/mvhr-filters-old-vs-new.jpg" alt="Clogged MVHR filters next to new replacements" loading="lazy"></div></div></div></div>
+              <div class="ex"><div><p>MVHR and MEV servicing, cleaning, inspections and performance testing, so the air stays fresh and the unit stays quiet. We don't currently offer full ductwork cleaning or unit replacements.</p><ul><li>Annual servicing</li><li>Cleaning &amp; filters</li><li>Performance testing</li></ul><div class="mimg"><img src="/core-flow/img/mvhr-filters-old-vs-new.jpg" alt="Clogged MVHR filters next to new replacements" loading="lazy"></div></div></div></div>
             <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span>
           </div>
           <div class="svc rv" data-i="4">
             <span class="no">05</span>
-            <div><h3><b>Out of hours</b> <span class="thin">appointments</span></h3>
-              <div class="ex"><div><p>Can't do office hours? Out of hours appointments are available, subject to availability.</p><ul><li>Evenings</li><li>Weekends</li><li>Subject to availability</li></ul><div class="mimg"><img src="/core-flow/img/evinox-hiu-service-london.jpg" alt="Evinox HIU in a flat cupboard" loading="lazy"></div></div></div></div>
+            <div><h3><b>Emergency</b> <span class="thin">&amp; out of hours</span></h3>
+              <div class="ex"><div><p>Emergency and out of hours appointments are available, subject to availability.</p><ul><li>Emergencies</li><li>Evenings &amp; weekends</li><li>Subject to availability</li></ul><div class="mimg"><img src="/core-flow/img/evinox-hiu-service-london.jpg" alt="Evinox HIU in a flat cupboard" loading="lazy"></div></div></div></div>
             <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span>
           </div>
         </div>
         <div class="svc-media rv" id="svcMedia">
-          <img class="on" src="/core-flow/img/danfoss-hiu-service-coreflow.jpg" alt="Danfoss HIU opened up for a service by CoreFlow London" loading="lazy">
+          <img class="on" src="/core-flow/img/danfoss-hiu-service-coreflow.jpg" alt="Danfoss HIU opened up for a service by Coreflow London" loading="lazy">
           <img src="/core-flow/img/internal-blocked-sink-drain-cleared.jpg" alt="Blocked basin waste cleared inside a London flat" loading="lazy">
           <img src="/core-flow/img/ista-hiu-service-london.jpg" alt="HIU with ista heat meter serviced in a residential block" loading="lazy">
           <img src="/core-flow/img/mvhr-filters-old-vs-new.jpg" alt="Clogged MVHR filters next to new replacements" loading="lazy">
@@ -771,14 +795,27 @@ footer{padding:80px 0 120px}
       <p class="lead rv" style="margin-top:0">Fully vetted, fully insured and properly qualified. The same people who diagnose it are the ones who fix it.</p>
     </div>
     <div class="rib-track" id="ribTrack">
-      <figure class="rib-card"><img src="/core-flow/img/coreflow-engineer-mvhr-service.jpg" alt="CoreFlow London engineer servicing an MVHR unit" loading="lazy"><span>On site</span></figure>
+      <figure class="rib-card"><img src="/core-flow/img/coreflow-engineer-mvhr-service.jpg" alt="Coreflow London engineer servicing an MVHR unit" loading="lazy"><span>On site</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/danfoss-sav-hiu-valve-replacement.jpg" alt="Replacing the valve on a Danfoss SAV HIU" loading="lazy"><span>HIU repairs</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/yghp-hiu-service-london.jpg" alt="YGHP heat interface unit after a service" loading="lazy"><span>HIU servicing</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/hot-water-temperature-test.jpg" alt="Testing hot water temperature at the kitchen tap after an HIU repair" loading="lazy"><span>Hot water checks</span></figure>
-      <figure class="rib-card"><img src="/core-flow/img/replaced-hiu-diverter-valves.jpg" alt="Worn HIU diverter valves replaced by CoreFlow" loading="lazy"><span>Parts replaced</span></figure>
+      <figure class="rib-card"><img src="/core-flow/img/replaced-hiu-diverter-valves.jpg" alt="Worn HIU diverter valves replaced by Coreflow" loading="lazy"><span>Parts replaced</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/zehnder-mvhr-unit-service.jpg" alt="Zehnder MVHR ventilation unit in a London flat" loading="lazy"><span>MVHR</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/caleffi-hiu-repair-london.jpg" alt="Caleffi SATK HIU repaired in a London flat" loading="lazy"><span>Caleffi HIUs</span></figure>
       <figure class="rib-card"><img src="/core-flow/img/siemens-meter-hiu-cupboard.jpg" alt="Older HIU with Siemens heat meter in a flat cupboard" loading="lazy"><span>Older units</span></figure>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="sec" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow rv">Starting prices</div>
+      <h2 class="h2 rv"><span class="thin">Clear prices,</span> <b>before you ask.</b></h2>
+      <div class="prices"><div class="price rv"><small>HIU</small><h4>Investigation and repair</h4><div class="amt"><b>£120</b></div></div><div class="price rv"><small>HIU</small><h4>Annual HIU service</h4><div class="amt"><b>£150</b></div></div><div class="price rv"><small>Underfloor heating</small><h4>Investigation and repair</h4><div class="amt"><b>£120</b></div></div><div class="price rv"><small>Ventilation</small><h4>Full MVHR annual service</h4><div class="amt"><b>£150</b></div></div><div class="price rv"><small>HIU + MVHR</small><h4>Combined annual service</h4><div class="amt">from <b>£250</b></div></div><div class="price rv"><small>Plumbing</small><h4>Investigation and repair</h4><div class="amt">from <b>£120</b></div></div><div class="price rv"><small>Emergency</small><h4>Emergency and out of hours</h4><div class="amt">from <b>£250</b></div></div><div class="price rv"><small>HIU</small><h4>Replacements and part replacements</h4><div class="amt"><b>Quotation</b></div></div><div class="price rv"><small>Blocks</small><h4>Residential block and group servicing</h4><div class="amt"><b>Bespoke</b></div></div></div>
+      <p class="price-note rv">Investigation and repair appointments generally cover the first hour of attendance. Additional labour, replacement parts and any applicable travel charges are explained and agreed before work goes ahead. Prices may vary depending on location, appointment requirements, system type and the complexity of the works.</p>
+      <div class="eyebrow rv" style="margin-top:56px">Systems we work on</div>
+      <div class="brands rv"><span>Danfoss</span><span>Evinox</span><span>SAV Systems</span><span>Caleffi</span><span>Switch2</span><span>Flamco</span><span>Kamo</span><span>Termix</span><span>Redan</span><span>Dutypoint</span><span>Zehnder</span><span>Nuaire</span><span>Vent-Axia</span></div>
+      <p class="price-note rv" style="margin-top:14px">Independent engineers. Not affiliated with or accredited by these manufacturers.</p>
     </div>
   </section>
 
@@ -820,16 +857,16 @@ footer{padding:80px 0 120px}
     <div class="wrap visit">
       <div class="visit-l">
         <div class="eyebrow rv">How a visit works</div>
-        <h2 class="h2 rv"><span class="thin">From first call</span><br><b>to signed off.</b></h2>
+        <h2 class="h2 rv"><span class="thin">From request</span><br><b>to signed off.</b></h2>
         <p class="lead rv">No call centre, no guesswork. One clear process on every job, whether it's one flat or a whole block.</p>
-        <a href="#quote" class="btn btn-p rv" style="margin-top:30px">Book an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
+        <a href="#quote" class="btn btn-p rv" style="margin-top:30px">Request an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
       </div>
       <div class="steps" id="steps">
         <div class="rail"><i id="railFill"></i></div>
-        <div class="step"><span class="dot">01</span><h3><span class="thin">You tell us</span> <b>what's wrong.</b></h3><p>Book online or call. We ask the right questions up front, so the engineer arrives knowing what to expect.</p><span class="chip"><i></i>Same day appointments</span></div>
-        <div class="step"><span class="dot">02</span><h3><span class="thin">We find the</span> <b>actual cause.</b></h3><p>Proper diagnostics before anything is replaced. We explain what's happening in plain English.</p><span class="chip"><i></i>No unnecessary replacements</span></div>
-        <div class="step"><span class="dot">03</span><h3><span class="thin">We fix it</span> <b>properly.</b></h3><p>Quality workmanship with a high first time fix rate, and transparent pricing with no hidden charges.</p><span class="chip"><i></i>12 month warranty on parts &amp; labour</span></div>
-        <div class="step"><span class="dot">04</span><h3><span class="thin">You get</span> <b>the report.</b></h3><p>Readings, photos and what we did, sent over after the job. Easy to forward to a landlord, tenant or agent.</p><span class="chip"><i></i>Detailed service reports</span></div>
+        <div class="step"><span class="dot">01</span><h3><span class="thin">You request</span> <b>an engineer.</b></h3><p>Send your request online or call. Tell us the problem, the unit and the property so we know what to expect.</p><span class="chip"><i></i>Takes about 60 seconds</span></div>
+        <div class="step"><span class="dot">02</span><h3><span class="thin">We send a</span> <b>formal quotation.</b></h3><p>Our team reviews your requirements and availability, then sends a clear quotation with no hidden charges.</p><span class="chip"><i></i>Transparent starting prices</span></div>
+        <div class="step"><span class="dot">03</span><h3><span class="thin">You accept</span> <b>and pay securely.</b></h3><p>Accept the quotation and pay through a secure online link. Once payment clears, we send your booking confirmation.</p><span class="chip"><i></i>Booking confirmed on payment</span></div>
+        <div class="step"><span class="dot">04</span><h3><span class="thin">We attend</span> <b>and report.</b></h3><p>Our engineer attends, finds the actual cause and fixes it properly. You get the job report or service certificate afterwards.</p><span class="chip"><i></i>Reports and certificates issued</span></div>
       </div>
     </div>
   </section>
@@ -849,7 +886,7 @@ footer{padding:80px 0 120px}
         <div class="rev rv"><p>Finally found a company that understands HIU systems properly. Accurate diagnosis, fair pricing and a permanent solution.</p><div class="by"><i>H</i>HIU diagnosis</div></div>
         <div class="rev rv"><p>Excellent service and communication throughout. The engineer was knowledgeable, courteous and left everything clean and tidy.</p><div class="by"><i>P</i>Plumbing</div></div>
         <div class="rev rv"><p>Booked a ventilation service and was impressed with the level of detail in the report provided afterwards. Very professional company.</p><div class="by"><i>V</i>MVHR service</div></div>
-        <div class="rev rv"><p>Reliable, honest and easy to deal with. We now use CoreFlow London for servicing across multiple properties.</p><div class="by"><i>S</i>Servicing, multiple properties</div></div>
+        <div class="rev rv"><p>Reliable, honest and easy to deal with. We now use Coreflow London for servicing across multiple properties.</p><div class="by"><i>S</i>Servicing, multiple properties</div></div>
       </div>
       <div class="rev-ctl rv" style="margin-top:18px"><button id="revPrev" aria-label="Previous review"><svg width="16" height="16" style="transform:rotate(180deg)"><use href="#arr"/></svg></button><button id="revNext" aria-label="Next review"><svg width="16" height="16"><use href="#arr"/></svg></button></div>
     </div>
@@ -860,16 +897,16 @@ footer{padding:80px 0 120px}
     <div class="wrap areas-grid">
       <div>
         <div class="eyebrow rv">Where we work</div>
-        <h2 class="h2 rv"><span class="thin">North, East,</span><br><b>Central &amp; South East.</b></h2>
-        <p class="lead rv">Including Ilford, Romford and surrounding areas of Essex. Pop your postcode in to check we cover you.</p>
+        <h2 class="h2 rv"><span class="thin">North, North West, East,</span><br><b>Central &amp; South East.</b></h2>
+        <p class="lead rv">Plus Ilford, Romford and surrounding areas. Pop your postcode in to check we cover you.</p>
         <form class="pc rv" id="pcForm"><input id="pcIn" placeholder="e.g. E14 or N1 7GU" maxlength="8" aria-label="Postcode"><button class="btn btn-p" type="submit">Check</button></form>
         <div class="pc-res" id="pcRes"></div>
-        <div class="pc-list rv"><span>N1 to N22</span><span>E1 to E18, E1W, E20</span><span>EC1 to EC4</span><span>WC1 to WC2</span><span>SE1 to SE28</span><span>IG1 to IG11</span><span>RM1 to RM20</span></div>
-        <p class="pc-note rv">Outside these postcodes, appointments are subject to availability and a £99 travel charge.</p>
+        <div class="pc-list rv"><span>N · North London</span><span>NW · North West London</span><span>E · East London</span><span>EC · Central London</span><span>WC · Central London</span><span>SE · South East London</span><span>IG · Ilford</span><span>RM · Romford</span></div>
+        <p class="pc-note rv">We don't generally cover West (W) or South West (SW) London. Outside our standard coverage? Contact us to discuss availability and any applicable travel charges.</p>
       </div>
       <div class="map rv">
         <svg viewBox="0 0 480 400" aria-hidden="true">
-          <path class="zone" id="zW" d="M20 120 L150 110 L160 210 L30 250 Z"/><text class="zl" x="62" y="185">West</text>
+          <path class="zone cov" id="zNW" d="M20 120 L60 28 L170 20 L150 110 Z"/><text class="zl" x="62" y="80">North West</text><path class="zone" id="zW" d="M20 120 L150 110 L160 210 L30 250 Z"/><text class="zl" x="62" y="185">West</text>
           <path class="zone cov" id="zN" d="M150 110 L170 20 L300 40 L290 130 L215 150 Z"/><text class="zl" x="208" y="90">North</text>
           <path class="zone cov" id="zEC" d="M215 150 L290 130 L290 190 L225 205 Z"/><text class="zl" x="232" y="192">EC</text><circle class="hq-p" cx="250" cy="168" r="6"/><circle class="hq" cx="250" cy="168" r="4"/><text class="zl" x="258" y="166" style="font-size:10px">HQ</text>
           <path class="zone cov" id="zE" d="M290 40 L385 80 L380 230 L290 190 L290 130 Z"/><text class="zl" x="322" y="140">East</text>
@@ -892,12 +929,12 @@ footer{padding:80px 0 120px}
       </div>
       <div class="rv" id="faq">
         <div class="qa on"><button>What is an HIU? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>A heat interface unit takes heat from your building's shared network and turns it into hot water and heating for your flat. If you live in a newer apartment block and don't have a boiler, you probably have one.</p></div></div></div>
-        <div class="qa"><button>Do you work out of hours? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Our office hours are Monday to Friday, 8am to 5pm. Out of hours appointments are available, subject to availability.</p></div></div></div>
+        <div class="qa"><button>Do you work out of hours? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Our office hours are Monday to Friday, 8am to 5pm. Emergency and out of hours appointments are available from £250, subject to availability.</p></div></div></div>
         <div class="qa"><button>Do you work with managing agents and developers? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Yes. We carry out planned and reactive maintenance across residential blocks, and send a detailed report after each visit.</p></div></div></div>
         <div class="qa"><button>Is your work guaranteed? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Every job comes with a 12 month warranty on workmanship and parts. We're CHAS accredited and carry £5 million public liability insurance.</p></div></div></div>
-        <div class="qa"><button>Which HIU brands do you work on? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>We service and repair all the common heat interface units in London flats, including Caleffi, Danfoss / SAV, Evinox and YGHP. Breakdowns, annual service packages and repairs.</p></div></div></div>
+        <div class="qa"><button>Which HIU brands do you work on? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>We work on Danfoss, Evinox, SAV Systems, Caleffi, Switch2, Flamco, Kamo, Termix, Redan and Dutypoint HIUs, plus Zehnder, Nuaire and Vent-Axia ventilation units. We are independent engineers and are not affiliated with these manufacturers.</p></div></div></div>
         <div class="qa"><button>Do you unblock external drains? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>We clear internal blocked drains inside the property, such as sinks, showers, baths and toilets. We don't cover external drains beyond the property.</p></div></div></div>
-        <div class="qa"><button>Which areas do you cover? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>North, East, Central and South East London, including Ilford, Romford and surrounding areas of Essex: N1 to N22, E1 to E18, E1W, E20, EC1 to EC4, WC1 to WC2, SE1 to SE28, IG1 to IG11 and RM1 to RM20. Outside these postcodes, appointments are subject to availability and a £99 travel charge.</p></div></div></div>
+        <div class="qa"><button>Which areas do you cover? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>North (N), North West (NW), East (E), Central (EC and WC) and South East (SE) London, plus Ilford (IG), Romford (RM) and surrounding areas. We don't generally cover West (W) or South West (SW) London. If you're outside our standard coverage, contact us to discuss availability and any applicable travel charges.</p></div></div></div>
       </div>
     </div>
   </section>
@@ -908,11 +945,11 @@ footer{padding:80px 0 120px}
     <div class="cta-c">
       <div>
         <h2 class="rv"><span class="thin">Something not</span><br><b>working?</b></h2>
-        <p class="rv">Call now or book online. Same day appointments where we can.</p>
+        <p class="rv">Call us or request an engineer online. Emergency and out of hours appointments, subject to availability.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap" class="rv">
         <a href="tel:02030516485" class="btn btn-w"><svg width="16" height="16"><use href="#phone"/></svg>0203 051 6485</a>
-        <a href="#quote" class="btn btn-p">Book an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
+        <a href="#quote" class="btn btn-p">Request an engineer <svg width="16" height="16"><use href="#arr"/></svg></a>
       </div>
     </div>
   </section>
@@ -922,21 +959,21 @@ footer{padding:80px 0 120px}
       <div class="ft">
         <div>
           <a href="#top" class="logo"><svg style="color:#0B1A3A"><use href="#mark"/></svg><span>COREFLOW<small>LONDON</small></span></a>
-          <p class="ft-note">Reliable, responsive plumbing, HIU and MVHR / MEV ventilation specialists across London.</p>
+          <p class="ft-note">Coreflow London Limited. Specialist HIU, heating, plumbing and MVHR / MEV engineers across London. Keep London Flowing.</p>
           <div class="creds"><span>CHAS accredited</span><span>£5M public liability</span><span>Fully vetted engineers</span></div>
         </div>
-        <div><h5>Services</h5><a href="#hiu">HIU services</a><a href="#services">Plumbing</a><a href="#services">Internal drain unblocking</a><a href="#services">MVHR / MEV</a><a href="#services">Block servicing</a><a href="#services">Out of hours appointments</a></div>
-        <div><h5>Company</h5><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Service areas</a><a href="#quote">Book online</a></div>
+        <div><h5>Services</h5><a href="#hiu">HIU services</a><a href="#services">Plumbing</a><a href="#services">Internal drain unblocking</a><a href="#services">MVHR / MEV</a><a href="#services">Block servicing</a><a href="#services">Emergency &amp; out of hours</a></div>
+        <div><h5>Company</h5><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Service areas</a><a href="#quote">Request online</a></div>
         <div><h5>Contact</h5><a href="tel:02030516485">0203 051 6485</a><a href="mailto:info@coreflow.london">info@coreflow.london</a><p>86-90 Paul Street<br>London EC2A 4NE</p><p>Mon to Fri, 8am to 5pm</p></div>
       </div>
-      <div class="ft-b"><span>© <span id="yr"></span> Coreflow London Ltd</span><span>Privacy · Terms · Cookies · Complaints</span></div>
+      <div class="ft-b"><span>© <span id="yr"></span> Coreflow London Limited · Keep London Flowing</span><span>Privacy · Terms · Cookies · Complaints</span></div>
     </div>
   </footer>
 </main>
 
 <div class="mbar" id="mbar">
   <a href="tel:02030516485" class="btn btn-o"><svg width="16" height="16"><use href="#phone"/></svg>Call</a>
-  <a href="#quote" class="btn btn-p">Book an engineer</a>
+  <a href="#quote" class="btn btn-p">Request an engineer</a>
 </div>
 
 <div class="menu" id="menu">
@@ -945,11 +982,11 @@ footer{padding:80px 0 120px}
     <button class="menu-x" id="menuX" aria-label="Close menu"><svg width="16" height="16" style="transform:rotate(45deg)"><use href="#plus"/></svg></button>
   </div>
   <nav>
-    <a href="#quote">Book an engineer</a><a href="#hiu">HIU</a><a href="#services">Services</a><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a>
+    <a href="#quote">Request an engineer</a><a href="#hiu">HIU</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a>
   </nav>
   <div class="menu-b">
     <a href="tel:02030516485" class="btn btn-o"><svg width="16" height="16"><use href="#phone"/></svg>0203 051 6485</a>
-    <a href="#quote" class="btn btn-p">Book an engineer</a>
+    <a href="#quote" class="btn btn-p">Request an engineer</a>
   </div>
 </div>
 
@@ -1000,26 +1037,34 @@ $$('#menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('o
 
 /* quote builder */
 const steps=$$('.q-step'),bars=$$('.q-steps i'),next=$('#qNext'),back=$('#qBack'),count=$('#qCount'),ans={};let cur=1;const T=5;
+const MK=['Danfoss','SAV Systems','Evinox','Caleffi','Switch2','Flamco','Other','Not sure'],MKQ=['Which make is your HIU?',MK],HS=['What heats the property?',['HIU','Boiler','Heat pump','Not sure']],STILL=['Is it still leaking?',['Yes, right now','Slow drip','It has stopped']];
+const LEAKTIP='Still leaking? Turn off your stopcock if you can, keep water away from electrics, and call us on 0203 051 6485. Please do not open or adjust the HIU yourself.';
 const DQ={
- 'No hot water':{q:[['Is the heating still working?',['Yes, heating works','No, heating is off too','Not sure']],['Do you have an HIU or a boiler?',['HIU','Boiler','Not sure']]],t:'Any error code, lights or noises?'},
- 'No heating (radiators or underfloor)':{q:[['What heats the flat?',['Radiators','Underfloor','Both']],['Is your hot water still working?',['Yes','No','Not sure']]],t:'Any error code, or which rooms are cold?'},
- 'HIU breakdown, annual service or repairs':{q:[['What do you need?',['Breakdown','Annual service package','Repair']],['Which make is your HIU?',['Caleffi','Danfoss / SAV','Evinox','YGHP','Other','Not sure']]],t:'Any error code, or what the unit is doing?'},
- 'Leak':{q:[['Is it still leaking?',['Yes, right now','Slow drip','It has stopped']],['Where is the water coming from?',['HIU or cupboard','A pipe','The ceiling','Bathroom or kitchen','Not sure']]],t:'Anything else we should know?',tip:'Still leaking? Turn off your stopcock if you can, keep water away from electrics, and call us on 0203 051 6485.'},
- 'Internal blocked drain':{q:[['What is blocked?',['Sink','Shower or bath','Toilet','More than one']],['Is water backing up?',['Yes','No']]],t:'Anything else we should know?'},
- 'Ventilation MVHR / MEV':{q:[['What do you need?',['Annual service','Filter change','Noisy or not working']],['Which make is the unit?',['Zehnder','Vent-Axia','Nuaire','Other','Not sure']]],t:'Anything you have noticed?'},
- 'Block servicing':{q:[['How many units?',['Under 10','10 to 50','50 to 150','150+']],['What does it cover?',['HIU servicing','MVHR / MEV','Plumbing','A mix']]],t:'Building name or area, and current contract end date'},
- 'Something else':{q:[],t:'Tell us what is going on',req:true}
+ 'No hot water':{q:[['Is the heating still working?',['Yes, heating works','No, heating is off too','Not sure']],['What supplies your hot water?',['HIU','Hot water cylinder','Boiler','Not sure']]],t:'HIU model, error code or anything you have noticed'},
+ 'No heating':{q:[['What heats the rooms?',['Radiators','Underfloor','Both']],['Is your hot water still working?',['Yes','No','Not sure']]],t:'HIU model, error code or which rooms are cold'},
+ 'No heating or hot water':{q:[['Do neighbours in the building have the same problem?',['Yes','No','Not sure']],MKQ],t:'HIU model, error code or what the unit is doing',n:'If the whole building is affected it may be a communal heating supply issue. We can still check your unit.'},
+ 'HIU leaking':{q:[STILL,MKQ],t:'HIU model and where the water is coming from',tip:LEAKTIP},
+ 'HIU annual service':{q:[['When was it last serviced?',['Within a year','Over a year ago','Never or not sure']],MKQ],t:'HIU model, or anything you would like checked'},
+ 'HIU replacement':{q:[['Why are you replacing it?',['It has failed','Old or unreliable','Upgrading']],MKQ],t:'Current HIU model, if known',n:'HIU replacements are priced by quotation.'},
+ 'Underfloor heating issue':{q:[['What is happening?',['No heat at all','Some zones cold','Thermostat or controls']],HS],t:'Which rooms, or any error on the controls'},
+ 'Radiator issue':{q:[['What is happening?',['All radiators cold','Some radiators cold','Cold at the top','Leaking']],HS],t:'Anything else you have noticed'},
+ 'Plumbing leak':{q:[STILL,['Where is the water coming from?',['Under a sink','Bathroom','A pipe','The ceiling','Not sure']]],t:'Anything else we should know',tip:LEAKTIP},
+ 'Drainage issue':{q:[['What is blocked?',['Sink','Shower or bath','Toilet','More than one']],['Is water backing up?',['Yes','No']]],t:'Anything else we should know',n:'We cover internal drains inside the property. We do not cover external drains beyond the property.'},
+ 'MVHR or MEV service':{q:[['What do you need?',['Annual service','Cleaning and filters','Inspection or performance test','Noisy or underperforming']],['Which make is the unit?',['Zehnder','Nuaire','Vent-Axia','Other','Not sure']]],t:'Unit model, or anything you have noticed',n:'We do not currently offer full internal ductwork cleaning or complete unit replacements.'},
+ 'Emergency appointment':{q:[['What is the emergency?',['No heating or hot water','Active leak','Other']]],t:'Describe the problem',tip:'Emergency and out of hours appointments start from £250, subject to availability. For anything urgent, call 0203 051 6485.'},
+ 'Residential block servicing':{q:[['How many units?',['Under 10','10 to 50','50 to 150','150+']],['What does it cover?',['HIU servicing','MVHR / MEV','Plumbing','A mix']]],t:'Building name or area, and current contract end date'},
+ 'Other enquiries':{q:[],t:'Tell us what you need',req:true}
 };
 const det={};
 function buildDetail(){
-  const d=DQ[ans.Problem]||DQ['Something else'];for(const k in det)delete det[k];
+  const d=DQ[ans.Problem]||DQ['Other enquiries'];for(const k in det)delete det[k];
   $('#qDetail').innerHTML=d.q.map(([h,o],qi)=>`<div class="dq"><h4>${h}</h4><div class="chips" data-qi="${qi}">${o.map(x=>`<button type="button" class="chip">${x}</button>`).join('')}</div></div>`).join('')
-   +(d.tip?`<div class="q-tip">${d.tip}</div>`:'')
+   +(d.tip?`<div class="q-tip">${d.tip}</div>`:'')+(d.n?`<div class="q-note">${d.n}</div>`:'')
    +`<div class="field"><textarea id="dNote" placeholder=" "></textarea><label for="dNote">${d.t}${d.req?'':' (optional)'}</label></div>`;
   $$('#qDetail .chips').forEach(c=>c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');det[c.dataset.qi]=b.textContent;saveDetail()}));
   $('#dNote').oninput=saveDetail;saveDetail();
 }
-function detailReady(){const d=DQ[ans.Problem]||DQ['Something else'];return d.req?$('#dNote').value.trim().length>2:d.q.every((_,i)=>det[i])}
+function detailReady(){const d=DQ[ans.Problem]||DQ['Other enquiries'];return d.req?$('#dNote').value.trim().length>2:d.q.every((_,i)=>det[i])}
 function saveDetail(){const n=$('#dNote')?$('#dNote').value.trim():'';ans.Details=[...Object.keys(det).sort().map(k=>det[k]),n].filter(Boolean).join(' · ');if(cur===2)setNext(detailReady())}
 function setNext(on){next.disabled=!on;next.style.opacity=on?1:.4}
 function show(n){
@@ -1029,7 +1074,8 @@ function show(n){
   back.hidden=n===1||n>T;
   if(n>T){$('#qNav').style.display='none';return}
   next.innerHTML=(n===T?'Request a callback':'Continue')+' <svg width="16" height="16"><use href="#arr"/></svg>';
-  if(n===T){$('#qSummary').innerHTML=[ans.Problem,ans.Details,ans.Property,ans.When].filter(Boolean).map(v=>`<span>${v}</span>`).join('');setNext(true)}
+  if(n===T){$('#qSummary').innerHTML=[ans.Problem,ans.Details,ans.Property,ans.Role,ans.When,ans.Date].filter(Boolean).map(v=>`<span>${v}</span>`).join('');setNext(true)}
+  else if(n===3)setNext(!!(ans.Property&&ans.Role));
   else if(n===2)setNext(detailReady());
   else setNext(!!ans[steps[n-1].dataset.key]);
   if(n>1){const c=$('#qCard').getBoundingClientRect();if(c.top<0)scrollTo({top:scrollY+c.top-90,behavior:'smooth'})}
@@ -1039,19 +1085,23 @@ steps.forEach(s=>s.querySelectorAll('.tile').forEach(t=>t.addEventListener('clic
   const changed=ans[s.dataset.key]!==t.dataset.v;ans[s.dataset.key]=t.dataset.v;
   if(s.dataset.key==='Problem'&&changed)buildDetail();
   setNext(true);
-  setTimeout(()=>{if(cur===+s.dataset.step)show(cur+1)},420);
+  if(!s.hasAttribute('data-noauto'))setTimeout(()=>{if(cur===+s.dataset.step)show(cur+1)},420);
 })));
+$$('.q-step .chips[data-k]').forEach(c=>c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[c.dataset.k]=b.textContent;if(cur===3)setNext(!!(ans.Property&&ans.Role))}));
+const fDate=$('#fDate');fDate.min=new Date().toISOString().slice(0,10);
+fDate.onchange=()=>{ans.Date=fDate.value?'Preferred '+new Date(fDate.value).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';if(fDate.value&&!ans.When){ans.When='On a preferred date';$$('[data-step="4"] .tile').forEach(t=>t.classList.toggle('sel',t.dataset.v===ans.When));setNext(true)}};
 $$('#fTime .chip').forEach(b=>b.onclick=()=>{$$('#fTime .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
 const fPhoto=$('#fPhoto');
-fPhoto.onchange=()=>{const n=fPhoto.files.length;fPhoto.parentElement.classList.toggle('has',n>0);$('#fPhotoTxt').innerHTML=n?`<b>${n} photo${n>1?'s':''} added</b>, tap to change`:'<b>Add a photo</b> of the unit or the problem (optional)'};
+fPhoto.onchange=()=>{const n=fPhoto.files.length;fPhoto.parentElement.classList.toggle('has',n>0);$('#fPhotoTxt').innerHTML=n?`<b>${n} photo${n>1?'s':''} added</b>, tap to change`:'<b>Add photos</b> of the unit or fault (optional)'};
 next.onclick=()=>{
   if(cur<T){show(cur+1);return}
   const n=$('#fName'),p=$('#fPhone'),em=$('#fEmail');
   if(!n.value.trim()){n.focus();return}
   if(p.value.replace(/\D/g,'').length<10){p.focus();return}
-  if(em.value.trim()&&!/^\S+@\S+\.\S+$/.test(em.value.trim())){em.focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){em.focus();return}
+  const ad=$('#fAddr');if(ad.value.trim().length<5){ad.focus();return}
   if(!pcDistrict(fPc.value)){fPc.focus();fPcRes.className='f-pc no';fPcRes.textContent='Please add your postcode so we can check we cover you.';return}
-  /* TODO: POST {problem: ans.Problem, details: ans.Details, property: ans.Property, when: ans.When, name, phone, email, postcode, inArea: checkFormPc(), callTime: $('#fTime .sel').textContent, access: $('#fNote').value, photos: fPhoto.files} to CoreFlow's CRM / webhook (outside area = £99 travel charge) */
+  /* TODO: POST {problem: ans.Problem, details: ans.Details, property: ans.Property, when: ans.When, name, phone, email, postcode, inArea: checkFormPc(), role: ans.Role, preferredDate: fDate.value, email: em.value, address: ad.value, callTime: $('#fTime .sel').textContent, access: $('#fNote').value, photos: fPhoto.files} to Coreflow's CRM / webhook then email the customer an acknowledgement; outside area = contact us re availability and travel charges */
   $('#doneName').textContent=n.value.trim().split(' ')[0]+'.';
   show(T+1);
 };
@@ -1087,7 +1137,7 @@ $$('#sym button').forEach(b=>b.addEventListener('click',()=>{
 out.style.transition='opacity .3s';
 
 /* services */
-const svcs=$$('.svc'),imgs=$$('#svcMedia img'),cap=$('#svcCap'),names=['HIU services','Plumbing & drains','Block servicing','MVHR / MEV','Out of hours'];
+const svcs=$$('.svc'),imgs=$$('#svcMedia img'),cap=$('#svcCap'),names=['HIU services','Plumbing & drains','Block servicing','MVHR / MEV','Emergency & out of hours'];
 svcs.forEach(s=>s.addEventListener('click',()=>{
   const i=+s.dataset.i,was=s.classList.contains('on');
   svcs.forEach(x=>x.classList.remove('on'));
@@ -1103,25 +1153,25 @@ const tr=$('#revTrack'),stepW=()=>tr.querySelector('.rev').offsetWidth+14;
 $('#revNext').onclick=()=>tr.scrollBy({left:stepW(),behavior:'smooth'});
 $('#revPrev').onclick=()=>tr.scrollBy({left:-stepW(),behavior:'smooth'});
 
-/* postcode: approved districts N1-N22, E1-E18, E1W, E20, EC1-EC4, WC1-WC2, SE1-SE28, IG1-IG11, RM1-RM20 */
-const RANGES={N:[1,22],E:[1,18],EC:[1,4],WC:[1,2],SE:[1,28],IG:[1,11],RM:[1,20]};
-const zones={E:'zE',EC:'zEC',N:'zN',SE:'zSE',WC:'zC',IG:'zX',RM:'zX',NW:'zW',W:'zW',SW:'zSW'};
+/* postcode coverage: whole areas. Edit this list to expand or reduce coverage */
+const COVERED=['N','NW','E','EC','WC','SE','IG','RM'];
+const zones={E:'zE',EC:'zEC',N:'zN',NW:'zNW',SE:'zSE',WC:'zC',IG:'zX',RM:'zX',W:'zW',SW:'zSW'};
 function pcDistrict(v){
   v=(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(v.length>4&&/\d[A-Z]{2}$/.test(v))v=v.slice(0,-3);
   const m=v.match(/^([A-Z]{1,2})(\d{1,2})([A-Z]?)$/);
   return m?{a:m[1],n:+m[2],out:m[1]+m[2]+m[3]}:null;
 }
-function pcCovered(d){const r=RANGES[d.a];return !!r&&((d.a==='E'&&d.n===20)||(d.n>=r[0]&&d.n<=r[1]))}
-const OUT_MSG='is outside our standard area. We can still come out, subject to availability, with a £99 travel charge.';
+function pcCovered(d){return COVERED.includes(d.a)}
+const OUT_MSG='is outside our standard coverage. Please contact us on 0203 051 6485 to discuss availability and any applicable travel charges.';
 $('#pcForm').addEventListener('submit',e=>{
   e.preventDefault();
   const d=pcDistrict($('#pcIn').value),res=$('#pcRes');
   $$('.zone').forEach(z=>z.classList.remove('hit'));
   if(!d){res.className='pc-res no';res.textContent='Pop in a postcode, like E14 or SE1 2AB.';return}
   if(zones[d.a])document.getElementById(zones[d.a]).classList.add('hit');
-  if(pcCovered(d)){res.className='pc-res ok';res.textContent=`Yes, ${d.out} is in our area. Book an engineer above or call 0203 051 6485.`}
-  else{res.className='pc-res no';res.textContent=`${d.out} ${OUT_MSG} Call 0203 051 6485 to book.`}
+  if(pcCovered(d)){res.className='pc-res ok';res.textContent=`Yes, ${d.out} is in our area. Request an engineer above or call 0203 051 6485.`}
+  else{res.className='pc-res no';res.textContent=`${d.out} ${OUT_MSG}`}
 });
 const fPc=$('#fPc'),fPcRes=$('#fPcRes');
 function checkFormPc(){
