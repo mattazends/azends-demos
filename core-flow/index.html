@@ -297,6 +297,18 @@ b,strong{font-weight:600}
 .pc-note{font-size:14px;color:var(--mute);margin-top:14px;max-width:460px;font-weight:300}
 .f-pc{grid-column:1/-1;font-size:13.5px;margin-top:-4px;padding-left:6px;min-height:0}
 .f-pc.ok{color:#14935B}.f-pc.no{color:var(--hot)}
+.fields .full{grid-column:1/-1}
+.dq{margin-top:22px}.fields .dq{margin-top:4px}
+.dq h4{font-size:14px;font-weight:400;color:var(--ink2);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14px;background:#fff;color:var(--ink);transition:border-color .3s,background .3s,color .3s}
+.chip:hover{border-color:var(--line2)}
+.chip.sel{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.q-tip{margin-top:18px;font-size:13.5px;color:var(--hot);background:#FFF4EF;border-radius:14px;padding:12px 14px}
+#qDetail .field{margin-top:22px}
+.upl{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:18px;padding:16px 18px;font-size:14px;color:var(--ink2);cursor:pointer;background:#fff}
+.upl svg{color:var(--blue);flex:none}.upl b{color:var(--ink);font-weight:500}
+.upl.has{border-style:solid;border-color:var(--blue);background:var(--sky)}
 .map{position:relative;aspect-ratio:6/5}
 .map svg{width:100%;height:100%}
 .zone{fill:#fff;stroke:var(--bg);stroke-width:5;stroke-linejoin:round;transition:fill .5s var(--ease)}
@@ -506,7 +518,7 @@ footer{padding:80px 0 120px}
     <div class="trust">
       <div class="rv"><div class="n"><b data-count="10">0</b>+</div><small>Years' experience</small></div>
       <div class="rv"><div class="n"><b data-count="7500" data-fmt="1">0</b>+</div><small>Jobs completed</small></div>
-      <div class="rv"><div class="n">&lt;<b data-count="90">0</b></div><small>Minute emergency response</small></div>
+      <div class="rv"><div class="n"><b data-count="5">0</b>.0</div><small>Star customer rating</small></div>
       <div class="rv"><div class="n"><b data-count="12">0</b>mo</div><small>Warranty on parts &amp; labour</small></div>
     </div>
   </div>
@@ -519,11 +531,11 @@ footer{padding:80px 0 120px}
           <div class="eyebrow rv">Book in 60 seconds</div>
           <h2 class="h2 rv"><span class="thin">What's</span> <b>going on?</b></h2>
         </div>
-        <p class="lead rv" style="margin-top:0">Tap through three quick questions and an engineer will call you back to confirm a time. No obligation, no call centre.</p>
+        <p class="lead rv" style="margin-top:0">A few quick taps and an engineer calls you back to confirm a time. The more we know up front, the more likely we fix it on the first visit.</p>
       </div>
 
       <div class="q-card rv" id="qCard">
-        <div class="q-progress"><div class="q-steps"><i class="on"></i><i></i><i></i><i></i></div><span class="q-count" id="qCount">Step 1 of 4</span></div>
+        <div class="q-progress"><div class="q-steps"><i class="on"></i><i></i><i></i><i></i><i></i></div><span class="q-count" id="qCount">Step 1 of 5</span></div>
 
         <!-- step 1 -->
         <div class="q-step on" data-step="1" data-key="Problem">
@@ -557,7 +569,13 @@ footer{padding:80px 0 120px}
         </div>
 
         <!-- step 2 -->
-        <div class="q-step" data-step="2" data-key="Property">
+        <div class="q-step" data-step="2" data-key="Details">
+          <h3><span class="thin">Tell us a</span> <b>bit more.</b></h3>
+          <div id="qDetail"></div>
+        </div>
+
+        <!-- step 3 -->
+        <div class="q-step" data-step="3" data-key="Property">
           <h3><span class="thin">What kind of</span> <b>property is it?</b></h3>
           <div class="tiles">
             <button class="tile" data-v="Flat or apartment"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
@@ -576,7 +594,7 @@ footer{padding:80px 0 120px}
         </div>
 
         <!-- step 3 -->
-        <div class="q-step" data-step="3" data-key="When">
+        <div class="q-step" data-step="4" data-key="When">
           <h3><span class="thin">How soon</span> <b>do you need us?</b></h3>
           <div class="tiles">
             <button class="tile" data-v="Out of hours appointment (subject to availability)"><span class="tick"><svg width="12" height="12"><use href="#tick"/></svg></span>
@@ -595,20 +613,23 @@ footer{padding:80px 0 120px}
         </div>
 
         <!-- step 4 -->
-        <div class="q-step" data-step="4">
+        <div class="q-step" data-step="5">
           <h3><span class="thin">Where should we</span> <b>call you back?</b></h3>
           <div class="q-summary" id="qSummary"></div>
           <!-- TODO: wire this form to CoreFlow's CRM / webhook before go-live -->
           <form id="qForm" class="fields" novalidate>
             <div class="field"><input id="fName" placeholder=" " required autocomplete="name"><label for="fName">Your name</label></div>
             <div class="field"><input id="fPhone" type="tel" placeholder=" " required autocomplete="tel"><label for="fPhone">Phone number</label></div>
-            <div class="field full"><input id="fPc" placeholder=" " required autocomplete="postal-code" style="text-transform:uppercase"><label for="fPc">Postcode</label></div>
+            <div class="field"><input id="fEmail" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email, for your confirmation</label></div>
+            <div class="field"><input id="fPc" placeholder=" " required autocomplete="postal-code" style="text-transform:uppercase"><label for="fPc">Postcode</label></div>
             <div class="f-pc" id="fPcRes" aria-live="polite"></div>
-            <div class="field full"><textarea id="fNote" placeholder=" "></textarea><label for="fNote">Anything else? Error codes, access, best time to call</label></div>
+            <div class="dq full"><h4>Best time to call you</h4><div class="chips" id="fTime"><button type="button" class="chip">Morning</button><button type="button" class="chip">Afternoon</button><button type="button" class="chip">Evening</button><button type="button" class="chip sel">Any time</button></div></div>
+            <div class="field full"><textarea id="fNote" placeholder=" "></textarea><label for="fNote">Access notes: flat number, concierge, parking</label></div>
+            <label class="upl full"><input type="file" id="fPhoto" accept="image/*" multiple hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="fPhotoTxt"><b>Add a photo</b> of the unit or the problem (optional)</span></label>
           </form>
         </div>
 
-        <div class="q-step" data-step="5">
+        <div class="q-step" data-step="6">
           <div class="q-done">
             <svg viewBox="0 0 84 84" fill="none"><circle class="ring" cx="42" cy="42" r="38" stroke="#2558E8" stroke-width="2"/><path class="chk" d="M27 43l10 10 20-21" stroke="#2558E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3><span class="thin">Thanks,</span> <b id="doneName">we've got it.</b></h3>
@@ -871,7 +892,7 @@ footer{padding:80px 0 120px}
       </div>
       <div class="rv" id="faq">
         <div class="qa on"><button>What is an HIU? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>A heat interface unit takes heat from your building's shared network and turns it into hot water and heating for your flat. If you live in a newer apartment block and don't have a boiler, you probably have one.</p></div></div></div>
-        <div class="qa"><button>Do you work out of hours? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Our office hours are Monday to Friday, 8am to 5pm. Out of hours appointments are available, subject to availability, and we aim to respond to emergencies in under 90 minutes.</p></div></div></div>
+        <div class="qa"><button>Do you work out of hours? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Our office hours are Monday to Friday, 8am to 5pm. Out of hours appointments are available, subject to availability.</p></div></div></div>
         <div class="qa"><button>Do you work with managing agents and developers? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Yes. We carry out planned and reactive maintenance across residential blocks, and send a detailed report after each visit.</p></div></div></div>
         <div class="qa"><button>Is your work guaranteed? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>Every job comes with a 12 month warranty on workmanship and parts. We're CHAS accredited and carry £5 million public liability insurance.</p></div></div></div>
         <div class="qa"><button>Which HIU brands do you work on? <span class="pl"><svg width="14" height="14"><use href="#plus"/></svg></span></button><div class="ans"><div><p>We service and repair all the common heat interface units in London flats, including Caleffi, Danfoss / SAV, Evinox and YGHP. Breakdowns, annual service packages and repairs.</p></div></div></div>
@@ -978,32 +999,61 @@ $('#menuX').onclick=()=>menu.classList.remove('on');
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('on')));
 
 /* quote builder */
-const steps=$$('.q-step'),bars=$$('.q-steps i'),next=$('#qNext'),back=$('#qBack'),count=$('#qCount'),ans={};let cur=1;
+const steps=$$('.q-step'),bars=$$('.q-steps i'),next=$('#qNext'),back=$('#qBack'),count=$('#qCount'),ans={};let cur=1;const T=5;
+const DQ={
+ 'No hot water':{q:[['Is the heating still working?',['Yes, heating works','No, heating is off too','Not sure']],['Do you have an HIU or a boiler?',['HIU','Boiler','Not sure']]],t:'Any error code, lights or noises?'},
+ 'No heating (radiators or underfloor)':{q:[['What heats the flat?',['Radiators','Underfloor','Both']],['Is your hot water still working?',['Yes','No','Not sure']]],t:'Any error code, or which rooms are cold?'},
+ 'HIU breakdown, annual service or repairs':{q:[['What do you need?',['Breakdown','Annual service package','Repair']],['Which make is your HIU?',['Caleffi','Danfoss / SAV','Evinox','YGHP','Other','Not sure']]],t:'Any error code, or what the unit is doing?'},
+ 'Leak':{q:[['Is it still leaking?',['Yes, right now','Slow drip','It has stopped']],['Where is the water coming from?',['HIU or cupboard','A pipe','The ceiling','Bathroom or kitchen','Not sure']]],t:'Anything else we should know?',tip:'Still leaking? Turn off your stopcock if you can, keep water away from electrics, and call us on 0203 051 6485.'},
+ 'Internal blocked drain':{q:[['What is blocked?',['Sink','Shower or bath','Toilet','More than one']],['Is water backing up?',['Yes','No']]],t:'Anything else we should know?'},
+ 'Ventilation MVHR / MEV':{q:[['What do you need?',['Annual service','Filter change','Noisy or not working']],['Which make is the unit?',['Zehnder','Vent-Axia','Nuaire','Other','Not sure']]],t:'Anything you have noticed?'},
+ 'Block servicing':{q:[['How many units?',['Under 10','10 to 50','50 to 150','150+']],['What does it cover?',['HIU servicing','MVHR / MEV','Plumbing','A mix']]],t:'Building name or area, and current contract end date'},
+ 'Something else':{q:[],t:'Tell us what is going on',req:true}
+};
+const det={};
+function buildDetail(){
+  const d=DQ[ans.Problem]||DQ['Something else'];for(const k in det)delete det[k];
+  $('#qDetail').innerHTML=d.q.map(([h,o],qi)=>`<div class="dq"><h4>${h}</h4><div class="chips" data-qi="${qi}">${o.map(x=>`<button type="button" class="chip">${x}</button>`).join('')}</div></div>`).join('')
+   +(d.tip?`<div class="q-tip">${d.tip}</div>`:'')
+   +`<div class="field"><textarea id="dNote" placeholder=" "></textarea><label for="dNote">${d.t}${d.req?'':' (optional)'}</label></div>`;
+  $$('#qDetail .chips').forEach(c=>c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');det[c.dataset.qi]=b.textContent;saveDetail()}));
+  $('#dNote').oninput=saveDetail;saveDetail();
+}
+function detailReady(){const d=DQ[ans.Problem]||DQ['Something else'];return d.req?$('#dNote').value.trim().length>2:d.q.every((_,i)=>det[i])}
+function saveDetail(){const n=$('#dNote')?$('#dNote').value.trim():'';ans.Details=[...Object.keys(det).sort().map(k=>det[k]),n].filter(Boolean).join(' · ');if(cur===2)setNext(detailReady())}
 function setNext(on){next.disabled=!on;next.style.opacity=on?1:.4}
 function show(n){
   cur=n;steps.forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
   bars.forEach((b,i)=>b.classList.toggle('on',i<n));
-  count.textContent=n<5?`Step ${n} of 4`:'Done';
-  back.hidden=n===1||n===5;
-  if(n===5){$('#qNav').style.display='none';return}
-  next.innerHTML=n===4?'Request a callback <svg width="16" height="16"><use href="#arr"/></svg>':'Continue <svg width="16" height="16"><use href="#arr"/></svg>';
-  if(n===4){$('#qSummary').innerHTML=Object.values(ans).map(v=>`<span>${v}</span>`).join('');setNext(true)}
+  count.textContent=n<=T?`Step ${n} of ${T}`:'Done';
+  back.hidden=n===1||n>T;
+  if(n>T){$('#qNav').style.display='none';return}
+  next.innerHTML=(n===T?'Request a callback':'Continue')+' <svg width="16" height="16"><use href="#arr"/></svg>';
+  if(n===T){$('#qSummary').innerHTML=[ans.Problem,ans.Details,ans.Property,ans.When].filter(Boolean).map(v=>`<span>${v}</span>`).join('');setNext(true)}
+  else if(n===2)setNext(detailReady());
   else setNext(!!ans[steps[n-1].dataset.key]);
   if(n>1){const c=$('#qCard').getBoundingClientRect();if(c.top<0)scrollTo({top:scrollY+c.top-90,behavior:'smooth'})}
 }
 steps.forEach(s=>s.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{
-  s.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');ans[s.dataset.key]=t.dataset.v;setNext(true);
+  s.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');
+  const changed=ans[s.dataset.key]!==t.dataset.v;ans[s.dataset.key]=t.dataset.v;
+  if(s.dataset.key==='Problem'&&changed)buildDetail();
+  setNext(true);
   setTimeout(()=>{if(cur===+s.dataset.step)show(cur+1)},420);
 })));
+$$('#fTime .chip').forEach(b=>b.onclick=()=>{$$('#fTime .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+const fPhoto=$('#fPhoto');
+fPhoto.onchange=()=>{const n=fPhoto.files.length;fPhoto.parentElement.classList.toggle('has',n>0);$('#fPhotoTxt').innerHTML=n?`<b>${n} photo${n>1?'s':''} added</b>, tap to change`:'<b>Add a photo</b> of the unit or the problem (optional)'};
 next.onclick=()=>{
-  if(cur<4){show(cur+1);return}
-  const n=$('#fName'),p=$('#fPhone');
+  if(cur<T){show(cur+1);return}
+  const n=$('#fName'),p=$('#fPhone'),em=$('#fEmail');
   if(!n.value.trim()){n.focus();return}
   if(p.value.replace(/\D/g,'').length<10){p.focus();return}
+  if(em.value.trim()&&!/^\S+@\S+\.\S+$/.test(em.value.trim())){em.focus();return}
   if(!pcDistrict(fPc.value)){fPc.focus();fPcRes.className='f-pc no';fPcRes.textContent='Please add your postcode so we can check we cover you.';return}
-  /* TODO: POST {ans, name, phone, postcode, inArea: checkFormPc(), note} to CoreFlow's CRM / webhook here (outside area = £99 travel charge) */
+  /* TODO: POST {problem: ans.Problem, details: ans.Details, property: ans.Property, when: ans.When, name, phone, email, postcode, inArea: checkFormPc(), callTime: $('#fTime .sel').textContent, access: $('#fNote').value, photos: fPhoto.files} to CoreFlow's CRM / webhook (outside area = £99 travel charge) */
   $('#doneName').textContent=n.value.trim().split(' ')[0]+'.';
-  show(5);
+  show(T+1);
 };
 back.onclick=()=>show(cur-1);
 
