@@ -290,7 +290,10 @@ footer img{height:24px;opacity:.85}
   .h2{font-size:11.5vw}
   #brief{padding-top:6vh}
   .b-grid{grid-template-columns:1fr}
-  .ticket{position:relative;top:0;order:-1}
+  .ticket{position:relative;top:0;padding:20px}
+  .tk-no{font-size:26px;margin-bottom:10px}
+  .tk-row{padding:8px 0;font-size:13px}
+  .ticket:before,.ticket:after{top:auto;bottom:62px}
   .tk-foot{margin-top:28px}
   .tiles,.tiles.t4{grid-template-columns:1fr 1fr}
   .tile svg{width:46px;height:46px}
@@ -317,7 +320,8 @@ footer img{height:24px;opacity:.85}
   #faq{grid-template-columns:1fr;gap:4vh}
   .end-grid{grid-template-columns:1fr 1fr}
   .dock{bottom:10px}
-  .dock a:not(.go){padding:10px 11px;font-size:12.5px}
+  .dock .lg{display:none}
+  .dock a:not(.go){padding:10px 10px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -353,7 +357,7 @@ footer img{height:24px;opacity:.85}
 <section id="brief">
   <div class="b-head rv">
     <div><span class="eyebrow mono">Start here</span><h2 class="h2" style="margin-top:16px">What can we <b>do for you?</b></h2></div>
-    <p class="lead">Three taps and we'll know exactly who at The Archive you need. Your brief builds on the right as you go.</p>
+    <p class="lead">Three taps and we'll know exactly who at The Archive you need. Your brief fills itself in as you go.</p>
   </div>
   <div class="b-grid">
     <div class="b-panel rv">
