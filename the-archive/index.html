@@ -24,7 +24,7 @@ img{display:block;max-width:100%}
 b{font-weight:500}
 ::selection{background:var(--acc);color:#000}
 .mono{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.17em;margin-bottom:-.17em}
 .wi{display:inline-block;will-change:transform}
 .wi.b{font-weight:500}
 .idx{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
@@ -201,8 +201,8 @@ b{font-weight:500}
 .ph .cap{position:absolute;left:14px;bottom:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
 .st-copy h2{font-size:clamp(36px,4.6vw,80px);font-weight:200;letter-spacing:-.04em;line-height:.98;margin:18px 0 34px}
 .st-items{position:relative;height:150px}
-.st-item{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ease)}
-.st-item.on{opacity:1;transform:none}
+.st-item{position:absolute;inset:0;opacity:0;transform:translateY(-14px);transition:opacity .22s,transform .4s}
+.st-item.on{opacity:1;transform:none;transition:opacity .6s .22s,transform .8s .22s var(--ease)}
 .st-item h3{font-size:clamp(24px,2.2vw,36px);font-weight:300;letter-spacing:-.025em;margin-bottom:10px;display:flex;gap:14px;align-items:baseline}
 .st-item h3 span{font-family:"Geist Mono",monospace;font-size:11px;color:var(--acc);letter-spacing:.1em}
 .st-item p{color:var(--mute);max-width:38ch}
@@ -260,7 +260,8 @@ b{font-weight:500}
 .d-side p{color:rgba(243,240,234,.85);margin-bottom:24px;max-width:34ch}
 .logos{display:flex;gap:10px}
 .lg{flex:1;height:96px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,10,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:18px}
-.lg img{max-height:42px;max-width:80%;opacity:.9}
+.lg img{max-height:42px;max-width:80%;opacity:.95}
+.lg img.inv{filter:brightness(0) invert(1)}
 .lg .ptxt{display:none;font-size:15px}
 
 #visit{padding:18vh var(--pad) 10vh}
@@ -318,6 +319,7 @@ footer{padding:0 var(--pad) 30px}
   .strips{flex-direction:column;height:auto;gap:0}
   .strip{flex:none;height:72svh;position:sticky;top:12svh;margin-bottom:5vh;border-radius:22px;transform-origin:50% 0}
   .strip .vt{display:none}
+  .strip:after{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 26%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.92) 100%)}
   .strip .sb{opacity:1;transform:none;left:20px;right:20px;bottom:22px}
   .sb h3{font-size:11vw}
   .l-grid{grid-template-columns:1fr;align-content:center;padding-top:5svh;gap:0}
@@ -348,11 +350,12 @@ footer{padding:0 var(--pad) 30px}
   .a-row .th img{width:100%;height:100%;object-fit:cover}
   .v-word h2{font-size:15vw}
   .v-copy{bottom:8svh;right:var(--pad)}
+  .v-win:after{background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.88) 100%)}
   #drives{min-height:100svh;padding-bottom:8vh}
   .d-in{grid-template-columns:1fr;gap:26px}
   .d-in h2{font-size:13vw}
   .lg{height:76px}
-  #visit{padding:12vh var(--pad) 8vh}
+  #visit{padding:6vh var(--pad) 8vh}
   .vi-grid{grid-template-columns:1fr;gap:6vh}
   .vi-imgs{height:62svh}
   #visit h2{font-size:15vw}
@@ -444,7 +447,7 @@ footer{padding:0 var(--pad) 30px}
 
   <section id="about">
     <div class="head"><span class="idx mono"><i></i>About The Archive</span><span class="mono" style="color:var(--dim)">Gardens, Cape Town</span></div>
-    <p class="big words">The Archive is a one-stop home <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2024/02/The-Archive-Hero-Slider-5-scaled.jpg" alt=""></span> for people who live and breathe cars. Storage <span class="ip t"><img src="https://thearchive.co.za/wp-content/uploads/2025/03/Vehicle-storage-stacked.jpg" alt=""></span>, sales <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2024/03/The-Archive-Sales-Clio.jpg" alt=""></span>, detailing <span class="ip t"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Detailing-2.jpg" alt=""></span> and customisation, handled with real passion in the heart of Cape Town <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2019/04/DSCF2491-e1554367735895.jpg" alt=""></span></p>
+    <p class="big words">The Archive is a one-stop home <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2024/02/The-Archive-Hero-Slider-5-scaled.jpg" alt=""></span> for people who live and breathe cars. Storage, <span class="ip t"><img src="https://thearchive.co.za/wp-content/uploads/2025/03/Vehicle-storage-stacked.jpg" alt=""></span> sales, <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2024/03/The-Archive-Sales-Clio.jpg" alt=""></span> detailing <span class="ip t"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Detailing-2.jpg" alt=""></span> and customisation, handled with real passion in the heart of Cape Town. <span class="ip"><img src="https://thearchive.co.za/wp-content/uploads/2019/04/DSCF2491-e1554367735895.jpg" alt=""></span></p>
     <div class="facts">
       <div><strong>Sales</strong><span>Curated &amp; previously handled</span></div>
       <div><strong>Storage</strong><span>Secure &amp; climate controlled</span></div>
@@ -598,7 +601,7 @@ footer{padding:0 var(--pad) 30px}
       <p>The cars are meant to be driven. We're proud partners of Group A Drivers Club and Virtual 5.</p>
       <div class="logos">
         <div class="lg"><img src="https://thearchive.co.za/wp-content/uploads/2025/02/GroupA-logo-white.png" alt="Group A Drivers Club" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ptxt">Group A Drivers Club</span></div>
-        <div class="lg"><img src="https://thearchive.co.za/wp-content/uploads/2025/08/virtual-5-logo.png" alt="Virtual 5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ptxt">Virtual 5</span></div>
+        <div class="lg"><img class="inv" src="https://thearchive.co.za/wp-content/uploads/2025/08/virtual-5-logo.png" alt="Virtual 5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="ptxt">Virtual 5</span></div>
       </div>
     </div>
   </div>
@@ -771,7 +774,7 @@ $$('#about .big .wi, #about .big .ip').forEach((el,i)=>{
 });
 gsap.from('.facts div',{y:40,opacity:0,stagger:.1,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.facts',start:'top 90%'}});
 
-function reveal(sel,trigger,opts={}){gsap.from(sel,Object.assign({yPercent:110,duration:1.2,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:trigger,start:'top 82%'}},opts))}
+function reveal(sel,trigger,opts={}){gsap.from(sel,Object.assign({yPercent:110,duration:.95,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:trigger,start:'top 92%'}},opts))}
 
 gsap.timeline({scrollTrigger:{trigger:'#flip',start:'top top',end:mob?'+=200%':'+=260%',scrub:.6,pin:true,anticipatePin:1,onUpdate:s=>setFlip(Math.min(14,Math.floor(s.progress*15)))}})
   .fromTo('.f-bg',{xPercent:2},{xPercent:-45,ease:'none',duration:1},0)
@@ -786,7 +789,7 @@ if(!mob){
   strips.forEach((s,i)=>{
     if(i<strips.length-1)gsap.fromTo(s,{scale:1,filter:'brightness(1)'},{scale:.9,filter:'brightness(.5)',ease:'none',scrollTrigger:{trigger:strips[i+1],start:'top bottom',end:'top 12%',scrub:true}});
     gsap.fromTo(s.querySelector('img'),{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'top 12%',scrub:true}});
-    gsap.from(s.querySelectorAll('.sb > *'),{y:30,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 55%'}});
+    gsap.from(s.querySelectorAll('.sb > *'),{y:24,opacity:0,stagger:.06,duration:.8,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 70%'}});
   });
 }
 
@@ -814,14 +817,14 @@ reveal('#craft .c-head .wi','#craft',{stagger:.08,duration:1.4});
 $$('.cg').forEach(f=>{
   const sp=parseFloat(f.dataset.speed)||0;
   gsap.to(f,{yPercent:-sp*(mob?2:3),ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.fromTo(f.querySelector('.fr'),{clipPath:'inset(100% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.5,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 88%'}});
+  gsap.fromTo(f.querySelector('.fr'),{clipPath:'inset(100% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 18px)',ease:'power2.out',scrollTrigger:{trigger:f,start:'top 100%',end:'top 60%',scrub:.4}});
   gsap.to(f.querySelector('img'),{scale:1,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});
 });
 
 reveal('#approach .a-head .wi','#approach');
 $$('.a-row').forEach(r=>{
   gsap.to(r.querySelector('.bar'),{scaleX:1,duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:r,start:'top 85%'}});
-  gsap.from(r.querySelectorAll('.n,h3,p'),{y:40,opacity:0,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 82%'}});
+  gsap.from(r.querySelectorAll('.n,h3,p'),{y:24,opacity:0,stagger:.06,duration:.8,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%'}});
   const th=r.querySelector('.th');
   if(mob)gsap.fromTo(th,{clipPath:'inset(0% 100% 0% 0% round 14px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',ease:'none',scrollTrigger:{trigger:th,start:'top 95%',end:'top 55%',scrub:true}});
 });
