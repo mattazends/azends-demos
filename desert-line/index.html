@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desert Line · Choose your seat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1712; --ink2:#6d655b; --paper:#fbf8f3; --line:rgba(27,23,18,.09);
+  --sand:#c9874a; --sand-d:#a8672f; --ok:#2f7a55;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d0b09;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* ---------- film stage ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;background:#0d0b09}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+#stage video.on{opacity:1}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.34) 100%)}
+
+/* ---------- chrome ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(20px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:500;font-size:17px;letter-spacing:-.01em}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a8,#c9874a 60%,#8a4f22);box-shadow:0 0 18px rgba(255,190,120,.55)}
+.nav{display:flex;gap:30px;color:rgba(255,255,255,.82);font-size:14px;font-weight:400}
+.nav a{color:inherit;text-decoration:none}
+.signin{color:#fff;font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media(max-width:820px){.nav{display:none}}
+
+.progress{position:fixed;right:clamp(18px,3vw,40px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+.progress b{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .5s var(--ease)}
+.progress b.on{height:26px;border-radius:4px;background:#fff}
+
+/* ---------- panels ---------- */
+.panel{position:fixed;z-index:15;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.panel.show{opacity:1;transform:none;pointer-events:auto}
+
+/* hero */
+#hero{left:clamp(20px,5vw,72px);bottom:clamp(28px,7vh,80px);max-width:560px;color:#fff}
+#hero .eyebrow{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+#hero h1{font-size:clamp(38px,5.4vw,74px);line-height:1.02;font-weight:300;letter-spacing:-.035em;margin:16px 0 18px}
+#hero h1 strong{font-weight:600}
+#hero p{font-size:17px;line-height:1.5;font-weight:300;opacity:.9;max-width:420px}
+.search{margin-top:28px;display:flex;align-items:stretch;background:var(--paper);border-radius:20px;padding:8px;gap:4px;box-shadow:0 24px 60px rgba(0,0,0,.28);color:var(--ink);width:max-content;max-width:100%}
+.search div{padding:10px 16px;border-right:1px solid var(--line)}
+.search div:last-of-type{border-right:0}
+.search small{display:block;font-size:11px;color:var(--ink2);letter-spacing:.04em}
+.search span{font-size:15px;font-weight:500;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:0 22px;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .3s var(--ease)}
+.cta:hover{transform:translateY(-1px)}
+.cta svg{width:16px;height:16px}
+.scrollhint{margin-top:22px;font-size:13px;opacity:.75;display:flex;align-items:center;gap:10px}
+.scrollhint i{width:18px;height:28px;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@media(max-width:640px){.search{flex-wrap:wrap;width:100%}.search div{flex:1 1 40%;border:0}.cta{flex:1 1 100%;justify-content:center;padding:14px}}
+
+/* overhead */
+#over .title{position:fixed;left:50%;top:clamp(90px,14vh,140px);transform:translateX(-50%);text-align:center;color:#fff;width:90%}
+#over .title h2{font-size:clamp(26px,3vw,40px);font-weight:300;letter-spacing:-.03em}
+#over .title h2 strong{font-weight:600}
+#over .title p{margin-top:8px;font-size:15px;font-weight:300;opacity:.88}
+.hot{position:fixed;transform:translate(-50%,-50%);z-index:16}
+.hot button{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:transform .35s var(--ease)}
+.hot button:hover{transform:scale(1.06)}
+.hot button i{width:10px;height:10px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 0 rgba(201,135,74,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,135,74,.55)}100%{box-shadow:0 0 0 12px rgba(201,135,74,0)}}
+@media(max-width:700px){.hot{display:none}}
+
+/* class picker */
+#picker{left:50%;bottom:clamp(20px,5vh,48px);transform:translate(-50%,14px);display:flex;gap:10px;background:var(--paper);padding:8px;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#picker.show{transform:translate(-50%,0)}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px;border-radius:15px;min-width:150px;text-align:left;transition:background .35s var(--ease)}
+.opt:hover{background:rgba(27,23,18,.05)}
+.opt.on{background:var(--ink);color:#fff}
+.opt small{font-size:12px;color:var(--ink2)}
+.opt.on small{color:rgba(255,255,255,.65)}
+.opt strong{font-size:15px;font-weight:600}
+.opt em{font-style:normal;font-size:13px;font-weight:400}
+@media(max-width:640px){#picker{width:calc(100% - 24px);gap:4px}.opt{min-width:0;flex:1;padding:10px}}
+
+/* ticket */
+#ticket{right:clamp(20px,5vw,72px);top:50%;transform:translateY(calc(-50% + 14px));width:min(380px,calc(100vw - 40px));background:var(--paper);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+#ticket.show{transform:translateY(-50%)}
+.t-head{padding:22px 24px 18px;display:flex;justify-content:space-between;align-items:flex-start}
+.t-head small{font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.t-head h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.t-head .seat{text-align:right}
+.t-head .seat h3{font-size:32px}
+.t-route{display:flex;align-items:center;gap:12px;padding:0 24px 18px}
+.t-route div small{display:block;font-size:11px;color:var(--ink2)}
+.t-route div span{font-size:15px;font-weight:500}
+.t-route hr{flex:1;border:0;border-top:1.5px dashed rgba(27,23,18,.2)}
+.t-cut{position:relative;border-top:1.5px dashed rgba(27,23,18,.15);margin:0 18px}
+.t-cut::before,.t-cut::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:#0d0b09}
+.t-cut::before{left:-30px}.t-cut::after{right:-30px}
+.t-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:18px 24px}
+.t-meta small{display:block;font-size:11px;color:var(--ink2)}
+.t-meta span{font-size:14px;font-weight:500}
+.t-perks{display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 18px}
+.t-perks span{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(201,135,74,.12);color:var(--sand-d);font-weight:500}
+.t-foot{display:flex;align-items:center;gap:10px;padding:0 18px 18px}
+.t-foot .book{flex:1;height:52px;border-radius:15px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:space-between;padding:0 18px;transition:background .3s}
+.t-foot .book.done{background:var(--ok)}
+.t-foot .back{height:52px;padding:0 16px;border-radius:15px;background:rgba(27,23,18,.06);font-size:14px;font-weight:500}
+.barcode{height:34px;margin:0 24px 18px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.85;border-radius:2px}
+@media(max-width:640px){#ticket{top:auto;bottom:118px;transform:translateY(14px);right:12px;width:calc(100vw - 24px)}#ticket.show{transform:none}.t-meta,.barcode,.t-perks{display:none}}
+
+/* small loading pip, no loading screen */
+#buffer{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;z-index:30;opacity:0;transition:opacity .3s;animation:spin .9s linear infinite;pointer-events:none}
+#buffer.on{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-10px);z-index:40;background:var(--paper);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:0;transition:all .45s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="buffer"></div>
+
+<header class="top">
+  <div class="brand"><i></i>Desert Line</div>
+  <nav class="nav"><a href="#">Journeys</a><a href="#">The train</a><a href="#">Stations</a><a href="#">Help</a></nav>
+  <button class="signin">Sign in</button>
+</header>
+
+<div class="progress" id="progress"><b></b><b></b><b></b><b></b><b></b></div>
+
+<!-- HERO -->
+<section class="panel" id="hero">
+  <div class="eyebrow">Mesa Halt to Amber Junction</div>
+  <h1>Cross the dunes in <strong>one unbroken line.</strong></h1>
+  <p>Pick your class from above, then drop straight inside the carriage to see your seat before you book.</p>
+  <div class="search">
+    <div><small>From</small><span>Mesa Halt</span></div>
+    <div><small>To</small><span>Amber Junction</span></div>
+    <div><small>Date</small><span>Fri 19 Dec</span></div>
+    <div><small>Guests</small><span>1 adult</span></div>
+    <button class="cta" data-go="over">Choose your seat
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="scrollhint"><i></i>Scroll to fly in</div>
+</section>
+
+<!-- OVERHEAD -->
+<section class="panel" id="over">
+  <div class="title"><h2>Choose your <strong>class</strong></h2><p>Tap a carriage to step inside</p></div>
+</section>
+<div class="panel hot" id="hot-std" data-x=".24" data-y=".5"><button data-go="std"><i></i>Standard</button></div>
+<div class="panel hot" id="hot-first" data-x=".51" data-y=".5"><button data-go="first"><i></i>First</button></div>
+<div class="panel hot" id="hot-suite" data-x=".77" data-y=".5"><button data-go="suite"><i></i>Grand Suite</button></div>
+
+<!-- CLASS PICKER -->
+<section class="panel" id="picker">
+  <button class="opt" data-go="std"><small>Carriage C</small><strong>Standard</strong><em>from £89</em></button>
+  <button class="opt" data-go="first"><small>Carriage B</small><strong>First</strong><em>from £189</em></button>
+  <button class="opt" data-go="suite"><small>Carriage A</small><strong>Grand Suite</strong><em>from £640</em></button>
+</section>
+
+<!-- TICKET -->
+<section class="panel" id="ticket">
+  <div class="t-head">
+    <div><small>Class</small><h3 id="t-class">Standard</h3></div>
+    <div class="seat"><small>Seat</small><h3 id="t-seat">12A</h3></div>
+  </div>
+  <div class="t-route">
+    <div><small>Departs 17:40</small><span>Mesa Halt</span></div><hr>
+    <div style="text-align:right"><small>Arrives 21:15</small><span>Amber Jct</span></div>
+  </div>
+  <div class="t-cut"></div>
+  <div class="t-meta">
+    <div><small>Carriage</small><span id="t-car">C</span></div>
+    <div><small>Date</small><span>19 Dec</span></div>
+    <div><small>Window</small><span id="t-win">West</span></div>
+  </div>
+  <div class="t-perks" id="t-perks"></div>
+  <div class="barcode"></div>
+  <div class="t-foot">
+    <button class="back" data-go="over">Back to train</button>
+    <button class="book" id="book"><span>Book this seat</span><span id="t-price">£89</span></button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- clips: every clip's first and last frame are locked to the shared keyframe stills,
+        so the end of one clip is pixel-identical to the start of the next ---- */
+const CLIPS = {
+  intro:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/584af8ae-026d-4504-b449-a1080c6cf554.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/545cbdc3-03f6-42be-9e79-1ce92418d991.mp4'},
+  pushS:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/bc0b78e6-b4fb-44ba-854d-cb79ba0d5b96.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/acca6a0d-25ff-43ff-a19d-56545ae84e65.mp4'},
+  pushF:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/51c10606-ef7c-4689-bbe1-e734625216ec.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/a2ef9da3-98a0-4e80-a8e1-f3cabf239f02.mp4'},
+  pushG:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/3ee629c5-6285-4b5d-80e3-b23309ded10d.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/f137f563-547a-4d72-b364-6d9c168f4df2.mp4'},
+  diveS:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/7bc835d4-83e1-4d40-b535-90f2abb39514.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/5d25415d-245b-4287-b6d1-7b869bd2c0ca.mp4'},
+  diveF:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/9d02f394-a4bc-4dd8-b4c0-1a7529a678e7.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/11d65d3d-b17e-47b3-a7b5-9a4b21465209.mp4'},
+  diveG:{f:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/6fbb7786-e3cd-45a9-bbf5-327126b976fa.mp4', r:'https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/1e586501-d31a-47b0-9967-87cf3ec2d4b4.mp4'}
+};
+
+const STATES = ['hero','over','std','first','suite'];
+const EDGE = {                       // forward legs out of / into the overhead hub
+  'hero>over':['intro'],
+  'over>std':['pushS','diveS'], 'over>first':['pushF','diveF'], 'over>suite':['pushG','diveG']
+};
+const RATE = {intro:1, pushS:1.25, pushF:1.25, pushG:1.25, diveS:1.15, diveF:1.15, diveG:1.15};
+const TICKETS = {
+  std:  {cls:'Standard', seat:'12A', car:'C', win:'West', price:'£89',  perks:['Reclining linen seat','Table for two','Window guaranteed']},
+  first:{cls:'First',    seat:'4C',  car:'B', win:'West', price:'£189', perks:['Leather armchair','Dinner served at seat','Lounge access']},
+  suite:{cls:'Grand Suite', seat:'Suite 1', car:'A', win:'Panoramic', price:'£640', perks:['Private cabin','Double bed','Butler & champagne']}
+};
+
+const stage = document.getElementById('stage');
+const vids = {};
+for (const k in CLIPS) for (const d of ['f','r']) {
+  const v = document.createElement('video');
+  v.preload = 'metadata'; v.src = CLIPS[k][d]; v.muted = true; v.playsInline = true;
+  v.setAttribute('playsinline',''); v.setAttribute('muted','');
+  v.dataset.key = k + d; stage.appendChild(v); vids[k+d] = v;
+}
+
+let state = 'hero', busy = false, queued = null, current = vids.introf;
+current.classList.add('on');
+
+/* every route passes through the overhead hub: climb out of where you are, then fly into the target */
+function path(from, to){
+  if (from === to) return [];
+  const up   = s => s==='over' ? [] : s==='hero' ? [['intro','f']] : EDGE['over>'+s].slice().reverse().map(k=>[k,'r']);
+  const down = s => s==='over' ? [] : s==='hero' ? [['intro','r']] : EDGE['over>'+s].map(k=>[k,'f']);
+  return up(from).concat(down(to));
+}
+
+function waitReady(v){
+  return new Promise(res=>{
+    if (v.preload !== 'auto'){ v.preload = 'auto'; v.load(); }
+    if (v.readyState >= 3) return res();
+    document.getElementById('buffer').classList.add('on');
+    const ok=()=>{v.removeEventListener('canplay',ok);document.getElementById('buffer').classList.remove('on');res();};
+    v.addEventListener('canplay',ok);
+  });
+}
+
+async function playLeg(key, dir){
+  const v = vids[key+dir];
+  v.pause(); v.currentTime = 0;
+  await waitReady(v);
+  v.playbackRate = RATE[key] || 1;
+  // swap layers only once the new clip has a frame on screen (its first frame == previous clip's last frame)
+  await v.play().catch(()=>{});
+  await new Promise(r => ('requestVideoFrameCallback' in v) ? v.requestVideoFrameCallback(()=>r()) : setTimeout(r,30));
+  v.classList.add('on');
+  if (current && current !== v) { const old = current; requestAnimationFrame(()=>old.classList.remove('on')); }
+  current = v;
+  await new Promise(r => { v.onended = r; });
+  v.pause();                                   // hold on the locked last frame
+}
+
+async function go(target){
+  if (!STATES.includes(target)) return;
+  if (busy){ queued = target; return; }
+  if (target === state) return;
+  busy = true; showUI(null);
+  const legs = path(state, target);
+  for (const [k,d] of legs) await playLeg(k,d);
+  state = target; busy = false; showUI(state);
+  if (queued && queued !== state){ const q = queued; queued = null; go(q); } else queued = null;
+}
+
+/* ---- UI ---- */
+const $ = id => document.getElementById(id);
+function showUI(s){
+  ['hero','over','picker','ticket','hot-std','hot-first','hot-suite'].forEach(id=>$(id).classList.remove('show'));
+  [...$('progress').children].forEach((b,i)=>b.classList.toggle('on', STATES[i]===(s||state)));
+  if (!s) return;
+  if (s==='hero') $('hero').classList.add('show');
+  if (s==='over'){ $('over').classList.add('show'); $('picker').classList.add('show'); ['hot-std','hot-first','hot-suite'].forEach(id=>$(id).classList.add('show')); placeHot(); }
+  if (TICKETS[s]){
+    const t = TICKETS[s];
+    $('t-class').textContent=t.cls; $('t-seat').textContent=t.seat; $('t-car').textContent=t.car;
+    $('t-win').textContent=t.win; $('t-price').textContent=t.price;
+    $('t-perks').innerHTML = t.perks.map(p=>`<span>${p}</span>`).join('');
+    $('book').classList.remove('done'); $('book').firstElementChild.textContent='Book this seat';
+    $('ticket').classList.add('show'); $('picker').classList.add('show');
+  }
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on', o.dataset.go===s));
+}
+
+/* hotspots follow the train under object-fit: cover */
+function placeHot(){
+  const vw=innerWidth, vh=innerHeight, ar=16/9;
+  let w=vw, h=vw/ar; if (h<vh){ h=vh; w=vh*ar; }
+  const ox=(vw-w)/2, oy=(vh-h)/2;
+  document.querySelectorAll('.hot').forEach(el=>{
+    el.style.left = (ox + w*parseFloat(el.dataset.x))+'px';
+    el.style.top  = (oy + h*parseFloat(el.dataset.y))+'px';
+  });
+}
+addEventListener('resize', placeHot);
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-go]'); if (b){ go(b.dataset.go); }
+});
+$('book').addEventListener('click', ()=>{
+  $('book').classList.add('done'); $('book').firstElementChild.textContent='Seat held for 10 min';
+  const t=$('toast'); t.textContent = TICKETS[state].cls+' · '+TICKETS[state].seat+' is yours for 10 minutes';
+  t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2600);
+});
+
+/* scroll, swipe and keys move along the line: hero > overhead > Standard > First > Grand Suite */
+let lock=0;
+function step(dir){
+  const now=Date.now(); if (now<lock) return; lock=now+700;
+  const i=STATES.indexOf(busy && queued ? queued : state);
+  const n=STATES[Math.min(STATES.length-1, Math.max(0,i+dir))];
+  if (n!==state || busy) go(n);
+}
+addEventListener('wheel', e=>{ if (Math.abs(e.deltaY)>18) step(e.deltaY>0?1:-1); }, {passive:true});
+let ty=null;
+addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e=>{ if(ty==null)return; const d=ty-e.changedTouches[0].clientY; if(Math.abs(d)>50) step(d>0?1:-1); ty=null; }, {passive:true});
+addEventListener('keydown', e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)) step(1); if(['ArrowUp','PageUp'].includes(e.key)) step(-1); });
+
+/* start: hold on the first frame of the intro, warm up the hub clips in the background */
+const ORDER = ['introf','pushSf','pushFf','pushGf','diveSf','diveFf','diveGf','intror','diveSr','pushSr','diveFr','pushFr','diveGr','pushGr'];
+function warm(i){
+  if (i >= ORDER.length) return;
+  const v = vids[ORDER[i]];
+  if (v.preload !== 'auto'){ v.preload = 'auto'; v.load(); }
+  let done = false; const next = () => { if (!done){ done = true; warm(i+1); } };
+  if (v.readyState >= 4) next(); else { v.addEventListener('canplaythrough', next, {once:true}); setTimeout(next, 4000); }
+}
+warm(0);
+showUI('hero');
+</script>
+</body>
+</html>
