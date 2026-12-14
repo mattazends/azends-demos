@@ -494,7 +494,7 @@ footer{padding:80px 0 120px}
         <span>COREFLOW<small>LONDON</small></span>
       </a>
       <div class="nav-links">
-        <a href="#hiu">HIU</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a>
+        <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#areas">Areas</a><a href="#reviews">Reviews</a>
         <a href="tel:02030516485">0203 051 6485</a>
         <a href="#quote" class="btn btn-p">Request an engineer</a>
       </div>
@@ -669,75 +669,7 @@ footer{padding:80px 0 120px}
     </div>
   </section>
 
-  <!-- ============ HIU DIAGNOSER ============ -->
-  <section class="sec" id="hiu" style="padding-bottom:0">
-    <div class="diag">
-      <div class="wrap">
-        <div class="eyebrow rv">Heat interface units</div>
-        <h2 class="h2 rv"><span class="thin">The part of your flat</span><br><b>most plumbers won't touch.</b></h2>
-        <p class="lead rv">HIUs are what we know best. Pick what your unit is doing and see what our engineers usually check first. No guesswork, no swapping parts that weren't broken.</p>
-
-        <div class="diag-grid">
-          <div class="diag-left">
-            <div class="sym" id="sym">
-              <button class="on" data-s="0">Running normally <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
-              <button data-s="1">No hot water <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
-              <button data-s="2">Hot water goes up and down <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
-              <button data-s="3">Heating won't come on <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
-              <button data-s="4">Pressure keeps dropping <span class="ar"><svg width="12" height="12"><use href="#arr"/></svg></span></button>
-            </div>
-            <div class="diag-out" id="diagOut">
-              <small>What we see</small>
-              <h4>Flow in, heat out, everything balanced.</h4>
-              <p>Network heat comes in from the building, the plate heat exchanger passes it to your hot water and heating, and nothing mixes. A yearly service keeps it that way.</p>
-              <a href="#quote" class="fix">Request an HIU service <svg width="14" height="14"><use href="#arr"/></svg></a>
-            </div>
-          </div>
-
-          <div class="unit-stage rv">
-            <div class="unit" id="unit">
-              <div class="unit-body">
-                <svg viewBox="0 0 400 432" aria-label="Diagram of a heat interface unit">
-                  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.04)"/></pattern></defs>
-                  <rect width="400" height="432" fill="url(#g)"/>
-                  <!-- pipes -->
-                  <g id="pipes">
-                    <path class="pipe" stroke="rgba(240,106,63,.25)" d="M60 432V300 Q60 280 80 280H150"/>
-                    <path class="pipe" stroke="rgba(61,155,255,.25)" d="M100 432V330 Q100 320 110 320H150"/>
-                    <path class="pipe" stroke="rgba(240,106,63,.25)" d="M250 160H300 Q320 160 320 140V0"/>
-                    <path class="pipe" stroke="rgba(240,106,63,.25)" d="M250 300H300 Q340 300 340 340V432"/>
-                    <path class="pipe" stroke="rgba(61,155,255,.25)" d="M250 330H280 Q300 330 300 350V432"/>
-                    <path class="pipe" stroke="rgba(61,155,255,.25)" d="M370 432V230 Q370 210 350 210H250"/>
-                  </g>
-                  <!-- animated flows -->
-                  <path id="fNetIn" class="flow" stroke="#F06A3F" d="M60 432V300 Q60 280 80 280H150"/>
-                  <path id="fNetRet" class="flow" stroke="#3D9BFF" d="M150 320H110 Q100 320 100 330V432"/>
-                  <path id="fDhw" class="flow" stroke="#F06A3F" d="M250 160H300 Q320 160 320 140V0"/>
-                  <path id="fHeat" class="flow" stroke="#F06A3F" d="M250 300H300 Q340 300 340 340V432"/>
-                  <path id="fHeatRet" class="flow" stroke="#3D9BFF" d="M300 432V350 Q300 330 280 330H250"/>
-                  <path id="fCold" class="flow" stroke="#3D9BFF" d="M370 432V230 Q370 210 350 210H250"/>
-                  <!-- parts -->
-                  <g class="part" id="pStrainer"><rect x="150" y="262" width="40" height="36" rx="8" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M158 272h24M158 280h24M158 288h24" stroke="rgba(255,255,255,.35)"/><rect class="hl" x="144" y="256" width="52" height="48" rx="12"/><text class="tag" x="148" y="246">STRAINER</text></g>
-                  <g class="part" id="pPhe"><rect x="200" y="120" width="50" height="120" rx="10" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M208 134h34M208 146h34M208 158h34M208 170h34M208 182h34M208 194h34M208 206h34M208 218h34" stroke="rgba(255,255,255,.25)"/><rect class="hl" x="194" y="114" width="62" height="132" rx="14"/><text class="tag" x="186" y="102">HOT WATER PLATE</text></g>
-                  <g class="part" id="pValve"><circle cx="225" cy="285" r="22" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M225 270v30M210 285h30" stroke="rgba(255,255,255,.35)"/><rect class="hl" x="197" y="257" width="56" height="56" rx="28"/><text class="tag" x="256" y="268">CONTROL VALVE</text></g>
-                  <g class="part" id="pCtrl"><rect x="40" y="60" width="110" height="70" rx="12" fill="#22355F" stroke="rgba(255,255,255,.18)"/><rect x="52" y="72" width="60" height="26" rx="6" fill="#0B1A3A"/><text x="60" y="91" fill="#8FB0FF" font-size="15" font-family="Onest" id="ctrlTxt">OK</text><circle cx="130" cy="85" r="6" fill="#46E39A" id="ctrlLed"/><rect class="hl" x="34" y="54" width="122" height="82" rx="16"/><text class="tag" x="40" y="44">CONTROLLER</text></g>
-                  <g class="part" id="pGauge"><circle cx="95" cy="200" r="26" fill="#22355F" stroke="rgba(255,255,255,.18)"/><path d="M79 210a18 18 0 1 1 32 0" fill="none" stroke="rgba(255,255,255,.25)"/><path id="gNeedle" d="M95 200l10-12" stroke="#fff" stroke-width="2" stroke-linecap="round" style="transform-origin:95px 200px;transition:transform 1s cubic-bezier(.2,.8,.2,1)"/><rect class="hl" x="63" y="168" width="64" height="64" rx="32"/><text class="tag" x="64" y="250">PRESSURE</text></g>
-                  <text class="tag" x="24" y="420">NETWORK IN</text><text class="tag" x="236" y="40">HOT WATER OUT</text><text class="tag" x="268" y="420">HEATING</text>
-                </svg>
-              </div>
-              <div class="cover">
-                <svg class="cv-logo" style="color:#0B1A3A"><use href="#mark"/></svg>
-                <div class="cv-screen">55°</div>
-                <div class="cv-t">COREFLOW SERVICED</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
+    <!-- ============ SERVICES ============ -->
   <section class="sec" id="services">
     <div class="wrap">
       <div class="eyebrow rv">What we do</div>
@@ -962,7 +894,7 @@ footer{padding:80px 0 120px}
           <p class="ft-note">Coreflow London Limited. Specialist HIU, heating, plumbing and MVHR / MEV engineers across London. Keep London Flowing.</p>
           <div class="creds"><span>CHAS accredited</span><span>£5M public liability</span><span>Fully vetted engineers</span></div>
         </div>
-        <div><h5>Services</h5><a href="#hiu">HIU services</a><a href="#services">Plumbing</a><a href="#services">Internal drain unblocking</a><a href="#services">MVHR / MEV</a><a href="#services">Block servicing</a><a href="#services">Emergency &amp; out of hours</a></div>
+        <div><h5>Services</h5><a href="#services">HIU services</a><a href="#services">Plumbing</a><a href="#services">Internal drain unblocking</a><a href="#services">MVHR / MEV</a><a href="#services">Block servicing</a><a href="#services">Emergency &amp; out of hours</a></div>
         <div><h5>Company</h5><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Service areas</a><a href="#quote">Request online</a></div>
         <div><h5>Contact</h5><a href="tel:02030516485">0203 051 6485</a><a href="mailto:info@coreflow.london">info@coreflow.london</a><p>86-90 Paul Street<br>London EC2A 4NE</p><p>Mon to Fri, 8am to 5pm</p></div>
       </div>
@@ -982,7 +914,7 @@ footer{padding:80px 0 120px}
     <button class="menu-x" id="menuX" aria-label="Close menu"><svg width="16" height="16" style="transform:rotate(45deg)"><use href="#plus"/></svg></button>
   </div>
   <nav>
-    <a href="#quote">Request an engineer</a><a href="#hiu">HIU</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a>
+    <a href="#quote">Request an engineer</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#managing-agents">Managing agents</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a>
   </nav>
   <div class="menu-b">
     <a href="tel:02030516485" class="btn btn-o"><svg width="16" height="16"><use href="#phone"/></svg>0203 051 6485</a>
@@ -1106,35 +1038,6 @@ next.onclick=()=>{
   show(T+1);
 };
 back.onclick=()=>show(cur-1);
-
-/* HIU diagnoser */
-const unit=$('#unit'),uio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>unit.classList.add('open'),300);uio.disconnect()}}),{threshold:.4});
-uio.observe(unit);
-const stage=$('.unit-stage');
-if(matchMedia('(hover:hover)').matches){
-  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;unit.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`});
-  stage.addEventListener('pointerleave',()=>unit.style.transform='');
-}
-const D=[
- {h:'Flow in, heat out, everything balanced.',p:'Network heat comes in from the building, the plate heat exchanger passes it to your hot water and heating, and nothing mixes. A yearly service keeps it that way.',f:[],slow:[],stop:[],ctrl:'OK',led:'#46E39A',g:40,cta:'Request an HIU service'},
- {h:'Usually the hot water plate or its valve.',p:'If the heating works but the taps run cold, we check the hot water plate heat exchanger for scale and the control valve that sends heat to it, before replacing anything.',f:['pPhe','pValve'],slow:[],stop:['fDhw'],ctrl:'DHW',led:'#F06A3F',g:40,cta:'Request a breakdown visit'},
- {h:'Often a blocked strainer starving the unit.',p:'Debris from the building network clogs the strainer, so not enough heat gets through and the temperature swings. Cleaning it is part of every service we do.',f:['pStrainer'],slow:['fNetIn','fNetRet','fDhw'],stop:[],ctrl:'LOW',led:'#F5B400',g:30,cta:'Request a strainer clean'},
- {h:'Controller, thermostat or actuator.',p:'When hot water is fine but radiators stay cold, the problem is usually on the heating side: the controller, the room thermostat or a stuck actuator. We test each one.',f:['pCtrl'],slow:[],stop:['fHeat','fHeatRet'],ctrl:'E-02',led:'#F06A3F',g:40,cta:'Request a heating repair'},
- {h:'A leak somewhere on the heating side.',p:'Pressure that keeps dropping means water is escaping, often a weeping valve, a fitting or the expansion vessel. We trace it, fix it and repressurise.',f:['pGauge'],slow:['fHeat','fHeatRet'],stop:[],ctrl:'0.4',led:'#F06A3F',g:-70,cta:'Request a leak check'}
-];
-const flows=['fNetIn','fNetRet','fDhw','fHeat','fHeatRet','fCold'],out=$('#diagOut');
-$$('#sym button').forEach(b=>b.addEventListener('click',()=>{
-  $$('#sym button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  const d=D[+b.dataset.s];
-  unit.classList.add('open');
-  $$('.part').forEach(p=>p.classList.toggle('fault',d.f.includes(p.id)));
-  flows.forEach(id=>{const el=document.getElementById(id);el.classList.toggle('slow',d.slow.includes(id));el.classList.toggle('stop',d.stop.includes(id))});
-  $('#ctrlTxt').textContent=d.ctrl;$('#ctrlLed').setAttribute('fill',d.led);
-  $('#gNeedle').style.transform=`rotate(${d.g-40}deg)`;
-  out.style.opacity=0;
-  setTimeout(()=>{out.querySelector('small').textContent=+b.dataset.s?'What we check first':'What we see';out.querySelector('h4').textContent=d.h;out.querySelector('p').textContent=d.p;out.querySelector('.fix').firstChild.textContent=d.cta+' ';out.style.opacity=1},220);
-}));
-out.style.transition='opacity .3s';
 
 /* services */
 const svcs=$$('.svc'),imgs=$$('#svcMedia img'),cap=$('#svcCap'),names=['HIU services','Plumbing & drains','Block servicing','MVHR / MEV','Emergency & out of hours'];
