@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daar Contracting | Luxury Villa Construction in Dubai</title>
+<meta name="description" content="Dubai luxury villa contractor. Design your villa in 3D, get an indicative build cost in seconds, then let us build it. Emirates Hills, Palm Jumeirah, Dubai Hills Estate and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/10647324/pexels-photo-10647324.jpeg?auto=compress&cs=tinysrgb&w=2200">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --bg:#F3F0EA;--paper:#FCFBF8;--ink:#141311;--ink2:#3A3732;--mute:#8B867D;--line:rgba(20,19,17,.09);--line2:rgba(20,19,17,.16);
+  --acc:#B0643B;--acc2:#E9D6C6;--dark:#121110;
+  --ease:cubic-bezier(.22,1,.36,1);--wrap:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Albert Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:600}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(38px,5.2vw,76px)}
+.wrap{width:min(var(--wrap),calc(100% - 64px));margin:0 auto}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.label:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.lede{font-size:clamp(17px,1.35vw,20px);color:var(--ink2);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-size:15.5px;font-weight:500;letter-spacing:-.005em;transition:transform .4s var(--ease),background .3s,color .3s,box-shadow .4s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 14px 30px -16px rgba(20,19,17,.6)}
+.btn-ink:hover{background:#000;transform:translateY(-1px)}
+.btn-ink:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{transform:translateY(-1px)}
+.btn-line{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-ghost{border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--ink)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* ============ NAV ============ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:76px;display:flex;align-items:center;transition:background .5s,color .5s,height .5s var(--ease),box-shadow .5s;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.nav.solid{background:rgba(243,240,234,.86);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);color:var(--ink);height:66px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:22px;height:27px}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-size:21px;font-weight:600;letter-spacing:.2em}
+.logo .wm small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.7;margin-top:4px;font-weight:400}
+.nav-links{display:flex;gap:34px;font-size:15px;font-weight:400}
+.nav-links a{position:relative;opacity:.86;transition:opacity .3s}
+.nav-links a:hover{opacity:1}
+.nav-links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav-links a:hover:after{transform:none}
+.nav-r{display:flex;align-items:center;gap:20px}
+.nav-tel{font-size:15px;font-weight:400;opacity:.9}
+.nav .btn{height:44px;padding:0 20px;font-size:14.5px;background:#fff;color:var(--ink)}
+.nav.solid .btn{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i,.burger:before,.burger:after{content:"";position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),opacity .3s}
+.burger:before{top:16px}.burger i{top:21.5px}.burger:after{top:27px}
+.menu{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:90px 32px 40px;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.menu a{font-size:40px;font-weight:300;letter-spacing:-.03em;padding:6px 0;transform:translateY(16px);transition:transform .7s var(--ease)}
+.menu.open{opacity:1;pointer-events:auto}
+.menu.open a{transform:none}
+body.menu-on .nav{color:var(--ink)}
+body.menu-on .burger:before{transform:translateY(5.5px) rotate(45deg)}
+body.menu-on .burger:after{transform:translateY(-5.5px) rotate(-45deg)}
+body.menu-on .burger i{opacity:0}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:#2a2622}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 22s ease-out forwards}
+@keyframes kb{to{transform:scale(1.0)}}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.5) 0%,rgba(10,9,8,0) 26%,rgba(10,9,8,0) 42%,rgba(10,9,8,.72) 100%),linear-gradient(90deg,rgba(10,9,8,.38),rgba(10,9,8,0) 60%)}
+.hero-c{position:absolute;left:0;right:0;bottom:min(12vh,110px);z-index:2}
+.hero-c .wrap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero .label{color:rgba(255,255,255,.88)}
+.hero h1{font-size:clamp(48px,7.4vw,118px);margin:22px 0 22px;font-weight:200;letter-spacing:-.045em;line-height:.96}
+.hero h1 b{font-weight:600}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1.4s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hero p{font-size:clamp(17px,1.4vw,20px);max-width:540px;color:rgba(255,255,255,.86);opacity:0;animation:fade 1.4s .45s var(--ease) forwards}
+.hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;opacity:0;animation:fade 1.4s .6s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;opacity:0;animation:fade 1.4s .8s var(--ease) forwards}
+.hero-stats div{padding:4px 30px;border-left:1px solid rgba(255,255,255,.28)}
+.hero-stats b{display:block;font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.hero-stats span{font-size:13.5px;color:rgba(255,255,255,.72)}
+.hero-cap{position:absolute;right:32px;top:104px;z-index:2;font-size:12.5px;letter-spacing:.06em;color:rgba(255,255,255,.7);text-align:right}
+
+/* ============ SHEET ============ */
+.sheet{position:relative;z-index:3;background:var(--bg);margin-top:-44px;border-radius:30px 30px 0 0;clip-path:inset(0 14px 0 14px round 30px 30px 0 0)}
+.sheet:before{content:"";position:absolute;top:12px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line2)}
+
+/* marquee */
+.mq{padding:58px 0 10px;overflow:hidden}
+.mq-row{display:flex;align-items:center;gap:22px}
+.mq-lab{flex:none;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-left:max(32px,calc((100vw - var(--wrap))/2))}
+.mq-mask{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 46s linear infinite}
+.mq-t span{display:flex;align-items:center;gap:22px;padding-right:22px;font-size:clamp(20px,1.9vw,27px);font-weight:300;letter-spacing:-.02em;white-space:nowrap;color:var(--ink2)}
+.mq-t span:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ STUDIO ============ */
+.sec{padding:120px 0}
+#studio{padding-top:96px}
+.st-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:46px}
+.st-head h2{margin-top:18px}
+.st-head .lede{justify-self:end}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 452px;gap:30px;align-items:start}
+.vcol{position:sticky;top:84px}
+.viewer{position:relative;height:calc(100vh - 176px);min-height:560px;max-height:900px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#d9cdbd,#efe7dc);box-shadow:0 0 0 1px var(--line),0 50px 90px -60px rgba(20,19,17,.55)}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.2s var(--ease)}
+.viewer canvas:active{cursor:grabbing}
+.viewer.ready canvas{opacity:1}
+.v-fallback{position:absolute;inset:0;display:none}
+.v-fallback img{width:100%;height:100%;object-fit:cover}
+.viewer.nogl .v-fallback{display:block}
+.v-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:14px;transition:opacity .8s}
+.v-load i{display:block;width:120px;height:1px;background:var(--line2);margin:14px auto 0;position:relative;overflow:hidden}
+.v-load i:after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-100%);animation:ld 1.4s var(--ease) infinite}
+@keyframes ld{to{transform:translateX(100%)}}
+.viewer.ready .v-load{opacity:0;pointer-events:none}
+.v-top{position:absolute;left:18px;right:18px;top:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:3}
+.v-top>*{pointer-events:auto}
+.chip{min-width:0;max-width:100%;white-space:nowrap;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px;border-radius:999px;background:rgba(252,251,248,.92);font-size:13.5px;font-weight:400;color:var(--ink);box-shadow:0 8px 24px -14px rgba(20,19,17,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chip .live{width:7px;height:7px;border-radius:50%;background:#3aa56b;box-shadow:0 0 0 0 rgba(58,165,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(58,165,107,0)}100%{box-shadow:0 0 0 0 rgba(58,165,107,0)}}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(252,251,248,.92);box-shadow:0 8px 24px -14px rgba(20,19,17,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.seg button{white-space:nowrap;height:32px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:400;color:var(--ink2);transition:background .35s var(--ease),color .3s;display:inline-flex;align-items:center;gap:6px}
+.seg button svg{width:14px;height:14px}
+.seg button.on{background:var(--ink);color:#fff}
+.v-tr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.v-bot{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;z-index:3}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(252,251,248,.92);box-shadow:0 8px 24px -14px rgba(20,19,17,.5);transition:transform .35s var(--ease),background .3s,color .3s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{transform:translateY(-2px)}
+.ib.on{background:var(--ink);color:#fff}
+.ibs{display:flex;gap:8px}
+.v-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(20,19,17,.66);color:#fff;font-size:13px;pointer-events:none;opacity:0;transition:opacity .8s}
+.v-hint.show{opacity:1}
+.v-hint svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.5;animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(6px)}}
+.viewer:fullscreen{border-radius:0;max-height:none;height:100vh}
+.est{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:0;margin-top:16px;align-items:center}
+.est>div{padding:4px 22px;border-left:1px solid var(--line2)}
+.est>div:first-child{padding-left:4px;border-left:0}
+.est small{display:block;font-size:12.5px;color:var(--mute);letter-spacing:.02em}
+.est b{display:block;font-size:clamp(19px,1.7vw,25px);font-weight:500;letter-spacing:-.025em;line-height:1.25;white-space:nowrap}
+.est .big b{font-size:clamp(22px,2.1vw,31px)}
+.cur{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line2)}
+.cur button{height:30px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--mute);transition:all .3s}
+.cur button.on{background:var(--ink);color:#fff}
+
+/* ---- 3D deck form (Quadra system, upgraded) ---- */
+.dcol{min-width:0}
+.q-meta{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--mute);margin-bottom:12px}
+.q-meta b{color:var(--ink);font-weight:500}
+.q-dots{display:flex;gap:6px;margin-bottom:22px}
+.q-dots button{flex:1;height:3px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;cursor:default}
+.q-dots button:after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.q-dots button.done:after{transform:none}
+.q-dots button.cur:after{transform:none;background:var(--acc)}
+.q-dots button.done{cursor:pointer}
+.q-stage{perspective:1800px;perspective-origin:50% -20%}
+.q-deck{position:relative;transform-style:preserve-3d;transition:height .7s var(--ease)}
+.q-card{position:absolute;left:0;right:0;top:0;overflow:hidden;background:var(--paper);border-radius:28px;padding:26px 22px 22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px var(--line),0 46px 80px -46px rgba(20,19,17,.5),0 12px 26px -18px rgba(20,19,17,.2);
+  transform-origin:50% 0;transition:transform 1s var(--ease),opacity .75s var(--ease),filter .75s;backface-visibility:hidden}
+.q-card.now{transform:none;opacity:1;z-index:4}
+.q-card.next{transform:translate3d(0,22px,-90px);opacity:.7;z-index:3;filter:saturate(.5) blur(.3px);pointer-events:none}
+.q-card.later{transform:translate3d(0,42px,-180px);opacity:.34;z-index:2;pointer-events:none}
+.q-card.gone{transform:translate3d(0,-46px,150px) rotateX(-26deg);opacity:0;pointer-events:none;z-index:5}
+.q-card.hidden{transform:translate3d(0,60px,-260px);opacity:0;pointer-events:none}
+.q-card h3{font-size:27px;letter-spacing:-.035em;margin-bottom:5px;font-weight:400}
+.q-card .sub{font-size:14.5px;color:var(--mute);margin-bottom:18px;line-height:1.45}
+.q-sub2{font-size:12.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px;display:flex;justify-content:space-between}
+.q-sub2 span{text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;font-size:13.5px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:900px}
+.tile{position:relative;text-align:left;background:#F4F1EB;border-radius:18px;padding:13px 13px 14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  border:1px solid rgba(20,19,17,.05);transform-style:preserve-3d;transition:transform .5s var(--ease),background .35s,color .35s,box-shadow .5s;
+  box-shadow:0 1px 0 #fff inset,0 10px 18px -14px rgba(20,19,17,.3)}
+.tile svg{width:64px;height:46px;color:var(--ink);overflow:visible;transform:translateZ(24px);transition:color .3s}
+.tile span{font-size:15px;font-weight:400;letter-spacing:-.01em;line-height:1.22;transform:translateZ(12px)}
+.tile small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.tile:after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);transition:all .35s var(--ease)}
+.tile.on{background:var(--ink);color:#fff;transform:translateZ(26px) rotateX(4deg);box-shadow:0 26px 40px -22px rgba(20,19,17,.75)}
+.tile.on svg{color:#fff}
+.tile.on small{color:rgba(255,255,255,.62)}
+.tile.on:after{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 5px var(--ink)}
+.tile:active{transform:translateZ(-6px) scale(.98)}
+.tiles.big .tile{min-height:150px}
+.tiles.big .tile svg{width:96px;height:62px}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.tiles.three .tile{min-height:112px;padding:12px}
+.tiles.three .tile svg{width:46px;height:36px}
+.tiles.three .tile span{font-size:14px}
+.tiles .tile.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:76px}
+.tiles .tile.wide svg{flex:none}
+/* svg animation kit */
+.tile svg *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile svg .f{fill:currentColor;stroke:none}
+.d{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 4.2s var(--ease) infinite}
+@keyframes draw{0%{stroke-dashoffset:100}35%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.lit{opacity:0;animation:lit 4.2s ease infinite}
+@keyframes lit{0%,30%{opacity:0}42%,80%{opacity:.9}95%,100%{opacity:0}}
+.mv{animation:mv 4.2s var(--ease) infinite}
+@keyframes mv{0%,20%{transform:none}45%,80%{transform:translateX(12px)}100%{transform:none}}
+.swing{animation:swing 4.2s var(--ease) infinite;transform-origin:20px 8px}
+@keyframes swing{0%,15%{transform:rotate(0)}45%,75%{transform:rotate(-14deg)}100%{transform:rotate(0)}}
+.hook{animation:hook 4.2s var(--ease) infinite}
+@keyframes hook{0%,15%{transform:translateY(0)}45%,75%{transform:translateY(9px)}100%{transform:translateY(0)}}
+.glow{animation:glow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.spin{animation:spin 1.8s linear infinite;transform-origin:32px 24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 4.2s var(--ease) infinite}
+@keyframes bar{0%,10%{transform:scaleY(.05)}40%,82%{transform:scaleY(1)}100%{transform:scaleY(.05)}}
+.cell{opacity:.15;animation:cell 4.2s ease infinite}
+@keyframes cell{0%,15%{opacity:.15}30%,82%{opacity:1}100%{opacity:.15}}
+.wave{animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-6px)}}
+.sway{animation:sw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sw{50%{transform:rotate(4deg)}}
+.slideL{animation:sl 4.2s var(--ease) infinite}.slideR{animation:sr 4.2s var(--ease) infinite}
+@keyframes sl{0%,20%{transform:none}45%,78%{transform:translateX(-7px)}100%{transform:none}}
+@keyframes sr{0%,20%{transform:none}45%,78%{transform:translateX(7px)}100%{transform:none}}
+/* range */
+.rng{display:grid;gap:8px}
+.rng input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;--v:50%}
+.rng input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--v),var(--line2) var(--v))}
+.rng input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--v),var(--line2) var(--v))}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-11px;box-shadow:0 0 0 1px var(--line2),0 6px 14px -4px rgba(20,19,17,.4);transition:transform .3s var(--ease)}
+.rng input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px var(--line2),0 6px 14px -4px rgba(20,19,17,.4)}
+.rng input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.rng-big{display:flex;align-items:baseline;justify-content:space-between}
+.rng-big b{font-size:34px;font-weight:300;letter-spacing:-.04em}
+.rng-big span{font-size:13.5px;color:var(--mute)}
+.rng-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:-4px}
+/* swatches */
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sws.four{grid-template-columns:repeat(4,1fr)}
+.sw{display:grid;gap:7px;text-align:center;font-size:11.5px;color:var(--ink2);line-height:1.2}
+.sw i{display:block;aspect-ratio:1;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .45s var(--ease),box-shadow .35s}
+.sw:hover i{transform:translateY(-2px)}
+.sw.on i{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink);transform:translateY(-2px)}
+.sw.on{color:var(--ink);font-weight:500}
+.dim{opacity:.35;pointer-events:none;transition:opacity .4s}
+.fcols{display:flex;gap:10px}
+.fc{display:flex;align-items:center;gap:8px;height:40px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--line2);font-size:13px;transition:all .3s}
+.fc i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.fc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);font-size:14px;font-weight:400;transition:all .3s var(--ease);background:#fff}
+.cp:hover{border-color:var(--ink)}
+.cp.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flr button{border:1px solid var(--line2);border-radius:16px;padding:10px 8px 10px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:500;background:#fff;transition:all .35s var(--ease)}
+.flr button small{font-size:11.5px;color:var(--mute);font-weight:400}
+.flr button svg{width:40px;height:30px}
+.flr button svg rect{fill:currentColor;opacity:.85}
+.flr button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.flr button.on small{color:rgba(255,255,255,.6)}
+/* fields */
+.q-fields{display:grid;gap:10px}
+.fld{position:relative}
+.fld input,.fld textarea{width:100%;height:58px;border-radius:16px;border:1px solid var(--line2);background:#fff;padding:23px 16px 7px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);outline:none;transition:border-color .3s,box-shadow .3s}
+.fld textarea{height:88px;resize:none;padding-top:27px;line-height:1.45}
+.fld label{position:absolute;left:17px;top:18px;font-size:15px;color:var(--mute);pointer-events:none;transition:all .25s var(--ease)}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(20,19,17,.06)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:8px;font-size:11.5px;letter-spacing:.02em}
+.fld.err input{border-color:#c0472f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upl{display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--ink2);cursor:pointer;background:#fff}
+.upl svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.upl input{display:none}
+.design-tag{display:flex;gap:12px;align-items:center;background:#F4F1EB;border-radius:16px;padding:10px;margin-bottom:4px}
+.design-tag img{width:74px;height:52px;border-radius:10px;object-fit:cover;background:#ddd}
+.design-tag b{display:block;font-size:14px;font-weight:500}
+.design-tag span{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.q-actions{display:flex;justify-content:space-between;align-items:center;margin-top:62px;gap:10px}
+.q-back{font-size:14.5px;color:var(--mute);display:inline-flex;gap:7px;align-items:center;height:48px;padding-right:10px;transition:color .3s}
+.q-back:hover{color:var(--ink)}
+.q-back[hidden],.q-actions [hidden]{display:none}
+.q-note{font-size:12.5px;color:var(--mute);margin-top:14px;display:flex;align-items:center;gap:8px}
+.q-note svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+.q-done{text-align:center;padding:16px 4px 6px}
+.q-done .ok{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.q-done .ok svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset 1s .3s var(--ease)}
+.q-card.now .q-done .ok svg{stroke-dashoffset:0}
+.q-done h3{font-size:32px}
+.q-done p{color:var(--ink2);font-size:15px;margin:8px auto 18px;max-width:340px}
+.q-done .ref{display:inline-block;font-size:13px;letter-spacing:.08em;padding:7px 13px;border-radius:999px;background:#F4F1EB;margin-bottom:18px;font-weight:500}
+.q-done .row{display:grid;gap:8px}
+.q-done .btn{height:50px;width:100%}
+.toast{position:fixed;left:50%;bottom:30px;z-index:90;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .5s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ SERVICES ============ */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.svc-head{margin-bottom:50px}
+.svc-list{border-top:1px solid var(--line2)}
+.svc-i{border-bottom:1px solid var(--line2);padding:28px 0;cursor:pointer;display:grid;grid-template-columns:60px 1fr 26px;gap:12px;align-items:start}
+.svc-i em{font-style:normal;font-size:14px;color:var(--mute);padding-top:10px;font-weight:400}
+.svc-i h3{font-size:clamp(28px,2.6vw,40px);transition:transform .6s var(--ease),color .4s;color:var(--mute)}
+.svc-i p{max-height:0;overflow:hidden;opacity:0;font-size:16px;color:var(--ink2);transition:max-height .7s var(--ease),opacity .6s,margin .6s;max-width:460px}
+.svc-i .pl{width:26px;height:26px;margin-top:10px;position:relative}
+.svc-i .pl:before,.svc-i .pl:after{content:"";position:absolute;left:5px;right:5px;top:12px;height:1.5px;background:var(--ink);transition:transform .5s var(--ease)}
+.svc-i .pl:after{transform:rotate(90deg)}
+.svc-i.on h3{color:var(--ink);transform:translateX(4px)}
+.svc-i.on p{max-height:200px;opacity:1;margin-top:12px}
+.svc-i.on .pl:after{transform:rotate(0)}
+.svc-i .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.svc-i .tags span{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+.svc-i .mimg{display:none}
+.svc-media{position:sticky;top:110px;aspect-ratio:4/4.6;border-radius:30px;overflow:hidden;background:#d9d1c5}
+.svc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+.svc-media img.on{opacity:1;transform:none}
+.svc-media .cap{position:absolute;left:20px;bottom:20px;z-index:2}
+
+/* ============ STATEMENT + NUMBERS ============ */
+.statement{padding:40px 0 110px}
+.statement p{font-size:clamp(34px,4.4vw,66px);font-weight:300;letter-spacing:-.04em;line-height:1.08;max-width:1180px}
+.statement p .w{opacity:.14;transition:opacity .4s}
+.statement p .w.on{opacity:1}
+.statement p b .w{font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);margin-top:70px}
+.nums div{padding:30px 26px 0;border-left:1px solid var(--line2)}
+.nums div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font-size:clamp(44px,4.6vw,72px);font-weight:200;letter-spacing:-.05em;line-height:1}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--ink2);max-width:220px}
+
+/* ============ PROJECTS (pinned horizontal) ============ */
+.hg{position:relative;background:var(--dark);color:#fff}
+.hg-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:42px}
+.hg-head{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.hg-head .label{color:rgba(255,255,255,.8)}
+.hg-head h2{margin-top:16px}
+.hg-prog{width:220px;height:1px;background:rgba(255,255,255,.2);position:relative}
+.hg-prog i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hg-track{display:flex;gap:26px;padding-left:max(32px,calc((100vw - var(--wrap))/2));padding-right:32px;will-change:transform}
+.pj{flex:none;width:min(46vw,640px);color:#fff}
+.pj .im{aspect-ratio:4/3;border-radius:24px;overflow:hidden;position:relative;background:#2a2725}
+.pj .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pj:hover .im img{transform:scale(1.05)}
+.pj .im .st{position:absolute;left:16px;top:16px;font-size:12.5px;padding:7px 12px;border-radius:999px;background:rgba(252,251,248,.92);color:var(--ink);font-weight:500}
+.pj .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:16px}
+.pj h3{font-size:26px;font-weight:400;letter-spacing:-.03em}
+.pj .meta span{font-size:14px;color:rgba(255,255,255,.6);text-align:right}
+.pj .spec{display:flex;gap:18px;margin-top:8px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.pj.next{width:min(30vw,420px);display:flex}
+.pj.next a{flex:1;aspect-ratio:3/4.05;border-radius:24px;border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:space-between;padding:28px;transition:background .5s}
+.pj.next a:hover{background:rgba(255,255,255,.05)}
+.pj.next h3{font-size:36px;font-weight:300}
+.pj.next .arr{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.pj.next .arr svg{width:20px;height:20px}
+
+/* ============ PROCESS ============ */
+.proc-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.proc-l{position:sticky;top:120px;align-self:start}
+.proc-l h2{margin:18px 0 20px}
+.proc-steps{position:relative;padding-left:46px}
+.proc-line{position:absolute;left:9px;top:10px;bottom:10px;width:1px;background:var(--line2)}
+.proc-line i{position:absolute;left:0;right:0;top:0;height:100%;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.ps{position:relative;padding:0 0 64px}
+.ps:last-child{padding-bottom:0}
+.ps:before{content:"";position:absolute;left:-46px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .5s,background .5s}
+.ps.on:before{background:var(--ink);box-shadow:inset 0 0 0 5px var(--bg),0 0 0 1px var(--ink)}
+.ps em{font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.ps h3{font-size:clamp(28px,2.6vw,38px);margin:8px 0 12px}
+.ps p{color:var(--ink2);max-width:540px}
+.ps ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.ps li{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line);color:var(--ink2)}
+
+/* ============ PROMISE ============ */
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:34px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.promise .im{position:relative;min-height:560px}
+.promise .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promise .tx{padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
+.promise h2{font-size:clamp(34px,3.6vw,54px);margin:18px 0 30px}
+.pr-l{display:grid;gap:0;border-top:1px solid var(--line2)}
+.pr-l div{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line2)}
+.pr-l svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.pr-l b{display:block;font-weight:500;font-size:17px}
+.pr-l span{font-size:15px;color:var(--ink2)}
+
+/* ============ FAQ ============ */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.faq-l h2{margin-top:18px}
+.qa{border-top:1px solid var(--line2)}
+.qa:last-child{border-bottom:1px solid var(--line2)}
+.qa button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:26px 0;font-size:clamp(19px,1.6vw,23px);font-weight:400;letter-spacing:-.02em}
+.qa button i{flex:none;width:24px;height:24px;position:relative;margin-top:3px}
+.qa button i:before,.qa button i:after{content:"";position:absolute;left:4px;right:4px;top:11px;height:1.5px;background:var(--ink);transition:transform .5s var(--ease)}
+.qa button i:after{transform:rotate(90deg)}
+.qa.on button i:after{transform:none}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.on .a{grid-template-rows:1fr}
+.qa .a>div{overflow:hidden}
+.qa .a p{padding:0 50px 26px 0;color:var(--ink2);font-size:16.5px}
+
+/* ============ CTA + FOOTER ============ */
+.cta{position:relative;color:#fff;overflow:hidden;border-radius:34px;margin:0 16px;min-height:80vh;display:flex;align-items:flex-end}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.2),rgba(10,9,8,.78))}
+.cta .wrap{position:relative;z-index:2;padding:110px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.cta h2{font-size:clamp(48px,7vw,112px);font-weight:200;letter-spacing:-.05em;line-height:.95}
+.cta p{color:rgba(255,255,255,.82);max-width:480px;margin:22px 0 30px;font-size:18px}
+.cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta-c{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.25)}
+.cta-c a,.cta-c div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:17px}
+.cta-c small{color:rgba(255,255,255,.6);font-size:14px}
+.foot{padding:80px 0 40px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid var(--line2)}
+.f-top h4{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.f-top a,.f-top span{display:block;font-size:15.5px;padding:4px 0;color:var(--ink2)}
+.f-top a:hover{color:var(--ink)}
+.f-top a.logo{display:flex;padding:0}
+.f-top p{color:var(--ink2);font-size:15px;max-width:300px;margin-top:18px}
+.f-big{font-size:clamp(80px,17vw,280px);font-weight:600;letter-spacing:.06em;line-height:.8;margin:50px 0 24px;color:var(--ink)}
+.f-bot{display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px;padding:8px;border-radius:999px;background:rgba(20,19,17,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(130%);transition:transform .6s var(--ease)}
+.dock.show{transform:none}
+.dock a{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;color:#fff}
+.dock a:first-child{background:#fff;color:var(--ink)}
+.dock a:last-child{flex:none;width:48px;border:1px solid rgba(255,255,255,.25)}
+.dock svg{width:20px;height:20px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+  .studio{grid-template-columns:minmax(0,1fr) 410px}
+  .est{grid-template-columns:1fr 1fr;row-gap:14px}
+  .est>div:nth-child(3){border-left:0;padding-left:4px}
+  .est>div:nth-child(4){border-left:1px solid var(--line2)}
+}
+@media (max-width:980px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  .nav-links,.nav-tel{display:none}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .nav{height:64px}
+  .hero-c .wrap{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hero-stats div{padding:2px 14px}
+  .hero-stats div:first-child{border-left:0;padding-left:0}
+  .hero-stats b{font-size:26px}
+  .hero-stats span{font-size:12px}
+  .hero-c{bottom:84px}
+  .hero-cap{display:none}
+  .hero-cta .btn{flex:1}
+  .sheet{margin-top:-28px;border-radius:24px 24px 0 0}
+  .sec{padding:84px 0}
+  #studio{padding-top:70px}
+  .st-head{grid-template-columns:1fr;gap:18px;margin-bottom:28px}
+  .st-head .lede{justify-self:start}
+  .studio{grid-template-columns:1fr;gap:18px}
+  .vcol{position:sticky;top:64px;z-index:6;margin:0 -20px;padding:0 10px 8px;background:var(--bg)}
+  .vcol:after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--bg),rgba(243,240,234,0));pointer-events:none}
+  .viewer{height:36vh;min-height:260px;border-radius:22px}
+  .v-top{flex-direction:column;align-items:flex-start}
+  .v-tr{flex-direction:row;justify-content:flex-start}
+  .chip span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .est small{font-size:11.5px}
+  .v-hint{font-size:12px;white-space:nowrap}
+  .v-top{left:10px;right:10px;top:10px}
+  .v-bot{left:10px;right:10px;bottom:10px}
+  .chip{height:32px;font-size:12px;padding:0 11px}
+  .seg button{height:28px;padding:0 9px;font-size:12px}
+  .ib{width:34px;height:34px}
+  .v-views{display:none}
+  .est{grid-template-columns:1fr 1fr;margin-top:10px;padding:0 6px}
+  .est>div{padding:2px 12px}
+  .est b{font-size:17px}.est .big b{font-size:19px}
+  .est>div:nth-child(3),.est>div:nth-child(4){display:none}
+  .q-card{padding:22px 16px 18px;border-radius:24px}
+  .q-card h3{font-size:24px}
+  .svc{grid-template-columns:1fr;gap:0}
+  .svc-media{display:none}
+  .svc-i{grid-template-columns:40px 1fr 26px}
+  .svc-i .mimg{display:block;border-radius:18px;overflow:hidden;max-height:0;opacity:0;transition:max-height .8s var(--ease),opacity .6s,margin .6s}
+  .svc-i.on .mimg{max-height:300px;opacity:1;margin-top:16px}
+  .svc-i .mimg img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .nums{grid-template-columns:1fr 1fr;margin-top:50px}
+  .nums div{padding:24px 16px 24px 0;border-left:0;border-bottom:1px solid var(--line2)}
+  .nums div:nth-child(even){padding-left:16px;border-left:1px solid var(--line2)}
+  .hg{height:auto!important}
+  .hg-sticky{position:relative;height:auto;padding:84px 0;gap:30px}
+  .hg-prog{display:none}
+  .hg-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-left:20px;padding-right:20px;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hg-track::-webkit-scrollbar{display:none}
+  .pj{width:84vw;scroll-snap-align:center}
+  .pj.next{width:70vw}
+  .pj h3{font-size:22px}
+  .proc-g,.faq-g{grid-template-columns:1fr;gap:40px}
+  .proc-l{position:relative;top:0}
+  .promise{grid-template-columns:1fr;border-radius:26px}
+  .promise .im{min-height:300px}
+  .promise .tx{padding:36px 22px}
+  .cta{margin:0 10px;border-radius:26px}
+  .cta .wrap{grid-template-columns:1fr;padding:90px 0 44px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .f-top>div:first-child{grid-column:span 2}
+  .dock{display:flex}
+  .foot{padding-bottom:100px}
+}
+@media (max-width:420px){
+  .tiles .tile{min-height:112px}
+  .sws{grid-template-columns:repeat(5,1fr);gap:6px}
+  .fcols{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mk" viewBox="0 0 22 27"><path d="M1.5 26V11a9.5 9.5 0 0119 0v15" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 26V14.2a4 4 0 018 0V26" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M0 26h22" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 000-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.2-.2-.2-.5-.4z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Daar Contracting home"><svg><use href="#mk"/></svg><span class="wm"><b>DAAR</b><small>Contracting</small></span></a>
+    <nav class="nav-links"><a href="#studio">Villa Studio</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-r">
+      <a class="nav-tel" href="tel:+97145548210">+971 4 554 8210</a>
+      <a href="#studio" class="btn">Design your villa <svg><use href="#arr"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu"><a href="#studio">Villa Studio</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+
+<section class="hero" id="top">
+  <div class="hero-media"><img src="https://images.pexels.com/photos/10647324/pexels-photo-10647324.jpeg?auto=compress&cs=tinysrgb&w=2200" alt="Contemporary white villa with pool and palms in Dubai" fetchpriority="high"></div>
+  <div class="hero-cap">Contemporary villa<br>Dubai Hills Estate</div>
+  <div class="hero-c">
+    <div class="wrap">
+      <div>
+        <span class="label">Luxury villa contractor · Dubai &amp; Abu Dhabi</span>
+        <h1><span class="ln"><span>Villas built</span></span><span class="ln"><span><b>for generations.</b></span></span></h1>
+        <p>We design, approve and build private villas across Dubai's best communities. Shape yours in 3D below and see an indicative build cost in seconds.</p>
+        <div class="hero-cta">
+          <a href="#studio" class="btn btn-white">Design your villa in 3D <svg><use href="#arr"/></svg></a>
+          <a href="#projects" class="btn btn-line">View our villas</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>140+</b><span>Villas delivered</span></div>
+        <div><b>18 yrs</b><span>Building in Dubai</span></div>
+        <div><b>10 yr</b><span>Structural liability</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="sheet" id="sheet">
+
+  <div class="mq" aria-label="Communities we build in">
+    <div class="mq-row">
+      <span class="mq-lab">Building across</span>
+      <div class="mq-mask"><div class="mq-t" id="mqT"><span>Emirates Hills</span><span>Palm Jumeirah</span><span>Dubai Hills Estate</span><span>Jumeirah Golf Estates</span><span>Al Barari</span><span>District One</span><span>Tilal Al Ghaf</span><span>Jumeirah Bay Island</span><span>Saadiyat Island</span><span>Al Wasl</span></div></div>
+    </div>
+  </div>
+
+  <!-- ============ VILLA STUDIO ============ -->
+  <section id="studio" class="sec">
+    <div class="wrap">
+      <div class="st-head">
+        <div class="rv"><span class="label">Villa Studio</span><h2>Design your villa.<br><b>Watch it build.</b></h2></div>
+        <p class="lede rv d1">Choose the style, size, stone and everything outside. Your villa rebuilds live as you go, with an indicative cost and programme. Send it to us and we'll come back with a real plan.</p>
+      </div>
+
+      <div class="studio">
+        <div class="vcol">
+          <div class="viewer" id="view">
+            <canvas id="cv" aria-label="Interactive 3D model of your villa"></canvas>
+            <div class="v-load"><div>Preparing your plot<i></i></div></div>
+            <div class="v-fallback"><img src="https://images.pexels.com/photos/10647349/pexels-photo-10647349.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Villa pool terrace"></div>
+            <div class="v-top">
+              <span class="chip"><span class="live"></span><span id="dims">Contemporary villa</span></span>
+              <div class="v-tr">
+                <div class="seg" role="group" aria-label="Time of day"><button data-time="day" class="on">Day</button><button data-time="dusk">Dusk</button></div>
+                <div class="seg" role="group" aria-label="Render mode"><button data-mode="materials" class="on">Materials</button><button data-mode="card">White model</button></div>
+              </div>
+            </div>
+            <div class="v-hint" id="hint"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4.5A6.5 6.5 0 0111.5 21H11a6 6 0 01-5-2.7l-2.6-4a1.6 1.6 0 012.5-2L8 14V5"/></svg>Drag to walk around your villa</div>
+            <div class="v-bot">
+              <div class="seg v-views" role="group" aria-label="Camera"><button data-view="front">Front</button><button data-view="rear" class="on">Garden</button><button data-view="side">Side</button><button data-view="top">Aerial</button></div>
+              <div class="ibs">
+                <button class="ib" data-zoom="1" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+                <button class="ib" data-zoom="-1" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+                <button class="ib" id="replay" aria-label="Watch it build" title="Watch it build"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+                <button class="ib" id="dimsBtn" aria-label="Show measurements" title="Measurements"><svg viewBox="0 0 24 24"><path d="M3 15.5L15.5 3 21 8.5 8.5 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></svg></button>
+                <button class="ib on" id="spin" aria-label="Auto rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"/></svg></button>
+                <button class="ib" id="snap" aria-label="Save image"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+                <button class="ib" id="share" aria-label="Copy design link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
+                <button class="ib" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="est" aria-live="polite">
+            <div class="big"><small>Indicative build cost</small><b id="eCost">AED 0</b></div>
+            <div><small>Construction programme</small><b id="eTime">0 months</b></div>
+            <div><small>Built-up area</small><b id="eArea">0 sq ft</b></div>
+            <div><div class="cur" role="group" aria-label="Currency"><button data-cur="AED" class="on">AED</button><button data-cur="USD">USD</button><button data-cur="GBP">GBP</button></div></div>
+          </div>
+        </div>
+
+        <div class="dcol">
+          <div class="q-meta"><span id="qStepTxt">Step 1 of 8</span><b id="qStepName">Your project</b></div>
+          <div class="q-dots" id="qDots"></div>
+          <div class="q-stage">
+            <form class="q-deck" id="qDeck" novalidate>
+
+              <!-- 1 project -->
+              <div class="q-card" data-step="0" data-name="Your project">
+                <h3>What are we building?</h3>
+                <p class="sub">Pick everything that applies.</p>
+                <div class="tiles" data-fkey="project" data-multi="1">
+                  <button type="button" class="tile" data-v="New villa build">
+                    <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M3 43H61"/><path class="d" pathLength="100" style="animation-delay:.1s" d="M8 43V27H40V43"/><path class="d" pathLength="100" style="animation-delay:.25s" d="M5 27H46"/><path class="d" pathLength="100" style="animation-delay:.35s" d="M16 27V16H54V27"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M13 16H58"/><rect class="f lit" x="12" y="31" width="10" height="8"/><rect class="f lit" style="animation-delay:.3s" x="26" y="31" width="10" height="8"/><rect class="f lit" style="animation-delay:.5s" x="21" y="19" width="22" height="5"/><path class="d" pathLength="100" style="animation-delay:.55s" d="M54 27V43"/></svg>
+                    <span>New villa build<small>From empty plot to handover</small></span>
+                  </button>
+                  <button type="button" class="tile" data-v="Rebuild or major renovation">
+                    <svg viewBox="0 0 64 48"><path d="M3 43H61"/><path class="d" pathLength="100" d="M12 43V4"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M8 43L12 36L16 43"/><g class="swing"><path d="M6 8H50"/><path d="M12 4L20 8"/><g class="hook"><path d="M42 8V20"/><rect x="37" y="20" width="10" height="7"/></g></g><path class="d" pathLength="100" style="animation-delay:.4s" d="M30 43V31H58V43"/><rect class="f lit" x="36" y="35" width="6" height="5"/><rect class="f lit" style="animation-delay:.3s" x="47" y="35" width="6" height="5"/></svg>
+                    <span>Rebuild or renovation<small>Strip back, upgrade, re-clad</small></span>
+                  </button>
+                  <button type="button" class="tile" data-v="Extension or majlis">
+                    <svg viewBox="0 0 64 48"><path d="M3 43H61"/><path class="d" pathLength="100" d="M8 43V18H34V43"/><path class="d" pathLength="100" style="animation-delay:.2s" d="M5 18H37"/><g class="mv"><path d="M34 43V27H50V43"/><path d="M34 27H52"/><path d="M39 43V35A3 3 0 0145 35V43"/><circle class="f glow" cx="42" cy="31" r="1.4"/></g><rect class="f lit" x="13" y="23" width="7" height="6"/><rect class="f lit" style="animation-delay:.3s" x="23" y="23" width="7" height="6"/></svg>
+                    <span>Extension or majlis<small>Add space, guest wing, annex</small></span>
+                  </button>
+                  <button type="button" class="tile" data-v="Interiors and fit-out">
+                    <svg viewBox="0 0 64 48"><rect class="d" pathLength="100" x="6" y="5" width="52" height="38" rx="1"/><path d="M32 5V12"/><circle class="f glow" cx="32" cy="15" r="3"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M14 43V34H40V43M14 37H40M12 34H42"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M46 43V24H54V43"/><path class="lit" d="M48 28H52M48 32H52"/></svg>
+                    <span>Interiors and fit-out<small>Joinery, stone, lighting, smart home</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2 style -->
+              <div class="q-card" data-step="1" data-name="Architecture">
+                <h3>Pick an architectural style</h3>
+                <p class="sub">Watch the villa change. You can switch any time.</p>
+                <div class="tiles big" data-skey="style">
+                  <button type="button" class="tile" data-v="modern">
+                    <svg viewBox="0 0 96 62"><path d="M2 58H94"/><path class="d" pathLength="100" d="M8 58V36H70V58"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M4 36H76"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M20 36V18H88V36"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M16 18H92"/><path class="d" pathLength="100" style="animation-delay:.6s" d="M40 18V8H70V18M36 8H74"/><rect class="f lit" x="14" y="41" width="22" height="13"/><rect class="f lit" style="animation-delay:.25s" x="40" y="41" width="24" height="13"/><rect class="f lit" style="animation-delay:.4s" x="26" y="22" width="40" height="10"/><path d="M72 22V34M75 22V34M78 22V34M81 22V34" stroke-width="1"/></svg>
+                    <span>Contemporary<small>Stacked volumes, cantilevers, glass</small></span>
+                  </button>
+                  <button type="button" class="tile" data-v="classic">
+                    <svg viewBox="0 0 96 62"><path d="M2 58H94"/><path class="d" pathLength="100" d="M10 58V22H86V58"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M7 22H89M7 18H89"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M34 18A14 12 0 0162 18"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M36 58V28M44 58V28M52 58V28M60 58V28"/><path class="d" pathLength="100" style="animation-delay:.5s" d="M32 28H64"/><rect class="f lit" x="15" y="30" width="7" height="10"/><rect class="f lit" style="animation-delay:.2s" x="15" y="45" width="7" height="10"/><rect class="f lit" style="animation-delay:.35s" x="74" y="30" width="7" height="10"/><rect class="f lit" style="animation-delay:.5s" x="74" y="45" width="7" height="10"/></svg>
+                    <span>Classic<small>Portico, columns, bronze dome</small></span>
+                  </button>
+                </div>
+                <div class="q-sub2">Window frames <span id="fcTxt">Graphite</span></div>
+                <div class="fcols" id="fcols"></div>
+              </div>
+
+              <!-- 3 size -->
+              <div class="q-card" data-step="2" data-name="Size and levels">
+                <h3>How big, how high?</h3>
+                <p class="sub">Built-up area across all floors.</p>
+                <div class="rng">
+                  <div class="rng-big"><b id="aTxt">17,000 sq ft</b><span id="aM2">1,579 m²</span></div>
+                  <input type="range" id="area" min="6000" max="40000" step="500" value="17000" aria-label="Built-up area">
+                  <div class="rng-ends"><span>6,000</span><span>40,000 sq ft</span></div>
+                </div>
+                <div class="q-sub2">Levels <span id="flTxt">B+G+1+R</span></div>
+                <div class="flr">
+                  <button type="button" data-k="floors" data-v="g1"><svg viewBox="0 0 40 30"><rect class="bar" x="6" y="17" width="28" height="12"/><rect class="bar" style="animation-delay:.15s" x="6" y="4" width="28" height="11"/></svg>G+1<small>Two floors</small></button>
+                  <button type="button" data-k="floors" data-v="g1r"><svg viewBox="0 0 40 30"><rect class="bar" x="6" y="19" width="28" height="10"/><rect class="bar" style="animation-delay:.15s" x="6" y="8" width="28" height="9"/><rect class="bar" style="animation-delay:.3s" x="14" y="0" width="14" height="6"/></svg>G+1+R<small>With roof deck</small></button>
+                  <button type="button" data-k="floors" data-v="bg1r"><svg viewBox="0 0 40 30"><rect class="bar" x="6" y="24" width="28" height="6" style="opacity:.45"/><rect class="bar" style="animation-delay:.12s" x="6" y="15" width="28" height="7"/><rect class="bar" style="animation-delay:.24s" x="6" y="6" width="28" height="7"/><rect class="bar" style="animation-delay:.36s" x="14" y="0" width="14" height="4"/></svg>B+G+1+R<small>Plus basement</small></button>
+                </div>
+                <div class="q-sub2">Glazing <span id="gTxt">Generous</span></div>
+                <div class="rng"><input type="range" id="glaze" min="0" max="100" value="75" aria-label="Amount of glazing"><div class="rng-ends"><span>Private</span><span>Floor to ceiling</span></div></div>
+              </div>
+
+              <!-- 4 facade -->
+              <div class="q-card" data-step="3" data-name="Facade">
+                <h3>Dress the facade</h3>
+                <p class="sub">Real stone and timber textures, mapped to scale.</p>
+                <div class="q-sub2">Main stone <span id="wTxt">White limestone</span></div>
+                <div class="sws" id="walls"></div>
+                <div id="accWrap">
+                  <div class="q-sub2">Feature cladding <span id="acTxt">Walnut slats</span></div>
+                  <div class="sws four" id="accs"></div>
+                </div>
+              </div>
+
+              <!-- 5 outdoor -->
+              <div class="q-card" data-step="4" data-name="Outdoor living">
+                <h3>Outdoor living</h3>
+                <p class="sub">Toggle what you want on your plot.</p>
+                <div class="tiles" data-tgroup="1">
+                  <button type="button" class="tile" data-tg="pool">
+                    <svg viewBox="0 0 64 48"><rect class="d" pathLength="100" x="6" y="16" width="52" height="24" rx="2"/><g class="wave"><path d="M12 25Q17 21 22 25T32 25T42 25T52 25" stroke-width="1.2"/><path d="M14 32Q19 28 24 32T34 32T44 32T54 32" stroke-width="1.2"/></g><path class="d" pathLength="100" style="animation-delay:.3s" d="M48 10V18M53 10V18M48 13H53"/></svg>
+                    <span>Infinity pool<small>With sun deck and loungers</small></span>
+                  </button>
+                  <button type="button" class="tile" data-tg="palms">
+                    <svg viewBox="0 0 64 48"><path d="M3 45H61"/><g class="sway"><path class="d" pathLength="100" d="M22 45C22 34 24 22 26 13"/><path d="M26 13C20 8 13 9 9 13M26 13C31 7 38 7 42 11M26 13C22 15 18 20 17 25M26 13C31 15 35 19 36 24M26 13C26 9 25 5 23 3"/></g><g class="sway" style="animation-delay:.6s"><path class="d" pathLength="100" style="animation-delay:.3s" d="M48 45C48 38 49 31 50 25"/><path d="M50 25C46 22 42 22 40 25M50 25C54 21 58 22 60 24M50 25C49 28 47 31 46 34M50 25C52 28 54 30 55 33"/></g></svg>
+                    <span>Palms and landscape<small>Date palms, hedging, uplights</small></span>
+                  </button>
+                  <button type="button" class="tile" data-tg="majlis">
+                    <svg viewBox="0 0 64 48"><path d="M3 43H61"/><path class="d" pathLength="100" d="M10 43V16H54V43"/><path class="d" pathLength="100" style="animation-delay:.2s" d="M7 16H57"/><path class="d" pathLength="100" style="animation-delay:.35s" d="M26 43V29A6 6 0 0138 29V43"/><circle class="f glow" cx="32" cy="23" r="1.6"/><path class="lit" d="M15 22V36M19 22V36M45 22V36M49 22V36"/></svg>
+                    <span>Majlis wing<small>Formal guest wing, own entrance</small></span>
+                  </button>
+                  <button type="button" class="tile" data-tg="terrace">
+                    <svg viewBox="0 0 64 48"><path d="M3 43H61"/><path class="d" pathLength="100" d="M10 43V22H54V43"/><path class="d" pathLength="100" style="animation-delay:.2s" d="M18 22V8H46V22"/><path d="M14 8H50"/><path class="lit" d="M20 11H44M20 14H44M20 17H44" stroke-width="1"/><circle class="f glow" cx="25" cy="5" r="1.2"/><circle class="f glow" style="animation-delay:.4s" cx="39" cy="5" r="1.2"/></svg>
+                    <span>Roof terrace<small>Pergola, lounge, skyline view</small></span>
+                  </button>
+                  <button type="button" class="tile wide" data-tg="bwall">
+                    <svg viewBox="0 0 64 48"><path d="M3 40H61"/><path class="d" pathLength="100" d="M4 40V22H22V40M42 40V22H60V40"/><path d="M4 22H22M42 22H60" stroke-width="2.4"/><g class="slideL"><rect x="23" y="25" width="9" height="15"/><path d="M26 28V37M29 28V37" stroke-width="1"/></g><g class="slideR"><rect x="32" y="25" width="9" height="15"/><path d="M35 28V37M38 28V37" stroke-width="1"/></g></svg>
+                    <span>Boundary wall and gate<small>Stone wall, sliding bronze gate</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 6 finish + location -->
+              <div class="q-card" data-step="5" data-name="Finish and plot">
+                <h3>Finish level</h3>
+                <p class="sub">This drives most of the cost. All three are built to the same structural standard.</p>
+                <div class="tiles three" data-skey="tier">
+                  <button type="button" class="tile" data-v="premium"><svg viewBox="0 0 46 36"><rect class="bar f" x="6" y="22" width="9" height="12"/><rect x="18" y="14" width="9" height="20" stroke-width="1"/><rect x="30" y="4" width="9" height="30" stroke-width="1"/></svg><span>Premium<small>From AED 480 / sq ft</small></span></button>
+                  <button type="button" class="tile" data-v="luxury"><svg viewBox="0 0 46 36"><rect class="bar f" x="6" y="22" width="9" height="12"/><rect class="bar f" style="animation-delay:.15s" x="18" y="14" width="9" height="20"/><rect x="30" y="4" width="9" height="30" stroke-width="1"/></svg><span>Luxury<small>From AED 680 / sq ft</small></span></button>
+                  <button type="button" class="tile" data-v="signature"><svg viewBox="0 0 46 36"><rect class="bar f" x="6" y="22" width="9" height="12"/><rect class="bar f" style="animation-delay:.15s" x="18" y="14" width="9" height="20"/><rect class="bar f" style="animation-delay:.3s" x="30" y="4" width="9" height="30"/></svg><span>Signature<small>From AED 980 / sq ft</small></span></button>
+                </div>
+                <div class="q-sub2">Where is the plot?</div>
+                <div class="chips" data-fkey="community">
+                  <button type="button" class="cp" data-v="Emirates Hills">Emirates Hills</button><button type="button" class="cp" data-v="Palm Jumeirah">Palm Jumeirah</button><button type="button" class="cp" data-v="Dubai Hills Estate">Dubai Hills</button><button type="button" class="cp" data-v="Jumeirah Golf Estates">Jumeirah Golf Estates</button><button type="button" class="cp" data-v="Al Barari">Al Barari</button><button type="button" class="cp" data-v="District One">District One</button><button type="button" class="cp" data-v="Tilal Al Ghaf">Tilal Al Ghaf</button><button type="button" class="cp" data-v="Elsewhere">Somewhere else</button>
+                </div>
+              </div>
+
+              <!-- 7 timing -->
+              <div class="q-card" data-step="6" data-name="Timing">
+                <h3>When would you like to start?</h3>
+                <p class="sub">No commitment. It helps us plan design and approvals.</p>
+                <div class="tiles" data-fkey="timing">
+                  <button type="button" class="tile" data-v="As soon as possible"><svg viewBox="0 0 64 48"><circle class="d" pathLength="100" cx="32" cy="24" r="17"/><path class="spin" d="M32 24V12"/><path d="M32 24L40 28" stroke-width="1.2"/><circle class="f" cx="32" cy="24" r="1.8"/></svg><span>As soon as possible<small>Plot and finance ready</small></span></button>
+                  <button type="button" class="tile" data-v="Within 6 months"><svg viewBox="0 0 64 48"><rect x="12" y="8" width="40" height="34" rx="3"/><path d="M12 16H52M21 5V11M43 5V11"/><rect class="f cell" x="17" y="21" width="6" height="5"/><rect class="f cell" style="animation-delay:.1s" x="26" y="21" width="6" height="5"/><rect class="f cell" style="animation-delay:.2s" x="35" y="21" width="6" height="5"/><rect class="f cell" style="animation-delay:.3s" x="44" y="21" width="4" height="5"/><rect class="f cell" style="animation-delay:.4s" x="17" y="30" width="6" height="5"/><rect class="f cell" style="animation-delay:.5s" x="26" y="30" width="6" height="5"/></svg><span>Within 6 months</span></button>
+                  <button type="button" class="tile" data-v="6 to 12 months"><svg viewBox="0 0 64 48"><rect x="12" y="8" width="40" height="34" rx="3"/><path d="M12 16H52M21 5V11M43 5V11"/><rect class="f cell" x="17" y="20" width="6" height="4"/><rect class="f cell" style="animation-delay:.08s" x="26" y="20" width="6" height="4"/><rect class="f cell" style="animation-delay:.16s" x="35" y="20" width="6" height="4"/><rect class="f cell" style="animation-delay:.24s" x="44" y="20" width="4" height="4"/><rect class="f cell" style="animation-delay:.32s" x="17" y="27" width="6" height="4"/><rect class="f cell" style="animation-delay:.4s" x="26" y="27" width="6" height="4"/><rect class="f cell" style="animation-delay:.48s" x="35" y="27" width="6" height="4"/><rect class="f cell" style="animation-delay:.56s" x="44" y="27" width="4" height="4"/><rect class="f cell" style="animation-delay:.64s" x="17" y="34" width="6" height="4"/><rect class="f cell" style="animation-delay:.72s" x="26" y="34" width="6" height="4"/></svg><span>6 to 12 months</span></button>
+                  <button type="button" class="tile" data-v="Still choosing a plot"><svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M8 40L16 12H52L58 40Z"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M20 32L24 18H44L47 32Z" stroke-dasharray="3 3"/><g class="hook"><path d="M34 6A5 5 0 0144 6C44 10 39 14 39 14S34 10 34 6Z"/><circle class="f" cx="39" cy="6" r="1.3"/></g></svg><span>Still choosing a plot<small>We can advise on plots</small></span></button>
+                </div>
+              </div>
+
+              <!-- 8 contact -->
+              <div class="q-card" data-step="7" data-name="Your details">
+                <h3>Where should we send your plan?</h3>
+                <p class="sub">A project director replies personally, usually the same day.</p>
+                <div class="q-fields">
+                  <div class="design-tag"><img id="tagImg" alt=""><div><b>Your villa design is attached</b><span id="tagTxt">Contemporary · B+G+1+R · 17,000 sq ft</span></div></div>
+                  <div class="fld" id="fN"><input id="fName" name="name" placeholder=" " autocomplete="name" required><label for="fName">Full name</label></div>
+                  <div class="two">
+                    <div class="fld" id="fP"><input id="fPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="fPhone">Mobile (+971)</label></div>
+                    <div class="fld"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email</label></div>
+                  </div>
+                  <div class="chips" data-fkey="contact"><button type="button" class="cp on" data-v="WhatsApp">WhatsApp me</button><button type="button" class="cp" data-v="Call">Call me</button><button type="button" class="cp" data-v="Email">Email me</button></div>
+                  <div class="fld"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote">Plot number or anything else we should know</label></div>
+                  <label class="upl"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg><span id="uplTxt">Add affection plan or drawings <small style="color:var(--mute)">(optional)</small></span><input type="file" id="fFiles" multiple accept="image/*,.pdf"></label>
+                </div>
+              </div>
+
+              <!-- done -->
+              <div class="q-card" data-step="8" data-name="Sent">
+                <div class="q-done">
+                  <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                  <h3>Brief <b>received.</b></h3>
+                  <p id="doneTxt">Thank you. A project director will review your villa and reply on WhatsApp shortly.</p>
+                  <span class="ref" id="doneRef">REF DAAR-0000</span>
+                  <div class="row"><button type="button" class="btn btn-ink" id="dlDesign">Download your design <svg><use href="#arr"/></svg></button><button type="button" class="btn btn-ghost" id="cpDesign">Copy design link</button></div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="q-back" id="qBack" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back</button>
+            <span></span>
+            <button type="button" class="btn btn-ink" id="qNext">Continue <svg><use href="#arr"/></svg></button>
+          </div>
+          <p class="q-note"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Private. We never share your details or design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <div class="svc-head rv"><span class="label">What we build</span><h2 style="margin-top:18px">One team, <b>plot to keys.</b></h2></div>
+      <div class="svc">
+        <div class="svc-list" id="svcList">
+          <div class="svc-i on rv" data-i="0"><em>01</em><div><h3>Villa construction</h3><p>Ground-up private villas, from piling and shell and core to MEP, facade and full finishing. One contract, one programme, one accountable team.</p><div class="tags"><span>Shell and core</span><span>Facade</span><span>MEP</span></div><div class="mimg"><img loading="lazy" src="https://images.pexels.com/photos/27626186/pexels-photo-27626186.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Contemporary villa with infinity pool"></div></div><i class="pl"></i></div>
+          <div class="svc-i rv" data-i="1"><em>02</em><div><h3>Rebuilds and renovations</h3><p>We take older villas back to the frame and rebuild them as modern homes, with new layouts, glazing, cladding and services, without touching your plot boundaries.</p><div class="tags"><span>Re-cladding</span><span>New layouts</span><span>Structural upgrades</span></div><div class="mimg"><img loading="lazy" src="https://images.pexels.com/photos/16573669/pexels-photo-16573669.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Renovated classical villa"></div></div><i class="pl"></i></div>
+          <div class="svc-i rv" data-i="2"><em>03</em><div><h3>Extensions and majlis</h3><p>Guest wings, majlis halls, staff quarters and annexes that match the main house exactly, in stone, frames and finish.</p><div class="tags"><span>Majlis halls</span><span>Guest wings</span><span>Annexes</span></div><div class="mimg"><img loading="lazy" src="https://images.pexels.com/photos/33529500/pexels-photo-33529500.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Double height living room"></div></div><i class="pl"></i></div>
+          <div class="svc-i rv" data-i="3"><em>04</em><div><h3>Interiors and fit-out</h3><p>Bespoke joinery, book-matched marble, lighting design and smart home systems, installed by our own finishing teams to hotel standard.</p><div class="tags"><span>Joinery</span><span>Stone</span><span>Lighting</span><span>Smart home</span></div><div class="mimg"><img loading="lazy" src="https://images.pexels.com/photos/13722854/pexels-photo-13722854.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Black marble kitchen island"></div></div><i class="pl"></i></div>
+          <div class="svc-i rv" data-i="4"><em>05</em><div><h3>Pools and landscape</h3><p>Infinity pools, water features, outdoor kitchens and mature planting, engineered for the heat and irrigated to last.</p><div class="tags"><span>Pools</span><span>Landscape</span><span>Outdoor kitchens</span></div><div class="mimg"><img loading="lazy" src="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Villa pool with tropical planting"></div></div><i class="pl"></i></div>
+        </div>
+        <div class="svc-media" id="svcMedia">
+          <img class="on" loading="lazy" src="https://images.pexels.com/photos/27626186/pexels-photo-27626186.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="">
+          <img loading="lazy" src="https://images.pexels.com/photos/16573669/pexels-photo-16573669.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="">
+          <img loading="lazy" src="https://images.pexels.com/photos/33529500/pexels-photo-33529500.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="">
+          <img loading="lazy" src="https://images.pexels.com/photos/13722854/pexels-photo-13722854.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="">
+          <img loading="lazy" src="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section class="statement">
+    <div class="wrap">
+      <p id="statement">Every villa we build is engineered for the Gulf: <b>fifty degree summers, salt air and sand.</b> Then it's finished like the best hotel you've stayed in.</p>
+      <div class="nums">
+        <div><b data-n="140" data-s="+">0</b><span>Private villas delivered across Dubai and Abu Dhabi</span></div>
+        <div><b data-n="2.1" data-p="AED " data-s="bn" data-d="1">0</b><span>Built value handed over to owners</span></div>
+        <div><b data-n="96" data-s="%">0</b><span>Projects handed over on or before the contract date</span></div>
+        <div><b data-n="10" data-s=" yr">0</b><span>Structural liability on every villa we build</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="hg" id="projects">
+    <div class="hg-sticky">
+      <div class="wrap hg-head">
+        <div><span class="label">Selected villas</span><h2>Built, handed over, <b>lived in.</b></h2></div>
+        <div class="hg-prog"><i id="hgProg"></i></div>
+      </div>
+      <div class="hg-track" id="hgTrack">
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/10647349/pexels-photo-10647349.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Villa pool terrace"><span class="st">Handed over</span></div><div class="meta"><h3>Al Safa Residence</h3><span>Dubai Hills Estate</span></div><div class="spec"><span>Contemporary</span><span>B+G+1+R</span><span>18,400 sq ft</span></div></article>
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/16573669/pexels-photo-16573669.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Classical villa facade"><span class="st">Handed over</span></div><div class="meta"><h3>The Hills Mansion</h3><span>Emirates Hills</span></div><div class="spec"><span>Classic</span><span>G+1+R</span><span>26,000 sq ft</span></div></article>
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/28054849/pexels-photo-28054849.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Stone villa with pool at dusk"><span class="st">Handed over</span></div><div class="meta"><h3>Villa Noor</h3><span>Jumeirah Bay Island</span></div><div class="spec"><span>Contemporary</span><span>G+1</span><span>12,800 sq ft</span></div></article>
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/27626186/pexels-photo-27626186.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Hillside villa with infinity pool"><span class="st">Under construction</span></div><div class="meta"><h3>Hillside Retreat</h3><span>Hatta</span></div><div class="spec"><span>Contemporary</span><span>B+G+1+R</span><span>21,000 sq ft</span></div></article>
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Garden pool villa"><span class="st">Handed over</span></div><div class="meta"><h3>Garden Villa</h3><span>Al Barari</span></div><div class="spec"><span>Contemporary</span><span>G+1+R</span><span>15,200 sq ft</span></div></article>
+        <article class="pj"><div class="im"><img loading="lazy" src="https://images.pexels.com/photos/33529508/pexels-photo-33529508.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Marble master bathroom"><span class="st">Fit-out</span></div><div class="meta"><h3>Fairway Interiors</h3><span>Jumeirah Golf Estates</span></div><div class="spec"><span>Full fit-out</span><span>Marble</span><span>9,600 sq ft</span></div></article>
+        <div class="pj next"><a href="#studio"><span class="label" style="color:rgba(255,255,255,.75)">Next</span><h3>Your villa<br><b>could be here.</b></h3><span class="arr"><svg><use href="#arr"/></svg></span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="sec">
+    <div class="wrap proc-g">
+      <div class="proc-l rv"><span class="label">How it works</span><h2>From plot <b>to keys.</b></h2><p class="lede">Four clear stages, one fixed-price contract, and a project director you can reach any day of the week.</p><a href="#studio" class="btn btn-ink" style="margin-top:30px">Start with your design <svg><use href="#arr"/></svg></a></div>
+      <div class="proc-steps" id="proc">
+        <div class="proc-line"><i id="procLine"></i></div>
+        <div class="ps"><em>Stage 01 · 4 to 8 weeks</em><h3>Brief and design</h3><p>We start from your Villa Studio design and plot, then work with our architects (or yours) on layouts, elevations and a detailed, fixed-price proposal.</p><ul><li>Site visit</li><li>Concept design</li><li>Fixed-price proposal</li></ul></div>
+        <div class="ps"><em>Stage 02 · 8 to 12 weeks</em><h3>Approvals</h3><p>We handle every NOC and permit: master developer approval, Dubai Municipality building permit, Civil Defence and DEWA. You sign, we chase.</p><ul><li>Developer NOC</li><li>Building permit</li><li>Civil Defence</li><li>DEWA</li></ul></div>
+        <div class="ps"><em>Stage 03 · 14 to 24 months</em><h3>Construction</h3><p>Piling to finishing under one roof. You get a weekly photo report, a live programme and monthly walk-throughs with your project director.</p><ul><li>Weekly reports</li><li>Live programme</li><li>Monthly walk-throughs</li></ul></div>
+        <div class="ps"><em>Stage 04 · Handover</em><h3>Keys and aftercare</h3><p>Full snagging, completion certificate and utility handover. Then a year of defects cover on finishes and ten years of structural liability.</p><ul><li>Snagging</li><li>Completion certificate</li><li>12-month defects cover</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROMISE ============ -->
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="promise rv">
+        <div class="im"><img loading="lazy" src="https://images.pexels.com/photos/33529500/pexels-photo-33529500.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Finished villa living room with chandelier"></div>
+        <div class="tx">
+          <span class="label">Our promise</span>
+          <h2>No surprises. <b>In writing.</b></h2>
+          <div class="pr-l">
+            <div><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><p><b>Fixed-price contract</b><span>Agreed before we break ground, with every allowance listed.</span></p></div>
+            <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p><b>Dated programme</b><span>A handover date in the contract, tracked every week.</span></p></div>
+            <div><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><p><b>Weekly photo reports</b><span>See your villa rise from anywhere in the world.</span></p></div>
+            <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p><b>Ten-year structural liability</b><span>As UAE law requires, plus 12 months' cover on finishes.</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="sec" style="padding-top:40px">
+    <div class="wrap faq-g">
+      <div class="faq-l rv"><span class="label">FAQ</span><h2>Good <b>questions.</b></h2></div>
+      <div class="faq-r rv d1">
+        <div class="qa on"><button type="button">How much does it cost to build a villa in Dubai?<i></i></button><div class="a"><div><p>Most of our villas land between AED 480 and AED 980 per square foot of built-up area, depending on finish level, then pools, landscaping and boundary walls on top. The Villa Studio above gives you an indicative figure for your exact choices, and we confirm a fixed price after the site visit.</p></div></div></div>
+        <div class="qa"><button type="button">How long does a villa take to build?<i></i></button><div class="a"><div><p>Allow around 3 to 5 months for design and approvals, then 14 to 24 months of construction depending on size, basement and finish level. Your contract carries a dated handover.</p></div></div></div>
+        <div class="qa"><button type="button">Do you handle the approvals and permits?<i></i></button><div class="a"><div><p>Yes. We manage the master developer NOC, the Dubai Municipality building permit, Civil Defence and DEWA connections, and the completion certificate at the end.</p></div></div></div>
+        <div class="qa"><button type="button">Can you build to my own architect's design?<i></i></button><div class="a"><div><p>Absolutely. Around half our villas are built to drawings from the owner's architect. We'll value-engineer where it helps and price the design exactly as drawn.</p></div></div></div>
+        <div class="qa"><button type="button">What warranty do I get?<i></i></button><div class="a"><div><p>Under the UAE Civil Code, contractors carry ten years of liability for structural defects. On top of that we give 12 months of cover on finishes and MEP from handover.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="contact">
+    <img loading="lazy" src="https://images.pexels.com/photos/1381722/pexels-photo-1381722.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Dubai skyline at night">
+    <div class="wrap">
+      <div><span class="label" style="color:rgba(255,255,255,.85)">Start today</span><h2 style="margin-top:20px">Your plot.<br><b>Our build.</b></h2><p>Send us your Villa Studio design or just your plot number. We'll come back with a plan, a programme and a price.</p><div class="btns"><a href="#studio" class="btn btn-white">Design your villa <svg><use href="#arr"/></svg></a><a href="https://wa.me/971504182290" class="btn btn-line"><svg><use href="#wa"/></svg>WhatsApp us</a></div></div>
+      <div class="cta-c">
+        <a href="tel:+97145548210"><small>Office</small>+971 4 554 8210</a>
+        <a href="https://wa.me/971504182290"><small>WhatsApp</small>+971 50 418 2290</a>
+        <a href="mailto:hello@daarcontracting.ae"><small>Email</small>hello@daarcontracting.ae</a>
+        <div><small>Studio</small>Bay Square, Business Bay, Dubai</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="f-top">
+        <div><a href="#top" class="logo"><svg><use href="#mk"/></svg><span class="wm"><b>DAAR</b><small>Contracting</small></span></a><p>Private villa design and construction across Dubai and Abu Dhabi.</p></div>
+        <div><h4>Explore</h4><a href="#studio">Villa Studio</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a></div>
+        <div><h4>Communities</h4><span>Emirates Hills</span><span>Palm Jumeirah</span><span>Dubai Hills Estate</span><span>Al Barari</span></div>
+        <div><h4>Contact</h4><a href="tel:+97145548210">+971 4 554 8210</a><a href="mailto:hello@daarcontracting.ae">hello@daarcontracting.ae</a><span>Sun to Thu, 8am to 6pm</span></div>
+      </div>
+      <div class="f-big">DAAR</div>
+      <div class="f-bot"><span>&copy; 2026 Daar Contracting LLC. All rights reserved.</span><span>Villa Studio figures are indicative and confirmed after a site visit.</span></div>
+    </div>
+  </footer>
+</main>
+
+<nav class="dock" id="dock"><a href="#studio">Design your villa</a><a href="https://wa.me/971504182290" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- page interactions (no dependencies) ---------- */
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nav=$('#nav'),sheet=$('#sheet'),dock=$('#dock'),hero=$('.hero');
+// marquee duplicate
+const mq=$('#mqT');mq.innerHTML+=mq.innerHTML;
+// menu
+$('#burger').addEventListener('click',()=>{document.body.classList.toggle('menu-on');$('#menu').classList.toggle('open')});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-on');$('#menu').classList.remove('open')}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// statement words
+const st=$('#statement');
+const wrapWords=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.appendChild(document.createTextNode(t));return}const s=document.createElement('span');s.className='w';s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else wrapWords(c)})};
+wrapWords(st);const words=$$('#statement .w');
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,d=+(el.dataset.d||0),p=el.dataset.p||'',s=el.dataset.s||'',t0=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-t0)/1800),v=n*(1-Math.pow(1-k,4));el.textContent=p+v.toFixed(d)+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
+$$('[data-n]').forEach(el=>cio.observe(el));
+// services
+const items=$$('.svc-i'),imgs=$$('#svcMedia img');
+const setSvc=i=>{items.forEach((x,j)=>x.classList.toggle('on',j===i));imgs.forEach((x,j)=>x.classList.toggle('on',j===i))};
+items.forEach((it,i)=>{it.addEventListener('click',()=>setSvc(i));it.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:981px)').matches)setSvc(i)})});
+// faq
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,on=q.classList.contains('on');$$('.qa').forEach(x=>x.classList.remove('on'));if(!on)q.classList.add('on')}));
+// horizontal gallery
+const hg=$('#projects'),track=$('#hgTrack'),prog=$('#hgProg');
+const sizeHG=()=>{if(innerWidth<=980){hg.style.height='';return}const extra=track.scrollWidth-innerWidth;hg.style.height=(innerHeight+extra)+'px'};
+// process
+const proc=$('#proc'),pline=$('#procLine'),steps=$$('.ps');
+let ticking=false;
+const onScroll=()=>{ticking=false;const y=scrollY,vh=innerHeight;
+  nav.classList.toggle('solid',y>hero.offsetHeight-90);
+  const sr0=document.getElementById('studio').getBoundingClientRect();dock.classList.toggle('show',y>vh*.7&&!(sr0.top<vh*.6&&sr0.bottom>vh*.4));
+  // sheet expand
+  const sr=sheet.getBoundingClientRect(),k=Math.max(0,Math.min(1,1-sr.top/vh));const ins=14*(1-k);sheet.style.clipPath=`inset(0 ${ins}px 0 ${ins}px round 30px 30px 0 0)`;
+  // statement
+  const r=st.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  // gallery
+  if(innerWidth>980){const hr=hg.getBoundingClientRect(),tot=hg.offsetHeight-vh,pp=Math.max(0,Math.min(1,-hr.top/Math.max(1,tot)));const extra=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-pp*extra}px,0,0)`;prog.style.transform=`scaleX(${pp})`}
+  // process
+  const pr=proc.getBoundingClientRect(),pk=Math.max(0,Math.min(1,(vh*.6-pr.top)/pr.height));pline.style.transform=`scaleY(${pk})`;steps.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('on',b.top<vh*.6)});
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',()=>{sizeHG();onScroll()});
+addEventListener('load',()=>{sizeHG();onScroll()});
+sizeHG();onScroll();
+window.toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)};
+})();
+</script>
+
+<script type="module">
+// DAAR Villa Studio engine. Parametric villa generator.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const rnd = (a, b) => a + Math.random() * (b - a);
+let SEED = 7; const srnd = (a, b) => { SEED = (SEED * 16807) % 2147483647; return a + (SEED / 2147483647) * (b - a); };
+let TAG = ''; let EDGE = false; let EDGE_M = null;
+// ---------------- options ----------------
+const STYLES = { modern: 'Contemporary', classic: 'Classic' };
+const FLOORS = { g1: ['G+1', 2], g1r: ['G+1+R', 2.35], bg1r: ['B+G+1+R', 3.2] };
+const WALLS = { limestone: 'White limestone', sandstone: 'Desert sandstone', travertine: 'Roman travertine', render: 'Polished render', basalt: 'Dark basalt' };
+const ACC = { walnut: 'Walnut slats', bronzep: 'Bronze panels', travertine: 'Travertine', basalt: 'Basalt' };
+const FRAMES = { graphite: ['Graphite', 0x232527], bronze: ['Dark bronze', 0x4b3a2a], champagne: ['Champagne', 0xb39c74], white: ['Pearl white', 0xe7e4dc] };
+const S = {
+  style: 'modern', sqft: 17000, floors: 'bg1r', wall: 'limestone', acc: 'walnut', glaze: .75,
+  pool: true, palms: true, majlis: true, terrace: true, bwall: false,
+  mode: 'materials', time: 'day', spin: true, roof: 'flat', fin: 'deck', frame: 'alu', fcol: 'graphite', tier: 'luxury', dims: false, gdoor: 'sliding',
+};
+const pitched = () => false;
+const TEX = {};
+function canvas(n = 512) { const c = document.createElement('canvas'); c.width = c.height = n; return [c, c.getContext('2d')]; }
+function paint(key) {
+  if (TEX[key]) return TEX[key];
+  const [c, g] = canvas(512); const N = 512;
+  const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+  const noise = (n, a, col) => { for (let i = 0; i < n; i++) { g.fillStyle = col ? col() : `rgba(0,0,0,${rnd(0, a)})`; g.fillRect(rnd(0, N), rnd(0, N), rnd(1, 3), rnd(1, 3)); } };
+  switch (key) {
+    case 'brick': {
+      g.fillStyle = '#cdbfa8'; g.fillRect(0, 0, N, N);
+      for (let r = 0; r < 32; r++) { const off = (r % 2) * 24; for (let x = -48; x < N + 48; x += 48) {
+        g.fillStyle = hsl(rnd(8, 22), rnd(38, 55), rnd(36, 50)); g.fillRect(x + off + 1, r * 16 + 1, 46, 14);
+        g.fillStyle = `rgba(255,220,190,${rnd(0, .08)})`; g.fillRect(x + off + 1, r * 16 + 1, 46, 4); } }
+      noise(4000, .12); break; }
+    case 'stone': {
+      g.fillStyle = '#8f8574'; g.fillRect(0, 0, N, N); let y = 0;
+      while (y < N) { const h = Math.round(rnd(9, 22)); let x = -rnd(0, 60);
+        while (x < N) { const w = rnd(34, 120); const l = rnd(52, 72); g.fillStyle = hsl(rnd(30, 45), rnd(10, 22), l); g.fillRect(x + 1, y + 1, w - 2, h - 2); x += w; } y += h; }
+      noise(5000, .14); break; }
+    case 'limestone': { g.fillStyle = '#ece7dc'; g.fillRect(0, 0, N, N);
+      for (let y = 0; y < N; y += 64) for (let x = 0; x < N; x += 128) { g.fillStyle = hsl(rnd(38, 46), rnd(14, 22), rnd(86, 91)); g.fillRect(x + ((y / 64) % 2) * 64 - 64 + 1, y + 1, 126, 62); g.fillRect(x + ((y / 64) % 2) * 64 + 64 + 1, y + 1, 126, 62); }
+      noise(5000, .03); break; }
+    case 'travertine': { g.fillStyle = '#d9c7a8'; g.fillRect(0, 0, N, N);
+      for (let k = 0; k < 150; k++) { g.strokeStyle = `rgba(${k % 3 ? '150,120,80' : '255,245,225'},${rnd(.05, .2)})`; g.lineWidth = rnd(.6, 3.5); g.beginPath(); const y = rnd(0, N); g.moveTo(0, y); g.bezierCurveTo(170, y + rnd(-5, 5), 340, y + rnd(-5, 5), N, y); g.stroke(); }
+      for (let y = 0; y < N; y += 128) { g.fillStyle = 'rgba(90,70,40,.22)'; g.fillRect(0, y, N, 1.5); } noise(2500, .06); break; }
+    case 'sandstone': { g.fillStyle = '#dccbb0'; g.fillRect(0, 0, N, N);
+      for (let y = 0; y < N; y += 64) for (let x = 0; x < N; x += 128) { g.fillStyle = hsl(rnd(34, 40), rnd(20, 28), rnd(76, 82)); g.fillRect(x + ((y / 64) % 2) * 64 - 64 + 1, y + 1, 126, 62); g.fillRect(x + ((y / 64) % 2) * 64 + 64 + 1, y + 1, 126, 62); }
+      for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(150,120,85,${rnd(.03, .08)})`; g.lineWidth = rnd(.5, 2); g.beginPath(); const y = rnd(0, N); g.moveTo(0, y); g.bezierCurveTo(170, y + rnd(-6, 6), 340, y + rnd(-6, 6), N, y); g.stroke(); }
+      noise(6000, .05); break; }
+    case 'basalt': { g.fillStyle = '#2f3134'; g.fillRect(0, 0, N, N);
+      for (let y = 0; y < N; y += 64) for (let x = 0; x < N; x += 170.67) { g.fillStyle = hsl(215, rnd(3, 8), rnd(17, 24)); g.fillRect(x + 1, y + 1, 168.6, 62); } noise(7000, .12); break; }
+    case 'walnut': { for (let x = 0; x < N; x += 16) { g.fillStyle = hsl(24 + rnd(-3, 3), 38 + rnd(-6, 6), 27 + rnd(-5, 6)); g.fillRect(x, 0, 12, N); g.fillStyle = '#17100b'; g.fillRect(x + 12, 0, 4, N); } noise(3000, .1); break; }
+    case 'bronzep': { g.fillStyle = '#4a3d2f'; g.fillRect(0, 0, N, N); for (let x = 0; x < N; x += 128) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x, 0, 2, N); g.fillStyle = 'rgba(255,220,170,.08)'; g.fillRect(x + 2, 0, 2, N); } noise(3000, .06); break; }
+    case 'bark': g.fillStyle = '#8b7558'; g.fillRect(0, 0, N, N); for (let y = 0; y < N; y += 22) { g.fillStyle = 'rgba(40,28,16,.45)'; g.fillRect(0, y, N, 5); g.fillStyle = 'rgba(255,235,200,.12)'; g.fillRect(0, y + 6, N, 3); } noise(5000, .15); break;
+    case 'sand': g.fillStyle = '#d8c5a2'; g.fillRect(0, 0, N, N); noise(26000, 0, () => hsl(rnd(32, 42), rnd(25, 40), rnd(62, 82), .5)); break;
+    case 'deck': { g.fillStyle = '#d9cdb8'; g.fillRect(0, 0, N, N); for (let y = 0; y < N; y += 128) for (let x = 0; x < N; x += 256) { g.fillStyle = hsl(38, rnd(14, 20), rnd(78, 84)); g.fillRect(x + 2, y + 2, 252, 124); } noise(3000, .04); break; }
+    case 'screen': { g.clearRect(0, 0, N, N); g.strokeStyle = '#c9a25b'; g.lineWidth = 7; const s = 64;
+      for (let y = 0; y <= N; y += s) for (let x = 0; x <= N; x += s) { g.beginPath(); g.moveTo(x, y + s / 2); g.lineTo(x + s / 2, y); g.lineTo(x + s, y + s / 2); g.lineTo(x + s / 2, y + s); g.closePath(); g.stroke(); g.strokeRect(x + s * .3, y + s * .3, s * .4, s * .4); } break; }
+    case 'render': g.fillStyle = '#ece6da'; g.fillRect(0, 0, N, N); noise(9000, .035); break;
+    case 'cedar': case 'larch': case 'charred': {
+      const base = key === 'cedar' ? [28, 45, 48] : key === 'larch' ? [38, 6, 63] : [30, 6, 13];
+      for (let x = 0; x < N; x += 32) { g.fillStyle = hsl(base[0] + rnd(-4, 4), base[1] + rnd(-6, 6), base[2] + rnd(-6, 6)); g.fillRect(x, 0, 31, N);
+        for (let k = 0; k < 7; k++) { g.strokeStyle = `rgba(0,0,0,${rnd(.04, .12)})`; g.beginPath(); const xx = x + rnd(3, 28); g.moveTo(xx, 0); g.bezierCurveTo(xx + rnd(-4, 4), 170, xx + rnd(-4, 4), 340, xx, N); g.stroke(); }
+        g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x + 31, 0, 1, N); }
+      if (key === 'charred') noise(6000, .2, () => `rgba(255,255,255,${rnd(0, .05)})`); break; }
+    case 'clay': {
+      g.fillStyle = '#5a2c1e'; g.fillRect(0, 0, N, N);
+      for (let r = 0; r < 24; r++) { const off = (r % 2) * 18; for (let x = -36; x < N + 36; x += 36) {
+        g.fillStyle = hsl(rnd(10, 20), rnd(45, 60), rnd(30, 44)); g.fillRect(x + off + 1, r * 21.33, 34, 20);
+        g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x + off + 1, r * 21.33 + 17, 34, 3); } }
+      noise(3000, .15); break; }
+    case 'slate': {
+      g.fillStyle = '#25282c'; g.fillRect(0, 0, N, N);
+      for (let r = 0; r < 22; r++) { const off = (r % 2) * 21; for (let x = -42; x < N + 42; x += 42) {
+        const l = rnd(22, 32); g.fillStyle = hsl(215, rnd(6, 12), l); g.fillRect(x + off + 1, r * 23.3, 40, 22);
+        g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + off + 1, r * 23.3 + 20, 40, 2); } } break; }
+    case 'seam': g.fillStyle = '#4a4f54'; g.fillRect(0, 0, N, N); for (let x = 0; x < N; x += 102) { g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x, 0, 3, N); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + 3, 0, 3, N); } noise(2000, .05); break;
+    case 'sedum': g.fillStyle = '#6d7a45'; g.fillRect(0, 0, N, N);
+      for (let i = 0; i < 16000; i++) { const v = Math.random(); g.fillStyle = v < .55 ? hsl(rnd(70, 95), rnd(28, 45), rnd(28, 42)) : v < .82 ? hsl(rnd(10, 25), rnd(35, 55), rnd(35, 48)) : hsl(rnd(40, 52), rnd(40, 60), rnd(50, 60)); g.beginPath(); g.arc(rnd(0, N), rnd(0, N), rnd(1, 3.2), 0, 7); g.fill(); } break;
+    case 'membrane': g.fillStyle = '#5b5f62'; g.fillRect(0, 0, N, N); noise(5000, .06); break;
+    case 'grass': g.fillStyle = '#6b7a46'; g.fillRect(0, 0, N, N);
+      for (let i = 0; i < 26000; i++) { g.strokeStyle = hsl(rnd(68, 95), rnd(25, 45), rnd(26, 46), .6); g.beginPath(); const x = rnd(0, N), y = rnd(0, N); g.moveTo(x, y); g.lineTo(x + rnd(-1.5, 1.5), y - rnd(2, 6)); g.stroke(); } break;
+    case 'gravel': g.fillStyle = '#b8a98d'; g.fillRect(0, 0, N, N); noise(22000, 0, () => hsl(rnd(30, 45), rnd(10, 25), rnd(45, 80), .8)); break;
+    case 'paving': g.fillStyle = '#b9b3a7'; g.fillRect(0, 0, N, N);
+      for (let y = 0; y < N; y += 128) for (let x = 0; x < N; x += 192) { g.fillStyle = hsl(40, 6, rnd(66, 74)); g.fillRect(x + 2, y + 2, 188, 124); } noise(4000, .05); break;
+    case 'oak': g.fillStyle = '#b4874f'; g.fillRect(0, 0, N, N);
+      for (let k = 0; k < 90; k++) { g.strokeStyle = `rgba(80,45,15,${rnd(.05, .18)})`; g.lineWidth = rnd(.5, 2); g.beginPath(); const y = rnd(0, N); g.moveTo(0, y); g.bezierCurveTo(170, y + rnd(-10, 10), 340, y + rnd(-10, 10), N, y); g.stroke(); } break;
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  TEX[key] = t; return t;
+}
+function swatchURL(key) { paint(key); return TEX[key].image.toDataURL('image/jpeg', .7); }
+
+// ---------------- materials ----------------
+const MC = {};
+const std = (o) => new THREE.MeshStandardMaterial(o);
+function mat(key) {
+  const id = S.mode + ':' + key + (key === 'alu' ? ':' + S.fcol : ''); if (MC[id]) return MC[id];
+  let m;
+  if (S.mode === 'card') {
+    if (key === 'glass') m = std({ color: 0xc9cdcb, roughness: .35 });
+    else if (key === 'ground') m = std({ color: 0xd6cfc1, roughness: 1 });
+    else if (key === 'paving' || key === 'gravel' || key === 'court' || key === 'courtIn') m = std({ color: 0xdcd6c9, roughness: 1 });
+    else if (key === 'water') m = std({ color: 0xcfd6d6, roughness: .3 });
+    else if (key === 'net') m = std({ color: 0xbdb7aa, roughness: 1, transparent: true, opacity: .55, side: THREE.DoubleSide });
+    else if (/leaf|hedge|dates/.test(key)) m = std({ color: 0xeeebe3, roughness: 1, side: THREE.DoubleSide });
+    else m = std({ color: key === 'existing' || key === 'existingRoof' ? 0xe2ddd2 : 0xf6f3ec, roughness: .92, side: THREE.DoubleSide });
+  } else {
+    const T = k => paint(k);
+    switch (key) {
+      case 'existing': m = std({ map: T('render'), color: 0xf0ece4, roughness: .95 }); break;
+      case 'existingRoof': m = std({ map: T('slate'), roughness: .8, side: THREE.DoubleSide }); break;
+      case 'ground': m = std({ map: T('sand'), roughness: 1 }); break;
+      case 'lawn': m = std({ map: T('grass'), color: 0xd3debb, roughness: 1 }); break;
+      case 'slab': m = std({ color: 0xf2efe8, roughness: .7 }); break;
+      case 'deck': m = std({ map: T('deck'), roughness: .85 }); break;
+      case 'led': m = std({ color: 0xffe2b0, emissive: 0xffc983, emissiveIntensity: 0, roughness: .5 }); break;
+      case 'ptrunk': m = std({ map: T('bark'), color: 0xd8c8b0, roughness: 1 }); break;
+      case 'pleaf': m = std({ color: 0x5f7d3c, roughness: .75, side: THREE.DoubleSide }); break;
+      case 'dates': m = std({ color: 0xc0833a, roughness: .6 }); break;
+      case 'screen': m = std({ map: T('screen'), transparent: true, alphaTest: .4, metalness: .8, roughness: .35, side: THREE.DoubleSide }); break;
+      case 'gravel': case 'paving': m = std({ map: T(key), roughness: .95 }); break;
+      case 'glass': m = new THREE.MeshPhysicalMaterial({ color: 0x8ea1a6, roughness: .06, metalness: .05, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.4 }); break;
+      case 'alu': m = std({ color: FRAMES[S.fcol][1], roughness: .4, metalness: .55 }); break;
+      case 'timber': m = std({ color: 0xf1ede3, roughness: .6 }); break;
+      case 'oak': m = std({ map: T('oak'), roughness: .7 }); break;
+      case 'fascia': m = std({ color: 0x2b2d2e, roughness: .5, metalness: .4 }); break;
+      case 'soffit': m = std({ color: 0xe9e3d6, roughness: .8 }); break;
+      case 'sill': m = std({ color: 0xd8d0bf, roughness: .8 }); break;
+      case 'plinth': m = std({ color: 0x4f4a44, roughness: .9 }); break;
+      case 'sage': m = std({ color: 0x5c6b55, roughness: .55 }); break;
+      case 'bronze': m = std({ color: 0x3a342d, roughness: .4, metalness: .6 }); break;
+      case 'brass': m = std({ color: 0xc9a25b, roughness: .3, metalness: 1 }); break;
+      case 'trunk': m = std({ color: 0x5a4a39, roughness: 1 }); break;
+      case 'hedge': m = std({ color: 0x34472b, roughness: 1 }); break;
+      case 'leaf1': m = std({ color: 0x5b6e3c, roughness: 1 }); break;
+      case 'leaf2': m = std({ color: 0x4c6136, roughness: 1 }); break;
+      case 'leaf3': m = std({ color: 0x6d7d44, roughness: 1 }); break;
+      case 'pot': m = std({ color: 0x9c6b4c, roughness: 1 }); break;
+      case 'water': m = new THREE.MeshPhysicalMaterial({ color: 0x4fa3b5, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.5 }); break;
+      case 'poolTile': m = std({ color: 0x8fc7d1, roughness: .4 }); break;
+      case 'court': m = std({ color: 0x3d6a4a, roughness: .95 }); break;
+      case 'courtIn': m = std({ color: 0x55895f, roughness: .95 }); break;
+      case 'line': m = std({ color: 0xf4f2ec, roughness: .9 }); break;
+      case 'net': m = std({ color: 0x1f2322, roughness: 1, transparent: true, opacity: .5, side: THREE.DoubleSide }); break;
+      case 'linen': m = std({ color: 0xece6d8, roughness: .95 }); break;
+      default:
+        if (key.startsWith('wall:') || key.startsWith('feature:')) { const k = key.slice(key.indexOf(':') + 1); m = std({ map: T(k), roughness: k === 'bronzep' ? .45 : .9, metalness: k === 'bronzep' ? .6 : 0 }); }
+        else if (key.startsWith('roof:')) { const k = key.slice(5); m = std({ map: T(k), roughness: k === 'seam' ? .45 : .85, metalness: k === 'seam' ? .45 : 0, side: THREE.DoubleSide }); }
+        else m = std({ color: 0xff00ff });
+    }
+  }
+  MC[id] = m; return m;
+}
+const wallM = () => mat('wall:' + S.wall);
+const roofM = () => mat('roof:' + S.fin);
+const frameM = () => mat(S.frame);
+
+// ---------------- geometry helpers ----------------
+let G; // current build group
+function worldUV(geo, w, h, d, tile = 2.4) {
+  const uv = geo.attributes.uv; const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile); }
+  uv.needsUpdate = true;
+}
+function box(w, h, d, m, x, y, z, parent = G, o = {}) {
+  const g = new THREE.BoxGeometry(w, h, d); worldUV(g, w, h, d, o.tile || 2.4);
+  const me = new THREE.Mesh(g, m); me.position.set(x, y + h / 2, z); me.castShadow = o.cs !== false; me.receiveShadow = true; if (TAG) me.userData.tag = TAG;
+  if (EDGE && S.mode === 'card' && (w > .3 || h > .3 || d > .3)) { if (!EDGE_M) EDGE_M = new THREE.LineBasicMaterial({ color: 0x5d5850, transparent: true, opacity: .62 }); me.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), EDGE_M)); }
+  parent.add(me); return me;
+}
+// planar polygon (3 or 4 pts), outward-facing relative to `inside` point, world-scale UVs
+function poly(pts, m, inside, parent = G, tile = 2.4) {
+  let p = pts.slice(); const n = new THREE.Vector3().subVectors(p[1], p[0]).cross(new THREE.Vector3().subVectors(p[2], p[0])).normalize();
+  const c = p.reduce((a, b) => a.clone().add(b)).multiplyScalar(1 / p.length);
+  if (n.dot(c.clone().sub(inside)) < 0) { p.reverse(); n.negate(); }
+  const u = new THREE.Vector3().subVectors(p[1], p[0]).normalize(); const v = new THREE.Vector3().crossVectors(n, u);
+  const tri = p.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2];
+  const pos = [], uvs = [];
+  tri.forEach(i => { pos.push(p[i].x, p[i].y, p[i].z); const q = p[i].clone().sub(p[0]); uvs.push(q.dot(u) / tile, q.dot(v) / tile); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.computeVertexNormals();
+  const me = new THREE.Mesh(g, m); me.castShadow = true; me.receiveShadow = true; parent.add(me); return me;
+}
+
+// a building body: walls + plinth. returns descriptor for openings & roofs
+function body(w, d, h, x, z, m = wallM()) {
+  box(w, h, d, m, x, 0, z);
+  box(w + .04, .28, d + .04, mat('plinth'), x, 0, z, G, { cs: false });
+  return { w, d, h, x, z };
+}
+
+// ---------------- roofs (local group, ridge along local x) ----------------
+const OH = .38;
+function roofGroup(b, alongX) {
+  const g = new THREE.Group(); g.position.set(b.x, b.h, b.z); if (!alongX) g.rotation.y = Math.PI / 2; G.add(g);
+  const L = alongX ? b.w : b.d, Sp = alongX ? b.d : b.w; return { g, L, Sp };
+}
+function soffitAndFascia(g, W, Dd, y0) {
+  box(W, .06, Dd, mat('soffit'), 0, y0 - .06, 0, g, { cs: false });
+  const fm = mat('fascia');
+  box(W, .2, .05, fm, 0, y0 - .2, Dd / 2, g); box(W, .2, .05, fm, 0, y0 - .2, -Dd / 2, g);
+  box(.05, .2, Dd, fm, W / 2, y0 - .2, 0, g); box(.05, .2, Dd, fm, -W / 2, y0 - .2, 0, g);
+}
+function hipRoof(b, pitch, t, rm, topM, opts = {}) {
+  const alongX = b.w >= b.d; const { g, L, Sp } = roofGroup(b, alongX);
+  const W = L + 2 * OH, Dd = Sp + 2 * OH, tp = Math.tan(pitch), y0 = -OH * tp, rise = tp * Dd / 2, yt = y0 + t * rise;
+  const hx = Math.max(.02, W / 2 - t * Dd / 2), hz = Math.max(0, Dd / 2 - t * Dd / 2);
+  const A = V(-W / 2, y0, Dd / 2), B = V(W / 2, y0, Dd / 2), C = V(W / 2, y0, -Dd / 2), D = V(-W / 2, y0, -Dd / 2);
+  const a = V(-hx, yt, hz), bb = V(hx, yt, hz), c = V(hx, yt, -hz), d = V(-hx, yt, -hz);
+  const inside = V(0, y0 - 1, 0);
+  if (hz > .01) { poly([A, B, bb, a], rm, inside, g); poly([C, D, d, c], rm, inside, g); poly([B, C, c, bb], rm, inside, g); poly([D, A, a, d], rm, inside, g); }
+  else { poly([A, B, bb, a], rm, inside, g); poly([C, D, a, bb], rm, inside, g); poly([B, C, bb], rm, inside, g); poly([D, A, a], rm, inside, g); }
+  soffitAndFascia(g, W, Dd, y0);
+  if (hz > .01) { // crown: flat top with upstand
+    box(hx * 2, .06, hz * 2, topM, 0, yt - .02, 0, g); const fm = mat('fascia');
+    box(hx * 2 + .06, .1, .06, fm, 0, yt - .02, hz, g); box(hx * 2 + .06, .1, .06, fm, 0, yt - .02, -hz, g);
+    box(.06, .1, hz * 2, fm, hx, yt - .02, 0, g); box(.06, .1, hz * 2, fm, -hx, yt - .02, 0, g);
+    if (opts.lantern) lantern(g, Math.min(hx * 2 * .55, 4), Math.min(hz * 2 * .6, 2.4), yt + .04);
+  }
+  else { box(Math.max(.05, hx * 2), .1, .14, rm, 0, yt - .05, 0, g); }
+  return b.h + yt;
+}
+function gableRoof(b, pitch, rm, opts = {}) {
+  const alongX = opts.alongX ?? (b.w >= b.d); const { g, L, Sp } = roofGroup(b, alongX);
+  const tp = Math.tan(pitch), rise = tp * Sp / 2, oG = .28, yE = -OH * tp, zE = Sp / 2 + OH;
+  const inside = V(0, -1, 0);
+  for (const s of [1, -1]) poly([V(-L / 2 - oG, yE, s * zE), V(L / 2 + oG, yE, s * zE), V(L / 2 + oG, rise, 0), V(-L / 2 - oG, rise, 0)], rm, inside, g);
+  // underside of slopes (so it reads solid from below)
+  for (const s of [1, -1]) { const m2 = poly([V(-L / 2 - oG, yE - .12, s * zE), V(L / 2 + oG, yE - .12, s * zE), V(L / 2 + oG, rise - .12, 0), V(-L / 2 - oG, rise - .12, 0)], mat('soffit'), V(0, rise + 5, 0), g); m2.castShadow = false; }
+  // gable ends
+  const wm = opts.wallMat || wallM();
+  for (const s of [1, -1]) {
+    const glazed = opts.glazedGable && s === 1;
+    const tri = [V(s * L / 2, 0, Sp / 2), V(s * L / 2, 0, -Sp / 2), V(s * L / 2, rise, 0)];
+    if (glazed) {
+      poly(tri.map(p => p.clone().add(V(s * .01, 0, 0))), mat('glass'), V(0, rise / 2, 0), g).userData.glass = true;
+      const om = mat('oak'), ft = .12; // oak frame
+      const edge = (p, q) => { const len = p.distanceTo(q), mid = p.clone().add(q).multiplyScalar(.5); const m = new THREE.Mesh(new THREE.BoxGeometry(ft, ft, len), om); m.position.copy(mid).add(V(s * .05, 0, 0)); m.lookAt(q.clone().add(V(s * .05, 0, 0))); m.castShadow = true; g.add(m); };
+      edge(tri[0], tri[2]); edge(tri[1], tri[2]); edge(tri[0], tri[1]); edge(V(s * L / 2, 0, 0), tri[2]);
+      edge(V(s * L / 2, rise * .45, Sp / 2 * .55), V(s * L / 2, rise * .45, -Sp / 2 * .55));
+    } else poly(tri, wm, V(0, rise / 3, 0), g);
+  }
+  // eave fascia + ridge
+  const fm = mat('fascia');
+  for (const s of [1, -1]) box(L + 2 * oG, .18, .05, fm, 0, yE - .18, s * zE, g);
+  box(L + 2 * oG, .12, .2, rm, 0, rise - .06, 0, g);
+  // bargeboards
+  for (const sx of [1, -1]) for (const s of [1, -1]) {
+    const p = V(sx * (L / 2 + oG), yE, s * zE), q = V(sx * (L / 2 + oG), rise, 0); const len = p.distanceTo(q);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(.05, .2, len), fm); m.position.copy(p.clone().add(q).multiplyScalar(.5)).add(V(0, -.08, 0)); m.lookAt(q.clone().add(V(0, -.08, 0))); m.castShadow = true; g.add(m);
+  }
+  return b.h + rise;
+}
+function flatRoof(b, finKey, opts = {}) {
+  const W = b.w + .3, Dd = b.d + .3, fm = mat('fascia'), top = mat('roof:' + finKey);
+  const g = new THREE.BoxGeometry(W, .34, Dd); worldUV(g, W, .34, Dd);
+  const me = new THREE.Mesh(g, [fm, fm, top, mat('soffit'), fm, fm]); me.position.set(b.x, b.h + .17, b.z); me.castShadow = me.receiveShadow = true; G.add(me);
+  if (opts.lantern) { const lg = new THREE.Group(); lg.position.set(b.x + (opts.lx || 0), b.h, b.z + (opts.lz || 0)); G.add(lg); lantern(lg, Math.min(b.w * .45, 4.2), Math.min(b.d * .4, 2.4), .34); }
+  return b.h + .34;
+}
+function lantern(g, lw, ld, y) {
+  if (lw < 1 || ld < .8) return;
+  box(lw + .2, .22, ld + .2, mat('fascia'), 0, y, 0, g);
+  const yb = y + .22, h = Math.min(lw, ld) * .32, gm = mat('glass');
+  const A = V(-lw / 2, yb, ld / 2), B = V(lw / 2, yb, ld / 2), C = V(lw / 2, yb, -ld / 2), D = V(-lw / 2, yb, -ld / 2);
+  const rx = Math.max(.05, lw / 2 - ld / 2 * .9); const a = V(-rx, yb + h, 0), b = V(rx, yb + h, 0);
+  const inside = V(0, yb - 1, 0);
+  [[A, B, b, a], [C, D, a, b], [B, C, b], [D, A, a]].forEach(p => { poly(p, gm, inside, g).userData.glass = true; });
+  const fm = mat('fascia'); const bar = (p, q) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, p.distanceTo(q)), fm); m.position.copy(p.clone().add(q).multiplyScalar(.5)); m.lookAt(q); g.add(m); };
+  bar(a, b); bar(A, a); bar(B, b); bar(C, b); bar(D, a);
+  const n = Math.max(2, Math.round(lw / .7)); for (let i = 1; i < n; i++) { const x = -lw / 2 + lw * i / n; const top = Math.min(Math.abs(x), rx) * Math.sign(x); bar(V(x, yb, ld / 2), V(Math.abs(x) <= rx ? x : top, yb + h, 0)); bar(V(x, yb, -ld / 2), V(Math.abs(x) <= rx ? x : top, yb + h, 0)); }
+}
+function roofFor(b, opts = {}) {
+  const r = opts.roof || S.roof; const rm = opts.roofMat || roofM();
+  if (r === 'flat') return flatRoof(b, opts.fin || S.fin, { lantern: opts.lantern, lx: opts.lx, lz: opts.lz });
+  if (r === 'gable') return gableRoof(b, opts.pitch || .72, rm, opts);
+  if (r === 'hip') return hipRoof(b, opts.pitch || .68, 1, rm, null);
+  return hipRoof(b, opts.pitch || .62, .55, rm, mat('roof:membrane'), { lantern: opts.lantern });
+}
+
+// ---------------- openings ----------------
+function faceInfo(b, f) {
+  if (f === 'f') return { o: V(b.x, 0, b.z + b.d / 2), t: V(1, 0, 0), n: V(0, 0, 1), len: b.w };
+  if (f === 'b') return { o: V(b.x, 0, b.z - b.d / 2), t: V(-1, 0, 0), n: V(0, 0, -1), len: b.w };
+  if (f === 'r') return { o: V(b.x + b.w / 2, 0, b.z), t: V(0, 0, -1), n: V(1, 0, 0), len: b.d };
+  return { o: V(b.x - b.w / 2, 0, b.z), t: V(0, 0, 1), n: V(-1, 0, 0), len: b.d };
+}
+function at(b, f, u, y) { const fi = faceInfo(b, f); const g = new THREE.Group(); g.position.copy(fi.o.clone().add(fi.t.clone().multiplyScalar(u))).setY(y); g.rotation.y = Math.atan2(fi.n.x, fi.n.z); G.add(g); return g; }
+function glassPane(g, w, h, x = 0, y = 0, z = .012) { const m = box(w, h, .02, mat('glass'), x, y, z, g, { cs: false }); m.userData.glass = true; return m; }
+function frameRect(g, w, h, ft, fm, x = 0, y = 0, dz = .07) {
+  box(w, ft, dz, fm, x, y, dz / 2, g); box(w, ft, dz, fm, x, y + h - ft, dz / 2, g);
+  box(ft, h, dz, fm, x - w / 2 + ft / 2, y, dz / 2, g); box(ft, h, dz, fm, x + w / 2 - ft / 2, y, dz / 2, g);
+}
+function windowAt(b, f, u, y, w, h, opts = {}) {
+  const g = at(b, f, u, y); const style = opts.style || S.frame; const fm = mat(style), ft = style === 'alu' ? .055 : style === 'timber' ? .08 : .11;
+  box(w + .02, h + .02, .03, mat('plinth'), 0, -.01, -.01, g, { cs: false });
+  glassPane(g, w - .02, h - .02, 0, .01);
+  frameRect(g, w, h, ft, fm);
+  const n = Math.max(1, Math.round(w / (style === 'timber' ? .7 : 1.15)));
+  for (let i = 1; i < n; i++) box(ft * .8, h, .06, fm, -w / 2 + w * i / n, 0, .03, g);
+  if (style === 'timber' && h > 1) box(w, ft * .7, .06, fm, 0, h * .62, .03, g);
+  if (!opts.nosill) box(w + .14, .05, .14, mat('sill'), 0, -.05, .07, g);
+  return g;
+}
+function frontDoor(b, f, u) {
+  const t = S.door;
+  if (t === 'oak') {
+    const g = at(b, f, u, 0); const w = 1.05, h = 2.3;
+    box(w + .2, h + .1, .03, mat('plinth'), 0, 0, -.01, g, { cs: false });
+    box(w, h, .06, mat('oak'), 0, 0, .03, g);
+    for (let i = 1; i < 6; i++) box(.012, h - .1, .07, mat('trunk'), -w / 2 + w * i / 6, .05, .035, g, { cs: false });
+    glassPane(g, .12, 1.5, w / 2 - .22, .45, .065);
+    box(.03, .7, .04, mat('alu'), -w / 2 + .14, .8, .1, g);
+    frameRect(g, w + .2, h + .1, .1, mat('oak'), 0, 0, .1);
+    porch(g, 'oak');
+  } else if (t === 'panel') {
+    const g = at(b, f, u, 0); const w = 1.0, h = 2.15;
+    box(w + .2, h + .5, .03, mat('plinth'), 0, 0, -.01, g, { cs: false });
+    box(w, h, .06, mat('sage'), 0, 0, .03, g);
+    for (const yy of [.2, 1.2]) for (const xx of [-.22, .22]) box(.34, .78, .03, mat('sage'), xx, yy, .07, g);
+    glassPane(g, w, .32, 0, h + .06, .03); box(.06, .06, .05, mat('brass'), w / 2 - .14, 1.05, .1, g);
+    frameRect(g, w + .2, h + .5, .09, mat('timber'), 0, 0, .1);
+    box(w + .9, .16, .5, mat('sill'), 0, 0, .25, g);
+    porch(g, 'canopy', 2.95);
+  } else {
+    const g = at(b, f, u, 0); const w = 1.4, h = 2.6;
+    box(w + .9, h + .1, .03, mat('plinth'), .3, 0, -.01, g, { cs: false });
+    box(w, h, .07, mat('bronze'), -.25, 0, .035, g);
+    box(.05, 1.9, .05, mat('brass'), -.25 + w / 2 - .18, .35, .11, g);
+    glassPane(g, .62, h, .25 + w / 2 - .05 + .02, 0, .02);
+    frameRect(g, w + .9, h + .1, .06, mat('alu'), .3, 0, .09);
+    box(3.2, .2, 1.5, mat('fascia'), .3, h + .15, .75, g);
+  }
+}
+function porch(g, kind, hTop = 2.75) {
+  if (kind === 'oak') {
+    const om = mat('oak'), px = 1.05, pz = 1.35;
+    for (const s of [1, -1]) { box(.18, hTop, .18, om, s * px, 0, pz, g); box(.12, .12, pz, om, s * px, hTop - .12, pz / 2, g); }
+    box(2 * px + .18, .16, .16, om, 0, hTop - .16, pz, g);
+    const sub = { w: 2 * px + .2, d: pz + .1, h: hTop, x: 0, z: pz / 2 };
+    const G0 = G; G = g; const rm = S.roof === 'flat' ? mat('roof:clay') : roofM();
+    gableRoof(sub, .8, rm, { alongX: false, wallMat: mat('oak') }); G = G0;
+  } else box(1.8, .14, .7, mat('fascia'), 0, hTop, .35, g);
+}
+function gardenDoors(b, f, u, w, h) {
+  const g = at(b, f, u, 0); const t = S.gdoor, fm = mat(S.frame === 'oak' ? 'oak' : 'alu');
+  box(w + .06, h + .06, .03, mat('plinth'), 0, 0, -.01, g, { cs: false });
+  box(w + .1, .05, .25, fm, 0, 0, .1, g);
+  if (t === 'bifold') { const n = Math.max(3, Math.round(w / .95)); const pw = w / n;
+    for (let i = 0; i < n; i++) { const x = -w / 2 + pw * (i + .5); glassPane(g, pw - .06, h - .1, x, .05); frameRect(g, pw, h, .06, fm, x, 0, .07); } }
+  else if (t === 'sliding') { const n = Math.max(2, Math.round(w / 2.4)); const pw = w / n;
+    for (let i = 0; i < n; i++) { const x = -w / 2 + pw * (i + .5), dz = i % 2 ? .07 : 0; glassPane(g, pw - .04, h - .06, x, .03, .012 + dz); frameRect(g, pw, h, .045, fm, x, 0, .06 + dz); } }
+  else { const n = Math.max(2, Math.round(w / .9)); const pw = w / n; const cm = mat('alu');
+    for (let i = 0; i < n; i++) { const x = -w / 2 + pw * (i + .5); glassPane(g, pw - .04, h - .04, x, .02); frameRect(g, pw, h, .05, cm, x, 0, .06);
+      box(.025, h, .05, cm, x, 0, .03, g); for (let k = 1; k < 4; k++) box(pw, .025, .05, cm, x, h * k / 4, .03, g); } }
+  return g;
+}
+function windowsRow(b, f, n, w, h, y, skip = null) {
+  const fi = faceInfo(b, f); const len = fi.len;
+  for (let i = 0; i < n; i++) { const u = -len / 2 + len * (i + .5) / n; if (skip && Math.abs(u - skip[0]) < skip[1]) continue; windowAt(b, f, u, y, Math.min(w, len / n - .5), h); }
+}
+
+// ---------------- pool + tennis court ----------------
+function pool(x, z) {
+  const L = 10, W = 4.5, st = mat('sill');
+  box(L + 4.4, .1, W + 3.6, mat('paving'), x, 0, z, G, { cs: false, tile: 3 });
+  box(L + 1.1, .16, W + 1.1, st, x, 0, z, G, { cs: false });
+  box(L, .05, W, mat('poolTile'), x, .13, z, G, { cs: false });
+  box(L - .08, .03, W - .08, mat('water'), x, .16, z, G, { cs: false });
+  for (let k = 0; k < 3; k++) box(1.6, .02, .34, mat('poolTile'), x - L / 2 + .95, .19, z - .55 + k * .55 - .02, G, { cs: false });
+  for (const sx of [-1.6, 1.6]) { // sun loungers
+    const lx = x + L / 2 - 2.4 + sx * .62, lz = z + W / 2 + 1.25;
+    box(.7, .3, 1.95, mat('oak'), lx, 0, lz); box(.62, .09, 1.35, mat('linen'), lx, .3, lz + .28);
+    const hb = box(.62, .09, .62, mat('linen'), lx, .42, lz - .62); hb.rotation.x = .5;
+  }
+}
+function tennis(x, z) {
+  const TL = 32, TW = 16.5, L = 23.77, W = 10.97, SW = 8.23, ln = mat('line'), y = .075;
+  box(TL, .06, TW, mat('court'), x, 0, z, G, { cs: false });
+  box(L, .012, W, mat('courtIn'), x, .06, z, G, { cs: false });
+  const lx = (cx, cz, w, d) => box(w, .012, d, ln, cx, y, cz, G, { cs: false });
+  for (const s of [-1, 1]) { lx(x + s * L / 2, z, .1, W + .1); lx(x, z + s * W / 2, L + .1, .07); lx(x, z + s * SW / 2, L, .06); lx(x + s * 6.4, z, .06, SW); lx(x + s * (L / 2 - .16), z, .3, .06); }
+  lx(x, z, 12.8, .06);
+  const pm = mat('alu');
+  for (const s of [-1, 1]) box(.09, 1.07, .09, pm, x, 0, z + s * (W / 2 + .91));
+  box(.02, .86, W + 1.8, mat('net'), x, .06, z, G, { cs: false }); box(.05, .07, W + 1.8, ln, x, .9, z, G, { cs: false });
+  // low enclosure posts and top rail at both ends
+  for (const s of [-1, 1]) { for (let k = 0; k <= 6; k++) box(.06, 2.7, .06, pm, x + s * (TL / 2 - .1), 0, z - TW / 2 + .1 + k * (TW - .2) / 6); box(.04, .04, TW - .2, pm, x + s * (TL / 2 - .1), 2.68, z, G, { cs: false });
+    box(.012, 2.6, TW - .2, mat('net'), x + s * (TL / 2 - .1), .06, z, G, { cs: false }); }
+}
+
+// ---------------- georgian ----------------
+function sashAt(b, f, u, y, w, h) {
+  const g = at(b, f, u, y); const fm = mat('timber'), st = mat('sill');
+  box(w + .04, h + .04, .03, mat('plinth'), 0, -.02, -.01, g, { cs: false });
+  glassPane(g, w - .04, h - .04, 0, .02);
+  frameRect(g, w, h, .07, fm);
+  box(w, .06, .07, fm, 0, h / 2 - .03, .04, g);
+  for (const k of [1, 2]) box(.028, h - .1, .05, fm, -w / 2 + w * k / 3, .05, .03, g);
+  for (const k of [1, 3]) box(w - .1, .028, .05, fm, 0, h * k / 4, .03, g);
+  box(w + .2, .07, .16, st, 0, -.07, .08, g);
+  box(w + .3, .26, .05, st, 0, h + .02, .025, g);
+  box(.16, .3, .07, st, 0, h + .02, .035, g);
+  return g;
+}
+function georgianDoor(b, f, u) {
+  const g = at(b, f, u, 0); const w = 1.1, h = 2.25, st = mat('sill'), dm = mat('sage');
+  box(w + .9, h + 1.1, .03, mat('plinth'), 0, 0, -.01, g, { cs: false });
+  box(w, h, .06, dm, 0, 0, .03, g);
+  for (const yy of [.18, .86, 1.52]) for (const xx of [-.25, .25]) box(.36, yy > 1.4 ? .52 : .56, .03, dm, xx, yy, .07, g);
+  box(.06, .06, .06, mat('brass'), w / 2 - .14, 1.08, .1, g);
+  const fan = new THREE.Mesh(new THREE.CircleGeometry(w / 2, 28, 0, Math.PI), mat('glass')); fan.position.set(0, h + .08, .04); fan.userData.glass = true; g.add(fan);
+  for (let k = 1; k < 6; k++) { const a = Math.PI * k / 6; const bar = box(.025, w / 2, .04, mat('timber'), 0, 0, 0, g, { cs: false }); bar.position.set(Math.cos(a) * w / 4, h + .08 + Math.sin(a) * w / 4, .06); bar.rotation.z = a - Math.PI / 2; }
+  box(w + .1, .08, .08, mat('timber'), 0, h, .05, g);
+  for (const s of [1, -1]) { box(.24, h + .75, .16, st, s * (w / 2 + .26), 0, .08, g); box(.32, .12, .22, st, s * (w / 2 + .26), h + .75, .11, g); }
+  box(w + 1.1, .22, .42, st, 0, h + .87, .21, g);
+  box(w + 1.3, .1, .52, st, 0, h + 1.09, .26, g);
+  box(w + 1.2, .16, .9, st, 0, 0, .45, g); box(w + 1.7, .08, 1.25, st, 0, 0, .62, g);
+}
+
+// ---------------- landscape ----------------
+function tree(x, z, s) {
+  const tm = mat('trunk'); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.16 * s, .26 * s, 3 * s, 8), tm); tr.position.set(x, 1.5 * s, z); tr.castShadow = true; G.add(tr);
+  const n = 3 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) { const r = rnd(1.4, 2.2) * s; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 2), mat('leaf' + (1 + i % 3)));
+    m.position.set(x + rnd(-1.2, 1.2) * s, (3.4 + rnd(-.3, 1.4)) * s, z + rnd(-1.2, 1.2) * s); m.scale.y = rnd(.85, 1.05); m.castShadow = true; m.receiveShadow = true; G.add(m); }
+}
+function hedge(x, z, w, d, h = .9) { const m = box(w, h, d, mat('hedge'), x, 0, z); m.geometry.dispose(); m.geometry = new THREE.BoxGeometry(w, h, d, 1, 1, 1); }
+function pergola(x, z, w, d, h = 2.7) {
+  const om = mat('oak');
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.16, h, .16, om, x + sx * (w / 2 - .08), 0, z + sz * (d / 2 - .08));
+  for (const sz of [-1, 1]) box(w + .3, .22, .14, om, x, h - .22, z + sz * (d / 2 - .08));
+  const n = Math.max(3, Math.round(w / .45)); for (let i = 0; i <= n; i++) box(.08, .18, d + .4, om, x - w / 2 + w * i / n, h, z);
+  for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(.25, .45), 1), mat('leaf' + (1 + i % 3))); m.position.set(x - w / 2 + rnd(0, w), h + .25, z + rnd(-d / 2, d / 2)); m.castShadow = true; G.add(m); }
+}
+function chimney(x, z, top) { box(.9, top + .9, .62, mat('wall:brick'), x, 0, z); const p = new THREE.Mesh(new THREE.CylinderGeometry(.12, .14, .4, 12), mat('pot')); p.position.set(x, top + 1.1, z); p.castShadow = true; G.add(p); }
+
+// ---------------- labels ----------------
+let LS = 1;
+function label(text, x, y, z) {
+  if (!S.dims) return;
+  const c = document.createElement('canvas'); c.width = 320; c.height = 88; const g = c.getContext('2d');
+  g.fillStyle = 'rgba(20,19,17,.82)'; g.beginPath(); g.roundRect(6, 10, 308, 68, 34); g.fill();
+  g.fillStyle = '#F7F3EB'; g.font = '500 34px Albert Sans, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 160, 45);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); sp.scale.set(2.3 * LS, .64 * LS, 1); sp.position.set(x, y, z); sp.renderOrder = 10; G.add(sp);
+}
+function dim(a, b) {
+  if (!S.dims) return;
+  const m = new THREE.LineDashedMaterial({ color: S.mode === 'card' ? 0x5a5a52 : 0xffffff, dashSize: .3 * LS, gapSize: .18 * LS, depthTest: false, transparent: true, opacity: .9 });
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), m); l.computeLineDistances(); l.renderOrder = 9; G.add(l);
+}
+
+// ---------------- model ----------------
+
+// ---------------- villa helpers ----------------
+function vol(w, d, h, x, y, z, m = wallM()) { box(w, h, d, m, x, y, z); return { w, d, h, x, y, z }; }
+function slab(w, d, x, y, z, t = .38, led = true) {
+  box(w, t, d, mat('slab'), x, y, z);
+  if (led) { box(w - .8, .03, .07, mat('led'), x, y - .03, z - d / 2 + .3, G, { cs: false }); box(w - .8, .03, .07, mat('led'), x, y - .03, z + d / 2 - .3, G, { cs: false }); }
+  return y + t;
+}
+function glazing(b, f, u, y, w, h) {
+  const g = at(b, f, u, y); const fm = mat('alu');
+  box(w, h, .04, mat('plinth'), 0, 0, -.015, g, { cs: false });
+  const n = Math.max(1, Math.round(w / 1.9)), pw = w / n;
+  for (let i = 0; i < n; i++) glassPane(g, pw - .05, h - .08, -w / 2 + pw * (i + .5), .04, .02);
+  frameRect(g, w, h, .06, fm, 0, 0, .08);
+  for (let i = 1; i < n; i++) box(.05, h, .07, fm, -w / 2 + pw * i, 0, .04, g);
+  return g;
+}
+function rail(cx, cz, len, alongX, y) {
+  const m = box(alongX ? len : .03, 1.05, alongX ? .03 : len, mat('glass'), cx, y, cz, G, { cs: false }); m.userData.glass = true;
+  box(alongX ? len : .05, .04, alongX ? .05 : len, mat('alu'), cx, y + 1.05, cz, G, { cs: false });
+}
+function raised(y, fn) { const G0 = G; const g = new THREE.Group(); g.position.y = y; if (TAG) g.userData.tag = TAG; G.add(g); G = g; fn(); G = G0; }
+const FROND = [];
+function frondGeo(v) {
+  if (FROND[v]) return FROND[v];
+  const L = 2.9 + v * .25, droop = .55 + v * .22, P = [], N = 16;
+  const rib = t => [L * t, Math.sin(t * Math.PI * .5) * .35 - droop * t * t * 1.6, 0];
+  for (let i = 0; i < N; i++) {
+    const t0 = i / N, t1 = (i + 1) / N, a = rib(t0), b = rib(t1);
+    const wl = (.62 - .5 * t0) * (1 - t0 * .25), fw = .18;
+    for (const sd of [-1, 1]) { // leaflet triangle each side, swept forward and down
+      const tip = [a[0] + fw + .12, a[1] - .12 - .1 * t0, sd * wl];
+      P.push(...a, ...b, ...tip);
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); FROND[v] = g; return g;
+}
+function palm(x, z, h) {
+  const pg = new THREE.Group(); pg.position.set(x, 0, z); pg.userData.tag = 'palms'; pg.rotation.y = srnd(0, 6.28);
+  const lean = srnd(.02, .07), bark = mat('ptrunk'), lm = mat('pleaf');
+  const tg = new THREE.CylinderGeometry(.15, .26, h, 10, 14, false); const pos = tg.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) + h / 2; pos.setX(i, pos.getX(i) + lean * y * y / h); }
+  tg.translate(0, h / 2, 0); tg.computeVertexNormals();
+  const tr = new THREE.Mesh(tg, bark); tr.castShadow = true; tr.receiveShadow = true; pg.add(tr);
+  const top = new THREE.Vector3(lean * h, h, 0);
+  const k = new THREE.Mesh(new THREE.SphereGeometry(.34, 14, 10), bark); k.position.copy(top); k.scale.y = .8; pg.add(k);
+  const nf = 16;
+  for (let i = 0; i < nf; i++) {
+    const f = new THREE.Mesh(frondGeo(i % 3), lm); f.position.copy(top); f.castShadow = true;
+    f.rotation.order = 'YZX'; f.rotation.y = i * Math.PI * 2 / nf + srnd(-.12, .12); f.rotation.z = i % 4 === 0 ? srnd(.45, .7) : srnd(-.05, .35);
+    pg.add(f);
+  }
+  for (let i = 0; i < 3; i++) { const d = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 1), mat('dates')); const a = i * 2.1 + .4; d.position.set(top.x + Math.cos(a) * .32, h - .42, Math.sin(a) * .32); d.scale.set(1, 1.5, 1); pg.add(d); }
+  G.add(pg);
+}
+function villaPool(x, z, L, W) {
+  const st = mat('sill');
+  box(L + 1.0, .16, W + 1.0, st, x, 0, z, G, { cs: false });
+  box(L, .05, W, mat('poolTile'), x, .13, z, G, { cs: false });
+  box(L - .08, .03, W - .08, mat('water'), x, .16, z, G, { cs: false });
+  for (let k = 0; k < 3; k++) box(1.8, .02, .36, mat('poolTile'), x - L / 2 + 1.05, .19, z + W / 2 - .5 - k * .5, G, { cs: false });
+  const n = Math.max(2, Math.min(5, Math.round(L / 4)));
+  for (let i = 0; i < n; i++) { const lx = x - (n - 1) * .75 + i * 1.5, lz = z + W / 2 + 1.7;
+    box(.72, .28, 1.95, mat('oak'), lx, .06, lz); box(.64, .09, 1.35, mat('linen'), lx, .34, lz - .28);
+    const hb = box(.64, .09, .62, mat('linen'), lx, .46, lz + .62); hb.rotation.x = -.5; }
+}
+
+// ---------------- model ----------------
+function calc() {
+  const m2 = S.sqft * .092903, fp = m2 / FLOORS[S.floors][1];
+  const ratio = S.style === 'classic' ? 1.6 : 1.9; const mfp = S.majlis ? fp * .82 : fp;
+  const w = Math.sqrt(mfp * ratio), d = mfp / w;
+  return { w, d, m2, fp, h: 8.5 };
+}
+const hasR = () => S.floors !== 'g1';
+
+function modern(dm) {
+  const w = dm.w, dp = dm.d, gh = 4.0, uh = 3.7, gl = S.glaze, am = mat('feature:' + S.acc);
+  const g0 = vol(w, dp, gh, 0, 0, 0);
+  box(w + .04, .25, dp + .04, mat('plinth'), 0, 0, 0, G, { cs: false });
+  // entrance portal, double height
+  const ew = Math.min(6.5, Math.max(4.2, w * .2)), ex = -w * .2;
+  const eb = vol(ew, 1.3, gh + uh + .9, ex, 0, dp / 2 + .6, am);
+  const dg = at(eb, 'f', 0, 0);
+  box(2.1, 3.5, .08, mat('bronze'), -.35, .1, .04, dg); box(.06, 2.3, .07, mat('brass'), .45, .7, .1, dg);
+  glassPane(dg, .9, 3.5, 1.25, .1, .03); frameRect(dg, 3.2, 3.6, .07, mat('alu'), .15, .05, .1);
+  box(ew + 2.4, .28, 3.6, mat('slab'), ex, 3.75, dp / 2 + 2.6); box(ew + 1.6, .03, .07, mat('led'), ex, 3.72, dp / 2 + 4.1, G, { cs: false });
+  box(ew + 1.4, .12, 3.4, mat('deck'), ex, 0, dp / 2 + 2.6, G, { cs: false });
+  // first floor slab with rear cantilever
+  const s1 = slab(w + 1.8, dp + 3.6, 0, gh, -1.4);
+  const uw = w * .84, ud = dp * .86, ux = w * .08, uz = -dp * .02;
+  const u1 = vol(uw, ud, uh, ux, s1, uz);
+  let top = slab(uw + 2.2, ud + 3.4, ux, s1 + uh, uz - 1.0);
+  // rear glass
+  glazing(g0, 'b', 0, .14, w * (.42 + .5 * gl), gh - .5);
+  glazing(u1, 'b', 0, s1 + .1, uw * (.38 + .54 * gl), uh - .45);
+  // accent fins on the upper rear corners
+  const fw = uw * (1 - (.38 + .54 * gl)) / 2;
+  if (fw > .9) for (const sx of [-1, 1]) { const n = Math.floor(fw / .32); for (let i = 1; i < n; i++) box(.07, uh - .3, .28, am, ux + sx * (uw / 2 - i * .32), s1 + .1, uz - ud / 2 - .15); }
+  // balcony rail
+  const rz = -dp / 2 - 3.2 + .12;
+  rail(0, rz, w + 1.6, true, s1); for (const sx of [-1, 1]) rail(sx * ((w + 1.8) / 2 - .1), rz + 1.5, 3, false, s1);
+  for (const sx of [-1, 1]) box(.28, gh, .28, mat('slab'), sx * (w / 2 + .4), 0, -dp / 2 - 2.7);
+  // front
+  glazing(g0, 'f', w * .1, .9, Math.max(2, w * .2 * (.6 + gl * .5)), 2.3);
+  const gw = Math.min(6.4, w * .22); const gg = at(g0, 'f', w * .37, 0); box(gw, 2.7, .08, am, 0, 0, .04, gg); for (let k = 1; k < 5; k++) box(gw, .03, .1, mat('fascia'), 0, k * .54, .05, gg);
+  glazing(u1, 'f', -uw * .05 + (ux > 0 ? uw * .16 : 0), s1 + .5, uw * .34, uh - 1.1);
+  const sg = at(u1, 'f', uw * .3, s1 + .25); const sm = box(uw * .3, uh - .5, .05, mat('screen'), 0, 0, .35, sg, { cs: false, tile: 1.4 }); frameRect(sg, uw * .3, uh - .5, .07, mat('brass'), 0, 0, .38);
+  // sides
+  for (const f of ['l', 'r']) { glazing(g0, f, -dp * .12, .9, dp * .3 * (.6 + gl * .5), 2.3); glazing(u1, f, ud * .1, s1 + .7, ud * .32 * (.6 + gl * .5), uh - 1.4); }
+  // roof level
+  if (hasR()) {
+    const pv = vol(uw * .36, ud * .5, 3.0, ux + uw * .22, top, uz + ud * .12, am);
+    glazing(pv, 'b', 0, top + .1, pv.w * .82, 2.5); glazing(pv, 'l', 0, top + .1, pv.d * .6, 2.5);
+    const pt = slab(pv.w + 1.8, pv.d + 2.6, pv.x, top + 3, pv.z - .7, .3);
+    rail(ux, uz - ud / 2 - 2.6, uw + 2, true, top);
+    if (S.terrace) { TAG = 'terrace'; raised(top, () => pergola(ux - uw * .24, uz - ud * .2, Math.min(7, uw * .3), Math.min(5, ud * .45), 2.8)); TAG = ''; }
+    top = pt;
+  } else if (S.terrace) { TAG = 'terrace'; rail(ux, uz - ud / 2 - 2.6, uw + 2, true, top); raised(top, () => pergola(ux, uz - ud * .15, Math.min(7, uw * .34), Math.min(5, ud * .45), 2.8)); TAG = ''; top += 2.9; }
+  let left = -w / 2 - .9;
+  if (S.majlis) { TAG = 'majlis';
+    const mw = Math.max(7, w * .36), md = dp * .64, mh = 4.5;
+    const mb = vol(mw, md, mh, -w / 2 - mw / 2 + .02, 0, -(dp - md) / 2);
+    glazing(mb, 'b', 0, .14, mw * (.5 + .4 * gl), mh - .6); glazing(mb, 'f', 0, .9, mw * .4, 2.4);
+    slab(mw + 1.6, md + 3, mb.x - .2, mh, mb.z - 1.1, .34);
+    box(.14, mh, md * .7, am, mb.x - mw / 2 - .08, 0, mb.z);
+    label('Majlis', mb.x, mh + 1.6, mb.z);
+    left = mb.x - mw / 2 - 1; TAG = '';
+  }
+  return { top, left, right: w / 2 + .9 };
+}
+
+function classic(dm) {
+  const w = dm.w, dp = dm.d, h = 8.4, gl = S.glaze, st = mat('slab');
+  const b = vol(w, dp, h, 0, 0, 0);
+  box(w + .24, .55, dp + .24, st, 0, 0, 0, G, { cs: false }); box(w + .18, .22, dp + .18, st, 0, 4.15, 0, G, { cs: false });
+  box(w + .8, .42, dp + .8, st, 0, h, 0); box(w + .5, .2, dp + .5, st, 0, h - .2, 0, G, { cs: false });
+  for (const [bw, bd, bx, bz] of [[w + .3, .18, 0, dp / 2 + .05], [w + .3, .18, 0, -dp / 2 - .05], [.18, dp + .3, w / 2 + .05, 0], [.18, dp + .3, -w / 2 - .05, 0]]) box(bw, .85, bd, st, bx, h + .42, bz);
+  let top = h + 1.27;
+  // portico
+  const pw = Math.min(10, Math.max(6, w * .3)), pz = dp / 2 + 3;
+  box(pw + 1.2, .25, 3.6, mat('deck'), 0, 0, dp / 2 + 1.7, G, { cs: false }); box(pw + 2.2, .12, 4.4, mat('deck'), 0, 0, dp / 2 + 2.1, G, { cs: false });
+  for (let i = 0; i < 4; i++) { const cx = -pw / 2 + pw * i / 3; const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .36, h - 1.5, 24), st); c.position.set(cx, .25 + (h - 1.5) / 2, pz); c.castShadow = true; G.add(c); box(.95, .22, .95, st, cx, .25, pz); box(.9, .24, .9, st, cx, h - 1.3, pz); }
+  box(pw + 1.2, 1.0, 3.9, st, 0, h - 1.06, dp / 2 + 1.75); box(pw + 1.7, .3, 4.3, st, 0, h - .06, dp / 2 + 1.8);
+  box(pw + .4, .03, .07, mat('led'), 0, h - 1.09, dp / 2 + 3.3, G, { cs: false });
+  const dr = at(b, 'f', 0, .25); box(2.6, 3.7, .1, mat('bronze'), 0, 0, .05, dr); box(.04, 3.7, .12, mat('brass'), 0, 0, .06, dr); glassPane(dr, 2.6, .9, 0, 3.75, .03); frameRect(dr, 3.0, 4.8, .16, st, 0, -.05, .14);
+  glazing(b, 'f', 0, 5.1, Math.min(pw * .5, 4), 2.4);
+  // domed lantern
+  const r = Math.min(3.2, pw * .26); const drum = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .9, 32), st); drum.position.set(0, top + .2, 0); drum.castShadow = true; G.add(drum);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(r * .98, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat('feature:bronzep')); dome.position.set(0, top + .65, 0); dome.castShadow = true; G.add(dome);
+  // bays
+  const bays = Math.max(5, Math.round(w / 3.8) | 1), mid = (bays - 1) / 2, ww = 1.5 + gl * .9;
+  const win = (f, u, big) => { for (const [y, hh] of [[.9, 2.9], [4.9, 2.6]]) { const g = glazing(b, f, u, y, big ? ww * 1.5 : ww, hh); frameRect(g, (big ? ww * 1.5 : ww) + .3, hh + .3, .15, st, 0, -.15, .16); } };
+  for (let i = 0; i < bays; i++) { const u = -w / 2 + w * (i + .5) / bays; if (Math.abs(u) > pw / 2 + .4) win('f', u); if (Math.abs(i - mid) > 1) win('b', u); }
+  glazing(b, 'b', 0, .3, Math.min(w * 3 / bays - 1, 5 + gl * 5), 3.5); glazing(b, 'b', 0, 4.9, Math.min(w * 3 / bays - 1.4, 4 + gl * 4), 2.6);
+  for (const f of ['l', 'r']) for (const u of [-dp * .22, dp * .22]) win(f, u);
+  // rear terrace
+  box(w * .7, .3, 4.4, mat('deck'), 0, 0, -dp / 2 - 2.2, G, { cs: false });
+  if (hasR()) { const pv = vol(w * .42, dp * .5, 3.1, 0, h + .42, 0); box(pv.w + .6, .36, pv.d + .6, st, 0, h + 3.52, 0); glazing(pv, 'b', 0, h + .55, pv.w * .7, 2.5); glazing(pv, 'f', 0, h + .55, pv.w * .5, 2.5); top = h + 3.9;
+    dome.position.y = top + .45; drum.position.y = top; top += 1 + r; if (S.terrace) (TAG = 'terrace', raised(h + .42, () => pergola(-w * .34, -dp * .1, Math.min(6, w * .2), Math.min(5, dp * .4), 2.7)), TAG = ''); }
+  else { top += .65 + r; if (S.terrace) (TAG = 'terrace', raised(h + .42, () => pergola(w * .3, -dp * .1, Math.min(6, w * .2), Math.min(5, dp * .4), 2.7)), TAG = ''); }
+  let left = -w / 2 - .6;
+  if (S.majlis) { TAG = 'majlis';
+    const mw = Math.max(7, w * .34), md = dp * .6, mh = 4.8;
+    const mb = vol(mw, md, mh, -w / 2 - mw / 2 + .02, 0, 0);
+    box(mw + .6, .36, md + .6, st, mb.x, mh, 0); box(mw + .2, .5, md + .2, st, mb.x, 0, 0, G, { cs: false });
+    for (const f of ['f', 'b']) for (const u of [-mw * .26, mw * .26]) { const g = glazing(mb, f, f === 'f' ? u - 0 : u, .9, 1.6 + gl, 3); frameRect(g, 1.9 + gl, 3.3, .15, st, 0, -.15, .16); }
+    glazing(mb, 'l', 0, .9, md * .4, 3);
+    label('Majlis', mb.x, mh + 1.6, 0); left = mb.x - mw / 2 - .6; TAG = '';
+  }
+  return { top, left, right: w / 2 + .6 };
+}
+
+let renderer, scene, camera, envRT, sun, hemi, ground, sky;
+let theta = Math.PI + .55, phi = 1.24, dist = 60, cd = 60, tgt = V(0, 3, 0), tgtS = V(0, 3, 0), minD = 12, maxD = 200, lastUser = 0;
+
+let onRebuild = null; function setOnRebuild(f) { onRebuild = f; }
+let anim = null;
+function rebuild(animate = false) {
+  if (!scene) return; finishAnim();
+  if (G) { G.traverse(o => { if (o.geometry && !FROND.includes(o.geometry)) o.geometry.dispose(); if (o.material && o.material.map && o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); scene.remove(G); }
+  G = new THREE.Group(); scene.add(G); SEED = 7; TAG = '';
+  const mark = (from, ph) => { for (let k = from; k < G.children.length; k++) { const u = G.children[k].userData; if (!u.ph) u.ph = ph; } };
+  const dm = calc(); ground.material = mat('ground');
+  EDGE = true; let n0 = G.children.length;
+  const e = S.style === 'classic' ? classic(dm) : modern(dm);
+  EDGE = false; mark(n0, 'build');
+  const w = dm.w, dp = dm.d, cx = (e.left + e.right) / 2, tw = e.right - e.left;
+  // rear garden: deck, lawn, pool
+  const rear0 = -dp / 2 - (S.style === 'classic' ? 4.4 : 3.4);
+  let far = 0, rearEnd = rear0 - 8;
+  n0 = G.children.length;
+  box(tw + 3, .1, 4.6, mat('deck'), cx, 0, rear0 - 1.8, G, { cs: false, tile: 3 });
+  if (S.pool) { TAG = 'pool';
+    const L = Math.min(26, Math.max(10, w * .62)), W = Math.min(7, Math.max(4.2, dp * .3)); const pz = rear0 - 4.4 - W / 2 - 3.2;
+    box(L + 5, .1, W + 5.6, mat('deck'), cx + tw * .08, 0, pz + .9, G, { cs: false, tile: 3 });
+    villaPool(cx + tw * .08, pz, L, W); rearEnd = pz - W / 2 - 4; far = -rearEnd; TAG = '';
+  }
+  const plotW = tw + 16, frontEnd = dp / 2 + 15, plotD = frontEnd - rearEnd + 2, plotZ = (frontEnd + rearEnd - 2) / 2;
+  box(plotW - 1, .05, plotD - 1, mat('lawn'), cx, 0, plotZ, G, { cs: false, tile: 4 });
+  const dx = S.style === 'classic' ? 0 : -w * .2;
+  box(6, .08, frontEnd - dp / 2 - .5, mat('paving'), dx, 0, (frontEnd + dp / 2) / 2, G, { cs: false, tile: 3 });
+  if (S.style !== 'classic') box(Math.min(7, w * .24) + 1.5, .08, 9, mat('paving'), w * .37, 0, dp / 2 + 4.5, G, { cs: false, tile: 3 });
+  mark(n0, 'land'); n0 = G.children.length;
+  hedge(dx - 3.5, (frontEnd + dp / 2) / 2 + 2.5, .8, frontEnd - dp / 2 - 6, .8); hedge(dx + 3.5, (frontEnd + dp / 2) / 2 + 2.5, .8, frontEnd - dp / 2 - 6, .8);
+  mark(n0, 'green'); n0 = G.children.length;
+  if (S.bwall) { TAG = 'bwall';
+    const wm = mat('wall:' + S.wall), hh = 2.6, x0 = cx - plotW / 2, x1 = cx + plotW / 2, z0 = rearEnd - 2, z1 = frontEnd;
+    box(plotW, hh, .3, wm, cx, 0, z0); box(.3, hh, plotD, wm, x0, 0, plotZ); box(.3, hh, plotD, wm, x1, 0, plotZ);
+    const gl0 = dx - 3.2, gr0 = dx + 3.2; box(gl0 - x0, hh, .3, wm, (x0 + gl0) / 2, 0, z1); box(x1 - gr0, hh, .3, wm, (x1 + gr0) / 2, 0, z1);
+    box(6.4, 2.2, .08, mat('feature:' + (S.acc === 'travertine' ? 'bronzep' : S.acc)), dx, 0, z1);
+    for (const gx of [gl0, gr0]) box(.5, hh + .4, .5, mat('slab'), gx, 0, z1);
+    TAG = ''; mark(n0, 'wall'); n0 = G.children.length;
+  }
+  if (S.palms) {
+    const ph = 7 + Math.min(4, w / 10);
+    const spots = [[e.left - 2.5, dp / 2 + 3], [e.right + 2.5, dp / 2 + 2], [dx - 5.5, frontEnd - 3], [dx + 5.5, frontEnd - 3], [e.left - 3, rear0 - 3], [e.right + 3, rear0 - 2.5], [cx - tw * .42, rearEnd + 1.5], [cx + tw * .46, rearEnd + 2.5], [cx, rearEnd + .5]];
+    spots.forEach(([x, z]) => palm(x, z, ph * srnd(.82, 1.12)));
+    TAG = 'palms'; hedge(cx, rearEnd - .4, tw + 6, .9, 1.1); TAG = '';
+    mark(n0, 'green'); n0 = G.children.length;
+  }
+  dim(V(e.left, .2, dp / 2 + 7), V(e.right, .2, dp / 2 + 7)); label(tw.toFixed(1) + ' m', cx, 1.4, dp / 2 + 7.8);
+  dim(V(e.right + 2.4, .2, -dp / 2), V(e.right + 2.4, .2, dp / 2)); label(dp.toFixed(1) + ' m', e.right + 3.6, 1.4, 0);
+  mark(n0, 'ui');
+  const span = Math.max(tw, dp), cspan = Math.max(span, plotD * .6);
+  LS = Math.max(1, span / 11); G.traverse(o => { if (o.isSprite) o.scale.set(2.3 * LS, .64 * LS, 1); });
+  const cz = (dp / 2 + rearEnd) / 2 * .55;
+  tgtS.set(cx, Math.min(5, e.top * .4), cz);
+  const asp = camera.aspect; dist = cspan * (asp < 1 ? 2.7 : 1.7) + 10; minD = span * .7 + 4; maxD = cspan * 5 + 30;
+  const sc = sun.shadow.camera; const ext = cspan * 1.5 + 8; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.far = 600; sc.updateProjectionMatrix();
+  setTime(); if (onRebuild) onRebuild(dm, tw);
+  if (animate) startAnim(animate);
+}
+
+// ---------------- construction sequence ----------------
+// full: ground plates spread out, then the villa rises floor by floor from its slab, then walls, then planting grows in.
+// tag: only the item just switched on (pool, palms, majlis, terrace, wall) grows into place.
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeBack = p => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function startAnim(mode) {
+  const full = mode === true;
+  const all = G.children.map(o => { const b = new THREE.Box3().setFromObject(o); const ok = isFinite(b.min.y);
+    return { o, p0: o.position.clone(), s0: o.scale.clone(), m: ok ? b.min.y : 0, top: ok ? b.max.y : 0, cx: ok ? (b.min.x + b.max.x) / 2 : 0, cz: ok ? (b.min.z + b.max.z) / 2 : 0, ph: o.userData.ph, tag: o.userData.tag }; });
+  let items;
+  if (full) {
+    const bmax = Math.max(1, ...all.filter(i => i.ph === 'build').map(i => i.m));
+    const greens = all.filter(i => i.ph === 'green');
+    items = all.map(i => {
+      if (i.ph === 'land') return { ...i, fx: 'spread', d: 0 + Math.hypot(i.cx, i.cz) * 6, T: 900 };
+      if (i.ph === 'build') { const lvl = i.m / bmax; return { ...i, fx: 'grow', d: 500 + lvl * 2100 + ((i.cx * 7 + i.cz * 3) % 1 + 1) % 1 * 260, T: 700 }; }
+      if (i.ph === 'wall') return { ...i, fx: 'grow', d: 2500, T: 800 };
+      if (i.ph === 'green') return { ...i, fx: 'pop', d: 2700 + greens.indexOf(i) * 90, T: 1000 };
+      return { ...i, fx: 'fade', d: 3500, T: 500 };
+    });
+  } else {
+    items = all.filter(i => i.tag === mode).map((i, n) => ({ ...i, fx: mode === 'palms' || mode === 'pool' ? 'pop' : 'grow', d: n * 45, T: 850 }));
+    if (!items.length) return;
+  }
+  items.forEach(i => apply(i, 0));
+  anim = { t0: performance.now(), items, full, last: 0 };
+  if (full) cd = Math.max(cd, dist * 1.32);
+}
+function apply(i, p) {
+  const o = i.o;
+  if (p <= 0) { o.visible = false; return; }
+  o.visible = true;
+  if (p >= 1) { o.position.copy(i.p0); o.scale.copy(i.s0); return; }
+  if (i.fx === 'spread') { const k = easeOut(p); o.scale.set(i.s0.x * Math.max(.001, k), i.s0.y, i.s0.z * Math.max(.001, k)); o.position.x = i.cx + (i.p0.x - i.cx) * k; o.position.z = i.cz + (i.p0.z - i.cz) * k; }
+  else if (i.fx === 'grow') { const k = Math.max(.001, easeOut(p)); o.scale.set(i.s0.x, i.s0.y * k, i.s0.z); o.position.y = i.m + (i.p0.y - i.m) * k; }
+  else if (i.fx === 'pop') { const k = Math.max(.001, easeBack(p)); o.scale.set(i.s0.x * k, i.s0.y * k, i.s0.z * k); o.position.set(i.cx + (i.p0.x - i.cx) * k, i.m + (i.p0.y - i.m) * k, i.cz + (i.p0.z - i.cz) * k); }
+  else { o.scale.copy(i.s0); }
+}
+let FREEZE = null; if (/[?&]animtest/.test(location.search)) window.__daarFreeze = ms => { FREEZE = ms; };
+function finishAnim() { if (!anim) return; anim.items.forEach(i => apply(i, 1)); anim = null; }
+function stepAnim(now) {
+  if (!anim) return; const t = FREEZE != null ? FREEZE : now - anim.t0; let done = true;
+  for (const i of anim.items) { const p = (t - i.d) / i.T; if (p < 1) done = false; apply(i, Math.min(1, p)); }
+  if (anim.full) { const k = easeIO(Math.min(1, t / 4200)); theta += .9 * (k - anim.last); anim.last = k; }
+  if (done) anim = null;
+}
+// ---------------- scene ----------------
+function skyTex(day) {
+  const [c, g] = canvas(256); const gr = g.createLinearGradient(0, 0, 0, 256);
+  if (day) { gr.addColorStop(0, '#5f97cf'); gr.addColorStop(.55, '#bcd5ea'); gr.addColorStop(.85, '#e9eef0'); gr.addColorStop(1, '#f3ead9'); }
+  else { gr.addColorStop(0, '#141b3d'); gr.addColorStop(.5, '#58476f'); gr.addColorStop(.82, '#d98a62'); gr.addColorStop(1, '#f2b77c'); }
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function setTime() {
+  const day = S.time === 'day';
+  if (scene.background) scene.background.dispose(); scene.background = skyTex(day);
+  scene.fog.color.set(day ? 0xe8ecec : 0x8a6068);
+  hemi.color.set(day ? 0xf2f4f0 : 0x8794c4); hemi.groundColor.set(day ? 0x8a7a5c : 0x3a2c30); hemi.intensity = day ? .8 : .7;
+  sun.color.set(day ? 0xfff1dc : 0xffb684); sun.intensity = day ? 2.7 : 1.7;
+  const sp = Math.max(40, dist); sun.position.set(day ? -sp * .5 : sp * .8, day ? sp * .85 : sp * .2, day ? -sp * .55 : -sp * .45);
+  scene.environmentIntensity = day ? .4 : .28;
+  const gm = MC['materials:glass']; if (gm) { gm.emissive.set(day ? 0x000000 : 0xffb066); gm.emissiveIntensity = day ? 0 : 1.05; }
+  const lm = MC['materials:led']; if (lm) lm.emissiveIntensity = day ? 0 : 2.4;
+  const wm = MC['materials:water']; if (wm) { wm.emissive.set(0x1f8ea6); wm.emissiveIntensity = day ? 0 : .55; }
+  renderer.toneMappingExposure = day ? 1.0 : 1.08;
+}
+function resize() {
+  if (!renderer) return; const cvs = renderer.domElement; const w = cvs.clientWidth, h = cvs.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+function setup(cvs, host) {
+  try { renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, powerPreference: 'high-performance' }); }
+  catch (e) { host.classList.add('nogl'); return false; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 2 : 2.5)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xe3e1cf, 140, 420);
+  const pm = new THREE.PMREMGenerator(renderer); envRT = pm.fromScene(new RoomEnvironment(), .04); scene.environment = envRT.texture;
+  camera = new THREE.PerspectiveCamera(30, 1, .5, 1200);
+  hemi = new THREE.HemisphereLight(0xeef1e6, 0x6b6a52, .75); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(innerWidth < 860 ? 2048 : 4096, innerWidth < 860 ? 2048 : 4096); sun.shadow.bias = -.0003; sun.shadow.normalBias = .04; sun.shadow.radius = 4; scene.add(sun, sun.target);
+  const gg = new THREE.CircleGeometry(320, 72); const uv = gg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 640 / 6, uv.getY(i) * 640 / 6);
+  ground = new THREE.Mesh(gg, mat('ground')); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; ground.receiveShadow = true; scene.add(ground);
+  let drag = false, px = 0, py = 0, pinch = 0;
+  const user = () => { lastUser = performance.now(); };
+  cvs.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; cvs.setPointerCapture(e.pointerId); user(); });
+  cvs.addEventListener('pointermove', e => { if (!drag) return; theta -= (e.clientX - px) * .007; phi = Math.min(1.4, Math.max(.28, phi - (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; user(); });
+  const up = () => drag = false; cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+  cvs.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); dist = Math.min(maxD, Math.max(minD, dist * (1 + e.deltaY * .0011))); user(); }, { passive: false });
+  cvs.addEventListener('touchmove', e => { if (e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) dist = Math.min(maxD, Math.max(minD, dist * pinch / d)); pinch = d; e.preventDefault(); } }, { passive: false });
+  cvs.addEventListener('touchend', () => pinch = 0);
+  new ResizeObserver(() => { resize(); }).observe(cvs); resize();
+  rebuild(true); cd = dist * 1.5; loop();
+  host.classList.add('ready'); return true;
+}
+function view(v) {
+  if (v === 'front') { theta = .62; phi = 1.22; } else if (v === 'rear') { theta = Math.PI + .55; phi = 1.24; } else if (v === 'side') { theta = Math.PI * 1.5 + .2; phi = 1.2; } else { phi = .42; }
+  lastUser = performance.now();
+}
+let visible = true; function setVisible(v) { visible = v; }
+function loop() {
+  requestAnimationFrame(loop);
+  if (!visible) return; stepAnim(performance.now());
+  if (S.spin && performance.now() - lastUser > 4000) theta += .0014;
+  cd += (dist - cd) * .07; tgt.lerp(tgtS, .08);
+  camera.position.set(tgt.x + cd * Math.sin(phi) * Math.sin(theta), tgt.y + cd * Math.cos(phi), tgt.z + cd * Math.sin(phi) * Math.cos(theta));
+  if (camera.position.y < 1.4) camera.position.y = 1.4;
+  camera.lookAt(tgt); renderer.render(scene, camera);
+}
+
+
+function zoom(f) { dist = Math.min(maxD, Math.max(minD, dist * f)); lastUser = performance.now(); }
+function ready() { return !!scene; }
+function snapshot() { if (!renderer) return null; renderer.render(scene, camera); return renderer.domElement.toDataURL('image/jpeg', .92); }
+function resetMats() { for (const k in MC) { if (k.includes(':alu')) { MC[k].dispose(); delete MC[k]; } } }
+
+
+/* =================== VILLA STUDIO UI =================== */
+const F = { project: [], community: '', timing: '', contact: 'WhatsApp' };
+const RATE = { premium: 480, luxury: 680, signature: 980 };
+const CUR = { AED: [1, 'AED '], USD: [0.2723, '$'], GBP: [0.2142, '£'] };
+let cur = 'AED';
+const fmt = n => Math.round(n).toLocaleString('en-GB');
+const money = v => { const [r, p] = CUR[cur]; const x = v * r; return x >= 1e6 ? p + (x / 1e6).toFixed(x >= 1e8 ? 0 : 1) + 'M' : p + fmt(x / 1e3) + 'k'; };
+function estimate() {
+  const a = S.sqft;
+  const mult = 1 + (S.style === 'classic' ? .07 : 0) + (S.floors === 'bg1r' ? .1 : S.floors === 'g1r' ? .04 : 0) + (S.glaze - .5) * .06;
+  let t = a * RATE[S.tier] * mult;
+  if (S.pool) t += 260000 + a * 14; if (S.palms) t += 180000 + a * 6; if (S.majlis) t += 220000; if (S.terrace) t += 140000; if (S.bwall) t += 210000;
+  const m0 = Math.round(12 + a / 2800 + (S.floors === 'bg1r' ? 3 : 0) + (S.tier === 'signature' ? 3 : S.tier === 'luxury' ? 1 : 0));
+  return { lo: t * .93, hi: t * 1.08, m0, m1: m0 + 4 };
+}
+// tweened estimate
+let shownLo = 0, shownHi = 0, tw = null;
+function paintEst() {
+  const e = estimate(); const fromLo = shownLo, fromHi = shownHi, t0 = performance.now(); cancelAnimationFrame(tw);
+  const step = t => { const k = Math.min(1, (t - t0) / 700), q = 1 - Math.pow(1 - k, 3); shownLo = fromLo + (e.lo - fromLo) * q; shownHi = fromHi + (e.hi - fromHi) * q;
+    $('#eCost').textContent = money(shownLo) + ' to ' + money(shownHi).replace(/^[A-Z]+ /, ''); if (k < 1) tw = requestAnimationFrame(step); };
+  tw = requestAnimationFrame(step);
+  $('#eTime').textContent = e.m0 + ' to ' + e.m1 + ' months';
+  $('#eArea').textContent = fmt(S.sqft) + ' sq ft';
+}
+function summary() { return `${STYLES[S.style]} · ${FLOORS[S.floors][0]} · ${fmt(S.sqft)} sq ft · ${WALLS[S.wall]}`; }
+setOnRebuild((dm, tw) => { $('#dims').textContent = `${STYLES[S.style]} villa · ${FLOORS[S.floors][0]} · ${(tw || dm.w).toFixed(0)} × ${dm.d.toFixed(0)} m`; });
+
+// ---------- build option UI ----------
+function swatches(el, set, key) { el.innerHTML = Object.entries(set).map(([k, n]) => `<button type="button" class="sw" data-sw="${key}" data-v="${k}"><i style="background-image:url(${swatchURL(k)})"></i>${n.split(' ').pop()}</button>`).join(''); }
+swatches($('#walls'), WALLS, 'wall'); swatches($('#accs'), ACC, 'acc');
+$('#fcols').innerHTML = Object.entries(FRAMES).map(([k, [n, c]]) => `<button type="button" class="fc" data-fc="${k}"><i style="background:#${c.toString(16).padStart(6, '0')}"></i>${n}</button>`).join('');
+
+function sync() {
+  $$('[data-skey]').forEach(g => $$('.tile', g).forEach(b => b.classList.toggle('on', S[g.dataset.skey] === b.dataset.v)));
+  $$('[data-k]').forEach(b => b.classList.toggle('on', String(S[b.dataset.k]) === b.dataset.v));
+  $$('[data-sw]').forEach(b => b.classList.toggle('on', S[b.dataset.sw] === b.dataset.v));
+  $$('[data-fc]').forEach(b => b.classList.toggle('on', S.fcol === b.dataset.fc));
+  $$('[data-tg]').forEach(b => b.classList.toggle('on', !!S[b.dataset.tg]));
+  $$('[data-fkey]').forEach(g => { const v = F[g.dataset.fkey]; $$('[data-v]', g).forEach(b => b.classList.toggle('on', Array.isArray(v) ? v.includes(b.dataset.v) : v === b.dataset.v)); });
+  const a = $('#area'); a.value = S.sqft; a.style.setProperty('--v', ((S.sqft - 6000) / 34000 * 100) + '%');
+  $('#aTxt').textContent = fmt(S.sqft) + ' sq ft'; $('#aM2').textContent = fmt(S.sqft * .092903) + ' m²';
+  const gz = $('#glaze'); gz.value = S.glaze * 100; gz.style.setProperty('--v', (S.glaze * 100) + '%');
+  $('#gTxt').textContent = S.glaze < .3 ? 'Private' : S.glaze < .6 ? 'Balanced' : S.glaze < .85 ? 'Generous' : 'Floor to ceiling';
+  $('#flTxt').textContent = FLOORS[S.floors][0]; $('#wTxt').textContent = WALLS[S.wall]; $('#acTxt').textContent = ACC[S.acc]; $('#fcTxt').textContent = FRAMES[S.fcol][0];
+  $('#accWrap').classList.toggle('dim', S.style === 'classic');
+  $$('[data-time]').forEach(b => b.classList.toggle('on', b.dataset.time === S.time));
+  $$('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
+  paintEst(); writeHash();
+}
+let rbT;
+function change(anim = false, now = true) { sync(); if (!ready()) return; clearTimeout(rbT); rbT = setTimeout(() => rebuild(anim), now ? 0 : 60); }
+
+// tiles that drive the 3D model
+$$('[data-skey]').forEach(g => $$('.tile', g).forEach(b => b.addEventListener('click', () => {
+  const k = g.dataset.skey; if (S[k] === b.dataset.v) return; S[k] = b.dataset.v;
+  if (k === 'style') { change(true); if (ready()) view(S.style === 'classic' ? 'front' : 'rear'); markView(S.style === 'classic' ? 'front' : 'rear'); }
+  else if (k === 'tier') sync(); else change();
+})));
+$$('[data-k]').forEach(b => b.addEventListener('click', () => { S[b.dataset.k] = b.dataset.v; change(b.dataset.k === 'floors'); }));
+document.addEventListener('click', e => {
+  const sw = e.target.closest('[data-sw]'); if (sw) { S[sw.dataset.sw] = sw.dataset.v; change(); return; }
+  const fc = e.target.closest('[data-fc]'); if (fc) { S.fcol = fc.dataset.fc; change(); }
+});
+$$('[data-tg]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.tg; S[k] = !S[k]; change(S[k] ? k : false); }));
+$('#replay').addEventListener('click', () => { if (ready()) rebuild(true); });
+$('#dimsBtn').addEventListener('click', () => { S.dims = !S.dims; $('#dimsBtn').classList.toggle('on', S.dims); if (ready()) rebuild(false); });
+$('#area').addEventListener('input', e => { S.sqft = +e.target.value; change(false, false); });
+$('#glaze').addEventListener('input', e => { S.glaze = e.target.value / 100; change(false, false); });
+// form-only choices
+$$('[data-fkey]').forEach(g => $$('[data-v]', g).forEach(b => b.addEventListener('click', () => {
+  const k = g.dataset.fkey; if (g.dataset.multi) { const a = F[k]; const i = a.indexOf(b.dataset.v); i < 0 ? a.push(b.dataset.v) : a.splice(i, 1); } else F[k] = b.dataset.v;
+  sync(); gate();
+})));
+
+// ---------- viewer controls ----------
+function markView(v) { $$('[data-view]').forEach(x => x.classList.toggle('on', x.dataset.view === v)); }
+$$('[data-view]').forEach(b => b.addEventListener('click', () => { if (ready()) view(b.dataset.view); markView(b.dataset.view); }));
+$$('[data-time]').forEach(b => b.addEventListener('click', () => { S.time = b.dataset.time; sync(); if (ready()) setTime(); }));
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.mode; change(); }));
+$$('[data-zoom]').forEach(b => b.addEventListener('click', () => { if (ready()) zoom(b.dataset.zoom > 0 ? 1.22 : .82); }));
+$('#spin').addEventListener('click', () => { S.spin = !S.spin; $('#spin').classList.toggle('on', S.spin); });
+$$('[data-cur]').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; $$('[data-cur]').forEach(x => x.classList.toggle('on', x === b)); shownLo = shownHi = 0; paintEst(); }));
+const viewEl = $('#view');
+$('#fs').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else viewEl.requestFullscreen?.(); });
+function download() { const u = snapshot(); if (!u) return; const a = document.createElement('a'); a.href = u; a.download = 'daar-villa-design.jpg'; document.body.appendChild(a); a.click(); a.remove(); toast('Design saved to your downloads'); }
+$('#snap').addEventListener('click', download); $('#dlDesign').addEventListener('click', download);
+function copyLink() { writeHash(); const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Design link copied'), () => toast('Copy the link from your address bar')); }
+$('#share').addEventListener('click', copyLink); $('#cpDesign').addEventListener('click', copyLink);
+
+// ---------- share link (state in the URL hash) ----------
+const HK = ['style', 'sqft', 'floors', 'wall', 'acc', 'fcol', 'glaze', 'pool', 'palms', 'majlis', 'terrace', 'bwall', 'tier', 'time'];
+let hashOn = false;
+function writeHash() { if (!hashOn) return; const p = HK.map(k => k + '.' + (typeof S[k] === 'boolean' ? +S[k] : S[k])).join('_'); history.replaceState(null, '', '#villa=' + p); }
+function readHash() {
+  const m = location.hash.match(/villa=([^&]+)/); if (!m) return false;
+  m[1].split('_').forEach(kv => { const i = kv.indexOf('.'); const k = kv.slice(0, i), v = kv.slice(i + 1); if (!HK.includes(k)) return;
+    if (typeof S[k] === 'boolean') S[k] = v === '1'; else if (typeof S[k] === 'number') S[k] = +v; else if ((k === 'style' && STYLES[v]) || (k === 'floors' && FLOORS[v]) || (k === 'wall' && WALLS[v]) || (k === 'acc' && ACC[v]) || (k === 'fcol' && FRAMES[v]) || (k === 'tier' && RATE[v]) || (k === 'time' && /^(day|dusk)$/.test(v))) S[k] = v; });
+  return true;
+}
+
+// ---------- 3D deck ----------
+const cards = $$('.q-card'), N = cards.length - 1; let cur_i = 0, maxSeen = 0;
+const deck = $('#qDeck'), next = $('#qNext'), back = $('#qBack');
+$('#qDots').innerHTML = Array.from({ length: N }, (_, i) => `<button type="button" aria-label="Step ${i + 1}" data-go="${i}"></button>`).join('');
+function gate() {
+  let ok = true;
+  if (cur_i === 0) ok = F.project.length > 0;
+  next.disabled = !ok;
+}
+function show(i) {
+  cur_i = i; maxSeen = Math.max(maxSeen, i);
+  cards.forEach((c, j) => { c.className = 'q-card ' + (j < i ? 'gone' : j === i ? 'now' : j === i + 1 ? 'next' : j === i + 2 ? 'later' : 'hidden'); c.inert = j !== i; c.style.maxHeight = ''; });
+  fitDeck();
+  $('#qStepTxt').textContent = i < N ? `Step ${i + 1} of ${N}` : 'Complete';
+  $('#qStepName').textContent = cards[i].dataset.name;
+  $$('#qDots button').forEach((d, j) => { d.className = j === i ? 'cur' : (i === N || j <= maxSeen) ? 'done' : ''; });
+  back.hidden = i === 0 || i === N; next.hidden = i === N;
+  next.innerHTML = i === N - 1 ? 'Send my villa brief <svg><use href="#arr"/></svg>' : 'Continue <svg><use href="#arr"/></svg>';
+  if (i === N - 1) { $('#tagTxt').textContent = summary() + ' · ' + $('#eCost').textContent; const u = snapshot(); if (u) $('#tagImg').src = u; }
+  gate();
+}
+$('#qDots').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b || cur_i === N) return; const g = +b.dataset.go; if (g <= maxSeen) show(g); });
+back.addEventListener('click', () => show(Math.max(0, cur_i - 1)));
+next.addEventListener('click', () => {
+  if (next.disabled) return;
+  if (cur_i === N - 1) {
+    const nm = $('#fName'), ph = $('#fPhone'); let bad = false;
+    [[nm, $('#fN'), v => v.trim().length > 1], [ph, $('#fP'), v => v.replace(/\D/g, '').length >= 7]].forEach(([inp, w, t]) => { const b = !t(inp.value); w.classList.toggle('err', b); if (b && !bad) { inp.focus(); bad = true; } });
+    if (bad) { toast('Add your name and mobile so we can reach you'); return; }
+    const ref = 'DAAR-' + Math.floor(1000 + Math.random() * 9000);
+    const payload = { ref, ...F, name: nm.value, phone: ph.value, email: $('#fEmail').value, note: $('#fNote').value, design: { ...Object.fromEntries(HK.map(k => [k, S[k]])), summary: summary(), estimate: $('#eCost').textContent, programme: $('#eTime').textContent, link: location.href } };
+    /* TODO: POST payload to the CRM webhook, e.g. fetch(WEBHOOK_URL, { method: 'POST', body: JSON.stringify(payload) }) */
+    window.DAAR_BRIEF = payload; console.log('Villa brief', payload);
+    $('#doneRef').textContent = 'REF ' + ref;
+    $('#doneTxt').textContent = `Thank you, ${nm.value.trim().split(' ')[0]}. A project director will review your villa and reply ${F.contact === 'Email' ? 'by email' : F.contact === 'Call' ? 'with a call' : 'on WhatsApp'} shortly.`;
+  }
+  show(Math.min(N, cur_i + 1));
+  if (innerWidth <= 980) { const top = $('.dcol').getBoundingClientRect().top + scrollY - $('.vcol').offsetHeight - 70; if (Math.abs(scrollY - top) > 40) scrollTo({ top, behavior: 'smooth' }); }
+});
+$('#fFiles').addEventListener('change', e => { const n = e.target.files.length; $('#uplTxt').textContent = n ? n + ' file' + (n > 1 ? 's' : '') + ' attached' : 'Add affection plan or drawings'; });
+$$('.fld input').forEach(i => i.addEventListener('input', () => i.parentElement.classList.remove('err')));
+function fitDeck() { const h = cards[cur_i].offsetHeight; deck.style.height = h + 'px'; cards.forEach((c, j) => { if (j !== cur_i) c.style.maxHeight = h + 'px'; }); }
+addEventListener('resize', fitDeck);
+// tilt on tiles (desktop)
+$$('.tile').forEach(t => { t.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || t.classList.contains('on')) return; const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(10px)`; }); t.addEventListener('pointerleave', () => t.style.transform = ''); t.addEventListener('click', () => t.style.transform = ''); });
+
+// ---------- boot ----------
+const fromLink = readHash();
+sync(); hashOn = fromLink; show(0);
+$('#dims').textContent = `${STYLES[S.style]} villa · ${FLOORS[S.floors][0]}`;
+let started = false;
+new IntersectionObserver(es => { setVisible(es[0].isIntersecting); if (es[0].isIntersecting && !started) { started = true; if (setup($('#cv'), viewEl)) { hashOn = true; const h = $('#hint'); setTimeout(() => h.classList.add('show'), 900); const off = () => { h.classList.remove('show'); }; setTimeout(off, 5200); $('#cv').addEventListener('pointerdown', off, { once: true }); } } }, { rootMargin: '600px 0px' }).observe(viewEl);
+if (fromLink) setTimeout(() => document.getElementById('studio').scrollIntoView(), 300);
+</script>
+</body>
+</html>
