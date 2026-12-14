@@ -11,7 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F7F5;--panel:#fff;--soft:#FAFAF8;--ink:#141414;--ink2:#5F6360;--ink3:#9A9D99;--line:#E8E8E4;--line2:#F0F0EC;
+  --y:#FFD60A;--yS:#FFF6C7;--dk:#131313;
+  --bg:#F4F3EF;--panel:#fff;--soft:#FAFAF8;--ink:#141414;--ink2:#5F6360;--ink3:#9A9D99;--line:#E8E8E4;--line2:#F0F0EC;
   --a:#0E7C55;--a2:#3E9B78;--aS:#EAF4EF;--aL:#BFDDCF;
   --r:#C2453F;--rS:#FBEEED;--am:#A8741A;--amS:#FAF3E4;
   --bn:0px;
@@ -28,7 +29,7 @@ b,strong{font-weight:600}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);height:100vh;height:100dvh}
 aside{background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:100}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
-.logo{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;letter-spacing:-.02em}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;letter-spacing:-.02em}
 .brand b{font-size:14.5px;letter-spacing:-.01em;display:block;line-height:1.2}
 .brand small{color:var(--ink3);font-size:12px}
 .navlabel{font-size:11.5px;color:var(--ink3);padding:16px 10px 5px}
@@ -65,8 +66,8 @@ kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-radiu
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border-radius:9px;font-weight:500;font-size:13.5px;transition:background .12s,border-color .12s;white-space:nowrap;border:1px solid transparent}
 .btn.pri{background:var(--ink);color:#fff}
 .btn.pri:hover{background:#2C2C2A}
-.btn.acc{background:var(--a);color:#fff}
-.btn.acc:hover{background:#0B6B49}
+.btn.acc{background:var(--y);color:var(--ink);font-weight:600}
+.btn.acc:hover{background:#F5CB00}
 .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:#D3D3CE}
 .btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
@@ -129,7 +130,7 @@ select.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);
 .fbv .fl{position:absolute;left:0;right:0;bottom:0;border-radius:4px 4px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
 .fbm{padding-top:10px}
 .fbm b{font-size:17px;letter-spacing:-.02em;display:block}
-.fbm span{font-size:12px;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbm>span{font-size:12px;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbm em{font-style:normal;font-size:12px;margin-top:4px;display:block;color:var(--ink3)}
 .fbm em.bad{color:var(--r);font-weight:500}
 .fleg{display:flex;gap:14px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
@@ -296,7 +297,7 @@ textarea.note2:focus{border-color:#BFC0BB}
 .m{max-width:72%;padding:9px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;animation:slide .3s ease;overflow-wrap:anywhere}
 .m.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
 .m.out{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.m.ai{background:var(--aS);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px;border:1px solid #D6EADF}
+.m.ai{background:#FFF3B8;color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
 .mt2{font-size:11.5px;color:var(--ink3);align-self:center;margin:4px 0;text-align:center}
 .mt2.r{align-self:flex-end;margin:-2px 2px 4px}
 .typing{align-self:flex-start;background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:14px;display:flex;gap:4px}
@@ -387,7 +388,7 @@ textarea.note2:focus{border-color:#BFC0BB}
 /* toast */
 .toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:250;align-items:center;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
 .toast{background:var(--ink);color:#fff;padding:9px 14px;border-radius:9px;font-size:13px;animation:tin .3s ease;max-width:100%;display:flex;gap:8px;align-items:center}
-.toast:before{content:"";width:6px;height:6px;border-radius:50%;background:#5FD3A3;flex:none}
+.toast:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);flex:none}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 .stars{color:#C99A2E;letter-spacing:1px;font-size:13px}
@@ -452,6 +453,97 @@ textarea.note2:focus{border-color:#BFC0BB}
   .bnav button.on{color:var(--ink);font-weight:500}
   .bnav .bd{position:absolute;top:3px;left:calc(50% + 6px);width:7px;height:7px;border-radius:50%;background:var(--a)}
 }
+
+/* v4 energy layer */
+mark{background:var(--y);color:var(--ink);padding:0 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+.avatar{position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar.sm{width:28px;height:28px;font-size:10.5px}
+.dh .avatar{width:48px;height:48px}
+.nav button.on{background:var(--ink);color:#fff}
+.nav button.on svg{color:var(--y)}
+.nav button.on .ct{color:rgba(255,255,255,.6)}
+.card{box-shadow:0 1px 2px rgba(20,20,20,.03)}
+.ph h1{font-size:26px;letter-spacing:-.03em}
+.ph p{margin-top:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.dark{background:var(--dk);color:#fff;border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.dtop{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)}
+.dtop .live{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.8)}
+.dval{font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1;margin:12px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dval .chip{font-size:13px;letter-spacing:0;background:var(--y);color:var(--ink);padding:4px 9px;border-radius:6px;font-weight:600}
+#hchart{margin:0 -22px;flex:1;min-height:96px;display:flex;align-items:flex-end}
+#hchart svg{width:100%}
+.dfoot{display:flex;gap:22px;align-items:flex-end;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.dt{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.65);gap:10px}
+.dbar{height:6px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-top:8px}
+.dbar i{display:block;height:100%;background:var(--y);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.dstat b{display:block;font-size:20px;letter-spacing:-.02em}
+.dstat>span{font-size:12px;color:rgba(255,255,255,.55)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;min-width:0;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}
+.tile .lab{font-size:12.5px;color:var(--ink2)}
+.tile .tv{font-size:30px;font-weight:600;letter-spacing:-.035em;margin:8px 0 auto;line-height:1.05;white-space:nowrap}
+.tile .tb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px;font-size:12.5px;font-weight:500}
+.minib{display:flex;align-items:flex-end;gap:3px;height:30px;flex:none}
+.minib i{width:6px;border-radius:2px;background:#E4E3DD;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.minib i.hi{background:var(--ink)}
+.tile:hover .minib i.hi{background:var(--y)}
+.fbv .flag{position:absolute;left:50%;transform:translateX(-50%);z-index:2;background:var(--r);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:5px;white-space:nowrap;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
+.fbc .fl{border-radius:5px 5px 0 0}
+.fbc:hover .fl{filter:brightness(1.25)}
+.fbm b{font-size:20px}
+.fbc.leak .fbm b{color:var(--r)}
+.hbar{height:10px}
+.fe .avatar,.fe .fdot{margin-top:1px}
+.fdot{width:28px;height:28px;border-radius:50%;flex:none;display:block;box-shadow:inset 0 0 0 9px #fff}
+.kh{display:flex;gap:10px;align-items:center}
+.kh .avatar{width:34px;height:34px}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:11px}
+.prog i{height:4px;border-radius:2px;background:#ECEBE6}
+.prog i.f{background:var(--ink)}
+.prog i.w{background:var(--y)}
+.col{background:#EAE9E4}
+.colh .n{background:#fff;color:var(--ink2);border-radius:20px;padding:0 7px;font-size:11.5px}
+.stabs button.on{background:var(--ink);color:rgba(255,255,255,.7)}
+.stabs button.on b{color:var(--y)}
+.days button.on{background:var(--ink);color:rgba(255,255,255,.7)}
+.days button.on b{color:var(--y)}
+.seg button.on{background:var(--ink);color:#fff}
+.utabs button.on{border-color:var(--y);border-bottom-width:2.5px}
+.cell .val{font-size:28px}
+.strip{border-radius:14px}
+.badge.b-yellow{background:var(--yS);color:#7A5B00}
+.tog.on{background:var(--ink)}
+.tog.on:after{background:var(--y)}
+.arow:hover{background:#FBFAF6}
+.cb.on{background:var(--ink)}
+.thin i{background:var(--ink)}
+.target .thin i{background:var(--y)}
+.bnav button.on{color:var(--ink)}
+.bnav button.on svg{color:var(--ink)}
+.bnav button.on:after{content:"";position:absolute;bottom:0;width:18px;height:3px;border-radius:3px;background:var(--y)}
+.bnav .bd{background:var(--y);box-shadow:0 0 0 2px #fff}
+.ev{background:#fff!important}
+.cal .hd.today b{color:var(--ink);background:var(--y);border-radius:8px;width:32px;margin:2px auto 0}
+.cal .hd.today{color:var(--ink)}
+@media (max-width:1200px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+ .dval{font-size:38px}
+ .dark{padding:18px 18px 16px}
+ #hchart{margin:0 -18px}
+ .dfoot{flex-wrap:wrap;gap:14px 22px}
+ .dfoot>div:first-child{flex:1 1 100%!important}
+ .tile .tb{flex-wrap:wrap}
+ .tiles{gap:10px}
+ .tile{padding:14px}
+ .tile .tv{font-size:24px}
+ .minib{height:24px}.minib i{width:4px}
+ .ph h1{font-size:22px}
+}
+@media (max-width:400px){.minib i:nth-child(-n+4){display:none}.tile .tb{font-size:12px}}
 </style>
 </head>
 <body>
@@ -461,7 +553,7 @@ textarea.note2:focus{border-color:#BFC0BB}
     <div class="nav" id="nav"></div>
     <div class="side-foot">
       <div class="target"><div class="t"><span>December target</span><b>92%</b></div><div class="thin"><i style="width:92%"></i></div><div class="faint" style="font-size:12px;margin-top:6px">£412,600 of £450,000</div></div>
-      <div class="me"><div class="avatar">JH</div><div style="line-height:1.25;min-width:0"><span style="font-size:13px;font-weight:500;display:block">James Harbour</span><span class="faint" style="font-size:12px">Owner</span></div></div>
+      <div class="me"><div class="avatar" id="meav">JH</div><div style="line-height:1.25;min-width:0"><span style="font-size:13px;font-weight:500;display:block">James Harbour</span><span class="faint" style="font-size:12px">Owner</span></div></div>
     </div>
   </aside>
   <main id="main">
@@ -509,6 +601,8 @@ const num=n=>Math.round(n).toLocaleString('en-GB');
 const pct=(a,b)=>b?(a/b*100):0;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FACE={};['Liam Hart','Priya Shah','Tom Ellison','Grace Okafor','Daniel Moore','Hannah Price','Owen Fletcher','Amira Khan','Jack Whitmore','Chloe Bennett','Ryan Doyle','Isla Morgan','Marcus Reid','Zara Ahmed','Ben Caldwell','Ella Fraser','Sam Lowe','Nadia Petrov','Callum Hayes','Ruby Sinclair','Kieran Walsh','Maya Lindqvist','Leo Marsh','Freya Holt','Adam Novak','Jess Carter','Theo Grant','Lucy Barnes','Arjun Mehta','Poppy Ward','George Hale','Mia Costa','Harvey Quinn','Sana Iqbal','Joe Pearce','Olivia Stone','Ethan Cole','Layla Brooks','Finn Archer','Rosie Kemp','Rory Bates','Sophie Lang','Dev Patel','Imogen Clarke','Nathan Briggs','Hollie Grey','Omar Haddad','Alice Fenwick'].forEach((n,i)=>{FACE[n]='https://randomuser.me/api/portraits/'+(i%2?'women':'men')+'/'+((i*37+11)%90+3)+'.jpg'});FACE['James Harbour']='https://randomuser.me/api/portraits/men/32.jpg';
+const avatar=(n,cls)=>`<div class="avatar ${cls||''}">${n==='Unknown caller'?'?':initials(n)}${FACE[n]?`<img src="${FACE[n]}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`;
 const initials=n=>n.split(' ').filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'?';
 const mq=matchMedia('(max-width:860px)');const isM=()=>mq.matches;
 function ago(t){const s=(Date.now()-t)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
@@ -596,11 +690,11 @@ const hsc=(v,mx)=>Math.max(3,Math.pow(v/(mx||1),.5)*100);
 function funnelBars(f){
   const mx=f.clicks;
   return `<div class="fb">`+FSTEPS.map(([k,l],i)=>{const h=hsc(f[k],mx),ph=i?hsc(f[FSTEPS[i-1][0]],mx):h;let c=i?convOf(f,i):null;
-    const col=k==='won'?'#0E7C55':c&&c.bad?'#D9837E':'#9CC9B4';
-    return `<div class="fbc"><div class="fbv">${i?`<div class="gh" style="height:${ph}%"></div>`:''}<div class="fl" style="height:${S.anim?0:h}%;background:${col}" data-h="${h}%"></div></div><div class="fbm"><b>${num(f[k])}</b><span>${l}</span><em class="${c&&c.bad?'bad':''}">${i?c.p.toFixed(c.p<10?1:0)+'% from previous':'Start'}</em></div></div>`}).join('')+'</div>';
+    const col=k==='won'?'var(--y)':c&&c.bad?'var(--r)':'#1B1B1A';
+    return `<div class="fbc ${c&&c.bad?'leak':''}"><div class="fbv">${c&&c.bad?`<span class="flag" style="bottom:calc(${h}% + 8px)">Biggest leak</span>`:''}${i?`<div class="gh" style="height:${ph}%"></div>`:''}<div class="fl" style="height:${S.anim?0:h}%;background:${col}" data-h="${h}%"></div></div><div class="fbm"><b>${cnt(f[k],'n')}</b><span>${l}</span><em class="${c&&c.bad?'bad':''}">${i?c.p.toFixed(c.p<10?1:0)+'% from previous':'Start'}</em></div></div>`}).join('')+'</div>';
 }
-function funnelList(f){const mx=f.clicks;return FSTEPS.map(([k,l],i)=>{const c=i?convOf(f,i):null;const w=hsc(f[k],mx);const col=k==='won'?'#0E7C55':c&&c.bad?'#D9837E':'#9CC9B4';return `<div class="fvr"><div class="t2"><span>${l}</span><b>${num(f[k])}${i?`<em class="${c.bad?'bad':''}">${c.p.toFixed(c.p<10?1:0)}%</em>`:''}</b></div><div class="hbar"><i style="width:${S.anim?0:w}%;background:${col}" data-w="${w}%"></i></div></div>`}).join('')}
-const fLegend=`<div class="fleg"><span><i style="background:#9CC9B4"></i>Converted</span><span><i style="background:repeating-linear-gradient(135deg,#E6E6E1 0 3px,#F7F7F4 3px 6px)"></i>Dropped</span><span><i style="background:#D9837E"></i>Below benchmark</span></div>`;
+function funnelList(f){const mx=f.clicks;return FSTEPS.map(([k,l],i)=>{const c=i?convOf(f,i):null;const w=hsc(f[k],mx);const col=k==='won'?'var(--y)':c&&c.bad?'var(--r)':'#1B1B1A';return `<div class="fvr"><div class="t2"><span>${l}</span><b>${num(f[k])}${i?`<em class="${c.bad?'bad':''}">${c.p.toFixed(c.p<10?1:0)}%</em>`:''}</b></div><div class="hbar"><i style="width:${S.anim?0:w}%;background:${col}" data-w="${w}%"></i></div></div>`}).join('')}
+const fLegend=`<div class="fleg"><span><i style="background:#1B1B1A"></i>Converted</span><span><i style="background:var(--y)"></i>Won</span><span><i style="background:repeating-linear-gradient(135deg,#E6E6E1 0 3px,#F7F7F4 3px 6px)"></i>Dropped</span><span><i style="background:var(--r)"></i>Leaking</span></div>`;
 function worstStep(f){const steps=FSTEPS.slice(1).map(([k,l],i)=>{const prev=FSTEPS[i][0],p=pct(f[k],f[prev]),bm=BENCH[k];return {k,l,prevL:FSTEPS[i][1],prevK:prev,p,bm,lost:f[prev]-f[k],status:p<bm[0]?'bad':p>=bm[1]?'good':'ok'}});return {steps,worst:steps.filter(s=>s.k!=='views').sort((a,b)=>(a.p/a.bm[0])-(b.p/b.bm[0]))[0]}}
 const FIX={booked:['Turn on the booking nudge','nudge'],contacted:['Open missed call text back','mctb'],showed:['Open no-show rescue','nsr'],won:['Open quote follow-up chain','qfu'],leads:['Open WhatsApp AI','wa'],quoted:['Open quote follow-up chain','qfu']};
 function fixBtn(w){const fx=FIX[w.k];if(!fx)return '';if(fx[1]==='nudge'){const on=S.autos.find(a=>a.id==='nudge').on;return on?`<button class="btn ghost" onclick="openAuto('nudge')">Booking nudge is running</button>`:`<button class="btn acc" onclick="toggleAuto('nudge');render()">${fx[0]}</button>`}return `<button class="btn acc" onclick="openAuto('${fx[1]}')">${fx[0]}</button>`}
@@ -617,14 +711,27 @@ V.overview=()=>{
   const fa=F(),{worst}=worstStep(fa);
   const goal=450000*RANGE[S.range],tgt=Math.min(100,f.rev/goal*100);
   const dstr=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const wk=DAILY.slice(-10);
   return `
-  <div class="ph"><div><h1>${greet}, James</h1><p>${dstr} · last ${RLAB[S.range]}</p></div><div class="acts">${rangeSeg()}</div></div>
-  ${strip([
-    {lab:'Revenue won',v:f.rev,f:'gbp',lg:1,span:1,dl:`<b class="up">+24.6%</b> · ${Math.round(tgt)}% of ${gbpk(goal)} target`,bar:Math.round(tgt)},
-    {lab:'New leads',v:f.leads,f:'n',dl:dl('+18.2%',1)},
-    {lab:'Visits booked',v:f.booked,f:'n',dl:dl('+11.4%',1)},
-    {lab:'Cost per lead',v:f.spend/paid,f:'gbp',dl:dl('−8.1%',1)},
-    {lab:'Speed to lead',v:47,f:'s',dl:dl('12s faster',1,'')}])}
+  <div class="ph"><div><h1>${greet}, James</h1><p>${dstr} · you've won <mark>${gbp(f.rev)}</mark> from the funnel in the last ${RLAB[S.range]}</p></div><div class="acts">${rangeSeg()}</div></div>
+  <div class="hero fade">
+    <div class="dark">
+      <div class="dtop"><span>Revenue won</span><span class="live"><span class="livedot" style="background:var(--y)"></span>Live</span></div>
+      <div class="dval">${cnt(f.rev,'gbp')}<span class="chip">↑ 24.6%</span></div>
+      <div id="hchart"></div>
+      <div class="dfoot">
+        <div style="flex:1;min-width:0"><div class="dt"><span>${Math.round(tgt)}% of ${gbpk(goal)} target</span><span>${gbpk(Math.max(0,goal-f.rev))} to go</span></div><div class="dbar"><i style="width:${S.anim?0:tgt}%" data-w="${tgt}%"></i></div></div>
+        <div class="dstat"><b>${cnt(f.won,'n')}</b><span>jobs won</span></div>
+        <div class="dstat"><b>${gbpk(f.won?f.rev/f.won:0)}</b><span>avg job</span></div>
+      </div>
+    </div>
+    <div class="tiles">
+      ${tile('New leads',f.leads,'n','+18.2%',wk.map(x=>x.l))}
+      ${tile('Visits booked',f.booked,'n','+11.4%',wk.map(x=>x.b))}
+      ${tile('Cost per lead',f.spend/paid,'gbp','−8.1%',[40,38,39,36,37,35,34,33,32,31])}
+      ${tile('Speed to lead',47,'s','12s faster',[80,70,66,61,58,55,52,50,48,47])}
+    </div>
+  </div>
 
   <div class="card mt fade">
     <div class="ch"><div><h3>Funnel</h3><div class="sub">From ad click to job won</div></div>${isM()?'':fLegend}</div>
@@ -634,11 +741,11 @@ V.overview=()=>{
   </div>
 
   <div class="grid g21 mt">
-    <div class="card fade"><div class="ch"><div><h3>Leads and booked visits</h3><div class="sub">Daily, last 30 days</div></div><div class="legend"><span><i style="background:#141414"></i>Leads</span><span><i style="background:#0E7C55"></i>Booked</span></div></div><div id="lchart"></div></div>
+    <div class="card fade"><div class="ch"><div><h3>Leads and booked visits</h3><div class="sub">Daily, last 30 days</div></div><div class="legend"><span><i style="background:#141414"></i>Leads</span><span><i style="background:#E0B300"></i>Booked</span></div></div><div id="lchart"></div></div>
     <div class="card fade"><div class="ch"><div><h3>Speed to lead</h3><div class="sub">Time to first reply</div></div><span class="badge b-green">Top 5%</span></div>
-      <div style="display:flex;align-items:baseline;gap:8px"><span class="big">47s</span><span class="muted">average</span></div>
+      <div style="display:flex;align-items:baseline;gap:8px"><span class="big"><mark>47s</mark></span><span class="muted">average</span></div>
       <p class="muted" style="font-size:12.5px;margin:8px 0 4px">Automations send 94% of first replies, day or night.</p>
-      ${[['Under 1m',78,'#0E7C55'],['1 to 5m',16,'#9CC9B4'],['5 to 30m',4,'#D9B36B'],['30m +',2,'#D9837E']].map(([l,v,c])=>`<div class="sb"><span class="muted">${l}</span><div class="hbar" style="height:6px"><i style="width:${S.anim?0:v}%;background:${c}" data-w="${v}%"></i></div><span style="text-align:right">${v}%</span></div>`).join('')}
+      ${[['Under 1m',78,'#1B1B1A'],['1 to 5m',16,'#8E8E88'],['5 to 30m',4,'#E0B300'],['30m +',2,'var(--r)']].map(([l,v,c])=>`<div class="sb"><span class="muted">${l}</span><div class="hbar" style="height:6px"><i style="width:${S.anim?0:v}%;background:${c}" data-w="${v}%"></i></div><span style="text-align:right">${v}%</span></div>`).join('')}
     </div>
   </div>
 
@@ -656,8 +763,10 @@ V.overview=()=>{
     <div class="card fade"><div class="ch"><div style="display:flex;align-items:center;gap:8px"><span class="livedot"></span><h3>Live activity</h3></div><span class="sub">Automations at work</span></div><div class="feed" id="feed">${S.feed.map(feedRow).join('')}</div></div>
   </div>`;
 };
-const FEC={lead:'#5B79D6',auto:'#8A8F8B',book:'#8C7BC4',won:'#0E7C55',review:'#C9952F',quote:'#D9837E'};
-const feedRow=e=>`<div class="fe"><span class="sdot" style="background:${FEC[e.k]}"></span><div class="bd"><b>${esc(e.a)}</b><div class="s">${esc(e.b)}</div></div><div class="t">${ago(e.t)}</div></div>`;
+function tile(lab,v,f,d,bars){const mx=Math.max(...bars);return `<div class="tile"><div class="lab">${lab}</div><div class="tv">${cnt(v,f)}</div><div class="tb"><span class="up">${d}</span><div class="minib">${bars.map((b,i)=>`<i style="height:${S.anim?4:Math.max(10,b/mx*100)}%" data-h="${Math.max(10,b/mx*100)}%" class="${i===bars.length-1?'hi':''}"></i>`).join('')}</div></div></div>`}
+function heroChart(el){if(!el)return;const W=Math.max(240,el.clientWidth||500),H=isM()?96:120;let c=0;const tot=DAILY.reduce((a,x)=>a+x.b,0);const pts=DAILY.map(x=>{c+=x.b;return c/tot});const X=i=>i/(pts.length-1)*W,Y=v=>H-4-v*(H-12);const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');el.innerHTML=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="display:block"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFD60A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD60A" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#hg)"/><path d="${d}" fill="none" stroke="#FFD60A" stroke-width="2.2" stroke-linejoin="round" class="hl2"/><circle cx="${X(pts.length-1)}" cy="${Y(1)}" r="4" fill="#FFD60A" class="hdot"/></svg>`;if(S.anim){const p=el.querySelector('.hl2'),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.4s ease';p.style.strokeDashoffset=0}}
+const FEC={lead:'#5B79D6',auto:'#1B1B1A',book:'#8C7BC4',won:'#FFD60A',review:'#E0B300',quote:'#E5484D'};
+const feedRow=e=>{const who=Object.keys(FACE).find(n=>e.b.includes(n));return `<div class="fe">${who?avatar(who,'sm'):`<span class="fdot" style="background:${FEC[e.k]}"></span>`}<div class="bd"><b>${esc(e.a)}</b><div class="s">${esc(e.b)}</div></div><div class="t">${ago(e.t)}</div></div>`};
 function taskRow(t){const od=!t.done&&t.due<Date.now()-3600e3;const d=new Date(t.due);return `<div class="row ${t.done?'done':''}"><button class="cb ${t.done?'on':''}" onclick="doneTask(${t.id})" aria-label="Done">${ic('check')}</button><div class="bd"><b>${esc(t.t)}</b><span style="${od?'color:var(--r)':''}">${od?'Overdue · ':''}${d.toLocaleDateString('en-GB',{weekday:'short'})} ${fmtH(d.getHours()+d.getMinutes()/60)}${t.auto?' · auto':''}</span></div>${t.p==='high'&&!t.done?'<span class="badge b-red">High</span>':''}</div>`}
 
 function lineChart(el){
@@ -667,7 +776,7 @@ function lineChart(el){
   const path=k=>DAILY.map((x,i)=>{const px=X(i),py=Y(x[k]);if(!i)return `M${px} ${py}`;const p0=X(i-1),q0=Y(DAILY[i-1][k]),cx=(p0+px)/2;return `C${cx} ${q0} ${cx} ${py} ${px} ${py}`}).join(' ');
   let g='';for(let v=0;v<=mx;v+=mx/4)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EFEFEB"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#9A9D99">${Math.round(v)}</text>`;
   const every=W<500?10:6;let xl='';DAILY.forEach((x,i)=>{if(i%every===0||i===DAILY.length-1)xl+=`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===DAILY.length-1?'end':'middle'}" font-size="11" fill="#9A9D99">${x.d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</text>`});
-  el.innerHTML=`<svg class="chart" style="height:${H}px" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0E7C55" stop-opacity=".1"/><stop offset="1" stop-color="#0E7C55" stop-opacity="0"/></linearGradient></defs>${g}${xl}<path d="${path('b')} L${X(DAILY.length-1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="url(#lb)"/><path d="${path('l')}" fill="none" stroke="#141414" stroke-width="1.6" class="drawln"/><path d="${path('b')}" fill="none" stroke="#0E7C55" stroke-width="1.8" class="drawln"/><line class="hl" y1="${pt}" y2="${H-pb}" stroke="#141414" stroke-opacity=".12" opacity="0"/><circle class="hc1" r="3.5" fill="#fff" stroke="#141414" stroke-width="1.6" opacity="0"/><circle class="hc2" r="3.5" fill="#fff" stroke="#0E7C55" stroke-width="1.8" opacity="0"/><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" class="hov"/></svg>`;
+  el.innerHTML=`<svg class="chart" style="height:${H}px" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFD60A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD60A" stop-opacity="0"/></linearGradient></defs>${g}${xl}<path d="${path('b')} L${X(DAILY.length-1)} ${Y(0)} L${X(0)} ${Y(0)}Z" fill="url(#lb)"/><path d="${path('l')}" fill="none" stroke="#141414" stroke-width="2" class="drawln"/><path d="${path('b')}" fill="none" stroke="#E0B300" stroke-width="2.2" class="drawln"/><line class="hl" y1="${pt}" y2="${H-pb}" stroke="#141414" stroke-opacity=".12" opacity="0"/><circle class="hc1" r="3.5" fill="#fff" stroke="#141414" stroke-width="1.6" opacity="0"/><circle class="hc2" r="3.5" fill="#fff" stroke="#E0B300" stroke-width="2" opacity="0"/><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" class="hov"/></svg>`;
   if(S.anim)el.querySelectorAll('.drawln').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.2s ease';p.style.strokeDashoffset=0});
   const hov=el.querySelector('.hov'),tip=$('#tip');
   const show=(cx,cy)=>{const r=hov.getBoundingClientRect();const i=Math.max(0,Math.min(DAILY.length-1,Math.round((cx-r.left)/r.width*(DAILY.length-1))));const x=DAILY[i],px=X(i);
@@ -726,7 +835,8 @@ V.pipeline=()=>{
 };
 const scoreBadge=s=>`<span class="badge ${s>=75?'b-green':s>=50?'b-grey':'b-red'}">Score ${s}</span>`;
 function kcard(l){const s=SRC[l.source];const nx=l.stage==='quoted'?`Quote sent ${l.quoteAge?l.quoteAge+'d ago':'today'}${l.quoteAge>=4?', chasing':''}`:NEXT[l.stage];
-  return `<div class="kc ${l.fresh?'new':''}" ${isM()?'':'draggable="true"'} data-id="${l.id}" onclick="openLead(${l.id})"><div class="r1"><span class="nm">${esc(l.name)}</span><span class="val">${gbpk(l.value)}</span></div><div class="sv">${l.service} · ${l.area}</div><div class="r3"><span class="tag"><span class="sdot" style="background:${s.c}"></span>${s.n}</span>${scoreBadge(l.score)}</div><div class="nx"><span>${nx}</span><span style="flex:none">${ago(l.created)}</span></div></div>`}
+  const si=STAGES.findIndex(x=>x.id===l.stage);
+  return `<div class="kc ${l.fresh?'new':''}" ${isM()?'':'draggable="true"'} data-id="${l.id}" onclick="openLead(${l.id})"><div class="kh">${avatar(l.name)}<div style="min-width:0;flex:1"><div class="r1"><span class="nm">${esc(l.name)}</span><span class="val">${gbpk(l.value)}</span></div><div class="sv">${l.service} · ${l.area}</div></div></div><div class="prog">${STAGES.map((x,j)=>`<i class="${j<=si?(l.stage==='won'?'w':'f'):''}"></i>`).join('')}</div><div class="r3"><span class="tag"><span class="sdot" style="background:${s.c}"></span>${s.n}</span>${scoreBadge(l.score)}</div><div class="nx"><span>${nx}</span><span style="flex:none">${ago(l.created)}</span></div></div>`}
 function bindBoard(){const b=$('#board');if(!b)return;let dragId=null;
   b.querySelectorAll('.kc').forEach(c=>{c.ondragstart=e=>{dragId=+c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragId))}catch(x){}};c.ondragend=()=>{c.classList.remove('drag');b.querySelectorAll('.col').forEach(x=>x.classList.remove('over'))}});
   b.querySelectorAll('.col').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over')};col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=dragId||+e.dataTransfer.getData('text/plain');dragId=null;if(id)moveStage(id,col.dataset.st)}})}
@@ -742,9 +852,9 @@ V.leads=()=>{
   ls=[...ls].sort((a,b)=>{const va=a[lf.sort],vb=b[lf.sort];return (typeof va==='string'?va.localeCompare(vb):va-vb)*lf.dir});S.visible=ls.map(l=>l.id);
   const th=(k,l)=>`<th class="s" onclick="sortBy('${k}')">${l}${lf.sort===k?(lf.dir>0?' ↑':' ↓'):''}</th>`;
   const stTag=l=>{const st=stageOf(l.stage);return `<span class="tag"><span class="sdot" style="background:${st.c}"></span>${isM()?st.s:st.n}</span>`};
-  const body=isM()?(ls.map(l=>`<div class="lrow" onclick="openLead(${l.id})"><div class="avatar">${initials(l.name)}</div><div class="bd"><b>${esc(l.name)}</b><span>${l.service} · ${l.area}</span></div><div class="rt"><b>${gbpk(l.value)}</b>${stTag(l)}</div></div>`).join('')||'<div class="empty">No leads match that.</div>')
+  const body=isM()?(ls.map(l=>`<div class="lrow" onclick="openLead(${l.id})">${avatar(l.name)}<div class="bd"><b>${esc(l.name)}</b><span>${l.service} · ${l.area}</span></div><div class="rt"><b>${gbpk(l.value)}</b>${stTag(l)}</div></div>`).join('')||'<div class="empty">No leads match that.</div>')
    :`<div class="tscroll"><table><thead><tr><th style="width:40px"><button class="cb ${ls.length&&ls.every(l=>S.sel.has(l.id))?'on':''}" onclick="event.stopPropagation();selAll()" aria-label="Select all">${ic('check')}</button></th>${th('name','Lead')}${th('service','Service')}${th('stage','Stage')}${th('source','Source')}${th('value','Value')}${th('score','Score')}${th('created','Created')}</tr></thead><tbody>
-    ${ls.map(l=>`<tr class="ck ${S.sel.has(l.id)?'sel':''}" onclick="openLead(${l.id})"><td><button class="cb ${S.sel.has(l.id)?'on':''}" onclick="event.stopPropagation();selOne(${l.id})" aria-label="Select">${ic('check')}</button></td><td><div class="who"><div class="avatar">${initials(l.name)}</div><div><b>${esc(l.name)}</b><span>${l.area}</span></div></div></td><td>${l.service}</td><td>${stTag(l)}</td><td><span class="tag"><span class="sdot" style="background:${SRC[l.source].c}"></span>${SRC[l.source].n}</span></td><td><b>${gbp(l.value)}</b></td><td><div style="display:flex;align-items:center;gap:8px"><div class="mbar"><i style="width:${l.score}%"></i></div><span class="muted">${l.score}</span></div></td><td class="muted">${ago(l.created)}</td></tr>`).join('')||`<tr><td colspan="8" class="empty">No leads match that.</td></tr>`}
+    ${ls.map(l=>`<tr class="ck ${S.sel.has(l.id)?'sel':''}" onclick="openLead(${l.id})"><td><button class="cb ${S.sel.has(l.id)?'on':''}" onclick="event.stopPropagation();selOne(${l.id})" aria-label="Select">${ic('check')}</button></td><td><div class="who">${avatar(l.name)}<div><b>${esc(l.name)}</b><span>${l.area}</span></div></div></td><td>${l.service}</td><td>${stTag(l)}</td><td><span class="tag"><span class="sdot" style="background:${SRC[l.source].c}"></span>${SRC[l.source].n}</span></td><td><b>${gbp(l.value)}</b></td><td><div style="display:flex;align-items:center;gap:8px"><div class="mbar"><i style="width:${l.score}%"></i></div><span class="muted">${l.score}</span></div></td><td class="muted">${ago(l.created)}</td></tr>`).join('')||`<tr><td colspan="8" class="empty">No leads match that.</td></tr>`}
     </tbody></table></div>`;
   return `<div class="ph"><div><h1>Leads</h1><p>${S.leads.length} leads · ${S.leads.filter(l=>l.stage==='new').length} new and waiting on a reply</p></div><div class="acts hide-m"><button class="btn ghost" onclick="exportCSV()">Export CSV</button><button class="btn pri" onclick="openNewLead()">Add lead</button></div></div>
   <div class="card np fade"><div class="toolbar">
@@ -776,7 +886,7 @@ function renderDrawer(){
   const body=S.dtab==='timeline'?`<div class="tl">${tl.map(e=>`<div class="tli" style="--dc:${e.c}"><b>${e.h}</b> <span class="t">· ${ago(e.t)}</span>${e.b?(e.bub?`<div class="bub">${e.b}</div>`:`<p>${e.b}</p>`):''}</div>`).join('')}</div>`
    :S.dtab==='notes'?`<textarea class="note2" id="noteIn" placeholder="Add a note about ${esc(fn)}"></textarea><button class="btn pri sm" style="margin-top:8px" onclick="addNote()">Save note</button><div style="margin-top:16px">${l.notes.filter(n=>n.k==='note').map(n=>`<div class="row"><div class="bd"><b style="white-space:normal">${esc(n.x)}</b><span>${ago(n.t)}</span></div></div>`).join('')||'<p class="faint">No notes yet.</p>'}</div>`
    :`${autosOn.length?autosOn.map(a=>`<div class="row"><div class="bd"><b>${a.n}</b><span>${a.flow.join(' → ')}</span></div><span class="badge b-green">Running</span></div>`).join(''):'<p class="faint">No automations running at this stage.</p>'}`;
-  $('#drawer').innerHTML=`<div class="dh"><div class="r1"><div class="avatar">${initials(l.name)}</div><div style="min-width:0;flex:1"><h2>${esc(l.name)}</h2><div class="muted" style="font-size:13px">${l.service} · ${l.area} · ${s.n}</div></div><button class="iconbtn x" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div>
+  $('#drawer').innerHTML=`<div class="dh"><div class="r1">${avatar(l.name)}<div style="min-width:0;flex:1"><h2>${esc(l.name)}</h2><div class="muted" style="font-size:13px">${l.service} · ${l.area} · ${s.n}</div></div><button class="iconbtn x" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div>
   <div class="qa">${['Call','Text','AI reply','Email','Book visit','Send quote'].map(n=>`<button class="${n==='Send quote'&&['booked','contacted'].includes(l.stage)?'pri':''}" onclick="qa('${n}')">${n}</button>`).join('')}</div>
   <div class="dstats"><div><span>Job value</span><b>${gbp(l.value)}</b></div><div><span>Lead score</span><b>${l.score}/100</b></div><div><span>In funnel</span><b>${days} day${days>1?'s':''}</b></div></div>
   <div class="stagepick">${STAGES.map(st=>`<button class="${l.stage===st.id?'on':''}" onclick="moveStage(${l.id},'${st.id}')">${isM()?st.s:st.n}</button>`).join('')}</div>
@@ -791,7 +901,7 @@ function qa(n){const l=S.leads.find(x=>x.id===S.openLead);if(!l)return;const fn=
   else if(n==='Email')toast('Email draft opened for '+fn);
   else if(n==='Book visit'){l.notes.unshift({k:'msg',t:Date.now(),x:'Booking link sent: hs.link/book'});toast('Booking link texted to '+fn);renderDrawer()}
   else if(n==='Send quote')openQuote(l)}
-function openQuote(l){openModal(`<div class="mh"><h3>Send quote to ${esc(l.name.split(' ')[0])}</h3><button class="iconbtn" onclick="closeModalOnly()" aria-label="Close">${ic('x')}</button></div><div class="mb">
+function openQuote(l){openModal(`<div class="mh"><h3>Send quote to ${esc(l.name.split(' ')[0])}</h3><button class="iconbtn" onclick="closeModalOnly()" aria-label="Close">${ic('x')}</button></div><div class="minib">
   <div class="f2"><div class="field"><label>Job</label><input value="${l.service} · ${l.area}"></div><div class="field"><label>Amount (£)</label><input id="qAmt" type="number" inputmode="numeric" value="${l.value}"></div></div>
   <div class="field"><label>Message</label><input value="Hi ${esc(l.name.split(' ')[0])}, here's your quote. Any questions, just reply to this text."></div>
   <div class="hint">The quote follow-up chain starts automatically: day 2 text, day 5 email, day 9 call task. It stops when they reply.</div>
@@ -802,9 +912,9 @@ function sendQuote(id){const l=S.leads.find(x=>x.id===id);if(!l)return;const qe=
 V.inbox=()=>{
   if(S.convo>=S.convos.length)S.convo=0;const c=S.convos[S.convo];if(c&&(!isM()||S.mThread))c.unread=false;
   const last=x=>x.msgs.length?x.msgs[x.msgs.length-1]:['','No messages yet',0];const av=x=>x.name==='Unknown caller'?'?':initials(x.name);
-  const list=`<div class="clist">${S.convos.map((x,i)=>{const lm=last(x);return `<div class="ci ${i===S.convo&&!isM()?'on':''} ${x.unread?'unread':''}" onclick="openConvo(${i})"><div class="avatar">${av(x)}</div><div class="tt"><div class="r"><b>${esc(x.name)}</b><span class="faint" style="font-size:12px;flex:none">${lm[2]?ago(Date.now()-lm[2]*60e3):'now'}</span></div><div class="pv">${lm[0].startsWith('out')?'You: ':''}${esc(lm[1])}</div><div class="ch2">${x.ch}${x.ai?' · AI handling':''}</div></div>${x.unread?'<span class="udot"></span>':''}</div>`}).join('')}</div>`;
+  const list=`<div class="clist">${S.convos.map((x,i)=>{const lm=last(x);return `<div class="ci ${i===S.convo&&!isM()?'on':''} ${x.unread?'unread':''}" onclick="openConvo(${i})">${avatar(x.name)}<div class="tt"><div class="r"><b>${esc(x.name)}</b><span class="faint" style="font-size:12px;flex:none">${lm[2]?ago(Date.now()-lm[2]*60e3):'now'}</span></div><div class="pv">${lm[0].startsWith('out')?'You: ':''}${esc(lm[1])}</div><div class="ch2">${x.ch}${x.ai?' · AI handling':''}</div></div>${x.unread?'<span class="udot"></span>':''}</div>`}).join('')}</div>`;
   const lead=c&&S.leads.find(l=>l.name===c.name);
-  const thread=c?`<div class="thread"><div class="thh">${isM()?`<button class="iconbtn" onclick="S.mThread=false;render()" aria-label="Back">${ic('back')}</button>`:''}<div class="avatar">${av(c)}</div><div class="bd"><b>${esc(c.name)}</b><div class="faint" style="font-size:12px">${c.ch}${c.ai?' · AI handling':''}</div></div>${lead?`<button class="btn sm ghost" onclick="openLead(${lead.id})">View lead</button>`:''}</div>
+  const thread=c?`<div class="thread"><div class="thh">${isM()?`<button class="iconbtn" onclick="S.mThread=false;render()" aria-label="Back">${ic('back')}</button>`:''}${avatar(c.name)}<div class="bd"><b>${esc(c.name)}</b><div class="faint" style="font-size:12px">${c.ch}${c.ai?' · AI handling':''}</div></div>${lead?`<button class="btn sm ghost" onclick="openLead(${lead.id})">View lead</button>`:''}</div>
     <div class="msgs" id="msgs">${c.msgs.map(m=>m[0]==='sys'?`<div class="mt2">${esc(m[1])}</div>`:`<div class="m ${m[0]==='in'?'in':m[0]==='out-ai'?'ai':'out'}">${esc(m[1])}</div>${m[0]==='out-ai'?'<div class="mt2 r">Sent by AI assistant</div>':''}`).join('')||'<div class="mt2">Start the conversation below</div>'}</div>
     <div class="composer"><div class="sugg">${suggest(c).slice(0,isM()?2:3).map((s,i)=>`<button onclick="useSugg(${i})">${esc(s)}</button>`).join('')}</div>
     <div class="cin"><input id="msgIn" placeholder="Message ${esc(c.name.split(' ')[0])}" onkeydown="if(event.key==='Enter')sendMsg()" autocomplete="off"><button class="btn pri" onclick="sendMsg()">Send</button></div></div></div>`:'';
@@ -844,7 +954,7 @@ function placeEvents(){const wrap=$('#calwrap'),cal=$('#cal');if(!wrap||!cal)ret
   S.appts.forEach(a=>{const ci=a.d+1;if(ci<0||ci>5)return;const t=S.apptTypes[a.t];const el=document.createElement('div');el.className='ev';el.style.cssText=`left:${52+ci*colW+3}px;width:${colW-6}px;top:${hd+(a.h-8)*rowH+2}px;height:${a.len*rowH-4}px;background:${t.bg};border-color:${t.c}`;el.innerHTML=`<b>${a.who}</b>${a.len>.5?`<span>${t.n}</span>`:''}`;el.onclick=()=>apptClick(a.who,a.t);wrap.appendChild(el)});
   const n=new Date(),h=n.getHours()+n.getMinutes()/60;if(h>=8&&h<=18){const ln=document.createElement('div');ln.className='nowline';ln.style.cssText=`left:${52+colW}px;width:${colW}px;top:${hd+(h-8)*rowH}px`;wrap.appendChild(ln)}}
 function copyLink(){try{navigator.clipboard.writeText('https://hs.link/book').catch(()=>{})}catch(e){}toast('Booking link copied')}
-function openBook(){const ls=S.leads.filter(l=>['new','contacted','booked','quoted'].includes(l.stage));openModal(`<div class="mh"><h3>Book appointment</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="mb">
+function openBook(){const ls=S.leads.filter(l=>['new','contacted','booked','quoted'].includes(l.stage));openModal(`<div class="mh"><h3>Book appointment</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="minib">
   <div class="field"><label>Lead</label><select id="bkWho">${ls.map(l=>`<option value="${l.id}">${esc(l.name)} · ${l.service}</option>`).join('')}</select></div>
   <div class="f2"><div class="field"><label>Type</label><select id="bkT">${Object.entries(S.apptTypes).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('')}</select></div><div class="field"><label>Day</label><select id="bkD"><option value="0">Today</option><option value="1">Tomorrow</option><option value="2">In 2 days</option><option value="3">In 3 days</option><option value="4">In 4 days</option></select></div></div>
   <div class="f2"><div class="field"><label>Time</label><select id="bkH">${[9,10,11,12,13,14,15,16].map(h=>`<option value="${h}">${fmtH(h)}</option>`).join('')}</select></div><div class="field"><label>Length</label><select id="bkL"><option value=".5">30 mins</option><option value="1" selected>1 hour</option><option value="1.5">1.5 hours</option></select></div></div>
@@ -905,15 +1015,15 @@ V.reviews=()=>`<div class="ph"><div><h1>Reviews</h1><p>Every won job gets asked 
   <div class="grid g12"><div><div class="card fade"><div style="display:flex;align-items:flex-end;gap:12px"><span class="big">4.9</span><div><div class="stars">★★★★★</div><div class="faint" style="font-size:12.5px">186 Google reviews</div></div></div>
   <div style="margin-top:12px">${[[5,91],[4,7],[3,1],[2,1],[1,0]].map(([s,p])=>`<div class="sb" style="grid-template-columns:18px minmax(0,1fr) 34px;margin-top:7px"><span class="muted">${s}</span><div class="hbar" style="height:5px"><i style="width:${p}%;background:#C99A2E"></i></div><span class="muted" style="text-align:right">${p}%</span></div>`).join('')}</div></div>
   <div class="card fade mt"><div class="ch"><h3>Review funnel</h3><span class="sub">30 days</span></div>${[['Jobs won',47],['Requests sent',47],['Link clicked',39],['Review left',34]].map(([n,v],i)=>`<div style="margin-top:${i?12:0}px"><div style="display:flex;justify-content:space-between;font-size:13px"><span class="muted">${n}</span><b>${v}</b></div><div class="hbar" style="height:5px;margin-top:5px"><i style="width:${v/47*100}%;background:#9CC9B4"></i></div></div>`).join('')}<p class="faint" style="font-size:12.5px;margin-top:14px">72% leave a review once asked automatically.</p></div></div>
-  <div class="card fade"><div class="ch" style="margin-bottom:4px"><h3>Latest reviews</h3><span class="sub">Google</span></div>${S.reviews.map(r=>`<div class="rv"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">${initials(r.n)}</div><div style="flex:1;min-width:0"><b style="font-weight:500">${r.n}</b><div class="stars" style="font-size:12px">${'★'.repeat(r.s)}<span style="color:#E2E2DD">${'★'.repeat(5-r.s)}</span></div></div><span class="faint" style="font-size:12px;flex:none">${r.d}</span></div><p style="margin-top:8px;color:var(--ink2)">${r.t}</p><button class="link" style="margin-top:6px" onclick="toast('AI reply posted to Google')">Reply with AI</button></div>`).join('')}</div></div>`;
-function reqReview(){const won=S.leads.filter(l=>l.stage==='won');openModal(`<div class="mh"><h3>Request a review</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="mb"><div class="field"><label>Customer</label><select id="rvWho">${won.map(l=>`<option>${esc(l.name)}</option>`).join('')}</select></div><div class="field"><label>Message</label><input value="${esc(S.autos.find(a=>a.id==='rev').msg.replace('{first}','there'))}"></div><button class="btn pri full" onclick="sendReview()">Send request</button></div>`)}
+  <div class="card fade"><div class="ch" style="margin-bottom:4px"><h3>Latest reviews</h3><span class="sub">Google</span></div>${S.reviews.map(r=>`<div class="rv"><div style="display:flex;align-items:center;gap:10px">${avatar(r.n)}<div style="flex:1;min-width:0"><b style="font-weight:500">${r.n}</b><div class="stars" style="font-size:12px">${'★'.repeat(r.s)}<span style="color:#E2E2DD">${'★'.repeat(5-r.s)}</span></div></div><span class="faint" style="font-size:12px;flex:none">${r.d}</span></div><p style="margin-top:8px;color:var(--ink2)">${r.t}</p><button class="link" style="margin-top:6px" onclick="toast('AI reply posted to Google')">Reply with AI</button></div>`).join('')}</div></div>`;
+function reqReview(){const won=S.leads.filter(l=>l.stage==='won');openModal(`<div class="mh"><h3>Request a review</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="minib"><div class="field"><label>Customer</label><select id="rvWho">${won.map(l=>`<option>${esc(l.name)}</option>`).join('')}</select></div><div class="field"><label>Message</label><input value="${esc(S.autos.find(a=>a.id==='rev').msg.replace('{first}','there'))}"></div><button class="btn pri full" onclick="sendReview()">Send request</button></div>`)}
 function sendReview(){const w=$('#rvWho');const n=w&&w.value?w.value.split(' ')[0]:'them';closeAll();toast('Review request sent to '+n)}
 
 /* overlays */
 function openModal(h,wide,keepDrawer){const m=$('#modal');if(!keepDrawer){$('#drawer').classList.remove('show');S.openLead=null}$('#cmdk').classList.remove('show');$('#side').classList.remove('open');m.innerHTML=h;m.classList.toggle('wide',!!wide);m.scrollTop=0;m.classList.add('show');$('#scrim').classList.add('show')}
 function closeModalOnly(){$('#modal').classList.remove('show');if(!$('#drawer').classList.contains('show'))$('#scrim').classList.remove('show')}
 function closeAll(){['#drawer','#modal','#scrim','#cmdk'].forEach(s=>$(s).classList.remove('show'));$('#side').classList.remove('open');S.openLead=null}
-function openNewLead(){openModal(`<div class="mh"><h3>New lead</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="mb">
+function openNewLead(){openModal(`<div class="mh"><h3>New lead</h3><button class="iconbtn" onclick="closeAll()" aria-label="Close">${ic('x')}</button></div><div class="minib">
   <div class="f2"><div class="field"><label>Full name</label><input id="nlN" placeholder="e.g. Sarah Collins" autocomplete="off"></div><div class="field"><label>Phone</label><input id="nlP" placeholder="07..." inputmode="tel" autocomplete="off"></div></div>
   <div class="f2"><div class="field"><label>Service</label><select id="nlS">${Object.keys(SERV).map(s=>`<option>${s}</option>`).join('')}</select></div><div class="field"><label>Source</label><select id="nlSrc">${Object.keys(SRC).map(k=>`<option value="${k}">${SRC[k].n}</option>`).join('')}</select></div></div>
   <div class="f2"><div class="field"><label>Estimated value (£)</label><input id="nlV" type="number" inputmode="numeric" value="12000"></div><div class="field"><label>Area</label><select id="nlA">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select></div></div>
@@ -945,14 +1055,14 @@ function chaseQuotes(btn){const st=S.leads.filter(l=>l.stage==='quoted'&&l.quote
 function countUp(){document.querySelectorAll('#page [data-c]').forEach(el=>{const to=+el.dataset.c,f=el.dataset.f,t0=performance.now();const step=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=fmtv(to*e,f);if(p<1)requestAnimationFrame(step);else el.textContent=fmtv(to,f)};requestAnimationFrame(step)})}
 function render(){
   $('#page').innerHTML=V[S.view]();$('#mplus').style.display=isM()?'grid':'none';
-  if(S.view==='overview')lineChart($('#lchart'));
+  if(S.view==='overview'){lineChart($('#lchart'));heroChart($('#hchart'))}
   if(S.view==='pipeline'&&!isM())bindBoard();
   if(S.view==='leads'){const q=$('#lq');if(q)q.oninput=()=>{S.lf.q=q.value;const p=q.selectionStart;render();const n=$('#lq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}}
   if(S.view==='inbox')scrollMsgs();
   if(S.view==='calendar'&&!isM())placeEvents();
   if(S.anim){countUp();requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('#page [data-w]').forEach(i=>i.style.width=i.dataset.w);document.querySelectorAll('#page [data-h]').forEach(i=>i.style.height=i.dataset.h)}))}
   S.anim=false;renderNav()}
-let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.view==='overview')lineChart($('#lchart'));if(S.view==='calendar'&&!isM())placeEvents()},120)});
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.view==='overview'){lineChart($('#lchart'));heroChart($('#hchart'))}if(S.view==='calendar'&&!isM())placeEvents()},120)});
 const onMQ=()=>{closeAll();render()};mq.addEventListener?mq.addEventListener('change',onMQ):mq.addListener(onMQ);
 
 const LIVE=[
@@ -965,6 +1075,7 @@ let liveN=0;function liveTick(){try{const f=liveN%3===0?LIVE[0]:LIVE[1+Math.floo
 setTimeout(liveTick,7000);
 const h0=location.hash.slice(1);if(V[h0])S.view=h0;
 render();
+try{const m=document.getElementById('meav');m.insertAdjacentHTML('beforeend','<img src="'+FACE['James Harbour']+'" alt="" onerror="this.remove()">')}catch(e){}
 </script>
 </body>
 </html>
