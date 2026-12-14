@@ -446,7 +446,7 @@ const SP=Math.sin(.66),CP=Math.cos(.66),NI=[9,36,39];
 function size(){const r=stage.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);CW=r.width;CH2=r.height;cvs.width=Math.round(CW*dpr);cvs.height=Math.round(CH2*dpr)}
 if(window.ResizeObserver)new ResizeObserver(size).observe(stage);addEventListener('resize',size);size();
 const P=(x,y,z)=>{const xr=x*yc-z*ys,zr=x*ys+z*yc;return[cx+xr*sc,cy+(zr*SP-y*CP)*sc,zr]};
-function col(c,l=1,a=1,em=0){let r=c[0],gg=c[1],b=c[2];if(l<=1){r*=l;gg*=l;b*=l}else{const k=l-1;r+=(255-r)*k;gg+=(255-gg)*k;b+=(255-b)*k}const n=ST.night*(1-em)*.8;r+=(NI[0]-r)*n;gg+=(NI[1]-gg)*n;b+=(NI[2]-b)*n;return`rgba(${r|0},${gg|0},${b|0},${a})`}
+function col(c,l=1,a=1,em=0){let r=c[0],gg=c[1],b=c[2];if(l<=1){r*=l;gg*=l;b*=l}else{const k=l-1;r+=(255-r)*k;gg+=(255-gg)*k;b+=(255-b)*k}const n=ST.night*(1-em)*.66;r+=(NI[0]-r)*n;gg+=(NI[1]-gg)*n;b+=(NI[2]-b)*n;return`rgba(${r|0},${gg|0},${b|0},${a})`}
 function path(pts){g.beginPath();for(let i=0;i<pts.length;i++){const q=P(pts[i][0],pts[i][1],pts[i][2]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.closePath()}
 function fillP(pts,f,st){path(pts);g.fillStyle=f;g.fill();if(st){g.strokeStyle=st;g.lineWidth=1;g.stroke()}}
 const flat=(pg,y)=>pg.map(p=>[p[0],y,p[1]]);
