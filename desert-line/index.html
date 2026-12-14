@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #stage{position:fixed;inset:0;overflow:hidden;cursor:default}
 #box{position:absolute;left:50%;top:50%;will-change:transform}
 #box canvas,#box video{position:absolute;inset:0;width:100%;height:100%;display:block}
-#box video{object-fit:cover;opacity:0}
+#box video{object-fit:fill;opacity:0}
 #box video.on{opacity:1}
 #shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 70%,rgba(0,0,0,.30) 100%)}
 
@@ -148,7 +148,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <script>
 /* ======================= DATA ======================= */
 const MASTER = {"url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/d1fa03d3-c192-44ce-8a67-8c5a614a73e8.jpg", "w": 5736, "h": 2462};            // {url,w,h}
-const CARS   = {"std": {"rect": [1674.35, 1075.1, 2401.1, 1415.95], "tile": {"x": 1451.65, "y": 993.5, "w": 1172.15, "h": 503.2, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/ec2e5241-cf3f-4b24-a707-fc0d3b41b890.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/34b92fb3-dcf0-448b-9734-58398c9db0c0.mp4"}, "first": {"rect": [2439.35, 1075.1, 3157.6, 1415.95], "tile": {"x": 2219.2, "y": 996.9, "w": 1158.55, "h": 497.25, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/5a7c7fb4-6bef-4b60-ba72-bfa9bcd5a6b3.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/644708f1-b451-4134-94cd-a852058020ed.mp4"}, "suite": {"rect": [3205.2, 1075.1, 4121.5, 1415.95], "tile": {"x": 2924.7, "y": 928.9, "w": 1478.15, "h": 634.1, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/970aafab-ee1f-4e13-8c41-3ab64b36ef1d.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/7e52b278-a2e9-4b07-95d7-f30a2ee280c6.mp4"}};              // per class: rect [x0,y0,x1,y1] in master px, tile {x,y,w,h,url}, dive video url
+const CARS   = {"std": {"rect": [1674.35, 1075.1, 2401.1, 1415.95], "tile": {"x": 1451.65, "y": 993.5, "w": 1172.15, "h": 503.2, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/ec2e5241-cf3f-4b24-a707-fc0d3b41b890.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/4eb8cb8a-e74b-46c5-b55b-5ad4f79719a7.mp4"}, "first": {"rect": [2439.35, 1075.1, 3157.6, 1415.95], "tile": {"x": 2219.2, "y": 996.9, "w": 1158.55, "h": 497.25, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/5a7c7fb4-6bef-4b60-ba72-bfa9bcd5a6b3.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/29bca9a5-9302-4c4b-92db-bbf39ef9638a.mp4"}, "suite": {"rect": [3205.2, 1075.1, 4121.5, 1415.95], "tile": {"x": 2924.7, "y": 928.9, "w": 1478.15, "h": 634.1, "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/970aafab-ee1f-4e13-8c41-3ab64b36ef1d.jpg"}, "dive": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/532e31b7-185e-462e-bfee-c79a9edbb076.mp4"}};              // per class: rect [x0,y0,x1,y1] in master px, tile {x,y,w,h,url}, dive video url
 const INFO = {
   std:  {name:'Standard',   seat:'12A',     car:'C', price:'£89',  perks:['Linen seat facing a table','Window guaranteed','Free tea & coffee']},
   first:{name:'First',      seat:'4C',      car:'B', price:'£189', perks:['Leather armchair','Dinner served at seat','Lounge access']},
@@ -305,7 +305,7 @@ function drawMap(p){
     const R=CARS[sel].rect, x=(R[0]-sx)*k, y=(R[1]-sy)*k, w=(R[2]-R[0])*k, h=(R[3]-R[1])*k, rad=10*k;
     ctx.save();
     ctx.beginPath(); ctx.rect(0,0,W,H); rr(x-4*k,y-4*k,w+8*k,h+8*k,rad);
-    ctx.fillStyle=`rgba(14,10,6,${0.42*hl})`; ctx.fill('evenodd');
+    ctx.fillStyle=`rgba(14,10,6,${0.34*hl})`; ctx.fill('evenodd');
     ctx.beginPath(); rr(x-4*k,y-4*k,w+8*k,h+8*k,rad);
     ctx.lineWidth=Math.max(2,2.2*DPR); ctx.strokeStyle=`rgba(255,248,236,${0.95*hl})`;
     ctx.shadowColor=`rgba(255,214,160,${0.8*hl})`; ctx.shadowBlur=24*DPR; ctx.stroke();
