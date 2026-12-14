@@ -326,7 +326,9 @@ section{position:relative}
 .cta .ctas{display:flex;gap:10px;flex-wrap:wrap}
 footer{padding:70px 0 130px}
 .f-top{display:grid;gap:34px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.f-logo{width:180px}
+.f-logo{width:170px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.f-mark{width:58%;height:auto;display:block}
+.f-word{width:100%;height:auto;display:block}
 .f-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:14.5px}
 .f-cols h5{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .f-cols a,.f-cols p{display:block;color:var(--ink2);line-height:1.9}
@@ -864,7 +866,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
       <div class="sec-head rv"><span class="label">FAQ</span><h2>Questions<b>.</b></h2></div>
       <div class="fqs rv">
         <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke builds, luxury interiors and high-end commercial fit-outs.</p></div></div></div>
-        <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>We undertake residential construction projects across London, Hertfordshire and Buckinghamshire, including Northwood, Moor Park, Pinner, Ruislip, Stanmore, Harrow, Rickmansworth, Chorleywood, Radlett, Gerrards Cross, Beaconsfield and the Chalfonts.</p></div></div></div>
+        <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>We undertake residential construction projects across London, Hertfordshire and Buckinghamshire, including <a href="/quadra/areas/northwood/" style="text-decoration:underline;text-underline-offset:3px">Northwood</a>, <a href="/quadra/areas/moor-park/" style="text-decoration:underline;text-underline-offset:3px">Moor Park</a>, <a href="/quadra/areas/pinner/" style="text-decoration:underline;text-underline-offset:3px">Pinner</a>, <a href="/quadra/areas/ruislip/" style="text-decoration:underline;text-underline-offset:3px">Ruislip</a>, <a href="/quadra/areas/stanmore/" style="text-decoration:underline;text-underline-offset:3px">Stanmore</a>, <a href="/quadra/areas/harrow/" style="text-decoration:underline;text-underline-offset:3px">Harrow</a>, <a href="/quadra/areas/rickmansworth/" style="text-decoration:underline;text-underline-offset:3px">Rickmansworth</a>, <a href="/quadra/areas/chorleywood/" style="text-decoration:underline;text-underline-offset:3px">Chorleywood</a>, <a href="/quadra/areas/radlett/" style="text-decoration:underline;text-underline-offset:3px">Radlett</a>, <a href="/quadra/areas/gerrards-cross/" style="text-decoration:underline;text-underline-offset:3px">Gerrards Cross</a>, <a href="/quadra/areas/beaconsfield/" style="text-decoration:underline;text-underline-offset:3px">Beaconsfield</a> and <a href="/quadra/areas/the-chalfonts/" style="text-decoration:underline;text-underline-offset:3px">the Chalfonts</a>. <a href="/quadra/areas/" style="text-decoration:underline;text-underline-offset:3px">See all areas</a>.</p></div></div></div>
         <div class="fq"><button class="fq-h">Do you use your own team?<i></i></button><div class="fq-b"><div><p>Yes. We invest in our own highly trained in-house team, which gives us far more control over quality, consistency and the finish.</p></div></div></div>
         <div class="fq"><button class="fq-h">How much will my project cost?<i></i></button><div class="fq-b"><div><p>Every project is different. Once we have seen the site and understood what you want, we give you a detailed, itemised quotation rather than a rough square-foot guess.</p></div></div></div>
         <div class="fq"><button class="fq-h">How long will my project take?<i></i></button><div class="fq-b"><div><p>It depends on the size and complexity of the work. We agree a programme with you before anything starts and keep you updated throughout.</p></div></div></div>
@@ -889,8 +891,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <footer>
     <div class="wrap">
       <div class="f-top">
-        <svg class="f-logo" viewBox="60 60 1360 900" aria-label="Quadra">
-          <g transform="translate(237,-76)">
+        <div class="f-logo" aria-label="Quadra" role="img"><svg class="f-mark" viewBox="186 154 628 692" aria-hidden="true">
             <path fill="#29251f" d="M447.89,224.5c-159.04,23.1-249.31,130.03-255.75,277.52h89.73c-.67-140.77,38.15-247.96,166.03-277.52Z"/>
             <path fill="#655949" d="M537.08,766.89c-135.17,41.04-330.5-68.31-344.89-256.26h89.65c.38,165.41,93.25,282.96,255.25,256.26Z"/>
             <path fill="#605445" d="M689.61,510.63h87.19c-2.71,56.63-23.93,114.21-67.24,165.47l-34.85-36.81c8.27-42.93,13.7-86.56,14.9-128.66Z"/>
@@ -899,9 +900,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
             <rect fill="#2b2522" x="484.69" y="160.43" width="4.3" height="679.15"/>
             <path fill="#2b2522" d="M777.07,502.04c0,1.45,0,2.84-.06,4.29H192.15v-4.29h584.92Z"/>
             <path fill="#29251f" d="M777.07,502.04h-89.21c.38-29.99-1.64-59.53-6.31-87.44-.13-.63-.19-1.26-.32-1.89-7.51-46.97-22.35-87.57-47.35-119.38-.63-.95-1.39-1.83-2.15-2.72-21.46-26.33-50.13-46.47-87.63-58.9l-.44-.13c-16.86-4.61-35.35-7.07-55.68-7.07,11.3-.44,22.41-.13,33.33.82,0,0,4.61.51,6.69.76,19.26,2.15,37.75,6.44,55.56,12.56.13.06.19.06.32.13,110.92,36.93,187.69,138.07,193.19,263.26Z"/>
-          </g>
-          <svg x="86" y="770" width="1310" height="165" viewBox="40 74 1316 164" style="color:#26221c"><use href="#qw"/></svg>
-        </svg>
+          </svg><svg class="f-word" viewBox="40 74 1316 164" aria-hidden="true" style="color:#26221c"><use href="#qw"/></svg></div>
         <div class="f-cols">
           <div><h5>Contact</h5><a href="tel:+447457404088">07457 404088</a><a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a><a href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Instagram</a></div>
           <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
@@ -1097,14 +1096,14 @@ const C=[
 const AI=[KIT,REAR,HOUSE];
 const pv=document.getElementById('pv'),body=document.getElementById('pvBody'),backT=document.getElementById('pvBackT');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const ph=u=>`<div class="ph">${AI.includes(u)?'<span class="viz">Visualisation</span>':''}<img src="${u}" alt="" loading="lazy"></div>`;
+const ph=u=>`<div class="ph"><img src="${u}" alt="" loading="lazy"></div>`;
 let parent='';
 function home(){parent='';backT.textContent='Back to site';
  return `<div class="pv-head"><span class="label">Projects</span><h1>Our work<b>.</b></h1><p>A select portfolio of completed builds and the projects currently on site across London and the Home Counties.</p></div>
  <div class="pcs">${C.map(c=>`<a class="pc" href="#projects/${c.id}"><img src="${c.cover}" alt="" loading="lazy"><h3>${esc(c.n)}</h3><span>${c.p?c.p.length+' projects':'View gallery'} &rarr;</span></a>`).join('')}</div>`}
 function cat(c){parent='#projects';backT.textContent='All projects';
  let h=`<div class="pv-head"><span class="label">Projects</span><h1>${esc(c.n)}</h1></div>`;
- if(c.feat)h+=`<div class="feat"><span class="viz">Visualisation</span><img src="${c.feat}" alt=""></div>`;
+ if(c.feat)h+=`<div class="feat"><img src="${c.feat}" alt=""></div>`;
  if(c.p)h+=`<div class="pks">${c.p.map(id=>{const p=P[id];return `<a class="pk" href="#project/${id}"><div class="im"><img src="${p.img[0]}" alt="${esc(p.n)}" loading="lazy"></div><h3>${esc(p.n)}</h3><p>${esc(p.s)}</p></a>`}).join('')}</div>`;
  if(c.ph)h+=`<div class="pgrid">${c.ph.map(ph).join('')}</div>`;
  return h+`<div class="pv-end"><a class="nx" href="#projects"><small>Explore</small>All projects &rarr;</a><a class="btn btn-ink" href="#start">Start your project</a></div>`}
