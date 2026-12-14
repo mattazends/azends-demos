@@ -77,7 +77,7 @@ h2 b,h1 b{font-weight:500}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,.5) 0%,rgba(15,13,10,.32) 30%,rgba(15,13,10,.32) 65%,rgba(15,13,10,.6) 100%);pointer-events:none}
 .hero-c{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px}
 .hero-in{max-width:900px;transform:translateY(2vh)}
-.hero h1{font-size:clamp(30px,8.1vw,92px);font-weight:200;letter-spacing:-.045em;line-height:1.02;margin:0 0 20px}
+.hero h1{font-size:clamp(40px,10.4vw,104px);font-weight:200;letter-spacing:-.045em;line-height:1.02;margin:0 0 20px}
 .hero p.tag{font-size:clamp(18px,2.1vw,24px);font-weight:400;color:#fff;max-width:none;letter-spacing:-.01em}
 .hero p.where{margin-top:12px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.75);max-width:none}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
@@ -606,6 +606,7 @@ body.pv-lock{overflow:hidden}
   .pp-cover{margin:0 22px;height:78vh}
   .scope{padding:10px var(--pad) 50px}
 }
+.st-body{margin-top:26px;max-width:52ch;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -675,9 +676,8 @@ body.pv-lock{overflow:hidden}
   </div>
   <div class="hero-c" id="heroC">
     <div class="hero-in">
-      <h1><span class="ln"><span>Quadra Bespoke Homes</span></span><span class="ln"><span>&amp; Developments</span></span></h1>
+      <h1><span class="ln"><span>Bespoke Homes</span></span><span class="ln"><span>&amp; Developments.</span></span></h1>
       <p class="tag">Built on Legacy. Defined by Detail.</p>
-      <p class="where">Across London &amp; the Home Counties</p>
       <div class="ctas">
         <a href="#services" class="btn btn-line">Our services</a>
         <a href="#start" class="btn btn-white">Start your project</a>
@@ -816,7 +816,8 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <section class="statement">
     <div class="wrap">
       <span class="label rv">Since 1991</span>
-      <p class="big" id="statement" style="margin-top:20px">For us, it's not simply about delivering an exceptional home. It's about providing an equally exceptional construction experience.</p>
+      <p class="big" id="statement" style="margin-top:20px">Beyond construction. Beyond expectations.</p>
+      <p class="st-body rv">At Quadra Bespoke Homes &amp; Developments, we bring ambitious ideas to life. From individually crafted homes to distinctive residential developments, we take pride in the details, the quality of our work and the spaces we leave behind.</p>
       <a class="ig-link rv" href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Follow the builds on Instagram <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
   </section>
@@ -852,12 +853,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <div class="step"><span class="dot"></span><span class="n">03</span><h3>Considered build</h3><p>Our own in-house team on site, with dedicated project oversight and proactive problem-solving at every stage.</p></div>
         <div class="step"><span class="dot"></span><span class="n">04</span><h3>Handover &amp; beyond</h3><p>We hand over a home built to last, and we stay on hand long after the keys are yours.</p></div>
       </div>
-    
-      <div class="onsite rv">
-        <figure><img src="/quadra/m/site-roof.jpg" alt="Roof structure going up" loading="lazy"></figure>
-        <figure><img src="/quadra/m/site-brickwork.jpg" alt="Brickwork complete" loading="lazy"></figure>
-        <figure><img src="/quadra/m/site-insulation.jpg" alt="Floor insulation laid" loading="lazy"></figure>
-      </div>
+
     </div>
   </section>
 
@@ -1070,7 +1066,7 @@ document.querySelectorAll('.fq-h').forEach(b=>b.addEventListener('click',()=>{co
 <script>
 /* ---------- shuffle gallery ---------- */
 (()=>{const box=document.getElementById('shuf');if(!box)return;
-const pool=['open-plan','bathroom','house-front','bedroom','hallway','bathroom-niche','media-wall','int-fireplace','exterior-glazing','ext-rear','ext-garden','mandir-3','mandir-2','no210-2','no210-4','no210-1'].map(n=>'/quadra/m/'+n+'.jpg');
+const pool=['open-plan','bathroom','house-front','bedroom','hallway','bathroom-niche','media-wall','int-fireplace','exterior-glazing','ext-rear','ext-garden','mandir-3','mandir-2'].map(n=>'/quadra/m/'+n+'.jpg');
 for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
 const n=matchMedia('(min-width:900px)').matches?8:6,tiles=[];
 for(let i=0;i<n;i++){const d=document.createElement('div');d.className='sh';const im=new Image();im.alt='';im.decoding='async';im.loading='lazy';im.onload=()=>im.classList.add('on');im.src=pool.shift();d.appendChild(im);box.appendChild(d);tiles.push(d)}
