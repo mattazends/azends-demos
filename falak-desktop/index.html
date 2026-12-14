@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Desktop · Falak Developments | Residences, Penthouses and Villas in Dubai</title>
+<meta name="description" content="Falak designs and builds waterfront residences, penthouses and villas in Dubai. Private tours, clear payment plans and one team from reservation to handover.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2ea;--ink:#12202c;--soft:rgba(18,32,44,.62);--faint:rgba(18,32,44,.4);--line:rgba(18,32,44,.14);--mist:#ebe5d8;--bronze:#b08a57;--white:#fffdf9;
+  --ease:cubic-bezier(.22,1,.36,1);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{font-family:Outfit,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--paper);max-width:480px;margin:0 auto;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;position:relative}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{padding:0 26px}
+.cap{font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.cap i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--bronze);margin-right:10px;vertical-align:middle;transform:translateY(-1px)}
+.h2{font-size:40px;font-weight:200;line-height:1.04;letter-spacing:-.035em;margin-top:18px}
+.h2 b{font-weight:500}
+.lead{font-size:15px;line-height:1.7;color:var(--soft);margin-top:16px;max-width:330px}
+.sec{padding-top:104px;position:relative}
+.ch{pointer-events:none;user-select:none}
+[data-r]{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--dl,0ms)}
+[data-r].in{opacity:1;transform:none}
+[data-w] .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em 0;margin:0 -.06em -.14em 0}
+[data-w] .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+[data-w].in .w>span{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.02em;transition:transform .25s var(--ease),background .3s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.bi{background:var(--ink);color:var(--white)}
+.bw{background:var(--white);color:var(--ink)}
+.bo{border:1px solid var(--line);color:var(--ink)}
+.bg{border:1px solid rgba(255,255,255,.5);color:#fff}
+
+/* nav + hero */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 4px 14px}
+.nav .lg{width:112px;margin:-14px 0 -16px}
+.nav .btn{height:40px;padding:0 18px;font-size:12.5px}
+.hero{position:relative;margin:6px 10px 0;height:calc(100svh - 96px);min-height:540px;max-height:760px;border-radius:30px;overflow:hidden;background:#0c1620;color:#fff}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,26,.3) 0%,rgba(10,18,26,0) 28%,rgba(10,18,26,.12) 50%,rgba(10,18,26,.82) 100%)}
+.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 116px}
+.hc .cap{color:rgba(255,255,255,.82)}
+.h1{font-size:56px;font-weight:200;line-height:.98;letter-spacing:-.04em;margin-top:16px}
+.h1 b{font-weight:500}
+.hsub{font-size:15px;line-height:1.6;color:rgba(255,255,255,.84);margin-top:16px;max-width:300px}
+.hcta{display:flex;gap:10px;margin-top:22px}
+.hcta .btn:first-child{flex:1}
+.fd{opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--dl,0ms)}
+.go .fd{opacity:1;transform:none}
+
+/* sheet */
+.sheet{position:relative;z-index:3;background:var(--paper);border-radius:30px 30px 0 0;margin-top:-44px;padding-top:12px}
+.grab{width:36px;height:3px;border-radius:3px;background:var(--line);margin:0 auto}
+.dive{position:absolute;right:6px;top:-104px;width:170px;z-index:4;animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(9px) rotate(-2deg)}}
+.intro{padding:64px 26px 0}
+.intro p.big{font-size:30px;font-weight:200;line-height:1.18;letter-spacing:-.03em}
+.intro p.big b{font-weight:500}
+.gline{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--soft)}
+.gline b{color:var(--ink);font-weight:600}
+.s5{display:inline-flex;gap:1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 26px 0;border-top:1px solid var(--line)}
+.stats div{padding:22px 0 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+.stats b{display:block;font-size:36px;font-weight:200;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.stats b small{font-size:.45em;letter-spacing:0;color:var(--bronze);font-weight:500;margin-left:2px}
+.stats span{display:block;font-size:11.5px;line-height:1.4;color:var(--soft);margin-top:8px;padding-right:10px}
+.mq{overflow:hidden;white-space:nowrap;display:flex;margin-top:64px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mq div{display:flex;flex-shrink:0;animation:mq 46s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:22px;padding-left:22px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+.mq span:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--bronze)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* developments */
+.pin{position:absolute;right:14px;top:60px;width:112px}
+.dvs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 26px 10px;scrollbar-width:none}
+.dvs::-webkit-scrollbar{display:none}
+.dv{flex:0 0 80%;scroll-snap-align:center}
+.dv .im{display:block;position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--mist)}
+.dv .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.dv:hover .im img{transform:scale(1.04)}
+.dv .im span{position:absolute;left:14px;top:14px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;background:rgba(255,253,249,.92);color:var(--ink);padding:7px 12px;border-radius:999px}
+.dv .im span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--bronze);margin-right:8px;vertical-align:middle}
+.dv h3{font-size:26px;font-weight:300;letter-spacing:-.03em;margin-top:18px}
+.dv .loc{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:500;margin-top:6px}
+.dv p{font-size:14px;line-height:1.6;color:var(--soft);margin-top:10px}
+.dv .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.dv .ft b{font-size:17px;font-weight:400;color:var(--ink)}
+
+/* planner */
+.pl{margin:34px 12px 0;border-radius:30px;background:var(--white);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(18,32,44,.5);position:relative}
+.pl .key{position:absolute;right:14px;top:-88px;width:112px;z-index:3}
+.stage{position:relative;height:250px;border-radius:30px 30px 0 0;overflow:hidden;background:var(--mist)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease),transform 6s var(--ease);transform:scale(1.06)}
+.stage img.on{opacity:1;transform:none}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,26,0) 45%,rgba(10,18,26,.7))}
+.stage .tg{position:absolute;left:20px;right:20px;bottom:16px;z-index:2;color:#fff}
+.stage .tg b{display:block;font-size:24px;font-weight:300;letter-spacing:-.03em}
+.stage .tg span{font-size:12px;opacity:.85}
+.plb{padding:22px 20px 24px}
+.plb small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin:20px 0 10px}
+.plb small:first-child{margin-top:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{height:44px;border-radius:14px;border:1px solid var(--line);font-size:13px;font-weight:400;transition:all .4s var(--ease)}
+.seg button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row b{font-size:26px;font-weight:300;letter-spacing:-.03em}
+.row>span{font-size:12.5px;color:var(--soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);margin:18px 0 6px;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:1px solid var(--ink);box-shadow:0 4px 12px -4px rgba(18,32,44,.5);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--white);border:1px solid var(--ink)}
+.bar{display:flex;gap:3px;height:8px;margin-top:22px}
+.bar i{display:block;border-radius:8px;transition:flex-grow .7s var(--ease);min-width:6px}
+.bar i:nth-child(1){background:var(--ink)}.bar i:nth-child(2){background:var(--bronze)}.bar i:nth-child(3){background:var(--mist);box-shadow:inset 0 0 0 1px var(--line)}
+.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.legs div{font-size:11.5px;color:var(--soft);line-height:1.4}
+.legs b{display:block;font-size:16px;font-weight:400;color:var(--ink);letter-spacing:-.01em}
+.tot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.tot span{font-size:12px;color:var(--soft);line-height:1.5}
+.tot b{font-size:36px;font-weight:200;letter-spacing:-.04em;line-height:1}
+.gv{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--soft);transition:opacity .4s}
+.gv i{width:18px;height:18px;border-radius:50%;background:var(--bronze);display:grid;place-items:center;flex:none}
+.gv.no{opacity:.35}
+.plb .btn{width:100%;margin-top:18px}
+
+/* inside */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 26px 10px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gi2{flex:0 0 86%;scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3.4;background:var(--mist)}
+.gi2 img{width:100%;height:100%;object-fit:cover}
+.gi2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,26,0) 55%,rgba(10,18,26,.6))}
+.gi2 span{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;margin:34px 26px 0;border-top:1px solid var(--line)}
+.wy{padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.wy:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.wy:nth-child(even){padding-left:18px}
+.wy b{display:block;font-size:40px;font-weight:200;letter-spacing:-.04em;line-height:1}
+.wy span{display:block;font-size:13px;line-height:1.5;color:var(--soft);margin-top:10px}
+.arch{position:absolute;right:10px;top:74px;width:118px}
+
+/* steps */
+.ps{margin:30px 26px 0;border-top:1px solid var(--line)}
+.p{display:grid;grid-template-columns:52px 1fr;padding:24px 0;border-bottom:1px solid var(--line)}
+.p i{font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--bronze);font-weight:600;padding-top:6px}
+.p h3{font-size:22px;font-weight:300;letter-spacing:-.03em}
+.p p{font-size:14px;line-height:1.65;color:var(--soft);margin-top:6px}
+.p small{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
+
+/* reviews */
+.rv{margin:104px 10px 0;background:var(--ink);color:var(--white);border-radius:30px;padding:54px 24px 40px;position:relative;overflow:hidden}
+.rv .cap{color:rgba(255,255,255,.6)}
+.rv .big{display:flex;align-items:flex-end;gap:14px;margin-top:20px}
+.rv .big b{font-size:72px;font-weight:200;letter-spacing:-.05em;line-height:.85}
+.rv .big span{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.65);padding-bottom:4px}
+.rq{position:relative;min-height:240px;margin-top:34px}
+.rq article{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform 1s var(--ease);pointer-events:none}
+.rq article.on{opacity:1;transform:none;pointer-events:auto}
+.rq p{font-size:23px;font-weight:200;line-height:1.32;letter-spacing:-.02em}
+.rq .who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px}
+.rq .who b{display:block;font-weight:500}.rq .who span{color:rgba(255,255,255,.55);font-size:12px}
+.rq .who .gi{margin-left:auto;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.rn{display:flex;align-items:center;gap:8px;margin-top:22px}
+.rn i{flex:1;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.rn i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.rn i.on:after{animation:rfill 6s linear forwards}
+.rn i.dn:after{transform:none}
+@keyframes rfill{to{transform:none}}
+
+/* enquire */
+.en{margin:34px 12px 0;border-radius:30px;background:var(--white);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(18,32,44,.5);padding:26px 20px;position:relative}
+.en .st{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.en .st u{flex:1;height:1px;background:var(--line);position:relative;text-decoration:none}
+.en .st u:after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,.33));transition:transform .9s var(--ease)}
+.qs{display:none;margin-top:22px}.qs.on{display:block;animation:qin .8s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}}
+.qs h3{font-size:27px;font-weight:200;letter-spacing:-.035em}
+.qs h3 b{font-weight:500}
+.opt{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.opt button{display:flex;align-items:center;justify-content:space-between;height:58px;border-bottom:1px solid var(--line);font-size:16px;text-align:left;transition:padding .5s var(--ease)}
+.opt button:after{content:"";width:18px;height:18px;border-radius:50%;border:1px solid var(--line);transition:all .4s var(--ease)}
+.opt button.on{padding-left:8px;font-weight:500}
+.opt button.on:after{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--white)}
+.fi{display:block;width:100%;height:58px;border:0;border-bottom:1px solid var(--line);background:none;outline:0;font:inherit;font-size:16px;color:var(--ink);transition:border-color .3s;border-radius:0}
+.fi:focus{border-color:var(--ink)}
+.fi::placeholder{color:var(--faint)}
+.fi.err{border-color:var(--bronze)}
+.qb{display:flex;gap:10px;margin-top:22px}
+.qb .btn{flex:1}.qb .bk{flex:0 0 54px;padding:0}
+.fine{font-size:12px;color:var(--faint);text-align:center;margin-top:14px}
+.done{text-align:center;padding:4px 0 6px}
+.done img{width:190px;margin:-8px auto -6px}
+.done h3{margin-top:6px}
+.done p{font-size:14.5px;line-height:1.65;color:var(--soft);margin-top:10px}
+
+/* faq */
+.fq{margin:0 26px;border-bottom:1px solid var(--line)}
+.fq:first-child{border-top:1px solid var(--line)}
+.fq button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;text-align:left;font-size:17px;letter-spacing:-.01em}
+.fq button i{width:14px;height:14px;position:relative;flex-shrink:0}
+.fq button i:before,.fq button i:after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1px;background:var(--ink);transition:transform .6s var(--ease)}
+.fq button i:after{transform:rotate(90deg)}
+.fq.open button i:after{transform:none}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}.fq .a>div{overflow:hidden}
+.fq .a p{padding:0 30px 22px 0;font-size:14px;line-height:1.7;color:var(--soft)}
+
+/* end */
+.end{position:relative;margin:104px 10px 0;border-radius:30px;overflow:hidden;min-height:500px;display:flex;align-items:flex-end;color:#fff;background:#0c1620}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,26,.05),rgba(10,18,26,.82))}
+.end .c{position:relative;z-index:2;padding:26px 24px 28px;width:100%}
+.end .cap{color:rgba(255,255,255,.82)}
+.end .btn{width:100%;margin-top:10px}
+.end .btn:first-of-type{margin-top:24px}
+footer{padding:50px 26px calc(120px + var(--sab));text-align:center}
+footer img{width:190px;margin:0 auto}
+footer p{font-size:12.5px;line-height:1.8;color:var(--soft);margin-top:10px}
+.dock{position:fixed;left:50%;bottom:calc(14px + var(--sab));transform:translate(-50%,170%);z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,253,249,.94);box-shadow:0 0 0 1px var(--line),0 20px 40px -18px rgba(18,32,44,.5);transition:transform .9s var(--ease)}
+.dock.show{transform:translate(-50%,0)}
+.dock .btn{height:46px;padding:0 20px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],.fd{opacity:1!important;transform:none!important}[data-w] .w>span{transform:none!important}}
+.showall [data-r],.showall .fd,.showall [data-w] .w>span{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ===== laptop and desktop ===== */
+@media(min-width:960px){
+:root{--px:max(48px,calc(50vw - 580px))}
+body{max-width:none}
+.wrap{padding:0}
+.cap{font-size:12px}
+.h2{font-size:clamp(54px,5vw,72px)}
+.lead{font-size:17px;max-width:420px}
+.nav{padding:14px var(--px) 8px}
+.nav .lg{width:150px;margin:-18px 0 -20px}
+.nav .btn{height:46px;font-size:14px;padding:0 24px}
+.hero{margin:6px 24px 0;height:calc(100vh - 130px);max-height:880px;min-height:600px;border-radius:40px}
+.hero .ph{object-position:50% 50%}
+.hc{padding:0 calc(var(--px) - 24px) 110px}
+.h1{font-size:clamp(88px,8.4vw,132px)}
+.hsub{font-size:19px;max-width:440px}
+.hcta{max-width:440px;margin-top:30px}
+.sheet{border-radius:44px 44px 0 0;margin-top:-56px;padding-top:20px}
+.grab{display:none}
+.dive{right:calc(var(--px) + 10px);top:-168px;width:270px}
+.intro{padding:90px var(--px) 0}
+.intro p.big{font-size:clamp(44px,4.4vw,62px);max-width:940px}
+.gline{font-size:15px;margin-top:30px}
+.stats{margin:64px var(--px) 0}
+.stats div{padding-top:30px}.stats div+div{padding-left:30px}
+.stats b{font-size:68px}.stats span{font-size:14px}
+.mq{margin-top:96px;padding:24px 0}.mq span{font-size:13px}
+.sec{padding:150px var(--px) 0!important}
+.pin{right:var(--px);top:150px;width:170px}
+.dvs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;overflow:visible;padding:60px 0 10px}
+.dv h3{font-size:30px}
+.pl{margin:60px 0 0;display:grid;grid-template-columns:1.25fr 1fr;border-radius:40px}
+.pl .key{right:30px;top:-128px;width:160px}
+.stage{height:auto;min-height:620px;border-radius:40px 0 0 40px}
+.stage .tg{left:36px;bottom:32px}
+.stage .tg b{font-size:36px}.stage .tg span{font-size:14px}
+.plb{padding:40px 40px 44px}
+.gal{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:22px;overflow:visible;padding:60px 0 0;height:660px}
+.gi2{aspect-ratio:auto;border-radius:32px}
+.gi2:first-child{grid-row:1/3}
+.gi2 span{left:26px;bottom:24px;font-size:12px}
+.why{grid-template-columns:repeat(4,1fr);margin:60px 0 0}
+.wy{padding:34px 26px 0 0!important;border-bottom:0;border-right:0!important}
+.wy+.wy{padding-left:30px!important;border-left:1px solid var(--line)}
+.wy b{font-size:68px}.wy span{font-size:15px;max-width:230px}
+.arch{right:var(--px);top:140px;width:180px}
+.ps{margin:60px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;border-top:0}
+.p{display:block;border-top:1px solid var(--line);border-bottom:0;padding:26px 0 0}
+.p i{display:block;padding:0 0 16px}
+.p h3{font-size:25px}.p p{font-size:15px}
+.rv{margin:150px 24px 0;border-radius:40px;padding:90px calc(var(--px) - 24px) 80px;display:grid;grid-template-columns:.8fr 1.2fr;column-gap:80px}
+.rv .cap{grid-column:1}
+.rv .big{grid-column:1;align-self:start}
+.rv .big b{font-size:140px}.rv .big span{font-size:15px}
+.rq{grid-column:2;grid-row:1/3;margin-top:0;min-height:300px}
+.rq p{font-size:38px}
+.rq .who{font-size:15px}
+.rn{grid-column:2}
+#enquire{display:grid;grid-template-columns:1fr 540px;column-gap:90px;align-items:center}
+.en{margin:0;padding:40px 36px;border-radius:40px}
+#faq{display:grid;grid-template-columns:.8fr 1fr;column-gap:90px;align-items:start}
+#fqs{margin-top:0!important}
+.fq{margin:0}
+.fq button{font-size:20px;padding:26px 0}
+.fq .a p{font-size:16px}
+.end{margin:150px 24px 0;border-radius:40px;min-height:660px}
+.end .c{padding:60px calc(var(--px) - 24px)}
+.end .btn{width:auto;min-width:280px;margin:30px 10px 0 0!important}
+footer{padding:70px var(--px) 60px}
+footer img{width:230px}
+.dock{display:none}
+}
+
+/* ===== desktop edition kit ===== */
+.sheet{overflow:clip!important}
+.dnav{position:fixed;top:18px;left:50%;z-index:90;display:flex;align-items:center;gap:4px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--dn-bg);color:var(--dn-ink);border:var(--dn-bd);box-shadow:var(--dn-sh);font-size:15px;font-weight:600;translate:-50% -160%;transition:translate .7s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+.dnav.show{translate:-50% 0}
+.dnav b{font-weight:800;margin-right:18px;letter-spacing:-.01em;font-size:17px}
+.dnav a{padding:10px 14px;border-radius:999px;color:inherit;text-decoration:none;transition:background .25s}
+.dnav a:hover{background:var(--dn-hv)}
+.dnav a.cta{background:var(--dn-acc);color:var(--dn-acct);margin-left:10px;padding:12px 22px}
+.dbar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--dn-acc);transform-origin:left;transform:scaleX(0);z-index:95;display:block}
+.dcur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px;border-radius:50%;border:2px solid var(--dn-cur);pointer-events:none;z-index:999;transition:scale .3s,background .3s,opacity .3s;opacity:0}
+.dcur.on{opacity:1}.dcur.big{scale:1.8;background:var(--dn-curf)}
+.hpin-sec{padding-top:0!important;padding-bottom:0!important}
+.hpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:60px;align-items:center}
+.hpin h2,.hpin .h2{font-size:clamp(40px,3.5vw,56px)!important}
+.hpin>img{top:auto!important;bottom:9vh!important;left:0!important;right:auto!important;width:150px!important}
+.hpin-clip{overflow:hidden;margin-right:calc(var(--px)*-1);padding:60px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70px);mask-image:linear-gradient(90deg,transparent 0,#000 70px)}
+.hpin-row{display:flex!important;flex-wrap:nowrap!important;gap:34px!important;width:max-content!important;margin:0!important;padding:0 0 0 70px!important;overflow:visible!important;will-change:transform;grid-template-columns:none!important;grid-auto-flow:row!important}
+.hpin-row>*{flex:0 0 var(--cw,400px)!important;width:var(--cw,400px)}
+.hpin-hint{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.hpin-hint i{display:block;width:46px;height:2px;background:currentColor;transform-origin:left;animation:hh 1.6s ease-in-out infinite}
+@keyframes hh{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+:root{--dn-bg:#fffdf9;--dn-ink:#12202c;--dn-bd:1px solid rgba(18,32,44,.14);--dn-sh:0 24px 44px -26px rgba(18,32,44,.6);--dn-acc:#12202c;--dn-acct:#fffdf9;--dn-hv:#ebe5d8;--dn-cur:#12202c;--dn-curf:rgba(176,138,87,.2);--cw:500px}
+.hpin-row .dv .im{aspect-ratio:auto;height:min(520px,calc(100vh - 430px))}.dnav{font-weight:400;font-size:14.5px}.dnav b{font-weight:500;letter-spacing:.28em;font-size:13px}
+</style>
+</head>
+<body>
+<script>if(/[?&]all/.test(location.search))document.documentElement.classList.add('showall')</script>
+
+<nav class="nav"><a href="#top"><img class="lg" data-ch="logo" alt="Falak Developments"></a><a class="btn bo" href="#enquire">Enquire</a></nav>
+
+<header class="hero" id="top">
+  <img class="ph" data-ph="hero" alt="A Falak residential tower on the Dubai waterfront at dusk">
+  <div class="hc">
+    <div class="cap fd" style="--dl:200ms">Dubai · Since 2006</div>
+    <h1 class="h1" data-w><span>Homes above</span><br><b>the Gulf.</b></h1>
+    <p class="hsub fd" style="--dl:700ms">Waterfront residences, penthouses and villas, designed and built by one team in Dubai.</p>
+    <div class="hcta fd" style="--dl:850ms"><a href="#work" class="btn bw">View developments</a><a href="#plan" class="btn bg">Plan yours</a></div>
+  </div>
+</header>
+
+<main class="sheet">
+  <img class="dive ch" data-ch="fly" alt="">
+  <div class="grab"></div>
+  <section class="intro">
+    <div class="cap" data-r><i></i>Falak Developments</div>
+    <p class="big" data-w style="margin-top:20px"><span>We build a few addresses at a time.</span> <b>Each one is finished before we start the next.</b></p>
+    <div class="gline" data-r><span class="gi"></span><span class="s5"></span><span><b>4.9</b> from 318 Google reviews</span></div>
+  </section>
+  <div class="stats" data-r>
+    <div><b><span data-count="9.2" data-dec="1">0</span><small>bn</small></b><span>AED of homes delivered</span></div>
+    <div><b data-count="14">0</b><span>developments completed</span></div>
+    <div><b><span data-count="100">0</span><small>%</small></b><span>handed over on schedule</span></div>
+  </div>
+  <div class="mq" id="mq" aria-hidden="true"></div>
+
+  <section class="sec" id="work">
+    <img class="pin ch" data-ch="pin" data-r alt="">
+    <div class="wrap"><div class="cap" data-r><i></i>Current developments</div>
+    <h2 class="h2" data-w><span>Three places</span><br><b>to call home.</b></h2>
+    <p class="lead" data-r>Water, island or desert. Each one is a short drive from the city and a long way from the noise.</p></div>
+    <div class="dvs" id="dvs"></div>
+  </section>
+
+  <section class="sec" id="plan" style="padding-top:150px">
+    <div class="wrap"><div class="cap" data-r><i></i>The payment planner</div>
+    <h2 class="h2" data-w><span>See the numbers</span><br><b>before the call.</b></h2>
+    <p class="lead" data-r>Choose a home, a currency and how much you would like to put down. The plan redraws itself.</p></div>
+    <div class="pl" data-r>
+      <img class="key ch" data-ch="key" alt="">
+      <div class="stage" id="stage"><div class="tg"><b id="tgn"></b><span id="tgs"></span></div></div>
+      <div class="plb">
+        <small>Residence</small><div class="seg" id="res"></div>
+        <small>Outlook</small><div class="seg" id="view"></div>
+        <small>Currency</small><div class="seg" id="cur"></div>
+        <small>On booking</small><div class="row"><b><span id="dpv">20</span>%</b><span id="dpa"></span></div>
+        <input type="range" id="dp" min="10" max="50" step="5" value="20" aria-label="Booking payment percentage">
+        <div class="bar" id="bar"><i></i><i></i><i></i></div>
+        <div class="legs"><div><b id="l1"></b>on booking</div><div><b id="l2"></b>a month for 24 months</div><div><b id="l3"></b>on handover</div></div>
+        <div class="tot"><span>Guide price<br><span id="szs"></span></span><b id="pr"></b></div>
+        <div class="gv" id="gv"><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Qualifies for the 10-year Golden Visa</span></div>
+        <a href="#enquire" class="btn bi">Send me this plan</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="inside">
+    <div class="wrap"><div class="cap" data-r><i></i>Inside Marea</div>
+    <h2 class="h2" data-w><span>Quiet rooms,</span><br><b>long horizons.</b></h2></div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section class="sec" id="why">
+    <img class="arch ch" data-ch="arch" data-r alt="">
+    <div class="wrap"><div class="cap" data-r><i></i>Buying from abroad</div>
+    <h2 class="h2" data-w><span>Why Dubai,</span><br><b>in four lines.</b></h2></div>
+    <div class="why" data-r>
+      <div class="wy"><b>0%</b><span>Personal income tax on the rent you earn.</span></div>
+      <div class="wy"><b>10 yr</b><span>Golden Visa for homes from AED 2 million.</span></div>
+      <div class="wy"><b>100%</b><span>Freehold ownership for overseas buyers.</span></div>
+      <div class="wy"><b>Escrow</b><span>Every payment held in a regulated account.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap"><div class="cap" data-r><i></i>How it goes</div>
+    <h2 class="h2" data-w><span>Four steps.</span><br><b>One advisor.</b></h2></div>
+    <div class="ps" id="ps"></div>
+  </section>
+
+  <section class="rv" id="reviews">
+    <div class="cap"><i></i>Google reviews</div>
+    <div class="big"><b>4.9</b><span><span class="s5"></span><br>318 reviews on Google</span></div>
+    <div class="rq" id="rq"></div>
+    <div class="rn" id="rn"></div>
+  </section>
+
+  <section class="sec" id="enquire" style="padding-top:84px">
+    <div class="wrap"><div class="cap" data-r><i></i>Private enquiries</div>
+    <h2 class="h2" data-w><span>Three questions.</span><br><b>Then we talk.</b></h2>
+    <p class="lead" data-r>In Dubai, in London, or on a video call at a time that suits you.</p></div>
+    <div class="en" data-r>
+      <div class="st"><span id="stn">01 / 03</span><u id="stu"></u></div>
+      <div class="qs on" data-s="1"><h3>What are you <b>looking for?</b></h3><div class="opt" id="e1"></div></div>
+      <div class="qs" data-s="2"><h3>Where are you <b>based?</b></h3><div class="opt" id="e2"></div><div class="qb"><button class="btn bo bk" type="button" data-back aria-label="Back">←</button></div></div>
+      <div class="qs" data-s="3"><h3>How shall we <b>reach you?</b></h3>
+        <form id="qf" novalidate style="margin-top:8px"><input class="fi" id="fn" placeholder="Name" autocomplete="name"><input class="fi" id="fp" placeholder="Phone or WhatsApp" type="tel" inputmode="tel" autocomplete="tel"><input class="fi" id="fe" placeholder="Email" type="email" autocomplete="email">
+        <div class="qb"><button class="btn bo bk" type="button" data-back aria-label="Back">←</button><button class="btn bi" type="submit">Request a private tour</button></div></form>
+        <p class="fine">An advisor replies within one working day.</p></div>
+      <div class="qs" data-s="4"><div class="done"><img class="ch" data-ch="key" alt=""><h3 id="dh">Thank you.</h3><p id="dpt"></p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap"><div class="cap" data-r><i></i>Questions</div>
+    <h2 class="h2" data-w><span>Asked</span> <b>often.</b></h2></div>
+    <div id="fqs" style="margin-top:34px"></div>
+  </section>
+
+  <section class="end">
+    <img data-ph="end" alt="A private terrace over the Gulf at sunset" loading="lazy">
+    <div class="c"><div class="cap">Private tours every week</div>
+      <h2 class="h2" style="color:#fff" data-w><span>Come and stand</span><br><b>on the terrace.</b></h2>
+      <a href="#enquire" class="btn bw">Request a private tour</a><a href="tel:+97140000000" class="btn bg">Call +971 4 000 0000</a></div>
+  </section>
+  <footer><img data-ch="logo" alt="Falak Developments"><p>Falak Developments · Sales gallery, Dubai Harbour<br>Daily, 10am to 8pm · London office by appointment<br>© 2026 Falak Developments LLC.</p></footer>
+</main>
+
+<div class="dock" id="dock"><a class="btn bo" href="tel:+97140000000">Call</a><a class="btn bi" href="#enquire">Request a private tour</a></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* All photos and the falcon are hot-linked from Higgsfield. Save them into the repo (as compressed JPGs) before real use. */
+const HF='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_';
+const PH={hero:HF+'184129_1a0e0070-9e42-48b7-8d87-bb7c07dd62aa.png',tower:HF+'184131_95afc705-6345-41f0-8d53-03286aaceeb5.png',villas:HF+'184133_98c17d1a-a72f-4c67-a783-092be4024e8b.png',desert:HF+'184136_de681fb3-5f1a-4309-bf31-76622868f9e1.png',pent:HF+'184141_d2f5c73e-b874-4be7-ae3b-9a8f371bd03c.png',pool:HF+'184143_32b9f6a1-0dc0-4056-9f0d-4a9e16c92f70.png',lobby:HF+'184147_5b53439f-beb7-4e3d-8f8a-1bc6774896f5.png',end:HF+'184150_e0580024-28ca-4119-a961-7b0965f2a2bb.png'};
+const CH={logo:HF+'184127_9cd33fce-b50d-4825-bd76-252455179f65.png',fly:HF+'184230_023e2099-5412-494a-b068-8b9e29370953.png',key:HF+'184232_e9264812-5f45-408a-a666-9168849c8a6f.png',arch:HF+'184235_c41a231f-0166-4e85-9aa2-ac47b874b38d.png',pin:HF+'184238_e410b8bb-1f25-4a66-aab5-51e4e804339c.png'};
+$$('[data-ph]').forEach(i=>i.src=PH[i.dataset.ph]);
+/* knock out the flat background of the line art (skips art that is already transparent) */
+function cut(url){return new Promise(done=>{const im=new Image();im.crossOrigin='anonymous';im.onerror=()=>done(url);im.onload=()=>{try{const W=720,H=Math.round(W*im.height/im.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H),p=d.data;if(p[3]<16){done(url);return}const r0=p[0],g0=p[1],b0=p[2];
+  for(let i=0;i<p.length;i+=4){const df=Math.max(Math.abs(p[i]-r0),Math.abs(p[i+1]-g0),Math.abs(p[i+2]-b0));if(df<10)p[i+3]=0;else if(df<34){const a=(df-10)/24;p[i+3]=Math.round(255*a);p[i]=Math.round((p[i]-r0*(1-a))/a);p[i+1]=Math.round((p[i+1]-g0*(1-a))/a);p[i+2]=Math.round((p[i+2]-b0*(1-a))/a)}}
+  x.putImageData(d,0,0);done(c.toDataURL('image/png'))}catch(e){done(url)}};im.src=url})}
+const cache={};$$('[data-ch]').forEach(i=>{const k=i.dataset.ch;i.style.visibility='hidden';(cache[k]=cache[k]||cut(CH[k])).then(u=>{i.src=u;i.style.visibility=''})});
+
+const G='<svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
+const S5=Array(5).fill('<svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FBBC04"/></svg>').join('');
+const fill=()=>{$$('.gi').forEach(e=>e.innerHTML=G);$$('.s5').forEach(e=>e.innerHTML=S5)};
+
+/* word reveal */
+$$('[data-w]').forEach(el=>{let i=0;(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=t;w.append(s);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el)});
+function cnt(el){if(el._d)return;el._d=1;const to=+el.dataset.count,dec=+el.dataset.dec||0,t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1800)),e=1-Math.pow(1-k,4);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(cnt);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+requestAnimationFrame(()=>{document.body.classList.add('go');$('.h1').classList.add('in')});
+
+const M=['Dubai Land Department registered','Escrow protected','In-house construction','Ten-year structural warranty','Private client advisors','Handover on schedule'].map(t=>`<span>${t}</span>`).join('');
+$('#mq').innerHTML=`<div>${M}${M}</div><div>${M}${M}</div>`;
+
+/* developments */
+$('#dvs').innerHTML=[['tower','Now selling','Marea Tower','Dubai Harbour','One to four bedroom residences and six penthouses, every one facing the water.','AED 2.4m','Handover Q4 2027'],['villas','Launching','Sidra Bay','Palm Jebel Ali','Twenty-two beachfront villas, each with a private pool and its own stretch of sand.','AED 14.5m','Handover Q2 2028'],['desert','Final homes','Ghaf Reserve','Al Qudra','Low desert villas around a still lake, twenty-five minutes from Downtown.','AED 5.9m','Ready to move in']].map(([k,s,n,l,d,p,h])=>`<article class="dv"><a href="#enquire" class="im"><img loading="lazy" src="${PH[k]}" alt="${n}"><span><i></i>${s}</span></a><h3>${n}</h3><div class="loc">${l}</div><p>${d}</p><div class="ft"><span>From <b>${p}</b></span><span>${h}</span></div></article>`).join('');
+
+/* ===== payment planner (demo prices, demo exchange rates) ===== */
+const RES={apt:{n:'Apartment',t:'Marea Tower residence',s:'Two bedrooms · 1,420 sq ft',p:3200000,ph:'pool'},pen:{n:'Penthouse',t:'Marea Tower penthouse',s:'Four bedrooms · 4,850 sq ft',p:14800000,ph:'pent'},vil:{n:'Villa',t:'Sidra Bay villa',s:'Five bedrooms · 7,200 sq ft',p:18500000,ph:'villas'}};
+const VIEW={garden:['Garden',1],sky:['Skyline',1.04],sea:['Open sea',1.08]};
+const CUR={AED:['AED ',1],GBP:['£',4.95],USD:['$',3.6725],EUR:['€',4.25]};
+const st={res:'apt',view:'sea',cur:'AED',dp:20};
+const seg=(id,o,key,lab)=>{$(id).innerHTML=Object.keys(o).map(k=>`<button type="button" data-k="${k}">${lab(o[k],k)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){st[key]=b.dataset.k;plan()}}};
+seg('#res',RES,'res',v=>v.n);seg('#view',VIEW,'view',v=>v[0]);seg('#cur',CUR,'cur',(v,k)=>k);
+Object.values(RES).forEach(r=>{const i=new Image();i.src=PH[r.ph];i.alt='';i.dataset.k=r.ph;$('#stage').prepend(i)});
+const money=aed=>{const [sym,rate]=CUR[st.cur],v=aed/rate;return sym+(v>=1e6?(v/1e6).toFixed(2).replace(/\.?0+$/,'')+'m':Math.round(v/100)*100>=1e3?(Math.round(v/100)*100).toLocaleString('en-GB'):Math.round(v))};
+function plan(){const r=RES[st.res],price=Math.round(r.p*VIEW[st.view][1]/10000)*10000,b=st.dp,h=30,c=100-b-h;
+  [['#res',st.res],['#view',st.view],['#cur',st.cur]].forEach(([id,k])=>$$(id+' button').forEach(x=>x.classList.toggle('on',x.dataset.k===k)));
+  $$('#stage img').forEach(i=>i.classList.toggle('on',i.dataset.k===r.ph));
+  $('#tgn').textContent=r.t;$('#tgs').textContent=r.s+' · '+VIEW[st.view][0].toLowerCase()+' outlook';
+  $('#dpv').textContent=b;$('#dpa').textContent=money(price*b/100);
+  const bars=$$('#bar i');[b,c,h].forEach((v,i)=>bars[i].style.flexGrow=v);
+  $('#l1').textContent=money(price*b/100);$('#l2').textContent=money(price*c/100/24);$('#l3').textContent=money(price*h/100);
+  $('#pr').textContent=money(price);$('#szs').textContent=b+' / '+c+' / '+h+' plan';
+  $('#gv').classList.toggle('no',price<2000000)}
+$('#dp').oninput=e=>{st.dp=+e.target.value;plan()};plan();
+
+/* inside */
+$('#gal').innerHTML=[['pent','The penthouse living room'],['pool','The sky pool, level 41'],['lobby','The arrival lobby']].map(([k,t])=>`<figure class="gi2"><img loading="lazy" src="${PH[k]}" alt="${t}"><span>${t}</span></figure>`).join('');
+
+/* steps */
+$('#ps').innerHTML=[['Private tour','Walk the show residence in Dubai, or join a live video tour from wherever you are.','Day 1'],['Reserve','Choose your home and hold it with a booking payment into escrow.','Week 1'],['Contract and plan','Your sale agreement is registered with the Dubai Land Department and your plan begins.','Weeks 2 to 4'],['Handover','We inspect together, hand over the keys and can furnish or let the home for you.','On schedule']].map(([t,d,w],i)=>`<div class="p" data-r><i>0${i+1}</i><div><h3>${t}</h3><p>${d}</p><small>${w}</small></div></div>`).join('');
+
+/* reviews */
+const RV=[['We bought from London without flying out. Every payment and every milestone arrived exactly when they said it would.','Oliver & Hannah B.','Marea Tower, two bedroom'],['Handed over three weeks early. The finish is better than the show apartment, which I did not think was possible.','Faisal A.','Ghaf Reserve villa'],['One advisor from the first call to the keys. She even arranged the furniture and found our first tenant.','Sophie L.','Marea Tower, one bedroom'],['Our fourth home in Dubai and the first where nothing needed fixing after we moved in.','Dr R. Mehta','Sidra Bay villa']];
+$('#rq').innerHTML=RV.map(([q,n,w],i)=>`<article class="${i?'':'on'}"><p>"${q}"</p><div class="who"><span><b>${n}</b><span>${w}</span></span><span class="gi"></span></div></article>`).join('');
+$('#rn').innerHTML=RV.map(()=>'<i></i>').join('');
+let ri=0,rt;function rgo(i){ri=(i+RV.length)%RV.length;$$('#rq article').forEach((a,j)=>a.classList.toggle('on',j===ri));$$('#rn i').forEach((b,j)=>{b.classList.remove('on','dn');void b.offsetWidth;if(j<ri)b.classList.add('dn');if(j===ri)b.classList.add('on')});clearTimeout(rt);rt=setTimeout(()=>rgo(ri+1),6000)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();rgo(0)}},{threshold:.3}).observe($('#reviews'));
+$('#rq').onclick=()=>rgo(ri+1);
+
+/* enquiry (demo: nothing is sent) */
+const F={};let qs=1;
+const opts=(id,key,list)=>{$(id).innerHTML=list.map(t=>`<button type="button">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',$(id)).forEach(x=>x.classList.toggle('on',x===b));F[key]=b.textContent;setTimeout(()=>qgo(qs+1),380)}};
+opts('#e1','want',['An apartment','A penthouse','A villa','An investment']);opts('#e2','from',['The UAE','The United Kingdom','Europe','Somewhere else']);
+function qgo(i){qs=i;$$('.en .qs').forEach(q=>q.classList.toggle('on',+q.dataset.s===i));$('#stn').textContent=i>3?'Received':'0'+i+' / 03';$('#stu').style.setProperty('--p',Math.min(1,i/3))}
+$$('[data-back]').forEach(b=>b.onclick=()=>qgo(qs-1));
+$('#qf').onsubmit=e=>{e.preventDefault();let ok=true;[$('#fn'),$('#fp')].forEach(f=>{const bad=!f.value.trim();f.classList.toggle('err',bad);if(bad)ok=false});if(!ok)return;
+  /* TODO: post F + name, phone, email to the CRM webhook */
+  const nm=$('#fn').value.trim().split(' ')[0];$('#dh').innerHTML=`Thank you, <b>${nm.replace(/[<>&]/g,'')}.</b>`;$('#dpt').textContent='A private client advisor will be in touch within one working day to arrange your tour.';qgo(4)};
+
+/* faq */
+$('#fqs').innerHTML=[['Can I buy if I live outside the UAE?','Yes. Overseas buyers can own freehold property in Dubai\'s designated areas, and all three of our developments are in them. You do not need to be a resident.'],['What does it cost on top of the price?','Allow about 4% for the Dubai Land Department transfer fee, plus a small registration fee. We set every cost out in writing before you reserve.'],['How do the payment plans work?','A booking payment, instalments during construction and a final payment on handover. The planner above shows a typical split, and we can tailor it.'],['Is my money protected while you build?','Yes. Every payment goes into a regulated escrow account and is only released to us as construction milestones are certified.'],['Can you furnish and let the home for me?','We can. Our residences team furnishes, lets and manages homes for owners who live abroad.']].map(([q,a])=>`<div class="fq"><button type="button" aria-expanded="false">${q}<i></i></button><div class="a"><div><p>${a}</p></div></div></div>`).join('');
+$('#fqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentNode,o=!q.classList.contains('open');$$('#fqs .fq').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(o){q.classList.add('open');b.setAttribute('aria-expanded','true')}};
+
+fill();
+$$('[data-r],[data-w]').forEach(e=>{if(!e.classList.contains('h1'))io.observe(e)});
+const dock=$('#dock');addEventListener('scroll',()=>dock.classList.toggle('show',scrollY>520),{passive:true});
+</script>
+
+<script>
+/* desktop edition: floating nav, pinned sideways gallery, cursor and mascot motion */
+(()=>{const C={"name": "FALAK", "links": [["Developments", "#work"], ["Planner", "#plan"], ["Inside", "#inside"], ["Why Dubai", "#why"], ["Process", "#how"], ["Reviews", "#reviews"]], "cta": ["Enquire", "#enquire"], "pin": [["#work", "#dvs", ".wrap"]], "par": [[".dive", 30], [".pin", 14], [".arch", 14], [".pl .key", 12]], "mag": ".btn", "cards": ".dv,.gi2"},$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],E='cubic-bezier(.22,1,.36,1)',cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const n=document.createElement('nav');n.className='dnav';n.innerHTML=`<b>${C.name}</b>`+C.links.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')+`<a class="cta" href="${C.cta[1]}">${C.cta[0]}</a>`;document.body.append(n);
+const bar=document.createElement('i');bar.className='dbar';document.body.append(bar);
+const pins=[];C.pin.forEach(([ss,rs,hs])=>{const S=$(ss),R=$(rs);if(!S||!R)return;const H=$(hs,S),st=document.createElement('div'),cp=document.createElement('div');st.className='hpin';cp.className='hpin-clip';[...S.childNodes].forEach(c=>st.append(c));S.append(st);R.replaceWith(cp);cp.append(R);S.classList.add('hpin-sec');R.classList.add('hpin-row');if(H)H.insertAdjacentHTML('beforeend','<div class="hpin-hint"><i></i>Keep scrolling</div>');pins.push({S,R,cp,d:0})});
+const size=()=>pins.forEach(p=>{const pad=parseFloat(getComputedStyle(p.S).paddingRight)||0;p.d=Math.max(0,p.R.scrollWidth-(p.cp.clientWidth-pad));p.S.style.height=`calc(100vh + ${p.d}px)`});
+const onS=()=>{const y=scrollY;bar.style.transform=`scaleX(${cl(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))})`;n.classList.toggle('show',y>innerHeight*.7);pins.forEach(p=>{const r=p.S.getBoundingClientRect(),k=cl(-r.top/Math.max(1,p.S.offsetHeight-innerHeight));p.R.style.transform=`translate3d(${-k*p.d}px,0,0)`})};
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{size();onS()});addEventListener('load',()=>{size();onS()});setTimeout(()=>{size();onS()},600);setTimeout(()=>{size();onS()},2500);size();onS();
+if(matchMedia('(pointer:fine)').matches){
+  const cur=document.createElement('i');cur.className='dcur';document.body.append(cur);
+  let mx=0,my=0,sx=0,sy=0,px=innerWidth/2,py=innerHeight/2,qx=px,qy=py;const pars=C.par.flatMap(([s,d])=>$$(s).map(e=>[e,d])),mags=new Set();
+  addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;px=e.clientX;py=e.clientY;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('a,button,input,[data-tilt]'))});
+  document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
+  $$(C.mag).forEach(b=>{b._t=[0,0];b._c=[0,0];b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b._t=[(e.clientX-r.left-r.width/2)*.22,(e.clientY-r.top-r.height/2)*.3];mags.add(b)});b.addEventListener('mouseleave',()=>{b._t=[0,0]})});
+  $$(C.cards).forEach(el=>{el.dataset.tilt='';el.addEventListener('mouseenter',()=>el.animate({translate:'0 -12px',scale:'1.02'},{duration:450,fill:'forwards',easing:E}));el.addEventListener('mouseleave',()=>el.animate({translate:'0 0',scale:'1'},{duration:550,fill:'forwards',easing:E}))});
+  (function f(){sx+=(mx-sx)*.07;sy+=(my-sy)*.07;qx+=(px-qx)*.2;qy+=(py-qy)*.2;cur.style.transform=`translate3d(${qx}px,${qy}px,0)`;pars.forEach(([e,d])=>e.style.translate=`${(-sx*d).toFixed(2)}px ${(-sy*d).toFixed(2)}px`);mags.forEach(b=>{b._c[0]+=(b._t[0]-b._c[0])*.18;b._c[1]+=(b._t[1]-b._c[1])*.18;b.style.translate=`${b._c[0].toFixed(2)}px ${b._c[1].toFixed(2)}px`;if(Math.abs(b._c[0])+Math.abs(b._c[1])<.05&&!b._t[0]&&!b._t[1]){b.style.translate='';mags.delete(b)}});requestAnimationFrame(f)})();
+}})();
+</script>
+</body>
+</html>
