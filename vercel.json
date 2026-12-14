@@ -15,6 +15,10 @@
     {
       "source": "/the-archive/img/:path*",
       "destination": "https://thearchive.co.za/wp-content/uploads/:path*"
+    },
+    {
+      "source": "/desert-line/media/:path*",
+      "destination": "https://d2ol7oe51mr4n9.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/:path*"
     }
   ],
   "functions": {
