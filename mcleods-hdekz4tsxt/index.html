@@ -216,6 +216,8 @@ h2 b,h1 b{font-weight:600}
 .proj-info h3{font-size:clamp(26px,2.4vw,34px);font-weight:400;letter-spacing:-.02em}
 .proj-info p{color:var(--ink-2);font-size:16px}
 .pi-feat{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pi-loc{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:3px;margin-bottom:6px}
+.pi-loc svg{width:13px;height:13px;transition:transform .3s}.pi-loc:hover svg{transform:translateX(4px)}
 .pi-feat li{font-size:13px;padding:6px 10px;border-radius:4px;background:var(--bone);color:var(--ink-2)}
 .proj-info .btn{align-self:flex-start}
 .proj-main{display:flex;flex-direction:column;gap:22px;min-width:0}
@@ -369,13 +371,24 @@ h2 b,h1 b{font-weight:600}
 .rev .who span{color:var(--mute)}
 
 /* AREAS */
-.areas{padding:0 var(--pad) clamp(90px,11vw,150px);background:var(--paper)}
-.areas-in{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,6vw,100px);padding-top:70px;border-top:1px solid var(--line)}
-.areas h2{font-size:clamp(30px,3.4vw,52px);margin-top:18px}
-.area-list{display:grid;grid-template-columns:1fr 1fr}
-.area-list a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(20px,1.8vw,26px);font-weight:400;margin-right:28px;transition:padding .4s var(--ease)}
-.area-list a:hover{padding-left:10px}
-.area-list a svg{width:15px;height:15px;opacity:.5}
+.areas{padding:clamp(90px,11vw,150px) var(--pad);background:var(--paper);border-top:1px solid var(--line)}
+.areas-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px}
+.areas-top h2{margin-top:18px;max-width:14ch}
+.areas-top .lead{max-width:42ch;font-size:17px}
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(220px,22vw,320px);gap:14px}
+.ag{position:relative;border-radius:14px;overflow:hidden;color:#fff;background:#2a2e27}
+.ag.big{grid-column:span 2;grid-row:span 2}
+.ag:nth-child(6),.ag:nth-child(7){grid-column:span 2}
+.ag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ag:hover img{transform:scale(1.06)}
+.ag::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
+.ag-t{position:absolute;left:18px;bottom:16px;right:60px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.ag-t b{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.ag.big .ag-t b{font-size:34px}
+.ag-t small{font-size:13px;color:rgba(255,255,255,.8)}
+.ag-ar{position:absolute;right:16px;bottom:16px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease)}
+.ag-ar svg{width:14px;height:14px}
+.ag:hover .ag-ar{transform:rotate(-45deg)}
 
 /* CTA */
 .cta{position:relative;min-height:86vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1b1e1a}
@@ -497,9 +510,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
 
   .rev-grid{grid-template-columns:1fr}
   .rev,.rev+.rev{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .areas-in{grid-template-columns:1fr;padding-top:50px}
-  .area-list{grid-template-columns:1fr}
-  .area-list a{margin-right:0}
+  .areas-top{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:28px}
+  .area-grid{grid-template-columns:1fr 1fr;grid-auto-rows:46vw;gap:10px}
+  .ag.big{grid-column:span 2;grid-row:span 1}
+  .ag:nth-child(6),.ag:nth-child(7){grid-column:span 1}
+  .ag-t{left:12px;bottom:12px;right:12px}.ag-t b{font-size:17px}.ag.big .ag-t b{font-size:24px}
+  .ag-t small{font-size:11px}.ag-ar{display:none}
   .cta{min-height:90svh}
   .cta-in{grid-template-columns:1fr}
   .cta-side .btn{width:100%;justify-content:center}
@@ -573,9 +589,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
   .rev-top{margin-bottom:30px}
   .rev q,.rev:first-child q{font-size:20px;font-weight:400}
   /* areas */
-  .areas{padding-bottom:80px}
-  .area-list{grid-template-columns:1fr 1fr;column-gap:20px}
-  .area-list a{font-size:18px;padding:16px 0}
+  .areas{padding:80px var(--pad)}
   /* cta + footer */
   .cta{min-height:78svh}
   .cta h2{font-size:clamp(36px,10vw,48px)}
@@ -631,9 +645,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
     <a href="#projects">Projects</a>
     <a href="#process">Design process</a>
     <a href="#services">Services</a>
-    <a href="#work">Our work</a>
     <a href="#reviews">Reviews</a>
-    <a href="#areas">Areas</a>
+    <a href="#areas">Our work</a>
   </nav>
   <div class="nav-cta">
     <a class="tel" href="tel:07807744082">07807 744082</a>
@@ -864,6 +877,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
         <h3 id="piTitle"></h3>
         <p id="piDesc"></p>
         <ul class="pi-feat" id="piFeat"></ul>
+        <a class="pi-loc" id="piLoc" href="#"></a>
         <a class="btn btn-ink" href="#quote" id="piCta">Start your design <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       </div>
     </div>
@@ -987,17 +1001,17 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
         <span class="cnt">Scroll to explore →</span>
       </div>
       <div class="track" id="track">
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/a-built3.jpg" alt="Lit porcelain steps at night" loading="lazy"></div><div class="cap"><b>Lit steps</b><span>Terrace build</span></div></div>
-        <div class="card wide"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/h-built2.jpg" alt="Herringbone path and curved lawn from above" loading="lazy"></div><div class="cap"><b>Herringbone &amp; porcelain</b><span>From above</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/a-built4.jpg" alt="Pergola walkway lit at night" loading="lazy"></div><div class="cap"><b>Pergola walkway</b><span>Lighting</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/g-r05.jpg" alt="Long porcelain patio with dining area" loading="lazy"></div><div class="cap"><b>Porcelain dining terrace</b><span>Patios</span></div></div>
-                <div class="card wide"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p13.jpg" alt="Pergola with raised water feature" loading="lazy"></div><div class="cap"><b>Pergola &amp; raised pond</b><span>Outdoor living</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p8.jpg" alt="Seating area with fire table" loading="lazy"></div><div class="cap"><b>Fire table seating</b><span>Outdoor living</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p11.jpg" alt="Curved lawn with porcelain" loading="lazy"></div><div class="cap"><b>Curved lawn &amp; porcelain</b><span>Transformation</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p6.jpg" alt="Pergola and water feature" loading="lazy"></div><div class="cap"><b>Pergola &amp; water feature</b><span>Finishing touches</span></div></div>
-        <div class="card wide"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p9.jpg" alt="Block paved driveway" loading="lazy"></div><div class="cap"><b>Block paved driveway</b><span>Driveways</span></div></div>
-        <div class="card"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p12.jpg" alt="Large porcelain patio" loading="lazy"></div><div class="cap"><b>Porcelain &amp; turf</b><span>Transformation</span></div></div>
-        <div class="card wide"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p3.jpg" alt="Herringbone driveway" loading="lazy"></div><div class="cap"><b>Herringbone driveway</b><span>Driveways</span></div></div>
+        <a class="card" href="/mcleods-hdekz4tsxt/work/parkgate/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/a-built3.jpg" alt="Lit porcelain steps at night" loading="lazy"></div><div class="cap"><b>Lit steps</b><span>Parkgate →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/heswall/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/h-built2.jpg" alt="Herringbone path and curved lawn from above" loading="lazy"></div><div class="cap"><b>Herringbone &amp; porcelain</b><span>Heswall →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/ellesmere-port/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/l-ep2.jpg" alt="Pergola, lawn and sunken seating at dusk" loading="lazy"></div><div class="cap"><b>Pergola &amp; sunken seating</b><span>Ellesmere Port →</span></div></a>
+        <a class="card" href="/mcleods-hdekz4tsxt/work/parkgate/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/a-built4.jpg" alt="Pergola walkway lit at night" loading="lazy"></div><div class="cap"><b>Pergola walkway</b><span>Parkgate →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/chester/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/l-ch1.jpg" alt="Porcelain terrace and gravel garden" loading="lazy"></div><div class="cap"><b>Porcelain &amp; gravel garden</b><span>Chester →</span></div></a>
+        <a class="card" href="/mcleods-hdekz4tsxt/work/wirral/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p11.jpg" alt="Curved lawn with porcelain" loading="lazy"></div><div class="cap"><b>Curved lawn &amp; porcelain</b><span>Wirral →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/ellesmere-port/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p13.jpg" alt="Pergola with raised pond" loading="lazy"></div><div class="cap"><b>Pergola &amp; raised pond</b><span>Ellesmere Port →</span></div></a>
+        <a class="card" href="/mcleods-hdekz4tsxt/work/knutsford/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/p12.jpg" alt="Long porcelain patio with lit sleeper bed" loading="lazy"></div><div class="cap"><b>Porcelain &amp; turf</b><span>Knutsford →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/driveways/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/l-dw5.jpg" alt="Grey herringbone block driveway" loading="lazy"></div><div class="cap"><b>Herringbone driveway</b><span>Driveways →</span></div></a>
+        <a class="card" href="/mcleods-hdekz4tsxt/work/heswall/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/l-he2.jpg" alt="Porcelain path, lawn and seating area" loading="lazy"></div><div class="cap"><b>Path, lawn &amp; seating</b><span>Heswall →</span></div></a>
+        <a class="card wide" href="/mcleods-hdekz4tsxt/work/driveways/"><div class="ph"><img src="/mcleods-hdekz4tsxt/img/l-dw6.jpg" alt="Brindle block paved driveway with border" loading="lazy"></div><div class="cap"><b>Block paved driveway</b><span>Driveways →</span></div></a>
         <div class="end"><p>Yours could be next.</p><a class="btn btn-light" href="#quote">Start your garden <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a><a href="https://www.instagram.com/mcleods_landscapes" target="_blank" rel="noopener" style="font-size:14px;color:rgba(255,255,255,.6);text-decoration:underline">More on Instagram</a></div>
       </div>
     </div>
@@ -1021,16 +1035,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.65);padding:80px var(--pad)
 
 <!-- AREAS -->
 <section class="areas" id="areas">
-  <div class="areas-in">
-    <div><span class="eyebrow">Where we work</span><h2>Bespoke gardens across <b>Cheshire &amp; the Wirral.</b></h2><p class="lead" style="margin-top:18px;font-size:17px">Based in Great Sutton, Ellesmere Port. Not sure if we cover you? Just ask.</p></div>
-    <div class="area-list">
-      <a href="#quote">Wirral <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#quote">Chester <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#quote">Ellesmere Port <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#quote">Cheshire <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#quote">Heswall <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-      <a href="#quote">Prenton <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-    </div>
+  <div class="areas-top">
+    <div><span class="eyebrow">Our work by area</span><h2>Gardens across <b>Cheshire &amp; the Wirral.</b></h2></div>
+    <p class="lead">Pick a place to see the finished work, the photos and what went into it. Based in Great Sutton, Ellesmere Port. Not sure if we cover you? Just ask.</p>
+  </div>
+  <div class="area-grid">
+    <a class="ag big" href="/mcleods-hdekz4tsxt/work/parkgate/"><img src="/mcleods-hdekz4tsxt/img/a-built3.jpg" alt="Parkgate garden project" loading="lazy"><span class="ag-t"><b>Parkgate</b><small>Terrace, lit steps &amp; pergola</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/heswall/"><img src="/mcleods-hdekz4tsxt/img/h-after.jpg" alt="Heswall garden project" loading="lazy"><span class="ag-t"><b>Heswall</b><small>Herringbone path &amp; lawn</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/ellesmere-port/"><img src="/mcleods-hdekz4tsxt/img/p8.jpg" alt="Ellesmere Port garden project" loading="lazy"><span class="ag-t"><b>Ellesmere Port</b><small>Sunken seating &amp; pergola</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/chester/"><img src="/mcleods-hdekz4tsxt/img/l-ch2.jpg" alt="Chester garden project" loading="lazy"><span class="ag-t"><b>Chester</b><small>Porcelain &amp; gravel garden</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/wirral/"><img src="/mcleods-hdekz4tsxt/img/k-after.jpg" alt="Wirral garden project" loading="lazy"><span class="ag-t"><b>Wirral</b><small>Porcelain terraces &amp; lawns</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/knutsford/"><img src="/mcleods-hdekz4tsxt/img/p12.jpg" alt="Knutsford garden project" loading="lazy"><span class="ag-t"><b>Knutsford</b><small>Long porcelain patio</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
+    <a class="ag" href="/mcleods-hdekz4tsxt/work/driveways/"><img src="/mcleods-hdekz4tsxt/img/l-dw4.jpg" alt="Driveways garden project" loading="lazy"><span class="ag-t"><b>Driveways</b><small>Block paving across the area</small></span><span class="ag-ar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></a>
   </div>
 </section>
 
@@ -1161,17 +1177,17 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
 /* PROJECTS */
 const P=[
- {n:'Raised terrace & lit steps',s:'Completed',d:'A sloping lawn turned into a level porcelain terrace with wide lit steps, dark clad retaining walls and a pergola walkway. Planned in 2D, signed off in 3D, then built by our own team.',f:['Porcelain terrace','Lit steps','Clad retaining walls','Pergola walkway'],ba:['/mcleods-hdekz4tsxt/img/a-before.jpg','/mcleods-hdekz4tsxt/img/a-after.jpg',1086/1448,'Completed'],
+ {n:'Raised terrace & lit steps',s:'Completed',loc:['Parkgate','/mcleods-hdekz4tsxt/work/parkgate/'],d:'A sloping lawn turned into a level porcelain terrace with wide lit steps, dark clad retaining walls and a pergola walkway. Planned in 2D, signed off in 3D, then built by our own team.',f:['Porcelain terrace','Lit steps','Clad retaining walls','Pergola walkway'],ba:['/mcleods-hdekz4tsxt/img/a-before.jpg','/mcleods-hdekz4tsxt/img/a-after.jpg',1086/1448,'Completed'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/a-before.jpg'],['2D plan','Concept layout','/mcleods-hdekz4tsxt/img/a-plan.jpg'],['3D design','Aerial, evening','/mcleods-hdekz4tsxt/img/a-3d4.jpg'],['3D design','Aerial, day','/mcleods-hdekz4tsxt/img/a-3d1.jpg'],['3D design','Steps at dusk','/mcleods-hdekz4tsxt/img/a-3d2.jpg'],['3D design','Pergola walkway','/mcleods-hdekz4tsxt/img/a-3d3.jpg'],['Completed','The terrace','/mcleods-hdekz4tsxt/img/a-after.jpg'],['Completed','Steps & walls','/mcleods-hdekz4tsxt/img/a-built2.jpg'],['Completed','Lit steps','/mcleods-hdekz4tsxt/img/a-built3.jpg'],['Completed','Pergola at night','/mcleods-hdekz4tsxt/img/a-built4.jpg']]},
  {n:'Courtyard garden',s:'Design',d:'A plain lawn reimagined as an entertaining garden: corten steel planters, a pergola lounge, an outdoor kitchen and soft perennial planting, all shown in 3D before work begins.',f:['Corten planters','Pergola lounge','Outdoor kitchen','Porcelain paving'],ba:['/mcleods-hdekz4tsxt/img/c-before.jpg','/mcleods-hdekz4tsxt/img/c-design.jpg',1672/941,'3D design'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/c-before.jpg'],['3D design','From the house','/mcleods-hdekz4tsxt/img/c-design.jpg'],['3D design','Pergola lounge','/mcleods-hdekz4tsxt/img/c-d2.jpg'],['3D design','Water bowl','/mcleods-hdekz4tsxt/img/c-d3.jpg'],['3D design','Aerial view','/mcleods-hdekz4tsxt/img/c-d4.jpg'],['3D design','Side terrace','/mcleods-hdekz4tsxt/img/c-d5.jpg'],['3D design','Under the pergola','/mcleods-hdekz4tsxt/img/c-d6.jpg'],['3D design','Wide view','/mcleods-hdekz4tsxt/img/c-d7.jpg']]},
- {n:'Driveway & front path',s:'Design',d:'Most firms quote a driveway from a tape measure. We design it first: herringbone block paving, a planted border and low path lights, so you can see it day and night before a single block is laid.',f:['Herringbone block paving','Planted border','Path lighting'],ba:['/mcleods-hdekz4tsxt/img/v-before.jpg','/mcleods-hdekz4tsxt/img/v-design.jpg',941/1672,'3D design'],
+ {n:'Driveway & front path',s:'Design',loc:['Driveways we\'ve built','/mcleods-hdekz4tsxt/work/driveways/'],d:'Most firms quote a driveway from a tape measure. We design it first: herringbone block paving, a planted border and low path lights, so you can see it day and night before a single block is laid.',f:['Herringbone block paving','Planted border','Path lighting'],ba:['/mcleods-hdekz4tsxt/img/v-before.jpg','/mcleods-hdekz4tsxt/img/v-design.jpg',941/1672,'3D design'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/v-before.jpg'],['3D design','Street view','/mcleods-hdekz4tsxt/img/v-design.jpg'],['3D design','Front path','/mcleods-hdekz4tsxt/img/v-design2.jpg'],['3D design','Evening','/mcleods-hdekz4tsxt/img/v-design3.jpg']]},
  {n:'Contemporary garden',s:'Design',d:'A full concept design: limestone slab paths, Cotswold gravel planting, a lawn, a bioclimatic pergola and a corten water bowl. Measured 2D plans and sketches first, then realistic 3D scenes.',f:['Limestone paving','Gravel planting','Bioclimatic pergola','Water bowl'],ba:['/mcleods-hdekz4tsxt/img/w-before.jpg','/mcleods-hdekz4tsxt/img/w-design.jpg',1439/1032,'3D design'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/w-before.jpg'],['2D plan','Concept design','/mcleods-hdekz4tsxt/img/w-plan.jpg'],['Sketches','Early visuals','/mcleods-hdekz4tsxt/img/w-sketch.jpg'],['3D design','Stepping stone path','/mcleods-hdekz4tsxt/img/w-design.jpg'],['3D design','Gravel garden','/mcleods-hdekz4tsxt/img/w-d2.jpg'],['3D design','At sunset','/mcleods-hdekz4tsxt/img/w-d3.jpg']]},
- {n:'Herringbone path & lawn',s:'Completed',d:'A tired lawn and cracked path replaced with a porcelain patio, a herringbone brick path, raised sleeper beds and soft lighting for long evenings.',f:['Porcelain patio','Herringbone path','Sleeper beds','Garden lighting'],ba:['/mcleods-hdekz4tsxt/img/h-before.jpg','/mcleods-hdekz4tsxt/img/h-after.jpg',1086/1448,'Completed'],
+ {n:'Herringbone path & lawn',s:'Completed',loc:['Heswall','/mcleods-hdekz4tsxt/work/heswall/'],d:'A tired lawn and cracked path replaced with a porcelain patio, a herringbone brick path, raised sleeper beds and soft lighting for long evenings.',f:['Porcelain patio','Herringbone path','Sleeper beds','Garden lighting'],ba:['/mcleods-hdekz4tsxt/img/h-before.jpg','/mcleods-hdekz4tsxt/img/h-after.jpg',1086/1448,'Completed'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/h-before.jpg'],['Completed','At dusk','/mcleods-hdekz4tsxt/img/h-after.jpg']]},
- {n:'Porcelain terrace & curved path',s:'Completed',d:'Old slabs and a muddy lawn replaced with a large porcelain terrace, brick-edged steps and a sweeping curved path through the new lawn.',f:['Porcelain terrace','Brick-edged steps','Curved path','New lawn'],ba:['/mcleods-hdekz4tsxt/img/k-before.jpg','/mcleods-hdekz4tsxt/img/k-after.jpg',1086/1448,'Completed'],
+ {n:'Porcelain terrace & curved path',s:'Completed',loc:['Wirral','/mcleods-hdekz4tsxt/work/wirral/'],d:'Old slabs and a muddy lawn replaced with a large porcelain terrace, brick-edged steps and a sweeping curved path through the new lawn.',f:['Porcelain terrace','Brick-edged steps','Curved path','New lawn'],ba:['/mcleods-hdekz4tsxt/img/k-before.jpg','/mcleods-hdekz4tsxt/img/k-after.jpg',1086/1448,'Completed'],
   j:[ ['Before','visualised','/mcleods-hdekz4tsxt/img/k-before.jpg'],['Completed','The finished garden','/mcleods-hdekz4tsxt/img/k-after.jpg']]}
 ];
 const pList=$('#projList'),ba=$('#ba'),baArea=$('#baArea');let pi=0,ratio=1;
@@ -1183,7 +1199,7 @@ function showP(i){pi=i;const p=P[i];$$('.pl').forEach((b,k)=>b.classList.toggle(
     $('#baBefore').src=p.ba[0];$('#baAfter').src=p.ba[1];ratio=p.ba[2];$('#baAfterTag').textContent=p.ba[3];fitBA();setX(50);ba.classList.remove('fade')},250);
   $('#piStatus').textContent=p.s==='Completed'?'Completed project':'Design stage';$('#piTitle').textContent=p.n;$('#piDesc').textContent=p.d;
   $('#piFeat').innerHTML=p.f.map(x=>`<li>${x}</li>`).join('');$('#piCta').firstChild.textContent=p.s==='Completed'?'Start your garden ':'Start your design ';
-  $('#jCount').textContent=p.j.length+' stages';
+  $('#jCount').textContent=p.j.length+' stages';const pl=$('#piLoc');if(p.loc){pl.style.display='';pl.href=p.loc[1];pl.innerHTML=(p.s==='Completed'?'See the full '+p.loc[0]+' project':'See '+p.loc[0].charAt(0).toLowerCase()+p.loc[0].slice(1))+' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg>'}else{pl.style.display='none'}
   $('#journey').innerHTML=p.j.map((s,k)=>`<button class="jt" data-k="${k}"><span class="im" data-step="${k+1}"><img src="${s[2]}" alt="${s[0]}" loading="lazy"></span><span class="st">${s[0]}<small>${s[1]}</small></span></button>`).join('');
   $$('#journey .jt').forEach(b=>b.onclick=()=>openLB(+b.dataset.k));
   if(mob()){const b=$$('.pl')[i];pList.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}
