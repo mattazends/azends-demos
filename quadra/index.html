@@ -551,7 +551,7 @@ footer{padding:70px 0 130px}
 .pv{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s var(--ease2),visibility 0s .8s}
 .pv.open{transform:none;visibility:visible;transition:transform .8s var(--ease2),visibility 0s}
 body.pv-lock{overflow:hidden}
-.pv-bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;padding:0 var(--pad);background:rgba(244,241,235,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pv-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 var(--pad);background:rgba(244,241,235,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .pv-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400;justify-self:start}
 .pv-back svg{width:16px;height:16px}
 .pv-t{display:none;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -595,6 +595,7 @@ body.pv-lock{overflow:hidden}
 @media(min-width:900px){
   .pv-bar{height:70px}
   .pv-t{display:block}
+  .pv-bar{display:grid;grid-template-columns:1fr auto 1fr}
   .pv-head{padding:70px var(--pad) 44px}
   .pcs{grid-template-columns:1fr 1fr;gap:14px;padding:0 22px}
   .pc{min-height:66vh;padding:40px}
