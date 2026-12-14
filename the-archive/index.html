@@ -226,7 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 .t-copy .h2{margin:16px 0 16px}
 .t-copy p{color:rgba(243,240,234,.8);margin-bottom:24px}
 .t-top{position:absolute;top:12vh;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;z-index:3}
-.t-shade{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none;opacity:0;transition:opacity .8s}
+.t-shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88)),linear-gradient(90deg,rgba(0,0,0,.6),transparent 55%);pointer-events:none;opacity:0;transition:opacity .8s}
 #torch.lit .t-shade{opacity:1}
 
 /* APPROACH */
@@ -527,7 +527,7 @@ footer{padding:0 var(--pad) 30px}
   <div class="t-img"><img id="timg" src="https://thearchive.co.za/wp-content/uploads/2024/06/Archive-Simon-2023-6-scaled.jpg" alt="The Archive showroom full of cars"></div>
   <div class="t-dark"></div>
   <div class="t-glow"></div>
-  <div class="hot" data-fx=".2" data-fy=".72"><i></i><span>Dinner parties</span></div>
+  <div class="hot" data-fx=".44" data-fy=".52"><i></i><span>Dinner parties</span></div>
   <div class="hot" data-fx=".6" data-fy=".68"><i></i><span>Film shoots</span></div>
   <div class="hot" data-fx=".26" data-fy=".4"><i></i><span>Corporate meetings</span></div>
   <div class="hot" data-fx=".8" data-fy=".42"><i></i><span>The showroom floor</span></div>
@@ -811,7 +811,7 @@ const table=$('#table'),pcs=$$('.pc');let TW=0,TH=0,Z=10,dropped=false;
 const S=pcs.map(el=>({el,x:0,y:-400,vx:0,vy:0,r:0,vr:0,w:0,h:0,drag:false,ox:0,oy:0,lx:0,ly:0}));
 const tsize=()=>{TW=table.clientWidth;TH=table.clientHeight;S.forEach(s=>{s.w=s.el.offsetWidth;s.h=s.el.offsetHeight})};
 tsize();addEventListener('resize',tsize);addEventListener('load',tsize);
-function drop(){tsize();S.forEach((s,i)=>{s.x=Math.random()*(TW-s.w);s.y=-s.h-Math.random()*300;s.vx=(Math.random()-.5)*6;s.vy=14+Math.random()*10;s.r=(Math.random()-.5)*40;s.vr=(Math.random()-.5)*6;s.el.style.zIndex=++Z;s.fall=true;s.ty=Math.random()*(TH-s.h)})}
+function drop(){tsize();const w0=S[0].w,h0=S[0].h,cols=Math.max(2,Math.round(TW/(w0*1.05))),rows=Math.ceil(S.length/cols);S.forEach((s,i)=>{const cx=(i%cols)/(cols-1),cy=Math.floor(i/cols)/Math.max(1,rows-1);s.x=Math.max(0,Math.min(TW-s.w,cx*(TW-s.w)+(Math.random()-.5)*w0*.4));s.y=-s.h-Math.random()*300;s.vx=(Math.random()-.5)*6;s.vy=14+Math.random()*10;s.r=(Math.random()-.5)*40;s.vr=(Math.random()-.5)*6;s.el.style.zIndex=++Z;s.fall=true;s.ty=Math.max(10,Math.min(TH-s.h-10,cy*(TH-s.h)+(Math.random()-.5)*h0*.35))})}
 $('#shuffle').addEventListener('click',()=>S.forEach(s=>{s.vx=(Math.random()-.5)*60;s.vy=(Math.random()-.5)*60;s.vr=(Math.random()-.5)*30}));
 pcs.forEach((el,i)=>{const s=S[i];
   el.addEventListener('pointerdown',e=>{e.preventDefault();tsize();const r=table.getBoundingClientRect();s.drag=true;s.fall=false;s.ox=e.clientX-r.left-s.x;s.oy=e.clientY-r.top-s.y;s.lx=e.clientX;s.ly=e.clientY;s.vx=s.vy=0;el.style.zIndex=++Z;el.setPointerCapture(e.pointerId)});
