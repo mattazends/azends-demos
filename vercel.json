@@ -11,6 +11,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/the-archive/img/:path*",
+      "destination": "https://thearchive.co.za/wp-content/uploads/:path*"
+    }
+  ],
   "functions": {
     "api/fastglobe-scope.js": {
       "maxDuration": 300
