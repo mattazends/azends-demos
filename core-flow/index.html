@@ -690,7 +690,7 @@ footer{padding:80px 0 120px}
               <small>What we see</small>
               <h4>Flow in, heat out, everything balanced.</h4>
               <p>Network heat comes in from the building, the plate heat exchanger passes it to your hot water and heating, and nothing mixes. A yearly service keeps it that way.</p>
-              <a href="#quote" class="fix">Book an HIU service <svg width="14" height="14"><use href="#arr"/></svg></a>
+              <a href="#quote" class="fix">Request an HIU service <svg width="14" height="14"><use href="#arr"/></svg></a>
             </div>
           </div>
 
@@ -1116,11 +1116,11 @@ if(matchMedia('(hover:hover)').matches){
   stage.addEventListener('pointerleave',()=>unit.style.transform='');
 }
 const D=[
- {h:'Flow in, heat out, everything balanced.',p:'Network heat comes in from the building, the plate heat exchanger passes it to your hot water and heating, and nothing mixes. A yearly service keeps it that way.',f:[],slow:[],stop:[],ctrl:'OK',led:'#46E39A',g:40,cta:'Book an HIU service'},
- {h:'Usually the hot water plate or its valve.',p:'If the heating works but the taps run cold, we check the hot water plate heat exchanger for scale and the control valve that sends heat to it, before replacing anything.',f:['pPhe','pValve'],slow:[],stop:['fDhw'],ctrl:'DHW',led:'#F06A3F',g:40,cta:'Book a breakdown visit'},
- {h:'Often a blocked strainer starving the unit.',p:'Debris from the building network clogs the strainer, so not enough heat gets through and the temperature swings. Cleaning it is part of every service we do.',f:['pStrainer'],slow:['fNetIn','fNetRet','fDhw'],stop:[],ctrl:'LOW',led:'#F5B400',g:30,cta:'Book a strainer clean'},
- {h:'Controller, thermostat or actuator.',p:'When hot water is fine but radiators stay cold, the problem is usually on the heating side: the controller, the room thermostat or a stuck actuator. We test each one.',f:['pCtrl'],slow:[],stop:['fHeat','fHeatRet'],ctrl:'E-02',led:'#F06A3F',g:40,cta:'Book a heating repair'},
- {h:'A leak somewhere on the heating side.',p:'Pressure that keeps dropping means water is escaping, often a weeping valve, a fitting or the expansion vessel. We trace it, fix it and repressurise.',f:['pGauge'],slow:['fHeat','fHeatRet'],stop:[],ctrl:'0.4',led:'#F06A3F',g:-70,cta:'Book a leak check'}
+ {h:'Flow in, heat out, everything balanced.',p:'Network heat comes in from the building, the plate heat exchanger passes it to your hot water and heating, and nothing mixes. A yearly service keeps it that way.',f:[],slow:[],stop:[],ctrl:'OK',led:'#46E39A',g:40,cta:'Request an HIU service'},
+ {h:'Usually the hot water plate or its valve.',p:'If the heating works but the taps run cold, we check the hot water plate heat exchanger for scale and the control valve that sends heat to it, before replacing anything.',f:['pPhe','pValve'],slow:[],stop:['fDhw'],ctrl:'DHW',led:'#F06A3F',g:40,cta:'Request a breakdown visit'},
+ {h:'Often a blocked strainer starving the unit.',p:'Debris from the building network clogs the strainer, so not enough heat gets through and the temperature swings. Cleaning it is part of every service we do.',f:['pStrainer'],slow:['fNetIn','fNetRet','fDhw'],stop:[],ctrl:'LOW',led:'#F5B400',g:30,cta:'Request a strainer clean'},
+ {h:'Controller, thermostat or actuator.',p:'When hot water is fine but radiators stay cold, the problem is usually on the heating side: the controller, the room thermostat or a stuck actuator. We test each one.',f:['pCtrl'],slow:[],stop:['fHeat','fHeatRet'],ctrl:'E-02',led:'#F06A3F',g:40,cta:'Request a heating repair'},
+ {h:'A leak somewhere on the heating side.',p:'Pressure that keeps dropping means water is escaping, often a weeping valve, a fitting or the expansion vessel. We trace it, fix it and repressurise.',f:['pGauge'],slow:['fHeat','fHeatRet'],stop:[],ctrl:'0.4',led:'#F06A3F',g:-70,cta:'Request a leak check'}
 ];
 const flows=['fNetIn','fNetRet','fDhw','fHeat','fHeatRet','fCold'],out=$('#diagOut');
 $$('#sym button').forEach(b=>b.addEventListener('click',()=>{
