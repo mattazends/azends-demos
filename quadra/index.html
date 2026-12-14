@@ -539,6 +539,72 @@ footer{padding:70px 0 130px}
   .onsite{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:60px 0 0;padding:0;overflow:visible}
   .onsite img{border-radius:20px}
 }
+
+/* ============ PROJECTS PANEL + SHUFFLE ============ */
+.proj-panel{margin-top:10px}
+.shuf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px;max-width:1440px;margin:0 auto}
+.sh{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#e9e4da}
+.sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease)}
+.sh img.on{opacity:1;transform:none}
+@media(min-width:900px){.shuf{grid-template-columns:repeat(4,1fr);gap:14px;padding:0 22px}.sh{border-radius:20px}}
+/* ============ PROJECTS OVERLAY ============ */
+.pv{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s var(--ease2),visibility 0s .8s}
+.pv.open{transform:none;visibility:visible;transition:transform .8s var(--ease2),visibility 0s}
+body.pv-lock{overflow:hidden}
+.pv-bar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;padding:0 var(--pad);background:rgba(244,241,235,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pv-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400;justify-self:start}
+.pv-back svg{width:16px;height:16px}
+.pv-t{display:none;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.pv-x{justify-self:end;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2)}
+.pv-x i{position:absolute;left:12px;right:12px;top:19.25px;height:1.5px;background:var(--ink);transform:rotate(45deg)}
+.pv-x i+i{transform:rotate(-45deg)}
+.pv-body{padding:0 0 110px}
+.pv-view{animation:fade .7s var(--ease) both}
+.pv-head{padding:44px var(--pad) 30px;max-width:var(--max);margin:0 auto}
+.pv-head h1{font-size:clamp(44px,11vw,104px);font-weight:200;letter-spacing:-.045em;line-height:1;margin:14px 0 0}
+.pv-head p{margin-top:16px;color:var(--ink2);max-width:46ch;font-size:16px}
+.pv-head .sub{font-size:clamp(17px,2vw,21px);color:var(--ink2);margin-top:14px}
+.pcs{display:grid;gap:10px;padding:0 10px;max-width:1440px;margin:0 auto}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:58svh;padding:26px 24px;border-radius:22px;overflow:hidden;color:#fff;isolation:isolate}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s var(--ease)}
+.pc:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,13,10,.05) 30%,rgba(15,13,10,.62))}
+.pc:hover img{transform:scale(1.04)}
+.pc h3{font-size:clamp(28px,6.4vw,46px);font-weight:200;letter-spacing:-.035em;line-height:1.05;max-width:14ch}
+.pc span{margin-top:12px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.pks{display:grid;gap:34px;padding:0 var(--pad);max-width:var(--max);margin:0 auto}
+.pk{display:block}
+.pk .im{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#e9e4da}
+.pk img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.pk:hover img{transform:scale(1.04)}
+.pk h3{font-size:26px;font-weight:300;letter-spacing:-.03em;margin-top:16px}
+.pk p{color:var(--mute);font-size:15px;margin-top:4px}
+.feat{position:relative;margin:0 10px 40px;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#e9e4da}
+.feat img{width:100%;height:100%;object-fit:cover}
+.viz{position:absolute;left:14px;top:14px;z-index:2;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:rgba(251,250,247,.88);padding:7px 11px;border-radius:999px}
+.pgrid{columns:1;column-gap:10px;padding:0 10px;max-width:1440px;margin:0 auto}
+.pgrid .ph{position:relative;break-inside:avoid;margin:0 0 10px;border-radius:18px;overflow:hidden;background:#e9e4da}
+.pgrid img{width:100%;height:auto;display:block}
+.pp-cover{margin:0 10px;border-radius:22px;overflow:hidden;height:62svh;background:#e9e4da}
+.pp-cover img{width:100%;height:100%;object-fit:cover}
+.scope{max-width:var(--max);margin:0 auto;padding:6px var(--pad) 40px}
+.scope p{font-size:clamp(20px,2.6vw,28px);font-weight:300;letter-spacing:-.02em;line-height:1.4;max-width:34ch;margin-top:14px}
+.pv-end{max-width:var(--max);margin:50px auto 0;padding:34px var(--pad) 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pv-end .nx{font-size:22px;font-weight:300;letter-spacing:-.02em}
+.pv-end .nx small{display:block;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.btn-ink{background:var(--ink);color:#fff}
+@media(min-width:900px){
+  .pv-bar{height:70px}
+  .pv-t{display:block}
+  .pv-head{padding:70px var(--pad) 44px}
+  .pcs{grid-template-columns:1fr 1fr;gap:14px;padding:0 22px}
+  .pc{min-height:66vh;padding:40px}
+  .pks{grid-template-columns:repeat(3,1fr);gap:24px}
+  .feat{margin:0 22px 56px;aspect-ratio:21/9}
+  .pgrid{columns:3;column-gap:14px;padding:0 22px}
+  .pgrid .ph{margin-bottom:14px;border-radius:20px}
+  .pp-cover{margin:0 22px;height:78vh}
+  .scope{padding:10px var(--pad) 50px}
+}
 </style>
 </head>
 <body>
@@ -575,6 +641,7 @@ footer{padding:70px 0 130px}
     <nav class="nav-links">
       <a href="#services">Services</a>
       <a href="#process">How we work</a>
+      <a href="#projects">Projects</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
@@ -587,9 +654,10 @@ footer{padding:70px 0 130px}
 <div class="menu" id="menu" aria-hidden="true">
   <button class="close" id="menuClose" aria-label="Close menu">&times;</button>
   <a class="big" href="#services">Services <span>01</span></a>
-  <a class="big" href="#process">How we work <span>02</span></a>
-  <a class="big" href="#faq">FAQ <span>03</span></a>
-  <a class="big" href="#start">Start a project <span>04</span></a>
+  <a class="big" href="#projects">Projects <span>02</span></a>
+  <a class="big" href="#process">How we work <span>03</span></a>
+  <a class="big" href="#faq">FAQ <span>04</span></a>
+  <a class="big" href="#start">Start a project <span>05</span></a>
   <div class="mfoot">
     <a href="tel:+447457404088">07457 404088</a>
     <a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a>
@@ -753,12 +821,19 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   </section>
 
 
-  <!-- ============ GALLERY ============ -->
+  <!-- ============ PROJECTS PANEL ============ -->
+  <section class="svc3 proj-panel">
+    <a class="sv sv-wide" href="#projects" style="--img:url('/quadra/m/open-plan.jpg')">
+      <div class="sv-in rv"><h3>Projects.</h3><p>A select portfolio of our completed builds, interiors and specialist developments across London and the Home Counties.</p><span class="sv-cta">View all projects <i>&rarr;</i></span></div>
+    </a>
+  </section>
+
+  <!-- ============ SHUFFLE GALLERY ============ -->
   <section id="work" class="sec gal-sec">
     <div class="wrap">
       <div class="sec-head rv"><span class="label">The finish</span><h2>Built to be <b>lived in.</b></h2></div>
     </div>
-    <div class="mason rv"><figure class="mg"><img src="/quadra/m/open-plan.jpg" alt="Open plan living" loading="lazy"><figcaption>Open plan living</figcaption></figure><figure class="mg"><img src="/quadra/m/bathroom.jpg" alt="Bathroom" loading="lazy"><figcaption>Bathroom</figcaption></figure><figure class="mg"><img src="/quadra/m/house-front.jpg" alt="New build" loading="lazy"><figcaption>New build</figcaption></figure><figure class="mg"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png" alt="Kitchen" loading="lazy"><figcaption>Kitchen <em>Visualisation</em></figcaption></figure><figure class="mg"><img src="/quadra/m/bedroom.jpg" alt="Principal bedroom" loading="lazy"><figcaption>Principal bedroom</figcaption></figure><figure class="mg"><img src="/quadra/m/hallway.jpg" alt="Hallway" loading="lazy"><figcaption>Hallway</figcaption></figure><figure class="mg"><img src="/quadra/m/bathroom-niche.jpg" alt="Lit shower niches" loading="lazy"><figcaption>Lit shower niches</figcaption></figure><figure class="mg"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png" alt="Rear extension" loading="lazy"><figcaption>Rear extension <em>Visualisation</em></figcaption></figure><figure class="mg"><img src="/quadra/m/loft-bedroom.jpg" alt="Bedroom" loading="lazy"><figcaption>Bedroom</figcaption></figure></div>
+    <div class="shuf rv" id="shuf"></div>
   </section>
 
   <!-- ============ PROCESS ============ -->
@@ -778,22 +853,13 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
       </div>
     
       <div class="onsite rv">
-        <figure><img src="/quadra/m/site-roof.jpg" alt="Roof structure going up" loading="lazy"><figcaption>Roof structure</figcaption></figure>
-        <figure><img src="/quadra/m/site-brickwork.jpg" alt="Brickwork complete" loading="lazy"><figcaption>Brickwork</figcaption></figure>
-        <figure><img src="/quadra/m/site-insulation.jpg" alt="Floor insulation laid" loading="lazy"><figcaption>Insulation</figcaption></figure>
+        <figure><img src="/quadra/m/site-roof.jpg" alt="Roof structure going up" loading="lazy"></figure>
+        <figure><img src="/quadra/m/site-brickwork.jpg" alt="Brickwork complete" loading="lazy"></figure>
+        <figure><img src="/quadra/m/site-insulation.jpg" alt="Floor insulation laid" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
-
-  <!-- ============ AREAS ============ -->
-  <section id="areas" class="sec cov">
-    <div class="wrap">
-      <span class="label rv">Areas we cover</span>
-      <p class="cov-lede rv">Undertaking residential construction projects across <b>London, Hertfordshire and Buckinghamshire.</b></p>
-      <ul class="cov-list rv"><li>Northwood</li><li>Moor Park</li><li>Pinner</li><li>Ruislip</li><li>Stanmore</li><li>Harrow</li><li>Rickmansworth</li><li>Chorleywood</li><li>Radlett</li><li>Gerrards Cross</li><li>Beaconsfield</li><li>The Chalfonts</li></ul>
-    </div>
-  </section>
 
   <!-- ============ FAQ ============ -->
   <section id="faq" class="sec" style="padding-top:10px">
@@ -842,13 +908,18 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <div class="f-cols">
           <div><h5>Contact</h5><a href="tel:+447457404088">07457 404088</a><a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a><a href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Instagram</a></div>
           <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
-          <div><h5>Areas</h5><p>London, Hertfordshire &amp; Buckinghamshire</p></div>
+          
         </div>
       </div>
       <div class="f-bot"><span>&copy; <span id="yr">2026</span> Quadra Bespoke Homes &amp; Developments</span><span>Built on legacy. Defined by detail.</span></div>
     </div>
   </footer>
 </main>
+
+<div class="pv" id="pv" aria-hidden="true">
+  <div class="pv-bar"><button class="pv-back" id="pvBack" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span id="pvBackT">Back</span></button><span class="pv-t">Quadra Projects</span><button class="pv-x" id="pvX" aria-label="Close projects"><i></i><i></i></button></div>
+  <div class="pv-body" id="pvBody"></div>
+</div>
 
 <nav class="dock" id="dock">
   <a href="tel:+447457404088" class="call" aria-label="Call Quadra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
@@ -993,6 +1064,77 @@ onScroll();
 
 <script>
 document.querySelectorAll('.fq-h').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=f.classList.contains('open');document.querySelectorAll('.fq').forEach(x=>x.classList.remove('open'));if(!o)f.classList.add('open')}));
+</script>
+
+<script>
+/* ---------- shuffle gallery ---------- */
+(()=>{const box=document.getElementById('shuf');if(!box)return;
+const pool=['open-plan','bathroom','house-front','bedroom','hallway','bathroom-niche','media-wall','int-fireplace','exterior-glazing','ext-rear','ext-garden','mandir-3','mandir-2','no210-2','no210-4','no210-1'].map(n=>'/quadra/m/'+n+'.jpg');
+for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
+const n=matchMedia('(min-width:900px)').matches?8:6,tiles=[];
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='sh';const im=new Image();im.alt='';im.decoding='async';im.loading='lazy';im.onload=()=>im.classList.add('on');im.src=pool.shift();d.appendChild(im);box.appendChild(d);tiles.push(d)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let vis=false,last=-1;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+setInterval(()=>{if(!vis||document.hidden||!pool.length)return;let k;do{k=Math.random()*n|0}while(k===last&&n>1);last=k;
+const t=tiles[k],old=t.querySelector('img.on')||t.querySelector('img'),im=new Image();im.alt='';
+im.onload=()=>{requestAnimationFrame(()=>{im.classList.add('on');old&&old.classList.remove('on');setTimeout(()=>{old&&old.remove()},1500)})};
+pool.push(old.getAttribute('src'));im.src=pool.shift();t.appendChild(im)},2600);
+})();
+
+/* ---------- projects ---------- */
+(()=>{
+const M='/quadra/m/',KIT='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png',REAR='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png',HOUSE='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_43d902d6-17ec-42f4-805a-a00686d15031.png';
+const P={
+ 'the-pavilion':{c:'new-builds',n:'The Pavilion',s:'Contemporary Bespoke New Build',img:[M+'exterior-glazing.jpg']},
+ 'the-gable-house':{c:'new-builds',n:'The Gable House',s:'Bespoke Residential Development',img:[M+'house-front.jpg']},
+ 'the-lodge':{c:'new-builds',n:'The Lodge',s:'Bespoke Chalet Bungalow New Build',scope:'Complete demolition of the existing property and ground-up construction of a bespoke chalet bungalow, incorporating loft accommodation and a single-storey side extension.',img:[M+'site-brickwork.jpg']},
+ 'the-mandir':{c:'commercial',n:'The Mandir',s:'Bespoke New Build Hindu Temple',img:[M+'mandir-3.jpg',M+'mandir-1.jpg',M+'mandir-2.jpg',M+'site-roof.jpg',M+'site-insulation.jpg']},
+ 'no-210':{c:'commercial',n:'No. 210',s:'Luxury Co-Living Development',img:[M+'no210-1.jpg',M+'no210-2.jpg',M+'no210-4.jpg',M+'no210-3.jpg',M+'no210-5.jpg',M+'no210-6.jpg']}
+};
+const C=[
+ {id:'new-builds',n:'New Builds',cover:HOUSE,feat:HOUSE,p:['the-pavilion','the-gable-house','the-lodge']},
+ {id:'interiors',n:'Interiors',cover:M+'media-wall.jpg',ph:[M+'open-plan.jpg',M+'int-fireplace.jpg',M+'bathroom.jpg',KIT,M+'bedroom.jpg',M+'hallway.jpg',M+'media-wall.jpg',M+'bathroom-niche.jpg']},
+ {id:'commercial',n:'Commercial & Special Developments',cover:M+'mandir-3.jpg',p:['the-mandir','no-210']},
+ {id:'extensions',n:'Extensions & Loft Conversions',cover:M+'ext-rear.jpg',ph:[M+'ext-rear.jpg',REAR,M+'ext-garden.jpg',M+'ext-roof.jpg']}
+];
+const AI=[KIT,REAR,HOUSE];
+const pv=document.getElementById('pv'),body=document.getElementById('pvBody'),backT=document.getElementById('pvBackT');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ph=u=>`<div class="ph">${AI.includes(u)?'<span class="viz">Visualisation</span>':''}<img src="${u}" alt="" loading="lazy"></div>`;
+let parent='';
+function home(){parent='';backT.textContent='Back to site';
+ return `<div class="pv-head"><span class="label">Projects</span><h1>Our work<b>.</b></h1><p>A select portfolio of completed builds and the projects currently on site across London and the Home Counties.</p></div>
+ <div class="pcs">${C.map(c=>`<a class="pc" href="#projects/${c.id}"><img src="${c.cover}" alt="" loading="lazy"><h3>${esc(c.n)}</h3><span>${c.p?c.p.length+' projects':'View gallery'} &rarr;</span></a>`).join('')}</div>`}
+function cat(c){parent='#projects';backT.textContent='All projects';
+ let h=`<div class="pv-head"><span class="label">Projects</span><h1>${esc(c.n)}</h1></div>`;
+ if(c.feat)h+=`<div class="feat"><span class="viz">Visualisation</span><img src="${c.feat}" alt=""></div>`;
+ if(c.p)h+=`<div class="pks">${c.p.map(id=>{const p=P[id];return `<a class="pk" href="#project/${id}"><div class="im"><img src="${p.img[0]}" alt="${esc(p.n)}" loading="lazy"></div><h3>${esc(p.n)}</h3><p>${esc(p.s)}</p></a>`}).join('')}</div>`;
+ if(c.ph)h+=`<div class="pgrid">${c.ph.map(ph).join('')}</div>`;
+ return h+`<div class="pv-end"><a class="nx" href="#projects"><small>Explore</small>All projects &rarr;</a><a class="btn btn-ink" href="#start">Start your project</a></div>`}
+function proj(id){const p=P[id],c=C.find(x=>x.id===p.c);parent='#projects/'+c.id;backT.textContent=c.n.split(' & ')[0];
+ const ids=c.p,nx=P[ids[(ids.indexOf(id)+1)%ids.length]],nxId=ids[(ids.indexOf(id)+1)%ids.length];
+ let h=`<div class="pv-head"><span class="label">${esc(c.n)}</span><h1>${esc(p.n)}</h1><p class="sub">${esc(p.s)}</p></div><div class="pp-cover"><img src="${p.img[0]}" alt="${esc(p.n)}"></div>`;
+ if(p.scope)h+=`<div class="scope" style="padding-top:44px"><span class="label">Project scope</span><p>${esc(p.scope)}</p></div>`;
+ else h+='<div style="height:10px"></div>';
+ if(p.img.length>1)h+=`<div class="pgrid" style="margin-top:10px">${p.img.slice(1).map(ph).join('')}</div>`;
+ return h+`<div class="pv-end">${ids.length>1?`<a class="nx" href="#project/${nxId}"><small>Next project</small>${esc(nx.n)} &rarr;</a>`:'<span></span>'}<a class="btn btn-ink" href="#start">Start your project</a></div>`}
+let wasOpen=false;
+function route(){const h=decodeURIComponent(location.hash);let html='';
+ if(h==='#projects')html=home();
+ else if(h.startsWith('#projects/')){const c=C.find(x=>x.id===h.slice(10));if(c)html=cat(c)}
+ else if(h.startsWith('#project/')){if(P[h.slice(9)])html=proj(h.slice(9))}
+ if(html){body.innerHTML=`<div class="pv-view">${html}</div>`;pv.scrollTop=0;
+  if(!wasOpen){pv.classList.add('open');pv.setAttribute('aria-hidden','false');document.body.classList.add('pv-lock');wasOpen=true}
+  window.closeMenu&&closeMenu();document.getElementById('menu')&&document.getElementById('menu').classList.remove('open');}
+ else if(wasOpen){pv.classList.remove('open');pv.setAttribute('aria-hidden','true');document.body.classList.remove('pv-lock');wasOpen=false;
+  const t=h&&h.length>1&&document.querySelector(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),60)}
+}
+document.getElementById('pvBack').onclick=()=>{if(parent)location.hash=parent;else close()};
+function close(){history.pushState(null,'',location.pathname+location.search);route()}
+document.getElementById('pvX').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&wasOpen)close()});
+addEventListener('hashchange',route);addEventListener('popstate',route);route();
+})();
 </script>
 </body>
 </html>
