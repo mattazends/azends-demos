@@ -39,10 +39,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bg{border:1px solid rgba(255,255,255,.5);color:#fff}
 
 /* NAV + HERO */
-.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 6px 12px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 6px 12px;position:relative}
+.nav:after{content:"";position:absolute;left:128px;right:16px;bottom:2px;height:8px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='8'%3E%3Cpath d='M0 4c7.3-4 14.7-4 22 0s14.7 4 22 0' fill='none' stroke='%232c8794' stroke-width='1'/%3E%3C/svg%3E") repeat-x;animation:nwv 5s linear infinite;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+@keyframes nwv{to{background-position:44px 0}}
 .nav .lg{width:104px;margin:-6px 0 -10px}
-.nav .btn{height:40px;padding:0 18px;font-size:12.5px}
-.hero{position:relative;margin:6px 10px 0;height:calc(100svh - 96px);min-height:540px;max-height:760px;border-radius:30px;overflow:hidden;background:#0b2a2b;color:#fff}
+.nlinks,.ndq{display:none}
+.nr{display:flex;align-items:center;gap:8px}
+.nst{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 13px;border-radius:999px;background:var(--mist);font-size:12px;font-weight:600;white-space:nowrap}
+.nst i{width:7px;height:7px;border-radius:50%;background:#2e9e6b;animation:nlive 2.4s infinite}
+.nst.shut i{background:var(--orange);animation:none}
+@keyframes nlive{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%,100%{box-shadow:0 0 0 8px rgba(46,158,107,0)}}
+.nic{width:40px;height:40px;border-radius:50%;border:1px solid rgba(8,41,43,.34);display:grid;place-items:center;transition:background .3s,color .3s}
+.nic:active{background:var(--ink);color:var(--white)}
+.nmb{width:40px;height:40px;border-radius:50%;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0}
+.nmb i{display:block;width:16px;height:1.6px;border-radius:2px;background:var(--white);transition:transform .5s var(--ease)}
+.nmb.x i:first-child{transform:translateY(3.8px) rotate(45deg)}.nmb.x i:last-child{transform:translateY(-3.8px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:80;max-width:480px;margin:0 auto;background:var(--mist);display:flex;flex-direction:column;padding:14px 16px calc(22px + var(--sab)) 26px;clip-path:circle(0 at calc(100% - 36px) 34px);visibility:hidden;transition:clip-path .9s var(--ease),visibility 0s .9s;overflow:hidden}
+.menu.on{clip-path:circle(150% at calc(100% - 36px) 34px);visibility:visible;transition:clip-path .9s var(--ease)}
+.mtop{display:flex;align-items:center;justify-content:space-between}
+.mtop .nst{background:var(--white)}
+.mlinks{margin-top:auto;padding-top:26px;position:relative;z-index:1}
+.mlinks a{display:flex;align-items:baseline;gap:16px;padding:9px 0;font-size:34px;font-weight:300;letter-spacing:-.035em;line-height:1.1;opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.mlinks a small{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--orange);width:20px}
+.menu.on .mlinks a{opacity:1;transform:none;transition-delay:calc(.18s + var(--i)*55ms)}
+.mbird{position:absolute;right:8px;top:92px;width:150px;opacity:.95}
+.mfoot{margin-top:26px;padding:20px 10px 0 0;border-top:1px solid var(--line)}
+.mfoot p{font-size:13px;line-height:1.7;color:var(--soft)}
+.mfoot div{display:flex;gap:8px;margin-top:16px}.mfoot .bi{flex:1}
+.hero{position:relative;margin:6px 10px 0;height:calc(100svh - 96px);min-height:570px;max-height:760px;border-radius:30px;overflow:hidden;background:#0b2a2b;color:#fff}
 .hero video,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .ph{animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.12)}}
@@ -58,10 +82,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hrate{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.92)}
 .hrate b{font-weight:600}.hrate .gi{background:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex-shrink:0}
 .hcard{display:none}
-.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 116px}
+.hc{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 104px}
 .hc .cap{color:rgba(255,255,255,.8)}
-.h1{font-size:58px;font-weight:300;line-height:.98;letter-spacing:-.04em;margin-top:16px}
-.h1 b{font-weight:600}
+.h1{font-size:clamp(38px,13.3vw,58px);font-weight:300;line-height:.98;letter-spacing:-.04em;margin-top:16px}
+.h1 b{font-weight:600;white-space:nowrap}
 .hsub{font-size:15px;line-height:1.6;font-weight:400;color:rgba(255,255,255,.92);margin-top:14px;max-width:300px}
 .hcta{display:flex;gap:10px;margin-top:22px}
 .hcta .btn:first-child{flex:1}
@@ -274,9 +298,14 @@ body{max-width:none}
 .cap{font-size:12px}
 .h2{font-size:clamp(54px,5vw,72px)}
 .lead{font-size:17px;max-width:400px}
-.nav{padding:18px var(--px) 10px}
 .nav .lg{width:150px}
 .nav .btn{height:46px;font-size:14px;padding:0 24px}
+.nav{padding:18px var(--px) 10px}
+.nav:after{left:calc(var(--px) + 180px);right:var(--px);bottom:0}
+.nlinks{display:flex;gap:6px;font-size:15px;font-weight:500}
+.nlinks a{padding:10px 16px;border-radius:999px;transition:background .3s}.nlinks a:hover{background:var(--mist)}
+.nr{gap:10px}.nst{height:46px;padding:0 18px;font-size:13.5px}.nic{width:46px;height:46px}
+.ndq{display:inline-flex}.nmb,.menu{display:none}
 .hero{margin:6px 24px 0;height:calc(100vh - 120px);max-height:880px;min-height:600px;border-radius:40px}
 .hc{padding:0 calc(var(--px) - 24px) 110px}
 .h1{font-size:clamp(88px,8.4vw,132px)}
@@ -381,7 +410,16 @@ footer img{width:220px}
 <script>if(/[?&]all/.test(location.search))document.documentElement.classList.add('showall')</script>
 
 
-<nav class="nav"><a href="#top"><img class="lg" data-ch="logo" alt="Halcyon Pools"></a><a class="btn bo" href="#enquire">Enquire</a></nav>
+<nav class="nav"><a href="#top"><img class="lg" data-ch="logo" alt="Halcyon Pools"></a>
+  <div class="nlinks"><a href="#design">Design yours</a><a href="#pools">What we build</a><a href="#near">Where we work</a><a href="#how">How it goes</a><a href="#reviews">Reviews</a><a href="#work">Recent pools</a></div>
+  <div class="nr"><span class="nst"><i></i><span data-open>Open until 6pm</span></span><a class="nic" href="tel:01483000000" aria-label="Call Halcyon Pools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a><a class="btn bi ndq" href="#enquire">Enquire</a><button class="nmb" id="nmb" type="button" aria-label="Open menu"><i></i><i></i></button></div>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="mtop"><span class="nst"><i></i><span data-open>Open until 6pm</span></span><button class="nmb x" id="nmx" type="button" aria-label="Close menu"><i></i><i></i></button></div>
+  <div class="mlinks"><a href="#design" style="--i:0"><small>01</small>Design yours</a><a href="#pools" style="--i:1"><small>02</small>What we build</a><a href="#near" style="--i:2"><small>03</small>Where we work</a><a href="#how" style="--i:3"><small>04</small>How it goes</a><a href="#reviews" style="--i:4"><small>05</small>Reviews</a><a href="#work" style="--i:5"><small>06</small>Recent pools</a><a href="#faq" style="--i:6"><small>07</small>Questions</a></div>
+  <img class="mbird ch" data-ch="dive" alt="">
+  <div class="mfoot"><p>The Old Boathouse, Godalming, Surrey<br>Monday to Friday, 8 to 6</p><div><a class="btn bo" href="tel:01483000000">Call</a><a class="btn bi" href="#enquire">Request a design visit</a></div></div>
+</div>
 
 <header class="hero" id="top">
   <img class="ph" src="https://images.pexels.com/photos/2096983/pexels-photo-2096983.jpeg?auto=compress&cs=tinysrgb&w=900" alt="">
@@ -649,6 +687,13 @@ $$('#tod button').forEach(b=>b.onclick=()=>{night=b.dataset.n==='1';$$('#tod but
 len.addEventListener('input',pick);
 $('#xc').onclick=e=>{cover=!cover;e.currentTarget.classList.toggle('on',cover);pick()};$('#xh').onclick=e=>{heat=!heat;e.currentTarget.classList.toggle('on',heat);pick()};
 draw();
+
+/* nav: live opening status and the phone menu */
+(function(){let tx='Open until 6pm',open=true;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value])),h=+p.hour,d=p.weekday;
+  if(d==='Sat'){tx='By appointment today';open=false}else if(d==='Sun'){tx='Opens Monday at 8';open=false}else if(h<8){tx='Opens today at 8';open=false}else if(h>=18){tx=d==='Fri'?'Opens Monday at 8':'Opens tomorrow at 8';open=false}}catch(e){}
+  $$('[data-open]').forEach(e=>{e.textContent=tx;e.parentNode.classList.toggle('shut',!open)});
+  const m=$('#menu'),set=o=>{m.classList.toggle('on',o);m.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':''};
+  $('#nmb').onclick=()=>set(true);$('#nmx').onclick=()=>set(false);$$('a',m).forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 
 /* ===== types ===== */
 $('#tys').innerHTML=[['Outdoor',261327,'Clean lines, set into the terrace. The one most of our clients choose.'],['Indoor',2506990,'A pool room that works in January. Glass, stone and warm air.'],['Infinity edge',221457,'For gardens with a view. The water runs to the horizon.'],['Lap',1268871,'Long, narrow and built for a proper swim before work.']].map(([t,id,d],i)=>`<article class="ty"><div class="im"><img src="${IMG(id,800)}" alt="${t} pool" loading="lazy"><span>0${i+1}</span></div><h3>${t}</h3><p>${d}</p></article>`).join('');
