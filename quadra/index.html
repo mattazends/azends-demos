@@ -607,6 +607,13 @@ body.pv-lock{overflow:hidden}
   .scope{padding:10px var(--pad) 50px}
 }
 .st-body{margin-top:26px;max-width:52ch;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:var(--ink2)}
+.tiles4{grid-template-columns:1fr 1fr!important}
+.tiles4 .tile span{font-size:14px}
+.tiles4 .tile small{font-size:11.5px;line-height:1.35}
+.q-next{width:100%;margin-top:14px;height:52px;transition:opacity .3s,transform .5s var(--ease)}
+.q-next:disabled{opacity:.25;pointer-events:none}
+/* process cta */
+.proc-cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -642,7 +649,7 @@ body.pv-lock{overflow:hidden}
     </a>
     <nav class="nav-links">
       <a href="#services">Services</a>
-      <a href="#process">How we work</a>
+      <a href="#process">Our approach</a>
       <a href="#projects">Projects</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -657,7 +664,7 @@ body.pv-lock{overflow:hidden}
   <button class="close" id="menuClose" aria-label="Close menu">&times;</button>
   <a class="big" href="#services">Services <span>01</span></a>
   <a class="big" href="#projects">Projects <span>02</span></a>
-  <a class="big" href="#process">How we work <span>03</span></a>
+  <a class="big" href="#process">Our approach <span>03</span></a>
   <a class="big" href="#faq">FAQ <span>04</span></a>
   <a class="big" href="#start">Start a project <span>05</span></a>
   <div class="mfoot">
@@ -698,8 +705,8 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     <div class="wrap q-wrap">
       <div class="q-intro rv">
         <span class="label">Start your project</span>
-        <h2 style="margin:16px 0 16px">Tell us what you're <b>planning.</b></h2>
-        <p class="lede">A few quick taps, then we'll arrange a design consultation to talk it through properly.</p>
+        <h2 style="margin:16px 0 16px">Tell us about your <b>project.</b></h2>
+        <p class="lede">Share a few details about your plans and we'll arrange an initial consultation to discuss your project in more detail.</p>
       </div>
 
       <div class="rv">
@@ -710,21 +717,26 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
             <!-- Step 1 -->
             <div class="q-card now" data-step="0">
               <h3>What are you planning?</h3>
-              <p class="sub">Pick the one that fits.</p>
-              <div class="tiles tiles3" data-key="project">
-                <button type="button" class="tile" data-v="Bespoke Build">
+              <p class="sub">Select the options that best describe your project.</p>
+              <div class="tiles tiles4" data-key="project" data-multi="1">
+                <button type="button" class="tile" data-v="Bespoke New Builds">
                   <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M4 43H60"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M14 43V21H50V43"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M11 21H53"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M14 32H50"/><rect class="f lit" x="18" y="24" width="9" height="5"/><rect class="f lit" style="animation-delay:.3s" x="37" y="24" width="9" height="5"/><rect class="f lit" style="animation-delay:.5s" x="18" y="35" width="9" height="8"/><path class="d" pathLength="100" style="animation-delay:.45s" d="M38 43V35H44V43"/></svg>
-                  <span>Bespoke Builds<small>New homes built from the ground up</small></span>
+                  <span>Bespoke New Builds<small>Individually designed residences built from the ground up.</small></span>
                 </button>
-                <button type="button" class="tile" data-v="Luxury Interiors">
+                <button type="button" class="tile" data-v="Extensions & Refurbishments">
+                  <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M4 43H60"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M10 43V22L23 12L36 22V43"/><path class="mv" d="M36 30H54V43" /><path class="d" pathLength="100" style="animation-delay:.45s" d="M36 30L54 30"/><rect class="f lit" x="18" y="27" width="9" height="6"/><rect class="f lit" style="animation-delay:.4s" x="41" y="34" width="8" height="5"/><path class="d" pathLength="100" style="animation-delay:.6s" d="M20 43V36H25V43"/></svg>
+                  <span>Extensions &amp; Refurbishments<small>Architectural extensions, structural alterations and comprehensive refurbishments.</small></span>
+                </button>
+                <button type="button" class="tile" data-v="Interiors & Fit-Out">
                   <svg viewBox="0 0 64 48"><rect class="d" pathLength="100" x="7" y="7" width="50" height="36" rx="1"/><path class="mv" d="M27 7V26"/><path class="mv" d="M27 32V43" style="animation-delay:.1s"/><path class="d" pathLength="100" style="animation-delay:.3s" d="M7 25H18"/><circle class="f glow" cx="44" cy="18" r="2.4"/><circle class="f glow" style="animation-delay:.5s" cx="40" cy="33" r="1.8"/></svg>
-                  <span>Luxury Interiors<small>Joinery, finishes and lighting</small></span>
+                  <span>Interiors &amp; Fit-Out<small>Bespoke joinery, specialist finishes and complete interior fit-outs.</small></span>
                 </button>
-                <button type="button" class="tile" data-v="Commercial">
+                <button type="button" class="tile" data-v="Commercial & Special Projects">
                   <svg viewBox="0 0 64 48"><path class="d" pathLength="100" d="M6 9H58"/><path class="d" pathLength="100" style="animation-delay:.15s" d="M6 43H58"/><path d="M18 9V15M32 9V15M46 9V15" stroke-width="1"/><circle class="f glow" cx="18" cy="17" r="2.2"/><circle class="f glow" style="animation-delay:.3s" cx="32" cy="17" r="2.2"/><circle class="f glow" style="animation-delay:.6s" cx="46" cy="17" r="2.2"/><path class="d" pathLength="100" style="animation-delay:.35s" d="M14 43V31Q14 27 18 27H30V35H40"/><path class="d" pathLength="100" style="animation-delay:.5s" d="M44 43V32H54V43"/></svg>
-                  <span>Commercial<small>High-end fit-outs</small></span>
+                  <span>Commercial &amp; Special Projects<small>Commercial construction, premium co-living developments and specialist conversions.</small></span>
                 </button>
               </div>
+              <button type="button" class="btn btn-ink q-next" id="qNext1" disabled>Continue</button>
             </div>
 
             <!-- Step 2 -->
@@ -842,17 +854,18 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <section id="process" class="sec" style="padding-top:30px">
     <div class="wrap proc-wrap">
       <div class="sec-head rv">
-        <span class="label">The process</span>
-        <h2>How we <b>work.</b></h2>
-        <p class="lede">Every property and every client is different, so we tailor the way we work to you. What never changes is how clearly we communicate.</p>
+        <span class="label">The Quadra Process</span>
+        <h2>Our <b>approach.</b></h2>
+        <p class="lede">No two projects are the same. We approach each with an appreciation of its individual character, architectural intent and our clients’ expectations. Our involvement is personal, with care and attention given to every stage.</p>
       </div>
       <div class="proc" id="proc">
         <div class="proc-line"><i id="procLine"></i></div>
-        <div class="step"><span class="dot"></span><span class="n">01</span><h3>Design consultation</h3><p>We meet you, see the site and get to know how you want to live, work and use the space.</p></div>
-        <div class="step"><span class="dot"></span><span class="n">02</span><h3>Detailed quotation</h3><p>A clear, itemised quotation, so you know exactly what you are investing in before anything starts.</p></div>
-        <div class="step"><span class="dot"></span><span class="n">03</span><h3>Considered build</h3><p>Our own in-house team on site, with dedicated project oversight and proactive problem-solving at every stage.</p></div>
-        <div class="step"><span class="dot"></span><span class="n">04</span><h3>Handover &amp; beyond</h3><p>We hand over a home built to last, and we stay on hand long after the keys are yours.</p></div>
+        <div class="step"><span class="dot"></span><span class="n">01</span><h3>Understanding the brief</h3><p>We take the time to understand the property, your aspirations and the architectural vision. Working closely with clients, architects, designers and consultants, we establish a clear understanding of the project from the outset.</p></div>
+        <div class="step"><span class="dot"></span><span class="n">02</span><h3>Pre-construction</h3><p>We bring our construction expertise to the early stages of a project, considering specification, buildability, cost and programme. Thorough preparation and early collaboration allow us to anticipate complexities before work begins.</p></div>
+        <div class="step"><span class="dot"></span><span class="n">03</span><h3>Construction &amp; delivery</h3><p>Our highly trained in-house team works alongside a trusted network of vetted specialists, with industry relationships spanning more than 30 years. Through dedicated project management and close oversight, we maintain exacting standards of workmanship, detailing and finish.</p></div>
+        <div class="step"><span class="dot"></span><span class="n">04</span><h3>Completion &amp; aftercare</h3><p>Our commitment extends beyond the completion of the build. From the final details to handover and ongoing aftercare, we recognise the importance of discretion, continuity and lasting relationships with our clients.</p></div>
       </div>
+      <a class="proc-cta rv" href="#start">Discuss your project <span>&rarr;</span></a>
 
     </div>
   </section>
@@ -863,7 +876,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     <div class="wrap faq-wrap">
       <div class="sec-head rv"><span class="label">FAQ</span><h2>Questions<b>.</b></h2></div>
       <div class="fqs rv">
-        <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke builds, luxury interiors and high-end commercial fit-outs.</p></div></div></div>
+        <div class="fq"><button class="fq-h">What projects do you take on?<i></i></button><div class="fq-b"><div><p>Bespoke new builds, extensions and refurbishments, interiors and fit-outs, and commercial and special projects.</p></div></div></div>
         <div class="fq"><button class="fq-h">What areas do you cover?<i></i></button><div class="fq-b"><div><p>We undertake residential construction projects across London, Hertfordshire and Buckinghamshire, including <a href="/quadra/areas/northwood/" style="text-decoration:underline;text-underline-offset:3px">Northwood</a>, <a href="/quadra/areas/moor-park/" style="text-decoration:underline;text-underline-offset:3px">Moor Park</a>, <a href="/quadra/areas/pinner/" style="text-decoration:underline;text-underline-offset:3px">Pinner</a>, <a href="/quadra/areas/ruislip/" style="text-decoration:underline;text-underline-offset:3px">Ruislip</a>, <a href="/quadra/areas/stanmore/" style="text-decoration:underline;text-underline-offset:3px">Stanmore</a>, <a href="/quadra/areas/harrow/" style="text-decoration:underline;text-underline-offset:3px">Harrow</a>, <a href="/quadra/areas/rickmansworth/" style="text-decoration:underline;text-underline-offset:3px">Rickmansworth</a>, <a href="/quadra/areas/chorleywood/" style="text-decoration:underline;text-underline-offset:3px">Chorleywood</a>, <a href="/quadra/areas/radlett/" style="text-decoration:underline;text-underline-offset:3px">Radlett</a>, <a href="/quadra/areas/gerrards-cross/" style="text-decoration:underline;text-underline-offset:3px">Gerrards Cross</a>, <a href="/quadra/areas/beaconsfield/" style="text-decoration:underline;text-underline-offset:3px">Beaconsfield</a> and <a href="/quadra/areas/the-chalfonts/" style="text-decoration:underline;text-underline-offset:3px">the Chalfonts</a>. <a href="/quadra/areas/" style="text-decoration:underline;text-underline-offset:3px">See all areas</a>.</p></div></div></div>
         <div class="fq"><button class="fq-h">Do you use your own team?<i></i></button><div class="fq-b"><div><p>Yes. We invest in our own highly trained in-house team, which gives us far more control over quality, consistency and the finish.</p></div></div></div>
         <div class="fq"><button class="fq-h">How much will my project cost?<i></i></button><div class="fq-b"><div><p>Every project is different. Once we have seen the site and understood what you want, we give you a detailed, itemised quotation rather than a rough square-foot guess.</p></div></div></div>
@@ -935,7 +948,7 @@ function onScroll(){
   heroC.style.opacity=1-p*1.3;heroC.style.transform=`translate3d(0,${-p*40}px,0)`;
   const side=(DESK.matches?22:10)*(1-p),r=(DESK.matches?32:28)*(1-p*.75);
   sheet.style.clipPath=p<1?`inset(0 ${side}px 0 ${side}px round ${r}px ${r}px 0 0)`:'none';
-  nav.classList.toggle('solid',y>h-90);
+  nav.classList.toggle('solid',sheet.getBoundingClientRect().top<=nav.offsetHeight+2);
   dock.classList.toggle('on',y>h*.7);
   statement();procProg();
 }
@@ -985,9 +998,11 @@ function layout(){
 function go(n){step=n;layout()}
 $$('.tiles',deck).forEach(g=>g.addEventListener('click',e=>{
   const t=e.target.closest('.tile');if(!t)return;
+  if(g.dataset.multi){t.classList.toggle('on');const v=$$('.tile.on',g).map(x=>x.dataset.v);ans[g.dataset.key]=v.join(', ');$('#qNext1').disabled=!v.length;return}
   $$('.tile',g).forEach(x=>x.classList.toggle('on',x===t));ans[g.dataset.key]=t.dataset.v;
   setTimeout(()=>go(+t.closest('.q-card').dataset.step+1),420);
 }));
+$('#qNext1').onclick=()=>{if(ans.project)go(1)};
 // 3D tilt on pointer
 $$('.tile').forEach(t=>{
   t.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||t.classList.contains('on'))return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
@@ -1002,7 +1017,7 @@ send.onclick=()=>{
   const payload={...ans,name:name.value.trim(),phone:phone.value.trim(),email:$('#fEmail').value.trim(),postcode:$('#fPost').value.trim(),note:$('#fNote').value.trim(),design:window.QDESIGN||null,source:'quadra website'};
   /* CRM HOOK: send `payload` (and any files in #fFiles) to the CRM / webhook here before going live. */
   console.log('Quadra enquiry',payload);
-  $('#doneTxt').textContent=`Thanks ${payload.name.split(' ')[0]}. We've got your ${(ans.project||'project').toLowerCase()} details and will be in touch to arrange your design consultation.`;
+  $('#doneTxt').textContent=`Thanks ${payload.name.split(' ')[0]}. We've got your project details and will be in touch to arrange your design consultation.`;
   go(4);setTimeout(()=>{$('#qDone').classList.add('go');deck.scrollIntoView({behavior:'smooth',block:'center'})},300);
 };
 $$('.fld input').forEach(i=>i.addEventListener('input',()=>i.style.borderColor=''));
@@ -1070,14 +1085,15 @@ pool.push(old.getAttribute('src'));im.src=pool.shift();t.appendChild(im)},2600);
 (()=>{
 const M='/quadra/m/',KIT='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png',REAR='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png',HOUSE='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_43d902d6-17ec-42f4-805a-a00686d15031.png';
 const P={
+ 'the-concept-house':{c:'new-builds',n:'The Concept House',s:'Contemporary Detached New Build Concept',scope:'A concept for a contemporary detached family home: two full-height glazed gables framing a central entrance, a slate roof, handmade red brick and slim dark aluminium glazing throughout, set behind a block-paved forecourt with brick piers and box hedging. Designed to show the standard of finish we build to.',img:['https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png','https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_21cab4d8-16e7-494a-bb3a-abb6d2868388.png',HOUSE]},
  'the-pavilion':{c:'new-builds',n:'The Pavilion',s:'Contemporary Bespoke New Build',img:[M+'exterior-glazing.jpg']},
  'the-gable-house':{c:'new-builds',n:'The Gable House',s:'Bespoke Residential Development',img:[M+'house-front.jpg']},
  'the-lodge':{c:'new-builds',n:'The Lodge',s:'Bespoke Chalet Bungalow New Build',scope:'Complete demolition of the existing property and ground-up construction of a bespoke chalet bungalow, incorporating loft accommodation and a single-storey side extension.',img:[M+'site-brickwork.jpg']},
  'the-mandir':{c:'commercial',n:'The Mandir',s:'Bespoke New Build Hindu Temple',img:[M+'mandir-3.jpg',M+'mandir-1.jpg',M+'mandir-2.jpg',M+'site-roof.jpg',M+'site-insulation.jpg']},
- 'no-210':{c:'commercial',n:'No. 210',s:'Luxury Co-Living Development',img:[M+'no210-1.jpg',M+'no210-2.jpg',M+'no210-4.jpg',M+'no210-3.jpg',M+'no210-5.jpg',M+'no210-6.jpg']}
+ 'no-210':{c:'commercial',n:'No. 210',s:'Luxury Co-Living Development',img:[M+'no210-0.jpg',M+'no210-1.jpg',M+'no210-2.jpg',M+'no210-4.jpg',M+'no210-3.jpg',M+'no210-5.jpg',M+'no210-6.jpg']}
 };
 const C=[
- {id:'new-builds',n:'New Builds',cover:HOUSE,feat:HOUSE,p:['the-pavilion','the-gable-house','the-lodge']},
+ {id:'new-builds',n:'New Builds',cover:HOUSE,p:['the-concept-house','the-pavilion','the-gable-house','the-lodge']},
  {id:'interiors',n:'Interiors',cover:M+'media-wall.jpg',ph:[M+'open-plan.jpg',M+'int-fireplace.jpg',M+'bathroom.jpg',KIT,M+'bedroom.jpg',M+'hallway.jpg',M+'media-wall.jpg',M+'bathroom-niche.jpg']},
  {id:'commercial',n:'Commercial & Special Developments',cover:M+'mandir-3.jpg',p:['the-mandir','no-210']},
  {id:'extensions',n:'Extensions & Loft Conversions',cover:M+'ext-rear.jpg',ph:[M+'ext-rear.jpg',REAR,M+'ext-garden.jpg',M+'ext-roof.jpg']}
@@ -1089,7 +1105,7 @@ const ph=u=>`<div class="ph"><img src="${u}" alt="" loading="lazy"></div>`;
 let parent='';
 function home(){parent='';backT.textContent='Back to site';
  return `<div class="pv-head"><span class="label">Projects</span><h1>Our work<b>.</b></h1><p>A select portfolio of completed builds and the projects currently on site across London and the Home Counties.</p></div>
- <div class="pcs">${C.map(c=>`<a class="pc" href="#projects/${c.id}"><img src="${c.cover}" alt="" loading="lazy"><h3>${esc(c.n)}</h3><span>${c.p?c.p.length+' projects':'View gallery'} &rarr;</span></a>`).join('')}</div>`}
+ <div class="pcs">${C.map(c=>`<a class="pc" href="#projects/${c.id}"><img src="${c.cover}" alt="" loading="lazy"><h3>${esc(c.n)}</h3><span>Explore &rarr;</span></a>`).join('')}</div>`}
 function cat(c){parent='#projects';backT.textContent='All projects';
  let h=`<div class="pv-head"><span class="label">Projects</span><h1>${esc(c.n)}</h1></div>`;
  if(c.feat)h+=`<div class="feat"><img src="${c.feat}" alt=""></div>`;
