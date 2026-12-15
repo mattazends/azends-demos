@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matt × DGM · Growth proposal</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A1230">
+<link rel="preload" as="font" type="font/woff2" href="fonts/albert.woff2" crossorigin>
+<style>
+@font-face{font-family:"Albert";src:url(fonts/albert.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#0A1230;--navy2:#121C44;--ink:#0E1530;--ink2:#4A5068;--mute:#7C8196;--gold:#C99A45;--gold2:#E3C285;--paper:#FCFAF6;--bg:#F4EFE6;--sand:#EDE6D9;--line:rgba(14,21,48,.1);--green:#1F9D62;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Albert",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);color:var(--ink);font-weight:350;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+b,strong{font-weight:650}
+.wrap{width:min(1080px,100% - 44px);margin-inline:auto}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(34px,8.6vw,64px)}
+h2 b{font-weight:650}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:40ch}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:14px 0;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lock{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;letter-spacing:-.02em;font-size:17px}
+.lock .az{font-weight:700}.lock .az i{color:#FFD43B;font-style:normal;text-shadow:0 0 12px rgba(255,212,59,.7)}
+.lock .x{opacity:.5;font-weight:300}
+.lock img{height:30px;width:auto}
+.nav.on{background:rgba(252,250,246,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav.on .lock{color:var(--ink)}
+.nav.on .lock img{filter:brightness(.25) sepia(1) saturate(3) hue-rotate(195deg)}
+.nav .acts{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px/1 "Albert",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s,color .25s}
+.pill:active{transform:scale(.97)}
+.pill.gold{background:var(--gold);color:#fff}
+.pill.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.nav.on .pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:560px){.nav .pill.ghost{display:none}.lock{font-size:15px}.lock img{height:26px}}
+
+/* hero */
+.hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;color:#fff;z-index:0}
+.hero .ph{position:absolute;inset:0;background:var(--navy2) center/cover no-repeat;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
+.hero.in .ph{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,48,.55) 0%,rgba(10,18,48,.25) 35%,rgba(10,18,48,.88) 78%,var(--navy) 100%)}
+.hero .in{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(110px,16vh,150px)}
+.hero .eagle{height:64px;width:auto;margin-bottom:22px;opacity:0;transform:translateY(14px);transition:1s .2s}
+.hero h1{font-size:clamp(44px,11.5vw,100px);max-width:15ch}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.1,1)}
+.hero h1 b{color:var(--gold2);font-weight:600}
+.hero .sub{margin-top:18px;font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.8);max-width:36ch;opacity:0;transition:1s .7s}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;opacity:0;transition:1s .9s}
+.chip{font-size:13px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero.in .eagle,.hero.in .sub,.hero.in .meta{opacity:1;transform:none}
+.hero.in h1 span i{transform:none}
+.hero.in h1 span:nth-child(2) i{transition-delay:.12s}
+.hero.in h1 span:nth-child(3) i{transition-delay:.24s}
+.cue{position:absolute;left:50%;bottom:30px;z-index:3;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cue::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(rgba(255,255,255,.7),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* sheet */
+.sheet{position:relative;z-index:5;background:var(--paper);margin-top:-48px;border-radius:30px 30px 0 0;margin-inline:var(--sx,10px);box-shadow:0 -30px 60px -20px rgba(0,0,0,.35);transition:margin .1s linear,border-radius .1s linear}
+section{padding:clamp(72px,11vw,128px) 0}
+section+section{border-top:1px solid var(--line)}
+.hd{display:grid;gap:16px;margin-bottom:clamp(34px,5vw,56px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.on{opacity:1;transform:none}
+
+/* gap */
+.gap{display:grid;gap:14px}
+@media(min-width:860px){.gap{grid-template-columns:1.1fr .9fr;gap:20px}}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 1px 0 var(--line),0 24px 50px -34px rgba(14,21,48,.35)}
+.serp .q{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:var(--bg);font-size:15px;color:var(--ink)}
+.serp .q svg{flex:none;opacity:.5}
+.serp ol{list-style:none;margin-top:16px;display:grid;gap:2px}
+.serp li{display:flex;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.serp li span{color:var(--mute);font-size:13px;white-space:nowrap}
+.serp li.you{color:var(--ink);font-weight:600;border:0;margin-top:6px;padding:13px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(201,154,69,.18),rgba(201,154,69,.04))}
+.serp li.you span{color:var(--gold);font-weight:600}
+.serp .note{font-size:12px;color:var(--mute);margin-top:12px}
+.big3{display:grid;gap:14px}
+.stat{padding:22px 24px;border-radius:var(--r);background:var(--navy);color:#fff}
+.stat b{display:block;font-size:44px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.stat b em{font-style:normal;color:var(--gold2)}
+.stat p{margin-top:8px;color:rgba(255,255,255,.72);font-size:15px}
+
+/* build */
+.build{display:grid;gap:14px}
+@media(min-width:860px){.build{grid-template-columns:repeat(2,1fr)}}
+.it{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--bg);color:var(--gold)}
+.it h3{font-size:21px;font-weight:550;letter-spacing:-.02em;line-height:1.2}
+.it p{margin-top:6px;color:var(--ink2);font-size:15.5px}
+.demo{margin-top:14px;display:grid;gap:18px;align-items:center;background:var(--navy);color:#fff;border-radius:var(--r);padding:26px;overflow:hidden;position:relative}
+@media(min-width:860px){.demo{grid-template-columns:1fr auto;padding:34px 38px}}
+.demo h3{font-size:clamp(24px,3.4vw,32px)}
+.demo p{color:rgba(255,255,255,.72);margin-top:8px;max-width:48ch}
+.demo::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(201,154,69,.45),transparent 70%)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.areas span{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--bg);color:var(--ink2)}
+
+/* results */
+.res{display:grid;gap:16px}
+@media(min-width:860px){.res{grid-template-columns:repeat(3,1fr)}}
+.rc{display:flex;flex-direction:column;gap:16px}
+.rc .shot{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 14px 30px -18px rgba(14,21,48,.4);background:#fff}
+.rc .shot img{width:100%;height:auto}
+.rc h3{font-size:30px;font-weight:300;letter-spacing:-.035em}
+.rc h3 b{font-weight:650}
+.rc p{color:var(--ink2);font-size:15px}
+.rc .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rc.hot{background:var(--navy);color:#fff}
+.rc.hot p{color:rgba(255,255,255,.75)}
+.rc.hot .tag{color:var(--gold2)}
+.badge{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(227,194,133,.16);color:var(--gold2)}
+.fine{font-size:12.5px;color:var(--mute);margin-top:18px}
+
+/* partner */
+.loop{display:grid;gap:14px}
+@media(min-width:860px){.loop{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;padding:26px;border-radius:var(--r);background:var(--bg)}
+.step .n{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.1em}
+.step h3{font-size:26px;margin-top:10px;font-weight:500;letter-spacing:-.03em}
+.step p{margin-top:8px;color:var(--ink2);font-size:15.5px}
+.quote{margin-top:16px;padding:30px;border-radius:var(--r);background:#fff;box-shadow:0 1px 0 var(--line);font-size:clamp(20px,2.8vw,26px);font-weight:300;letter-spacing:-.02em;line-height:1.35}
+.quote b{font-weight:600}
+.sig{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:var(--mute)}
+.sig svg{height:34px;width:auto;color:#2B44E6}
+
+/* tiers */
+.agents{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border-radius:var(--r);background:var(--navy);color:#fff;margin-bottom:16px}
+.agents .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#3DDC97;margin-top:8px;box-shadow:0 0 0 6px rgba(61,220,151,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(61,220,151,0)}}
+.agents p{color:rgba(255,255,255,.78);font-size:15.5px}
+.agents p b{color:#fff}
+.tiers{display:grid;gap:14px}
+@media(min-width:900px){.tiers{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.tier{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 0 0 1px var(--line)}
+.tier .nm{display:flex;justify-content:space-between;align-items:center}
+.tier .nm span{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tier .nm em{font-style:normal;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--gold);color:#fff}
+.tier .pr{font-size:44px;font-weight:300;letter-spacing:-.045em;line-height:1}
+.tier .pr small{font-size:16px;color:var(--mute);letter-spacing:0}
+.tier .aed{font-size:14px;color:var(--mute);margin-top:-6px}
+.cad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cad div{padding:12px;border-radius:14px;background:var(--bg)}
+.cad b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.cad span{font-size:12.5px;color:var(--ink2)}
+.tier ul{list-style:none;display:grid;gap:9px;font-size:15px;color:var(--ink2)}
+.tier li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.tier li::before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.tier.pop{background:var(--navy);color:#fff;box-shadow:0 30px 60px -30px rgba(10,18,48,.6)}
+.tier.pop .nm span,.tier.pop .aed,.tier.pop .pr small{color:rgba(255,255,255,.6)}
+.tier.pop .cad div{background:rgba(255,255,255,.08)}
+.tier.pop .cad span,.tier.pop ul{color:rgba(255,255,255,.75)}
+
+/* how */
+.how{display:grid;gap:0;counter-reset:s}
+.how li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.how li::before{counter-increment:s;content:"0" counter(s);font-size:15px;font-weight:600;color:var(--gold);padding-top:3px}
+.how h3{font-size:21px;font-weight:550;letter-spacing:-.02em}
+.how p{color:var(--ink2);font-size:15.5px;margin-top:4px}
+
+/* invest */
+.inv{background:var(--navy);color:#fff;border-radius:0}
+.inv .k{color:var(--gold2)}
+.inv h2{color:#fff}
+.inv .lede{color:rgba(255,255,255,.72)}
+.bill{display:grid;gap:14px;margin-top:8px}
+@media(min-width:860px){.bill{grid-template-columns:1.2fr 1fr}}
+.total{padding:30px;border-radius:var(--r);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.total .amt{font-size:clamp(64px,15vw,110px);font-weight:250;letter-spacing:-.055em;line-height:.9}
+.total .amt small{display:block;margin-top:10px;font-size:.3em;letter-spacing:-.02em;color:var(--gold2);font-weight:400}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.split div{padding:16px;border-radius:16px;background:rgba(255,255,255,.07)}
+.split b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.split span{font-size:13px;color:rgba(255,255,255,.65)}
+.fx{font-size:13px;color:rgba(255,255,255,.55);margin-top:16px}
+.acc{display:flex;flex-direction:column;gap:10px}
+.go{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:18px;border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.1,1),box-shadow .3s}
+.go:hover{transform:translateY(-2px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.go .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg);font-weight:650;color:var(--gold)}
+.go b{display:block;font-size:17px;letter-spacing:-.01em}
+.go span{font-size:13.5px;color:var(--ink2)}
+.go .ar{font-size:20px;color:var(--gold)}
+.go.main{background:var(--gold);color:#fff}
+.go.main .n{background:rgba(255,255,255,.2);color:#fff}
+.go.main span{color:rgba(255,255,255,.85)}
+.go.main .ar{color:#fff}
+.go.off{opacity:.55;pointer-events:none}
+.foot{position:relative;z-index:5;padding:44px 0 calc(44px + env(safe-area-inset-bottom));background:var(--navy);color:rgba(255,255,255,.5);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+
+@page{margin:0}
+@media print{
+ body{background:var(--paper)}
+ .nav,.cue,.hero .ph{display:none!important}
+ .hero{position:relative;height:auto;min-height:0;background:var(--navy);page-break-after:always;height:297mm}
+ .hero::after{display:none}
+ .hero .in{position:absolute;inset:auto 0 0;padding-bottom:30mm}
+ .hero .eagle,.hero .sub,.hero .meta,.hero h1 span i{opacity:1!important;transform:none!important}
+ .sheet{margin:0!important;border-radius:0!important;box-shadow:none}
+ .rv{opacity:1!important;transform:none!important}
+ section{padding:16mm 0;break-inside:auto}
+ .wrap{width:calc(100% - 28mm)}
+ .card,.tier,.step,.rc,.total,.go,.stat,.demo,.agents,.how li{break-inside:avoid}
+ main section{break-before:page;min-height:auto}
+ .hd{break-after:avoid}
+ #payBtn,.acc a[download]{display:none!important}
+ .inv{min-height:calc(297mm / .72)}
+ .hero{height:calc(297mm / .72)!important}
+ .inv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .foot{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="lock" href="#top"><span class="az">Azends<i>.</i></span><span class="x">×</span><img src="img/dgm-logo.png" alt="DGM Contracting"></a>
+  <div class="acts"><a class="pill ghost" href="DGM-Contracting-Proposal.pdf" download>Download PDF</a><a class="pill gold" href="#accept">Accept</a></div>
+</div></header>
+
+<div class="hero" id="top">
+  <div class="ph" style="background-image:url('/_vercel/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3ENLM0AKeKmvf4tDqddMsnHGEvu%2Fhf_20261209_105820_f11d0acc-ae61-4486-88e7-d50eabaeab47.png&w=1920&q=75')"></div>
+  <div class="in"><div class="wrap">
+    <img class="eagle" src="img/dgm-logo.png" alt="">
+    <div class="k" style="margin-bottom:14px">Proposal · DGM Contracting LLC</div>
+    <h1><span><i>Let's make DGM</i></span><span><i>the name Dubai</i></span><span><i><b>finds first.</b></i></span></h1>
+    <p class="sub">A new website, proper back-end SEO, and a team that keeps pushing your numbers after launch.</p>
+    <div class="meta"><span class="chip">Prepared for Haz</span><span class="chip">15 December 2026</span><span class="chip">Matt × DGM</span></div>
+  </div></div>
+  <div class="cue">Scroll</div>
+</div>
+
+<main class="sheet" id="sheet">
+
+<section id="gap"><div class="wrap">
+  <div class="hd rv"><div class="k">01 · Where you are</div><h2>Your next villa client is <b>searching right now.</b></h2><p class="lede">When someone in Dubai or Abu Dhabi is ready to build, they go to Google. Right now DGM isn't there to be found.</p></div>
+  <div class="gap">
+    <div class="card serp rv">
+      <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>villa construction company dubai</div>
+      <ol>
+        <li>Property portal article<span>Directory</span></li>
+        <li>Real estate journal "top villa builders"<span>List article</span></li>
+        <li>Clutch / GoodFirms profiles<span>Directory</span></li>
+        <li>A handful of contractors' own sites<span>Contractor</span></li>
+        <li class="you">DGM Contracting LLC<span>Not showing</span></li>
+      </ol>
+      <p class="note">What we saw when we checked this week. Results shift by location and device, so treat this as a snapshot.</p>
+    </div>
+    <div class="big3">
+      <div class="stat rv"><b><em>Page one</em></b><p>is mostly directories and list articles, not contractors. That's the gap: very few builders actually own these searches with their own site.</p></div>
+      <div class="stat rv"><b>1 page</b><p>is roughly what DGM has online today. One page can't rank for every service and every community your clients search for.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <div class="hd rv"><div class="k">02 · What you're getting</div><h2>A website built to <b>bring in villa enquiries.</b></h2><p class="lede">Not a brochure. A site that ranks, impresses the people who land on it, and turns them into calls.</p></div>
+  <div class="build">
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><div><h3>A premium, phone-first site</h3><p>Built for how your clients browse: on their phone. Fast, clean and high end, with your eagle front and centre.</p></div></div>
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><div><h3>3D villa designer as the enquiry form</h3><p>Clients pick style, floors, facade, pool and finishes and watch their villa change. When they hit send, you get a lead that already knows what it wants.</p></div></div>
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h3>75+ service and community pages</h3><p>A page for every service in every area you work, each one written for that area. No copy and paste pages, so Google trusts them.</p>
+      <div class="areas"><span>Emirates Hills</span><span>Palm Jumeirah</span><span>Dubai Hills</span><span>Al Barari</span><span>Jumeirah</span><span>Tilal Al Ghaf</span><span>Saadiyat</span><span>Yas Island</span><span>Al Reem</span><span>+ more</span></div></div></div>
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><div><h3>Back-end SEO, done properly</h3><p>Technical setup, schema, sitemaps, speed, Search Console and your Google Business Profile. The stuff nobody sees that decides who ranks.</p></div></div>
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><div><h3>Every lead tracked to you</h3><p>Every enquiry lands straight with you and is tracked, so we both know exactly which pages and searches bring in work.</p></div></div>
+    <div class="card it rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>You own it. Unlimited changes.</h3><p>The site and every file are yours. Want something changed a month after launch? We change it, no problem.</p></div></div>
+  </div>
+  <div class="demo rv"><div><h3>You've already seen it.</h3><p>The DGM site is designed and live as a preview. This proposal takes it from preview to a site that ranks across Dubai and Abu Dhabi.</p></div><a class="pill gold" href="https://azends-demos.vercel.app/dgm-contracting" target="_blank" rel="noopener">Open your site ↗</a></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="hd rv"><div class="k">03 · Real results</div><h2>What this looks like <b>when it works.</b></h2><p class="lede">Straight from our clients' Google Search Console. Names hidden at their request.</p></div>
+  <div class="res">
+    <div class="card rc hot rv"><span class="tag">Interiors company · this week</span><div class="shot"><img src="img/gsc-7day.jpg" alt="Google Search Console: 92 clicks and 5.87K impressions in 7 days" loading="lazy"></div><h3><b>Six-figure</b> job closed.</h3><p>92 people clicked through from Google in 7 days, 5.87K times on screen. One of those enquiries turned into a six-figure job.</p><span class="badge">● Live client, this month</span></div>
+    <div class="card rc rv"><span class="tag">Painting & decorating · 3 months</span><div class="shot"><img src="img/seo-19k.jpg" alt="Google Search Console: 19.3K clicks, 312K impressions, average position 4.5" loading="lazy"></div><h3><b>19.3K</b> clicks from Google.</h3><p>312K impressions and an average position of 4.5. Every one of those clicks is someone looking for exactly what they do.</p></div>
+    <div class="card rc rv"><span class="tag">Interiors company · 3 months</span><div class="shot"><img src="img/seo-7k.jpg" alt="Google Search Console: 7.84K clicks, 117K impressions, average position 3.9" loading="lazy"></div><h3><b>7.84K</b> clicks, position <b>3.9</b>.</h3><p>117K impressions in three months, sitting near the top of page one for the searches that matter.</p></div>
+  </div>
+  <p class="fine rv">60+ companies partnered with, £1M+ generated for clients across websites, SEO and ads.</p>
+</div></section>
+
+<section id="partner"><div class="wrap">
+  <div class="hd rv"><div class="k">04 · How we work</div><h2>Growth partners, <b>not just a website.</b></h2><p class="lede">Most agencies hand over a site and disappear. We stay on it, because a website only matters if it brings you work.</p></div>
+  <div class="loop">
+    <div class="step rv"><div class="n">TRACK</div><h3>We watch every number.</h3><p>Rankings, clicks, calls and enquiries, page by page. You get a monthly report you can read in two minutes.</p></div>
+    <div class="step rv"><div class="n">ADAPT</div><h3>We study your competition.</h3><p>What the contractors above you are doing, which searches they own, and where they're weak. Then we go after it.</p></div>
+    <div class="step rv"><div class="n">SCALE</div><h3>We double down on what works.</h3><p>The pages and areas that bring in jobs get more. Then we look at the next lever, like ads, to scale further.</p></div>
+  </div>
+  <div class="quote rv">The back end is where most SEO goes wrong. We keep everything inside Google's guidelines, we never publish duplicate pages, and <b>you see exactly what we've done and why</b>. If you're not happy with it, we're not happy with it.
+    <div class="sig">Matt, founder of Azends</div></div>
+</div></section>
+
+<section id="seo"><div class="wrap">
+  <div class="hd rv"><div class="k">05 · Ongoing SEO</div><h2>Three ways to <b>keep climbing.</b></h2><p class="lede">Optional and monthly, starting once the site is live. Pick the pace that fits your growth.</p></div>
+  <div class="agents rv"><span class="dot"></span><p><b>Every plan includes our AI agents.</b> They work in the background scanning your competitors, tracking your rankings and finding every gap they can. Our team reviews everything before it goes live, which is how our clients get the results above.</p></div>
+  <div class="tiers">
+    <div class="tier rv"><div class="nm"><span>Foundation</span></div><div class="pr">£159<small>/month</small></div><div class="aed">≈ AED 780 a month</div>
+      <div class="cad"><div><b>2×</b><span>a week hands-on</span></div><div><b>4×</b><span>a week agents</span></div></div>
+      <ul><li>New service and area pages added every week</li><li>On-page fixes and speed checks</li><li>Google Business Profile posts</li><li>Competitor and ranking tracking</li><li>Monthly report in plain English</li></ul></div>
+    <div class="tier pop rv"><div class="nm"><span>Growth</span><em>Most popular</em></div><div class="pr">£590<small>/month</small></div><div class="aed">≈ AED 2,890 a month</div>
+      <div class="cad"><div><b>4×</b><span>a week hands-on</span></div><div><b>6×</b><span>a week agents</span></div></div>
+      <ul><li>Everything in Foundation</li><li>Deeper content for every community you serve</li><li>Google reviews strategy so you win the map pack</li><li>UAE directory and citation listings</li><li>Testing what turns more visitors into enquiries</li></ul></div>
+    <div class="tier rv"><div class="nm"><span>Domination</span></div><div class="pr">£1,100<small>/month</small></div><div class="aed">≈ AED 5,390 a month</div>
+      <div class="cad"><div><b>7</b><span>days a week hands-on</span></div><div><b>Daily</b><span>agents</span></div></div>
+      <ul><li>Everything in Growth</li><li>Fast expansion across every emirate you cover</li><li>Arabic versions of your key pages</li><li>Authority links and PR</li><li>Full competitor teardown every month, plus a weekly call</li></ul></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="hd rv"><div class="k">06 · How it starts</div><h2>From yes to live <b>in weeks, not months.</b></h2></div>
+  <ol class="how">
+    <li class="rv"><div><h3>Sign and pay the deposit</h3><p>Sign below and pay the £1,500 deposit. That locks in your build slot.</p></div></li>
+    <li class="rv"><div><h3>Quick onboarding</h3><p>A short form and a call: your services, areas, licence details and logo files.</p></div></li>
+    <li class="rv"><div><h3>First version in about 7 days</h3><p>Then we go back and forth until you're happy with every page.</p></div></li>
+    <li class="rv"><div><h3>Launch</h3><p>The final £1,500 is due when the site is approved and ready to go live. Then the SEO starts working.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="inv" id="accept"><div class="wrap">
+  <div class="hd rv"><div class="k">07 · Investment</div><h2>One build. <b>Two payments.</b></h2><p class="lede">Simple and fixed. No surprises.</p></div>
+  <div class="bill">
+    <div class="total rv"><div class="k" style="margin-bottom:12px">Website build, total</div><div class="amt">£3,000 <small>≈ AED 14,700</small></div>
+      <div class="split"><div><b>£1,500</b><span>Deposit to start<br>≈ AED 7,350</span></div><div><b>£1,500</b><span>On completion<br>≈ AED 7,350</span></div></div>
+      <p class="fx">Invoiced in GBP. AED figures are approximate at today's rate (about 4.9 AED to £1). Card payments convert automatically. Ongoing SEO is chosen separately.</p></div>
+    <div class="acc rv">
+      <a class="go main" id="signBtn" href="#" target="_blank" rel="noopener"><span class="n">1</span><div><b>Sign the agreement</b><span>Takes about a minute, on any device</span></div><span class="ar">→</span></a>
+      <a class="go" id="payBtn" href="#" target="_blank" rel="noopener"><span class="n">2</span><div><b>Pay the £1,500 deposit</b><span>Secure card payment via Stripe</span></div><span class="ar">→</span></a>
+      <a class="go" href="DGM-Contracting-Proposal.pdf" download><span class="n">↓</span><div><b>Download this proposal</b><span>PDF, to share with your partners</span></div><span class="ar">↓</span></a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap"><span>Matt × DGM Contracting LLC</span><span>Azends Studio · Proposal valid for 14 days from 15 December 2026</span></div></footer>
+
+<script>
+const SIGN_URL="https://www.jotform.com/sign/263482930417056/invite/01m9wqe7xy4ee2f6f73129379b";   // Jotform Sign link
+const PAY_URL="";    // Stripe payment link for £1,500
+(function(){
+  const sb=document.getElementById('signBtn'),pb=document.getElementById('payBtn');
+  if(SIGN_URL)sb.href=SIGN_URL;else sb.classList.add('off');
+  if(PAY_URL)pb.href=PAY_URL;else{pb.classList.add('off');pb.querySelector(':scope > div > span').textContent='Payment link coming from Matt';}
+  const hero=document.querySelector('.hero');requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('in'),60));
+  const nav=document.getElementById('nav'),sheet=document.getElementById('sheet');
+  let tick=false;
+  function onS(){tick=false;const y=scrollY,h=innerHeight;nav.classList.toggle('on',y>h*.75);
+    const p=Math.min(1,Math.max(0,(y-h*.35)/(h*.55)));sheet.style.setProperty('--sx',(10*(1-p))+'px');sheet.style.borderRadius=(30*(1-p))+'px '+(30*(1-p))+'px 0 0';}
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});onS();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el)});
+})();
+</script>
+</body>
+</html>
