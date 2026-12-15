@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Inside a client CRM · Azends</title>
+<title>Azends CRM</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F6F5F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,427 +16,271 @@
 html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
 .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.glow{position:fixed;left:50%;top:30%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
-.page{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 16px}
-.top{display:flex;justify-content:center;padding:22px 0 0}
+.glow{position:fixed;left:50%;top:22%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.app{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 16px 40px}
+.nav{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 12px;display:flex;align-items:center;gap:10px;background:rgba(246,245,242,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .4s}
+.nav.sc{border-bottom-color:var(--line)}
 .brand{font-weight:500;font-size:17px;letter-spacing:-.035em;display:inline-flex;align-items:flex-end}
 .brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yel);margin:0 0 4px 2px}
-.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.live{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
-.live::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--green);animation:ping 2.2s var(--e) infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
-h1{font-weight:200;font-size:clamp(42px,12vw,58px);line-height:.98;letter-spacing:-.055em;margin:18px 0 0}
-h2{font-weight:200;font-size:clamp(32px,9vw,42px);line-height:1;letter-spacing:-.05em;margin-top:12px}
-h1 b,h2 b{font-weight:500}
-.sub{font-size:16px;font-weight:300;color:var(--soft);line-height:1.5;margin-top:14px;letter-spacing:-.005em}
-.sub b{font-weight:500;color:var(--ink)}
-.w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.3em);animation:word .9s var(--e) forwards;animation-delay:calc(var(--i)*45ms)}
+.search{flex:1;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:11px;background:rgba(12,12,13,.05);font-size:13px;color:var(--faint)}
+.search svg{width:14px;height:14px;stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round}
+.search kbd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:#fff}
+.me{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500;position:relative;flex:none}
+.me::after{content:'';position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+.hi{padding:30px 4px 0}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.hi h1{font-weight:200;font-size:clamp(40px,11.5vw,54px);line-height:1;letter-spacing:-.055em;margin-top:12px}
+.hi h1 b{font-weight:500}
+.hi p{font-size:16px;font-weight:300;color:var(--soft);margin-top:12px;line-height:1.5}
+.w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.3em);animation:word .9s var(--e) forwards;animation-delay:calc(var(--i)*45ms + .1s)}
 @keyframes word{to{opacity:1;filter:none;transform:none}}
-.rise{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--e),transform .9s var(--e),filter .9s var(--e)}
-.rise.in{opacity:1;transform:none;filter:none}
-.hero{text-align:center;padding:48px 0 0}
-.hero .sub{max-width:340px;margin-left:auto;margin-right:auto}
-section{padding:72px 0 0}
-.sh{padding:0 4px}
-.tile{position:relative;background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px;margin-top:22px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 4px rgba(0,0,0,.02),0 30px 60px -40px rgba(0,0,0,.4)}
-.scr{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#F3F2EE,#F8F7F4);border:1px solid rgba(12,12,13,.05)}
+.up{opacity:0;transform:translateY(16px);filter:blur(6px);animation:up .9s var(--e) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none;filter:none}}
+.tile{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:9px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 4px rgba(0,0,0,.02),0 30px 60px -40px rgba(0,0,0,.4)}
+.scr{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#F3F2EE,#F8F7F4);border:1px solid rgba(12,12,13,.05)}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6)}
 .bar .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:-.02em}
-.bar .ico{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
-.bar .ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.ico{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
 .pill.g{color:#13843C;background:#E9F7EE;border-color:#CDEBD8}
 .pill.y{color:#7A5A00;background:#FFF6CC;border-color:#F3E3A0}
 .pill.k{color:#fff;background:var(--ink);border-color:var(--ink)}
-.cap{font-size:13px;font-weight:300;color:var(--soft);text-align:center;padding:14px 10px 6px;line-height:1.45}
-.cap b{font-weight:500;color:var(--ink)}
-.stat{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);background:rgba(255,255,255,.45)}
-.stat div{padding:11px 12px;border-right:1px solid var(--line)}
-.stat div:last-child{border-right:0}
-.stat b{display:block;font-size:19px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.feed{position:relative;height:262px;overflow:hidden}
-.fc{position:absolute;left:12px;right:12px;top:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;box-shadow:0 10px 22px -16px rgba(0,0,0,.4);transition:transform .9s var(--e),opacity .9s var(--e)}
+.live{position:relative;width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
+.live::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--green);animation:ping 2.2s var(--e) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
 .fi{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
 .fi svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fi.g{background:var(--green)}
 .fx{flex:1;min-width:0}
 .fx b{display:block;font-size:13px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fx small{display:block;font-size:11.5px;color:var(--soft);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.you{margin-top:26px}
+.you .head{display:flex;align-items:center;gap:11px;padding:14px 14px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6)}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:#EDEBE6;display:grid;place-items:center;font-size:13px;font-weight:500}
+.you .head .fx b{font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 0}
+.q{padding:14px 14px 4px}
+.q .msg{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 6px;padding:11px 13px;font-size:14.5px;line-height:1.4;width:fit-content;max-width:88%}
+.q .meta{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin:6px 2px 0;letter-spacing:.04em}
+.opts{display:grid;gap:8px;padding:12px 14px 14px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;transition:all .5s var(--e)}
+.opt:active{transform:scale(.985)}
+.opt .oi{flex:none;width:34px;height:34px;border-radius:11px;background:linear-gradient(180deg,#F3F2EE,#F8F7F4);border:1px solid rgba(12,12,13,.06);display:grid;place-items:center}
+.opt .oi svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.opt b{display:block;font-size:15px;font-weight:500;letter-spacing:-.025em}
+.opt small{display:block;font-size:12.5px;font-weight:300;color:var(--soft);margin-top:1px}
+.opt .ar{margin-left:auto;flex:none;width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--e)}
+@media(hover:hover){.opt:hover{border-color:rgba(12,12,13,.25)}.opt:hover .ar{transform:translateX(3px)}}
+.opt.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.sel small{color:rgba(255,255,255,.6)}
+.opt.sel .ar{stroke:#fff}
+.opt.sel .oi{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.15)}
+.opt.sel .oi svg{stroke:#fff}
+.opt.dim{opacity:.4}
+.reply{display:none;padding:0 14px 14px}
+.reply .msg{margin-left:auto;background:var(--ink);color:#fff;border-radius:16px 16px 6px 16px;padding:11px 13px;font-size:14.5px;width:fit-content;max-width:80%}
+.reply .meta{text-align:right;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:6px;letter-spacing:.04em}
+.you.done .reply{display:block;animation:up .7s var(--e) both}
+#tour{display:none}
+body[data-p] #tour{display:block}
+body[data-p="t"] .a,body[data-p="a"] .t{display:none!important}
+.step{padding-top:64px}
+.cap{display:flex;gap:12px;align-items:baseline;padding:0 4px 16px}
+.cap .n{font-family:var(--mono);font-size:10.5px;color:var(--faint);flex:none}
+.cap h2{font-weight:200;font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:-.05em}
+.cap h2 b{font-weight:500}
+.cap p{font-size:14.5px;font-weight:300;color:var(--soft);margin-top:8px;line-height:1.45}
+.rv{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px);transition:opacity 1s var(--e),transform 1s var(--e),filter 1s var(--e)}
+.rv.in{opacity:1;transform:none;filter:none}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);background:rgba(255,255,255,.45)}
+.stat div{padding:11px 12px;border-right:1px solid var(--line)}
+.stat div:last-child{border-right:0}
+.stat b{display:block;font-size:19px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.feed{position:relative;height:250px;overflow:hidden}
+.fc{position:absolute;left:12px;right:12px;top:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;box-shadow:0 10px 22px -16px rgba(0,0,0,.4);transition:transform .9s var(--e),opacity .9s var(--e)}
 .fc em{flex:none;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.flow{padding:14px 14px 4px}
+.node{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:border-color .4s,box-shadow .4s}
+.node .fi{background:#EDEBE6;transition:background .4s}
+.node .fi svg{stroke:var(--ink);transition:stroke .4s}
+.node.run{border-color:var(--ink);box-shadow:0 0 0 3px rgba(12,12,13,.06)}
+.node.ok{border-color:#BDE5CB}
+.node.ok .fi{background:var(--green)}
+.node.ok .fi svg{stroke:#fff}
+.node .ms{flex:none;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.node.ok .ms{color:#13843C}
+.wire{height:14px;width:2px;margin-left:26px;background:var(--line);position:relative;overflow:hidden}
+.wire i{position:absolute;inset:0;transform:scaleY(0);transform-origin:top;background:var(--green);transition:transform .3s linear}
+.wire.ok i{transform:none}
+.con{margin:12px 12px 0;background:var(--ink);border-radius:14px;padding:11px 12px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#C9C9CE;height:112px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.con div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.con .ok{color:#5BE38A}.con .dim{color:#77777D}
+.run{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:12px;background:var(--ink);color:#fff;border-radius:999px;padding:13px;font-size:13.5px;font-weight:500;transition:opacity .3s,transform .4s var(--e)}
+.run:active{transform:scale(.98)}
+.run[disabled]{opacity:.45}
+.run svg{width:11px;height:11px;fill:#fff}
 .seg{display:flex;gap:4px;padding:4px;margin:10px 12px 0;background:rgba(12,12,13,.05);border-radius:12px}
 .seg button{flex:1;padding:8px 6px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .4s var(--e)}
 .seg button i{font-style:normal;font-family:var(--mono);font-size:10px;background:rgba(12,12,13,.07);border-radius:6px;padding:1px 5px}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 10px -6px rgba(0,0,0,.25)}
-.plist{position:relative;min-height:262px;padding:10px 12px 12px}
-.lead{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;width:100%;text-align:left;animation:inL .6s var(--e) both;transition:transform .3s var(--e)}
-.lead:active{transform:scale(.98)}
+.plist{min-height:214px;padding:10px 12px 12px}
+.lead{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;animation:inL .6s var(--e) both}
 @keyframes inL{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.av{flex:none;width:32px;height:32px;border-radius:50%;background:#EDEBE6;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--ink)}
-.lead .fx b{font-size:13.5px}
-.lead .val{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.lead .av{width:32px;height:32px;font-size:12px}
+.lead .val{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .lead .val b{font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
 .empty{font-size:12.5px;color:var(--faint);text-align:center;padding:30px 0;font-weight:300}
-.toast{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:all .6s var(--e);z-index:3;max-width:calc(100% - 24px)}
-.toast span:last-child{overflow:hidden;text-overflow:ellipsis}
+.toast{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:all .6s var(--e);max-width:calc(100% - 24px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast .live{width:6px;height:6px}
-.drawer{position:absolute;inset:0;background:#FBFAF8;z-index:4;transform:translateY(100%);transition:transform .7s var(--e);display:flex;flex-direction:column}
-.drawer.on{transform:none}
-.dh{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
-.dh .fx b{font-size:15px}
-.dh button{width:30px;height:30px;border-radius:50%;background:rgba(12,12,13,.06);font-size:13px;color:var(--soft)}
-.tl{padding:14px 16px;overflow:auto}
-.ev{position:relative;padding:0 0 14px 22px}
-.ev::before{content:'';position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--line)}
-.ev:last-child::before{display:none}
-.ev::after{content:'';position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--green)}
-.ev b{display:block;font-size:13px;font-weight:500}
-.ev small{font-size:11.5px;color:var(--soft);font-weight:300}
-.ev .mono{display:block;margin-top:2px;font-size:9.5px}
-.flow{padding:16px 14px 6px}
-.node{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:border-color .4s,box-shadow .4s,opacity .4s}
-.node .fi{background:#EDEBE6;transition:background .4s}
-.node .fi svg{stroke:var(--ink);transition:stroke .4s}
-.node.run{border-color:var(--ink);box-shadow:0 0 0 3px rgba(12,12,13,.06)}
-.node.done{border-color:#BDE5CB}
-.node.done .fi{background:var(--green)}
-.node.done .fi svg{stroke:#fff}
-.node .ms{flex:none;font-family:var(--mono);font-size:10px;color:var(--faint);min-width:40px;text-align:right}
-.node.done .ms{color:#13843C}
-.wire{height:18px;width:2px;margin-left:26px;background:var(--line);position:relative;overflow:hidden}
-.wire i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--green);transition:height .3s linear}
-.wire.done i{height:100%}
-.branch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.branch .node{flex-direction:column;align-items:flex-start;gap:4px}
-.branch .node b{font-size:13px;font-weight:500;letter-spacing:-.015em;line-height:1.25}
-.branch .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.branch .ms{text-align:left!important}
-.node.skip{opacity:.35}
-.console{margin:12px;background:var(--ink);border-radius:14px;padding:12px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#C9C9CE;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.console div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.console .ok{color:#5BE38A}
-.console .dim{color:#77777D}
-.runbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:0 12px 12px;background:var(--ink);color:#fff;border-radius:999px;padding:13px;font-size:13.5px;font-weight:500;transition:transform .4s var(--e),opacity .3s}
-.runbtn:active{transform:scale(.98)}
-.runbtn[disabled]{opacity:.45}
-.runbtn svg{width:11px;height:11px;fill:#fff}
-.hrs{padding:16px 14px 4px}
-.hrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-bottom:13px}
-.hrow span{font-size:12.5px}
-.hrow em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--soft)}
-.track{grid-column:1/-1;height:6px;border-radius:9px;background:rgba(12,12,13,.06);overflow:hidden}
-.track i{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width 1s var(--e),background .6s}
-.hrs.auto .track i{background:var(--green)}
-.hrs.auto .hrow em{color:#13843C}
-.htot{display:flex;justify-content:space-between;align-items:flex-end;padding:12px 14px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
-.htot b{font-size:40px;font-weight:200;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.htot b u{text-decoration:none;font-weight:500}
-.rc{padding:14px 16px 4px;font-variant-numeric:tabular-nums}
-.rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(12,12,13,.13);font-size:13.5px}
-.rl span{font-weight:300;color:#3A3A3E}
-.rl b{font-family:var(--mono);font-weight:500;font-size:12.5px;white-space:nowrap}
-.rl.h{border-bottom:0;padding-bottom:2px}
-.rl.h span,.rl.h b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:500}
-.rsum{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.55)}
-.rsum .k{font-size:12.5px;color:var(--soft);font-weight:300;line-height:1.35}
-.rsum b{font-size:32px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.vs{display:flex;align-items:center;gap:10px;margin:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px}
-.vs .k{flex:1;font-size:12.5px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.4}
-.vs .k b{color:#fff;font-weight:500}
-.vs > b{font-size:28px;font-weight:500;letter-spacing:-.05em}
-.why{margin-top:12px;display:grid;gap:8px}
-.wy{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 30px -26px rgba(0,0,0,.35)}
-.wy .n{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--soft);padding-top:3px}
-.wy b{display:block;font-size:15px;font-weight:500;letter-spacing:-.02em}
-.wy p{font-size:13.5px;font-weight:300;color:var(--soft);line-height:1.45;margin-top:3px}
-.ins{padding:14px 14px 4px}
-.in{margin-bottom:12px}
-.in .r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-.in .r span{font-size:12.5px}
-.in .r b{font-family:var(--mono);font-size:12.5px;font-weight:500}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;display:block}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,50%),rgba(12,12,13,.1) var(--p,50%))}
-input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:rgba(12,12,13,.1)}
-input[type=range]::-moz-range-progress{height:4px;border-radius:9px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid rgba(12,12,13,.15);box-shadow:0 2px 8px rgba(0,0,0,.18);margin-top:-9px}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid rgba(12,12,13,.15);box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.chart{margin:4px 12px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px}
-.chart .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.chart .big{font-size:30px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px}
-.chart svg{display:block;width:100%;height:110px;margin-top:10px;overflow:visible}
-.chart .ln{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.chart .ar{fill:url(#gr)}
-.chart .be{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.5}
-.chart .ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:6px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 12px 12px}
-.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.kpis b{display:block;font-size:20px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:2px}
-.cta{text-align:center;padding:84px 0 0}
-.btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
-.b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:78px;padding:15px 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);text-decoration:none;text-align:center;transition:transform .5s var(--e)}
-.b:active{transform:scale(.985)}
-.b .bt{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:500;letter-spacing:-.02em}
-.b .bt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.b .bd{font-size:13px;font-weight:300;color:var(--soft)}
-.b.dark{background:var(--ink);color:#fff}
-.b.dark .bd{color:rgba(255,255,255,.62)}
-.proof{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--soft)}
-.proof span{display:inline-flex;align-items:center}
-.proof span+span::before{content:'';width:3px;height:3px;border-radius:50%;background:rgba(12,12,13,.25);margin:0 12px}
+.next{margin-top:64px;text-align:center}
+.next .mono{display:block}
+.next h2{font-weight:200;font-size:clamp(34px,9.5vw,44px);line-height:1;letter-spacing:-.05em;margin-top:12px}
+.next h2 b{font-weight:500}
+.next p{font-size:15px;font-weight:300;color:var(--soft);margin:12px auto 0;max-width:320px;line-height:1.5}
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:80px;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .5s var(--e)}
+.cta:active{transform:scale(.985)}
+.cta .bt{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.cta .bt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta .bd{font-size:13px;font-weight:300;color:rgba(255,255,255,.62)}
+.foot{margin-top:18px;font-size:13px;font-weight:300;color:var(--soft)}
+.foot a{font-weight:500;color:var(--ink)}
+.proof{margin-top:28px;display:flex;justify-content:center;font-size:12.5px;color:var(--soft)}
+.proof span+span::before{content:'';display:inline-block;width:3px;height:3px;border-radius:50%;background:rgba(12,12,13,.25);margin:0 12px;vertical-align:middle}
 .proof b{font-weight:500;color:var(--ink)}
-.ag{margin-top:26px;font-size:13px;font-weight:300;color:var(--soft);text-align:center}
-.ag b{font-weight:500;color:var(--ink)}
-footer{padding:56px 0 40px;text-align:center}
-.apps{padding:12px 12px 4px}
-.app{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;margin-bottom:7px;transition:all .6s var(--e)}
-.app .fi{background:#EDEBE6}.app .fi svg{stroke:var(--ink)}
-.app .st{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);transition:color .4s}
-.app.m{opacity:.55;transform:scale(.97)}
-.app.m .fi{background:var(--green)}.app.m .fi svg{stroke:#fff}
-.app.m .st{color:#13843C}
-.app.m .fx b{text-decoration:line-through;text-decoration-color:rgba(12,12,13,.35)}
-.fork{display:grid;gap:12px;margin-top:24px;text-align:center}
-.fk-i{width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#F3F2EE,#F8F7F4);border:1px solid rgba(12,12,13,.06);display:grid;place-items:center;margin-bottom:6px}
-.fk-i svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.fk.pick{width:100%;font:inherit}
-.fk.sel{border-color:var(--ink)}
-#tour{display:none}
-body[data-p] #tour{display:block;animation:tin .9s var(--e)}
-@keyframes tin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-body[data-p="t"] .a-only,body[data-p="a"] .t-only{display:none!important}
-.pathbar{position:sticky;top:10px;z-index:20;margin:40px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px -20px rgba(0,0,0,.35)}
-.pathbar button{font-size:12.5px;font-weight:500;background:var(--ink);color:#fff;border-radius:999px;padding:8px 13px;white-space:nowrap}
-.fk{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:24px 18px 18px;color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 4px rgba(0,0,0,.02),0 30px 60px -40px rgba(0,0,0,.4);transition:transform .6s var(--e)}
-.fk:active{transform:scale(.985)}
-.fk-t{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:500;letter-spacing:-.035em}
-.fk-t svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fk-d{font-size:14px;font-weight:300;color:var(--soft);max-width:260px;line-height:1.4}
-.fk-b{margin-top:10px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:500}
-.fk-b.light{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 </style>
 </head>
 <body>
 <div class="grain"></div><div class="glow"></div>
-<div class="page">
-<div class="top"><div class="brand">Azends<i></i></div></div>
-
-<header class="hero">
-  <span class="kick"><span class="live"></span>Client CRMs</span>
-  <h1 data-words>Want one for your business, or to <b>build them</b> for clients?</h1>
-  <p class="sub rise">Pick one and I'll walk you through it.</p>
-  <div class="fork rise" style="margin-top:26px">
-    <button class="fk pick" data-p="t"><span class="fk-i"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></span><span class="fk-t">One for my business <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fk-d">See what it would do for you, day to day</span></button>
-    <button class="fk pick" data-p="a"><span class="fk-i"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="fk-t">Build them for clients <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fk-d">See what you'd be selling and how I do it</span></button>
+<div class="app">
+  <div class="nav" id="nav">
+    <div class="brand">Azends<i></i></div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>Search leads<kbd>⌘K</kbd></div>
+    <div class="me">M</div>
   </div>
-</header>
 
-<div id="tour">
-<div class="pathbar"><span class="mono"><span class="t-only">For your business</span><span class="a-only">For agency owners</span></span><button id="swap"><span class="t-only">I run an agency</span><span class="a-only">I run a trade business</span> ↺</button></div>
-
-<section style="padding-top:34px">
-  <div class="sh"><span class="kick">The system</span><h2><span class="t-only">Here's what it does <b>on a normal day</b></span><span class="a-only">This is what <b>your clients get</b></span></h2><p class="sub"><span class="t-only">Everything in this feed happens without anyone touching it.</span><span class="a-only">A live system that answers, chases and books their leads. Clients see it working on day one.</span></p></div>
-  <div class="tile">
-    <div class="scr">
-      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></span>Activity</div><span class="pill g"><span class="live" style="width:5px;height:5px"></span>Live</span></div>
-      <div class="stat"><div><b id="sRan">47</b><span>Automations</span></div><div><b>4s</b><span>Reply time</span></div><div><b>£38k</b><span>In pipeline</span></div></div>
-      <div class="feed" id="feed"></div>
-    </div>
-    
+  <div class="hi">
+    <span class="mono up" id="clock">Today</span>
+    <h1 id="hg">Good evening.<br><b>1 new lead.</b></h1>
+    <p class="up" style="--d:.5s">It's you. Pick an answer and I'll show you round.</p>
   </div>
-</section>
 
-<section>
-  <div class="sh rise"><span class="kick">Pipeline</span><h2>Every lead, <b>moving on its own</b></h2><p class="sub">Leads move stage to stage as things happen. Tap one to see its history.<span class="a-only"> Owners love this part on a demo.</span></p></div>
-  <div class="tile rise">
+  <div class="tile you up" id="you" style="--d:.7s">
     <div class="scr">
-      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="2" height="6" rx="1"/></svg></span>Pipeline</div><span class="mono">£38,050 open</span></div>
-      <div class="seg" id="pseg"></div>
-      <div class="plist" id="plist"></div>
-      <div class="toast" id="toast"><span class="live"></span><span id="toastT"></span></div>
-      <div class="drawer" id="drawer">
-        <div class="dh"><span class="av" id="dAv"></span><div class="fx"><b id="dName"></b><small id="dSub"></small></div><button id="dClose" aria-label="Close">✕</button></div>
-        <div class="tl" id="dTl"></div>
+      <div class="head"><span class="av">You</span><div class="fx"><b>New lead from Instagram</b><small>Commented "SET UP" on @mattxwebb</small></div><span class="pill g"><span class="live"></span>New</span></div>
+      <div class="tags" id="tags"><span class="pill">Source · Instagram</span><span class="pill">Replied · 4s</span></div>
+      <div class="q"><div class="msg">Hey, what are you after?</div><div class="meta">AZENDS CRM · AUTOMATED</div></div>
+      <div class="opts">
+        <button class="opt" data-p="t"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></span><span><b>One for my business</b><small>Show me what it would do for me</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="opt" data-p="a"><span class="oi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>To build them for clients</b><small>I run an agency</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
+      <div class="reply"><div class="msg" id="replyT"></div><div class="meta">YOU · JUST NOW</div></div>
     </div>
   </div>
-</section>
 
-<section>
-  <div class="sh rise"><span class="kick">Automations</span><h2>The work nobody <b>has to do</b></h2><p class="sub">One of the workflows running inside it. Hit run and watch a lead go through.<span class="a-only"> You build this once and reuse it for every client.</span></p></div>
-  <div class="tile rise">
-    <div class="scr">
-      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 004 4h6"/></svg></span>New enquiry flow</div><span class="pill k">Active</span></div>
-      <div class="flow" id="flow">
-        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><div class="fx"><b>Enquiry received</b><small>Website form · Google · Meta</small></div><span class="ms"></span></div>
-        <div class="wire"><i></i></div>
-        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><div class="fx"><b>Text them back</b><small>Personal SMS, in your name</small></div><span class="ms"></span></div>
-        <div class="wire"><i></i></div>
-        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="fx"><b>Send booking link</b><small>They pick a site visit slot</small></div><span class="ms"></span></div>
-        <div class="wire"><i></i></div>
-        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></span><div class="fx"><b>Quote sent and tracked</b><small>You know when they open it</small></div><span class="ms"></span></div>
-        <div class="wire"><i></i></div>
-        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></svg></span><div class="fx"><b>Opened the quote?</b><small>Checked every hour</small></div><span class="ms"></span></div>
-        <div class="wire"><i></i></div>
-        <div class="branch">
-          <div class="node"><span class="lab">If yes</span><b>Ping you to call them</b><span class="ms"></span></div>
-          <div class="node"><span class="lab">If no</span><b>Follow up day 2, 5, 9</b><span class="ms"></span></div>
+  <div id="tour">
+    <section class="step">
+      <div class="cap rv"><span class="n">01</span><div><h2><span class="t">Every enquiry, <b>answered in 4 seconds</b></span><span class="a">What your client sees <b>on day one</b></span></h2><p><span class="t">Day or night, on site or on holiday. This is the inbox doing it for you.</span><span class="a">Their leads answered, chased and booked on their own. This is what sells it.</span></p></div></div>
+      <div class="tile rv">
+        <div class="scr">
+          <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></span>Inbox</div><span class="pill g"><span class="live"></span>Live</span></div>
+          <div class="stat"><div><b id="sRan">47</b><span>Done today</span></div><div><b>4s</b><span>Reply time</span></div><div><b>0</b><span>Missed</span></div></div>
+          <div class="feed" id="feed"></div>
         </div>
       </div>
-      <div class="console" id="con"><div class="dim">// waiting for a lead</div></div>
-      <button class="runbtn" id="run"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Run a test lead</span></button>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="t-only">
-  <div class="sh rise"><span class="kick">The week</span><h2>The admin it <b>takes off you</b></h2><p class="sub">A normal week for a business doing 50+ enquiries a month. Flip the switch.</p></div>
-  <div class="tile rise">
-    <div class="scr">
-      <div class="seg" id="hseg"><button class="on" data-v="0">Manual</button><button data-v="1">With the CRM</button></div>
-      <div class="hrs" id="hrs"></div>
-      <div class="htot"><span class="mono">Admin per week</span><b id="hTot"><u>11</u>h</b></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="sh rise"><span class="kick">One place</span><h2>Everything in <b>one system</b></h2><p class="sub"><span class="t-only">Most businesses run on six apps, a spreadsheet and a WhatsApp group. Watch them get pulled in.</span><span class="a-only">Your client swaps six apps, a spreadsheet and a WhatsApp group for one system you built. That's why they stay.</span></p></div>
-  <div class="tile rise">
-    <div class="scr">
-      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg></span>Connected</div><span class="mono" id="cnCount">0 / 7 merged</span></div>
-      <div class="apps" id="apps"></div>
-      <button class="runbtn" id="merge"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Pull it all in</span></button>
-    </div>
-  </div>
-  <div class="why t-only">
-    <div class="wy rise"><span class="n">01</span><div><b>Built around how you work</b><p>Your stages, your team and your wording. Not a template you have to bend to.</p></div></div>
-    <div class="wy rise"><span class="n">02</span><div><b>It never forgets</b><p>Every lead answered in seconds and followed up until they reply. Every time.</p></div></div>
-    <div class="wy rise"><span class="n">03</span><div><b>It works while you're on site</b><p>Nights, weekends, mid-job. Nothing waits for someone to get back to the office.</p></div></div>
-  </div>
-  <div class="why a-only">
-    <div class="wy"><span class="n">01</span><div><b>It sells itself on a demo</b><p>Show an owner a lead getting texted back in 4 seconds and the call does the rest.</p></div></div>
-    <div class="wy"><span class="n">02</span><div><b>Built once, reused</b><p>Same core system every time. You change the stages, wording and branding per client.</p></div></div>
-    <div class="wy"><span class="n">03</span><div><b>Clients don't leave</b><p>Once their whole business runs through it, it's not something they switch off.</p></div></div>
-  </div>
-</section>
-
-<section class="t-only">
-  <div class="sh rise"><span class="kick">The numbers</span><h2>What it <b>wins back</b></h2><p class="sub">Drag in real numbers and watch what comes back over a year.</p></div>
-  <div class="tile rise">
-    <div class="scr">
-      <div class="ins">
-        <div class="in"><div class="r"><span>Enquiries a month</span><b id="v1"></b></div><input type="range" id="s1" min="10" max="300" step="5" value="60"></div>
-        <div class="in"><div class="r"><span>Average job value</span><b id="v2"></b></div><input type="range" id="s2" min="500" max="50000" step="500" value="4000"></div>
-        <div class="in"><div class="r"><span>Leads that slip through</span><b id="v3"></b></div><input type="range" id="s3" min="5" max="40" step="1" value="20"></div>
+    <section class="step">
+      <div class="cap rv"><span class="n">02</span><div><h2><span class="t">The chasing <b>does itself</b></span><span class="a">Built once, <b>reused every time</b></span></h2><p><span class="t">Hit run and watch one lead go from enquiry to a booked visit.</span><span class="a">One workflow, set up per client and reused. Hit run.</span></p></div></div>
+      <div class="tile rv">
+        <div class="scr">
+          <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 004 4h6"/></svg></span>New enquiry flow</div><span class="pill k">Active</span></div>
+          <div class="flow" id="flow"></div>
+          <div class="con" id="con"><div class="dim">// waiting for a lead</div></div>
+          <button class="run" id="run"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Run a test lead</span></button>
+        </div>
       </div>
-      <div class="chart">
-        <div class="top2"><div><span class="mono">Won back · 12 months</span><div class="big" id="cBig">£0</div></div><span class="pill g" id="cBe"></span></div>
-        <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity=".2"/><stop offset="1" stop-color="#1DB954" stop-opacity="0"/></linearGradient></defs><path class="ar" id="cAr"/><path class="ln" id="cLn"/></svg>
-        <div class="ax"><span>Month 1</span><span>Month 6</span><span>Month 12</span></div>
+    </section>
+
+    <section class="step">
+      <div class="cap rv"><span class="n">03</span><div><h2><span class="t">Leads move <b>on their own</b></span><span class="a">Why clients <b>never leave</b></span></h2><p><span class="t">Quote sent, deposit paid, job booked. You just see it happen.</span><span class="a">Once their whole pipeline runs through it, it's not something they switch off.</span></p></div></div>
+      <div class="tile rv">
+        <div class="scr">
+          <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="2" height="6" rx="1"/></svg></span>Pipeline</div><span class="pill">£38,050 open</span></div>
+          <div class="seg" id="pseg"></div>
+          <div class="plist" id="plist"></div>
+          <div class="toast" id="toast"><span class="live"></span><span id="toastT"></span></div>
+        </div>
       </div>
-      <div class="kpis"><div><span class="mono">Extra jobs / mo</span><b id="k1"></b></div><div><span class="mono">Won back / mo</span><b id="k2"></b></div></div>
+    </section>
+
+    <div class="next rv">
+      <span class="mono">Next step</span>
+      <h2 class="t">Want this in <b>your business?</b></h2>
+      <h2 class="a">Want to build and <b>sell these?</b></h2>
+      <p class="t">I build a few a month. Answer 3 quick questions and I'll tell you straight if it's worth it.</p>
+      <p class="a">Compound Capital is where I show agency owners exactly how I build, demo and sell them.</p>
+      <a class="cta t" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span class="bt">See if you're a fit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">3 questions, under a minute</span></a>
+      <a class="cta a" href="https://azends-demos.vercel.app/compound-capital-vsl/"><span class="bt">See Compound Capital <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">How I build and sell these</span></a>
+      <p class="foot">Or <a href="https://ig.me/m/mattxwebb">message me on Instagram</a>, I reply myself.</p>
+      <div class="proof"><span><b>60+</b> companies</span><span><b>£1M+</b> generated</span></div>
     </div>
   </div>
-  <p class="cap">Assumes it wins back 1 in 4 of the leads that slip. Your numbers will vary.</p>
-</section>
-
-<section class="cta">
-  <span class="kick">Next step</span>
-  <h2 class="t-only">Want one built for <b>your business?</b></h2>
-  <h2 class="a-only">Want to build and sell <b>these yourself?</b></h2>
-  <p class="sub t-only" style="max-width:330px;margin-left:auto;margin-right:auto">I only build a few a month. Answer 3 quick questions and I'll tell you straight if it's worth it.</p>
-  <p class="sub a-only" style="max-width:330px;margin-left:auto;margin-right:auto">Compound Capital is where I show agency owners exactly how I build, demo and sell these.</p>
-  <div class="btns">
-    <a class="b dark t-only" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span class="bt">See if you're a fit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">3 quick questions, under a minute</span></a>
-    <a class="b dark a-only" href="https://azends-demos.vercel.app/compound-capital-vsl/"><span class="bt">See Compound Capital <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">How I build and sell these</span></a>
-  </div>
-  <div class="proof"><span><b>60+</b>&nbsp;companies</span><span><b>£1M+</b>&nbsp;generated</span></div>
-  <p class="ag">Questions? <a href="https://ig.me/m/mattxwebb" style="color:var(--ink);font-weight:500">Message me on Instagram</a>, I reply myself.</p>
-</section>
-</div>
-<footer><div class="brand">Azends<i></i></div></footer>
 </div>
 
 <script>
 const $=s=>document.querySelector(s);
 const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
-const kf=n=>n>=1000?'£'+(n>=10000?Math.round(n/1000):(n/1000).toFixed(1).replace('.0',''))+'k':gbp(n);
-function anim(el,from,to,fmt,d=700){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.innerHTML=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
-const IC={mail:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',msg:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',pound:'<path d="M16 6a4 4 0 00-7 3v11M6 13h8M6 20h12"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const IC={mail:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',msg:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',pound:'<path d="M16 6a4 4 0 00-7 3v11M6 13h8M6 20h12"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>'};
 const svg=i=>`<svg viewBox="0 0 24 24">${IC[i]}</svg>`;
 
-document.querySelectorAll('[data-words]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rise').forEach(el=>io.observe(el));
-function setPath(p,scroll){document.body.dataset.p=p;document.querySelectorAll('.pick').forEach(b=>b.classList.toggle('sel',b.dataset.p===p));document.querySelectorAll('#tour .rise').forEach(el=>{el.classList.remove('in');io.observe(el)});if(scroll)setTimeout(()=>document.getElementById('tour').scrollIntoView({behavior:'smooth'}),60)}
-document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>setPath(b.dataset.p,true));
-document.getElementById('swap').onclick=()=>setPath(document.body.dataset.p==='t'?'a':'t',true);
+const d=new Date(),hr=d.getHours();
+$('#clock').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const hg=$('#hg');hg.innerHTML=hg.innerHTML.replace('Good evening',hr<12?'Good morning':hr<18?'Good afternoon':'Good evening');
+(function(){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(hg)})();
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>8),{passive:true});
 
-/* hero feed */
-const FEED=[['mail','New enquiry · kitchen refit','Sarah C · £18,000 · Google',0],['msg','Texted Sarah back','4 seconds after she enquired',1],['cal','Site visit booked','Thu 10:30 · she picked the slot',1],['eye','Quote opened 3 times','James R · £7,400 · you were nudged to call',0],['pound','Deposit paid · £2,400','Moved to Scheduled',1],['msg','Invoice reminder sent','Mark T · 3 days overdue',1],['star','Review request sent','Job finished yesterday',1],['phone','Missed call caught','Texted back before they rang anyone else',1],['globe','Job page added to website','Helps you rank in that town',1]];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.p;document.body.dataset.p=p;
+  document.querySelectorAll('.opt').forEach(o=>{o.classList.toggle('sel',o===b);o.classList.toggle('dim',o!==b)});
+  $('#replyT').textContent=p==='t'?'One for my business':'To build them for clients';
+  $('#you').classList.add('done');
+  $('#tags').innerHTML=`<span class="pill">Source · Instagram</span><span class="pill">Replied · 4s</span><span class="pill k">${p==='t'?'Trade':'Agency'}</span><span class="pill g">Moved · Touring</span>`;
+  document.querySelectorAll('#tour .rv').forEach(el=>{el.classList.remove('in');io.observe(el)});
+  setTimeout(()=>document.querySelector('#tour .step').scrollIntoView({behavior:'smooth',block:'start'}),500);
+});
+
+const FEED=[['mail','New enquiry · kitchen refit','Sarah C · £18,000 · Google',0],['msg','Texted Sarah back','4 seconds after she enquired',1],['cal','Site visit booked','Thu 10:30 · she picked the slot',1],['eye','Quote opened 3 times','James R · you were nudged to call',0],['pound','Deposit paid · £2,400','Moved to Won',1],['phone','Missed call caught','Texted back before they rang anyone else',1],['star','Review request sent','Job finished yesterday',1]];
 const feed=$('#feed');let fi=0,ran=47;const cards=[];
-function layout(){cards.forEach((c,i)=>{c.style.transform=`translateY(${12+i*62}px) scale(${1-i*.015})`;c.style.opacity=i>3?0:(1-i*.18);c.querySelector('em').textContent=i?(i*3)+'m':'now'})}
+function layout(){cards.forEach((c,i)=>{c.style.transform=`translateY(${12+i*60}px) scale(${1-i*.015})`;c.style.opacity=i>3?0:(1-i*.2);c.querySelector('em').textContent=i?(i*3)+'m':'now'})}
 function push(){const [ic,a,b,g]=FEED[fi%FEED.length];fi++;const el=document.createElement('div');el.className='fc';el.innerHTML=`<span class="fi${g?' g':''}">${svg(ic)}</span><div class="fx"><b>${a}</b><small>${b}</small></div><em>now</em>`;el.style.transform='translateY(-70px)';el.style.opacity='0';feed.prepend(el);cards.unshift(el);requestAnimationFrame(()=>requestAnimationFrame(layout));if(cards.length>5){const o=cards.pop();o.style.opacity='0';setTimeout(()=>o.remove(),900)}if(fi>4){ran++;$('#sRan').textContent=ran}}
 for(let i=0;i<4;i++)push();setInterval(push,2600);
 
-/* pipeline */
+const STEPS=[['mail','Enquiry received','Website · Google · Meta','0s','enquiry.received','lead_8841 · kitchen · £18,000'],['msg','Text them back','Personal SMS, in your name','4.1s','sms.sent','4.1s after enquiry'],['cal','Book the site visit','They pick a slot','2m','visit.booked','Thu 10:30'],['doc','Send and track the quote',"Know when it's opened",'day 3','quote.opened','x3'],['bell','Nudge you to call','Or follow up day 2, 5, 9','1h','owner.notified','"Sarah opened it 3 times"']];
+const flow=$('#flow');flow.innerHTML=STEPS.map((s,i)=>`${i?'<div class="wire"><i></i></div>':''}<div class="node"><span class="fi">${svg(s[0])}</span><div class="fx"><b>${s[1]}</b><small>${s[2]}</small></div><span class="ms"></span></div>`).join('');
+const nodes=[...flow.querySelectorAll('.node')],wires=[...flow.querySelectorAll('.wire')],con=$('#con'),run=$('#run');
+function line(h){const e=document.createElement('div');e.innerHTML=h;con.append(e);while(con.children.length>6)con.firstChild.remove()}
+let busy=false;
+run.onclick=async()=>{if(busy)return;busy=true;run.disabled=true;nodes.forEach(n=>{n.classList.remove('run','ok');n.querySelector('.ms').textContent=''});wires.forEach(w=>w.classList.remove('ok'));con.innerHTML='';line('<span class="dim">$ run new_enquiry_flow --test</span>');
+  for(let i=0;i<nodes.length;i++){if(i){wires[i-1].classList.add('ok');await wait(300)}nodes[i].classList.add('run');await wait(480);nodes[i].classList.remove('run');nodes[i].classList.add('ok');nodes[i].querySelector('.ms').textContent=STEPS[i][3];line(`<span class="ok">✓</span> ${STEPS[i][4]} <span class="dim">${STEPS[i][5]}</span>`)}
+  line('<span class="ok">● complete</span> <span class="dim">5 steps · 0 people</span>');busy=false;run.disabled=false;run.querySelector('span').textContent='Run it again'};
+const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&document.body.dataset.p){setTimeout(()=>run.click(),500);fio.disconnect()}},{threshold:.45});fio.observe(flow);
+
 const STAGES=['New','Quoted','Won'],INIT=[0,1,1,2,0];
-const LEADS=[{n:'Sarah Collins',j:'Kitchen refit',v:18000,src:'Google'},{n:'James Reid',j:'Loft conversion',v:7400,src:'Meta ad'},{n:'Priya Shah',j:'Extension',v:6250,src:'Referral'},{n:'Mark Turner',j:'Bathroom',v:4200,src:'Website'},{n:'Leah Owen',j:'Driveway',v:2200,src:'Google'}];
+const LEADS=[{n:'Sarah Collins',j:'Kitchen refit',v:18000},{n:'James Reid',j:'Loft conversion',v:7400},{n:'Priya Shah',j:'Extension',v:6250},{n:'Mark Turner',j:'Bathroom',v:4200},{n:'Leah Owen',j:'Driveway',v:2200}];
 LEADS.forEach((l,i)=>l.s=INIT[i]);
-let pStage=0;const pseg=$('#pseg'),plist=$('#plist');
-const ini=n=>n.split(' ').map(x=>x[0]).join('');
-function renderSeg(){pseg.innerHTML=STAGES.map((s,i)=>`<button class="${i===pStage?'on':''}" data-i="${i}">${s}<i>${LEADS.filter(l=>l.s===i).length}</i></button>`).join('');pseg.querySelectorAll('button').forEach(b=>b.onclick=()=>{pStage=+b.dataset.i;renderSeg();renderList()})}
-function renderList(){const ls=LEADS.filter(l=>l.s===pStage);plist.innerHTML=ls.length?ls.map((l,i)=>`<button class="lead" data-n="${LEADS.indexOf(l)}" style="animation-delay:${i*60}ms"><span class="av">${ini(l.n)}</span><div class="fx"><b>${l.n}</b><small>${l.j} · ${l.src}</small></div><div class="val"><b>${gbp(l.v)}</b><span class="pill ${l.s===2?'g':l.s===1?'y':''}">${['Auto-replied','Chasing','Deposit in'][l.s]}</span></div></button>`).join(''):'<div class="empty">Nothing here right now</div>';plist.querySelectorAll('.lead').forEach(b=>b.onclick=()=>openD(LEADS[+b.dataset.n]))}
-renderSeg();renderList();
+let ps=0;const pseg=$('#pseg'),plist=$('#plist');const ini=n=>n.split(' ').map(x=>x[0]).join('');
+function rs(){pseg.innerHTML=STAGES.map((s,i)=>`<button class="${i===ps?'on':''}" data-i="${i}">${s}<i>${LEADS.filter(l=>l.s===i).length}</i></button>`).join('');pseg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ps=+b.dataset.i;rs();rl()})}
+function rl(){const ls=LEADS.filter(l=>l.s===ps);plist.innerHTML=ls.length?ls.map((l,i)=>`<div class="lead" style="animation-delay:${i*60}ms"><span class="av">${ini(l.n)}</span><div class="fx"><b>${l.n}</b><small>${l.j}</small></div><div class="val"><b>${gbp(l.v)}</b><span class="pill ${l.s===2?'g':l.s===1?'y':''}">${['Auto-replied','Chasing','Deposit in'][l.s]}</span></div></div>`).join(''):'<div class="empty">Nothing here right now</div>'}
+rs();rl();
 const toast=$('#toast');let tt;
-setInterval(()=>{if($('#drawer').classList.contains('on'))return;const c=LEADS.filter(l=>l.s<2);if(!c.length){LEADS.forEach((l,i)=>l.s=INIT[i]);renderSeg();renderList();return}const l=c[Math.floor(Math.random()*c.length)];$('#toastT').textContent=`${l.n.split(' ')[0]} · ${l.s?'deposit paid, moved to Won':'quote sent, moved to Quoted'}`;l.s++;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600);renderSeg();renderList()},4200);
-function openD(l){$('#dAv').textContent=ini(l.n);$('#dName').textContent=l.n;$('#dSub').textContent=`${l.j} · ${gbp(l.v)}`;const f=l.n.split(' ')[0];
-  const ev=[[`Enquiry from ${l.src}`,'Logged, scored and tagged','21:14'],['Texted back in 4 seconds',`"Hi ${f}, thanks for getting in touch"`,'21:14'],['Site visit booked','They picked Thu 10:30','21:19']];
-  if(l.s>=1)ev.push(['Quote sent with video','Opened 3 times · you were nudged to call','Day 3'],['Follow-up sent','"Any questions on the quote?"','Day 5']);
-  if(l.s>=2)ev.push(['Deposit paid',gbp(l.v*.2)+' · job scheduled','Day 9'],['Crew and customer updated','Start date confirmed','Day 9']);
-  $('#dTl').innerHTML=ev.reverse().map(e=>`<div class="ev"><b>${e[0]}</b><small>${e[1]}</small><span class="mono">${e[2]} · automated</span></div>`).join('');$('#drawer').classList.add('on')}
-$('#dClose').onclick=()=>$('#drawer').classList.remove('on');
-
-/* flow */
-const run=$('#run'),con=$('#con'),nodes=[...document.querySelectorAll('#flow .node')],wires=[...document.querySelectorAll('#flow .wire')];
-const LOG=[['enquiry.received','lead_8841 · kitchen · £18,000'],['sms.sent','4.1s after enquiry'],['booking.confirmed','Thu 10:30'],['quote.sent','Q-2291 · £17,850 · video'],['quote.opened','x3 · branch: yes'],['owner.notified','"Sarah opened it 3 times"']];
-const TMS=['0s','4.1s','2m','day 3','1h','now'];
-function line(h){const d=document.createElement('div');d.innerHTML=h;con.append(d);while(con.children.length>8)con.firstChild.remove()}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));let busy=false;
-run.onclick=async()=>{if(busy)return;busy=true;run.disabled=true;nodes.forEach(n=>{n.classList.remove('run','done','skip');n.querySelector('.ms').textContent=''});wires.forEach(w=>w.classList.remove('done'));con.innerHTML='';line('<span class="dim">$ run new_enquiry_flow --test</span>');
-  for(let i=0;i<6;i++){const n=nodes[i];n.classList.add('run');await wait(500);n.classList.remove('run');n.classList.add('done');n.querySelector('.ms').textContent=TMS[i];line(`<span class="ok">✓</span> ${LOG[i][0]} <span class="dim">${LOG[i][1]}</span>`);if(i===4)nodes[6].classList.add('skip');if(wires[i])wires[i].classList.add('done');await wait(200)}
-  line('<span class="ok">● complete</span> <span class="dim">6 steps · 0 people</span>');busy=false;run.disabled=false;run.querySelector('span').textContent='Run it again'};
-const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>run.click(),500);fio.disconnect()}},{threshold:.4});fio.observe($('#flow'));
-
-/* hours */
-const H=[['Calling back missed calls',2],['Chasing quotes that went quiet',3],['Texting customers their times',1.5],['Chasing unpaid invoices',2],['Digging out job photos',1.5],['Asking for reviews',1]];
-const hrs=$('#hrs');hrs.innerHTML=H.map(h=>`<div class="hrow"><span>${h[0]}</span><em>${h[1]}h</em><div class="track"><i style="width:${h[1]/3*100}%"></i></div></div>`).join('');
-let hOn=false;
-$('#hseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const on=b.dataset.v==='1';if(on===hOn)return;hOn=on;$('#hseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hrs.classList.toggle('auto',on);hrs.querySelectorAll('.hrow').forEach((r,i)=>{r.querySelector('i').style.width=on?'4%':(H[i][1]/3*100)+'%';r.querySelector('em').textContent=on?'automated':H[i][1]+'h'});anim($('#hTot'),on?11:0,on?0:11,v=>`<u>${Math.round(v)}</u>h`,900)});
-
-/* calc */
-const s1=$('#s1'),s2=$('#s2'),s3=$('#s3');let shown=0;
-function calc(){[s1,s2,s3].forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
-  const L=+s1.value,V=+s2.value,P=+s3.value/100;$('#v1').textContent=L;$('#v2').textContent=gbp(V);$('#v3').textContent=Math.round(P*100)+'%';
-  const jobs=L*P*.25,mo=jobs*V,yr=mo*12;$('#k1').textContent=Math.round(jobs*10)/10;$('#k2').textContent=kf(mo);
-  const f=shown;shown=yr;anim($('#cBig'),f,yr,gbp,600);
-  $('#cBe').textContent='+'+Math.round(jobs*12)+' jobs a year';
-  const max=Math.max(yr,6000)*1.08,pts=[];for(let m=0;m<=12;m++)pts.push([m/12*300,110-(mo*m)/max*104]);
-  const dL=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');$('#cLn').setAttribute('d',dL);$('#cAr').setAttribute('d',dL+' L300 110 L0 110 Z')}
-[s1,s2,s3].forEach(s=>s.addEventListener('input',calc));calc();
-
-/* merge apps */
-const APPS=[['msg','Job management app','Jobs, notes, photos'],['cal','Booking app','Site visits'],['mail','SMS and email tool','Follow-ups'],['star','Review app','Review requests'],['pound','Invoicing app','Payment reminders'],['globe','Spreadsheets','Lead tracking'],['phone','WhatsApp groups','Team updates']];
-const appsEl=$('#apps');appsEl.innerHTML=APPS.map(a=>`<div class="app"><span class="fi">${svg(a[0])}</span><div class="fx"><b>${a[1]}</b><small>${a[2]}</small></div><span class="st">Separate</span></div>`).join('');
-const mbtn=$('#merge');let mDone=false,mBusy=false;
-mbtn.onclick=async()=>{if(mBusy)return;mBusy=true;mbtn.disabled=true;const rows=[...appsEl.children];
-  if(mDone){rows.forEach(r=>{r.classList.remove('m');r.querySelector('.st').textContent='Separate'});$('#cnCount').textContent='0 / 7 merged';mDone=false;mBusy=false;mbtn.disabled=false;mbtn.querySelector('span').textContent='Pull it all in';return}
-  for(let i=0;i<rows.length;i++){rows[i].classList.add('m');rows[i].querySelector('.st').textContent='In the CRM';$('#cnCount').textContent=(i+1)+' / 7 merged';await wait(320)}
-  mDone=true;mBusy=false;mbtn.disabled=false;mbtn.querySelector('span').textContent='Reset'};
-const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>mbtn.click(),500);mio.disconnect()}},{threshold:.5});mio.observe(appsEl);
+setInterval(()=>{const c=LEADS.filter(l=>l.s<2);if(!c.length){LEADS.forEach((l,i)=>l.s=INIT[i]);ps=0;rs();rl();return}const l=c[Math.floor(Math.random()*c.length)];$('#toastT').textContent=`${l.n.split(' ')[0]} · ${l.s?'deposit paid, moved to Won':'quote sent, moved to Quoted'}`;l.s++;ps=l.s;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600);rs();rl()},4200);
 </script>
 </body>
 </html>
