@@ -681,7 +681,7 @@ function setup() {
   ground = new THREE.Mesh(gg, mat('ground')); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; ground.receiveShadow = true; scene.add(ground);
   let drag = false, px = 0, py = 0, pinch = 0;
   const user = () => { lastUser = performance.now(); };
-  cvs.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; cvs.setPointerCapture(e.pointerId); user(); });
+  cvs.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; if (e.pointerType === 'mouse') cvs.setPointerCapture(e.pointerId); user(); });
   cvs.addEventListener('pointermove', e => { if (!drag) return; theta -= (e.clientX - px) * .007; phi = Math.min(1.4, Math.max(.28, phi - (e.clientY - py) * .005)); px = e.clientX; py = e.clientY; user(); });
   const up = () => drag = false; cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
   cvs.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); dist = Math.min(maxD, Math.max(minD, dist * (1 + e.deltaY * .0011))); user(); }, { passive: false });
@@ -752,6 +752,7 @@ function initUI() {
   });
   sync(); brief(calc());
   const v = $('#view'); let started = false;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !started) { started = true; setup(); } }, { rootMargin: '500px 0px' }).observe(v);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(v);
+  const so = new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; so.disconnect(); requestAnimationFrame(() => requestAnimationFrame(setup)); } }, { threshold: .45 }); so.observe(v);
 }
 initUI();
