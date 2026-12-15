@@ -3,301 +3,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>£5,000 for a CRM?</title>
+<title>The CRM I charge £5k+ for · Azends</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F1F0EC">
+<meta name="theme-color" content="#F6F5F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F0EC;--ink:#0E0E0E;--blue:#2440FF;--grey:#B4B2AB;--mid:#6E6C66;--line:#D9D7D0;--green:#0FA968;--red:#D33A2C}
+:root{--bg:#F6F5F2;--ink:#0C0C0D;--soft:#727277;--faint:#A3A3A8;--line:rgba(12,12,13,.09);--green:#1DB954;--yel:#FFD60A;
+--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--e:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;font-weight:500}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-.wrap{max-width:480px;margin:0 auto;padding:0 18px}
-.x{font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.86}
-.c{font-stretch:62%;font-weight:800;letter-spacing:-.01em;line-height:.9;text-transform:uppercase}
-.lab{font-stretch:62%;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
-.b{color:var(--blue)}
-p.t{font-size:18px;line-height:1.42;font-weight:500;color:#2A2926}
-p.t strong{font-weight:800;color:var(--ink)}
-section{padding:64px 0 8px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0}
-.logo{font-weight:900;font-stretch:110%;letter-spacing:-.04em;font-size:19px}
-.logo i{font-style:normal;color:#F2B705}
-.hero{padding-top:38px}
-.price{font-size:120px;white-space:nowrap;padding-bottom:4px;display:inline-block}
-.price .ch{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes up{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
-.forcrm{font-size:min(21vw,100px);margin-top:4px}
-.hero p.t{margin-top:22px}
-.mwrap{overflow:hidden;padding:14px 0;margin-top:26px}
-.marq{background:var(--blue);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-2deg) scale(1.06)}
-.marq div{display:inline-flex;white-space:nowrap;animation:mq 26s linear infinite}
-.marq span{font-stretch:62%;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.01em;padding-right:22px}
-@keyframes mq{to{transform:translateX(-50%)}}
-.live{margin-top:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding-top:14px}
-.live .n{font-size:min(30vw,140px)}
-.live .l{padding-bottom:10px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;animation:p 1.4s infinite}
-@keyframes p{50%{opacity:.25}}
-.now{font-size:17px;font-weight:700;margin-top:8px;max-width:170px;line-height:1.2;min-height:42px}
-.big{font-size:min(19vw,92px)}
-.sw{display:flex;gap:20px;margin:24px 0 6px;align-items:baseline}
-.sw button{font-stretch:62%;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1;color:var(--grey);transition:color .3s;position:relative}
-.sw button.on{color:var(--ink)}
-.sw button::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:5px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.sw button.on::after{transform:scaleX(1)}
-.tasks{margin-top:18px}
-.tk{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tk .w{font-size:20px;font-weight:700;letter-spacing:-.015em;position:relative;transition:color .4s}
-.tk .w::after{content:"";position:absolute;left:-2px;right:-2px;top:46%;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
-.tk .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px);min-width:12px}
-.tk .h{font-stretch:62%;font-weight:800;font-size:22px;text-transform:uppercase;color:var(--red);transition:color .3s}
-.tasks.on .w{color:var(--grey)}
-.tasks.on .w::after{transform:scaleX(1)}
-.tasks.on .h{color:var(--green)}
-.tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}
-.tot .n{font-size:min(30vw,140px);color:var(--red);transition:color .3s}
-.tot.on .n{color:var(--green)}
-.tot .lab{padding-bottom:14px;text-align:right;line-height:1.5}
-.jr{margin-top:26px;border-top:2px solid var(--ink);user-select:none}
-.bars{display:flex;gap:4px;margin-top:12px}
-.bars i{flex:1;height:5px;background:var(--line);transition:background .3s}
-.bars i.on{background:var(--blue)}
-.jstage{position:relative;min-height:360px;overflow:hidden}
-.jnum{font-size:min(44vw,210px);opacity:.07;position:absolute;right:-6px;top:4px;pointer-events:none}
-.jk{margin-top:18px}
-.jt{font-size:min(13vw,60px);margin-top:10px;position:relative}
-.jt .b{display:block}
-.jd{margin-top:18px;position:relative}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16.5px}
-.row span{color:var(--mid);font-weight:500}
-.row b{font-weight:800;text-align:right}
-.quote{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.015em;padding:12px 0 8px}
-.quote .q{color:var(--blue);font-stretch:125%;font-weight:900;font-size:36px;line-height:0;vertical-align:-12px;margin-right:2px}
-.swap{animation:sw .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes sw{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.jnav{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);padding-top:12px;margin-top:8px}
-.jnav button{font-stretch:62%;font-weight:900;font-size:34px;text-transform:uppercase}
-.jnav #nx{color:var(--blue)}
-.jnav #pv{color:var(--grey)}
-.why{margin-top:22px}
-.wy{border-top:2px solid var(--ink);padding:14px 0 12px;width:100%;display:block}
-.wy:last-child{border-bottom:2px solid var(--ink)}
-.wy .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.wy .c{font-size:min(13.5vw,62px);transition:color .3s}
-.wy .k{font-stretch:125%;font-weight:900;font-size:20px;color:var(--blue);padding-top:4px}
-.wy .a{max-height:0;overflow:hidden;transition:max-height .5s ease}
-.wy .a p{padding-top:12px;font-size:17px;line-height:1.45;color:#2A2926;font-weight:500}
-.wy .a p strong{font-weight:800;color:var(--ink)}
-.wy.op .c{color:var(--blue)}
-.mad{margin-top:18px;font-size:27px;line-height:1.38;font-weight:700;letter-spacing:-.02em}
-.mad .v{font-stretch:125%;font-weight:900;color:var(--blue);border-bottom:3px solid var(--blue);white-space:nowrap}
-.sls{margin-top:26px;display:grid;gap:14px}
-.sls label{display:block}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;display:block}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line) var(--p,50%))}
-input[type=range]::-moz-range-track{height:4px;background:var(--line)}
-input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:0;background:var(--blue);margin-top:-13px;border:0}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:0;background:var(--blue);border:0}
-.res{margin-top:30px;border-top:2px solid var(--ink);padding-top:12px}
-.res .n{font-size:90px;color:var(--blue);white-space:nowrap;margin-top:6px;display:inline-block}
-.res .after{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-top:12px}
-.res .after b{font-weight:900;font-stretch:125%}
-.fine{font-size:13px;color:var(--mid);margin-top:12px}
-.tools{margin-top:22px;display:flex;flex-wrap:wrap;column-gap:16px;row-gap:2px;line-height:1.05}
-.tool{font-stretch:62%;font-weight:900;font-size:min(11.5vw,54px);text-transform:uppercase;display:inline-block;position:relative;transition:color .35s}
-.tool small{font-size:.38em;font-weight:700;color:var(--mid);vertical-align:1em;margin-left:3px;font-stretch:100%;letter-spacing:0}
-.tool::after{content:"";position:absolute;left:-1px;right:-1px;top:46%;height:.12em;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.6,0,.2,1)}
-.tool.x{color:var(--grey)}
-.tool.x::after{transform:scaleX(1)}
-.sl{color:var(--line);font-stretch:62%;font-weight:300;font-size:min(11.5vw,54px)}
-.saved{margin-top:24px;border-top:2px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end}
-.saved .n{font-size:min(19vw,90px)}
-.saved .lab{padding-bottom:10px;text-align:right;line-height:1.5}
-.cta{padding-top:84px}
-.cta .x{font-size:min(19vw,92px)}
-.cta p.t{margin-top:22px}
-.go{display:flex;justify-content:space-between;align-items:center;margin-top:26px;background:var(--blue);color:#fff;text-decoration:none;padding:22px 20px;font-stretch:62%;font-weight:900;font-size:32px;text-transform:uppercase;line-height:1}
-.go2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--ink);text-decoration:none;padding:20px;border:2px solid var(--ink);font-stretch:62%;font-weight:900;font-size:26px;text-transform:uppercase;line-height:1}
-.ag{margin-top:22px;font-size:15px;color:var(--mid);font-weight:500}
-.ag b{color:var(--ink);font-weight:800}
-footer{padding:56px 0 40px;display:flex;justify-content:space-between;align-items:center}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glow{position:fixed;left:50%;top:30%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.page{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:center;padding:22px 0 0}
+.brand{font-weight:500;font-size:17px;letter-spacing:-.035em;display:inline-flex;align-items:flex-end}
+.brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yel);margin:0 0 4px 2px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.live{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.live::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--green);animation:ping 2.2s var(--e) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+h1{font-weight:200;font-size:clamp(42px,12vw,58px);line-height:.98;letter-spacing:-.055em;margin:18px 0 0}
+h2{font-weight:200;font-size:clamp(32px,9vw,42px);line-height:1;letter-spacing:-.05em;margin-top:12px}
+h1 b,h2 b{font-weight:500}
+.sub{font-size:16px;font-weight:300;color:var(--soft);line-height:1.5;margin-top:14px;letter-spacing:-.005em}
+.sub b{font-weight:500;color:var(--ink)}
+.w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.3em);animation:word .9s var(--e) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes word{to{opacity:1;filter:none;transform:none}}
+.rise{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--e),transform .9s var(--e),filter .9s var(--e)}
+.rise.in{opacity:1;transform:none;filter:none}
+.hero{text-align:center;padding:48px 0 0}
+.hero .sub{max-width:340px;margin-left:auto;margin-right:auto}
+section{padding:72px 0 0}
+.sh{padding:0 4px}
+.tile{position:relative;background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px;margin-top:22px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 4px rgba(0,0,0,.02),0 30px 60px -40px rgba(0,0,0,.4)}
+.scr{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#F3F2EE,#F8F7F4);border:1px solid rgba(12,12,13,.05)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6)}
+.bar .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:-.02em}
+.bar .ico{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.bar .ico svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.pill.g{color:#13843C;background:#E9F7EE;border-color:#CDEBD8}
+.pill.y{color:#7A5A00;background:#FFF6CC;border-color:#F3E3A0}
+.pill.k{color:#fff;background:var(--ink);border-color:var(--ink)}
+.cap{font-size:13px;font-weight:300;color:var(--soft);text-align:center;padding:14px 10px 6px;line-height:1.45}
+.cap b{font-weight:500;color:var(--ink)}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);background:rgba(255,255,255,.45)}
+.stat div{padding:11px 12px;border-right:1px solid var(--line)}
+.stat div:last-child{border-right:0}
+.stat b{display:block;font-size:19px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.feed{position:relative;height:262px;overflow:hidden}
+.fc{position:absolute;left:12px;right:12px;top:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;box-shadow:0 10px 22px -16px rgba(0,0,0,.4);transition:transform .9s var(--e),opacity .9s var(--e)}
+.fi{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.fi svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fi.g{background:var(--green)}
+.fx{flex:1;min-width:0}
+.fx b{display:block;font-size:13px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx small{display:block;font-size:11.5px;color:var(--soft);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc em{flex:none;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.seg{display:flex;gap:4px;padding:4px;margin:10px 12px 0;background:rgba(12,12,13,.05);border-radius:12px}
+.seg button{flex:1;padding:8px 6px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .4s var(--e)}
+.seg button i{font-style:normal;font-family:var(--mono);font-size:10px;background:rgba(12,12,13,.07);border-radius:6px;padding:1px 5px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 10px -6px rgba(0,0,0,.25)}
+.plist{position:relative;min-height:262px;padding:10px 12px 12px}
+.lead{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;width:100%;text-align:left;animation:inL .6s var(--e) both;transition:transform .3s var(--e)}
+.lead:active{transform:scale(.98)}
+@keyframes inL{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:#EDEBE6;display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--ink)}
+.lead .fx b{font-size:13.5px}
+.lead .val{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.lead .val b{font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.empty{font-size:12.5px;color:var(--faint);text-align:center;padding:30px 0;font-weight:300}
+.toast{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:all .6s var(--e);z-index:3;max-width:calc(100% - 24px)}
+.toast span:last-child{overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .live{width:6px;height:6px}
+.drawer{position:absolute;inset:0;background:#FBFAF8;z-index:4;transform:translateY(100%);transition:transform .7s var(--e);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.dh .fx b{font-size:15px}
+.dh button{width:30px;height:30px;border-radius:50%;background:rgba(12,12,13,.06);font-size:13px;color:var(--soft)}
+.tl{padding:14px 16px;overflow:auto}
+.ev{position:relative;padding:0 0 14px 22px}
+.ev::before{content:'';position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--line)}
+.ev:last-child::before{display:none}
+.ev::after{content:'';position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--green)}
+.ev b{display:block;font-size:13px;font-weight:500}
+.ev small{font-size:11.5px;color:var(--soft);font-weight:300}
+.ev .mono{display:block;margin-top:2px;font-size:9.5px}
+.flow{padding:16px 14px 6px}
+.node{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:border-color .4s,box-shadow .4s,opacity .4s}
+.node .fi{background:#EDEBE6;transition:background .4s}
+.node .fi svg{stroke:var(--ink);transition:stroke .4s}
+.node.run{border-color:var(--ink);box-shadow:0 0 0 3px rgba(12,12,13,.06)}
+.node.done{border-color:#BDE5CB}
+.node.done .fi{background:var(--green)}
+.node.done .fi svg{stroke:#fff}
+.node .ms{flex:none;font-family:var(--mono);font-size:10px;color:var(--faint);min-width:40px;text-align:right}
+.node.done .ms{color:#13843C}
+.wire{height:18px;width:2px;margin-left:26px;background:var(--line);position:relative;overflow:hidden}
+.wire i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--green);transition:height .3s linear}
+.wire.done i{height:100%}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.branch .node{flex-direction:column;align-items:flex-start;gap:4px}
+.branch .node b{font-size:13px;font-weight:500;letter-spacing:-.015em;line-height:1.25}
+.branch .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.branch .ms{text-align:left!important}
+.node.skip{opacity:.35}
+.console{margin:12px;background:var(--ink);border-radius:14px;padding:12px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#C9C9CE;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.console div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.console .ok{color:#5BE38A}
+.console .dim{color:#77777D}
+.runbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:0 12px 12px;background:var(--ink);color:#fff;border-radius:999px;padding:13px;font-size:13.5px;font-weight:500;transition:transform .4s var(--e),opacity .3s}
+.runbtn:active{transform:scale(.98)}
+.runbtn[disabled]{opacity:.45}
+.runbtn svg{width:11px;height:11px;fill:#fff}
+.hrs{padding:16px 14px 4px}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-bottom:13px}
+.hrow span{font-size:12.5px}
+.hrow em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--soft)}
+.track{grid-column:1/-1;height:6px;border-radius:9px;background:rgba(12,12,13,.06);overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:var(--ink);transition:width 1s var(--e),background .6s}
+.hrs.auto .track i{background:var(--green)}
+.hrs.auto .hrow em{color:#13843C}
+.htot{display:flex;justify-content:space-between;align-items:flex-end;padding:12px 14px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+.htot b{font-size:40px;font-weight:200;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.htot b u{text-decoration:none;font-weight:500}
+.rc{padding:14px 16px 4px;font-variant-numeric:tabular-nums}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(12,12,13,.13);font-size:13.5px}
+.rl span{font-weight:300;color:#3A3A3E}
+.rl b{font-family:var(--mono);font-weight:500;font-size:12.5px;white-space:nowrap}
+.rl.h{border-bottom:0;padding-bottom:2px}
+.rl.h span,.rl.h b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.rsum{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.55)}
+.rsum .k{font-size:12.5px;color:var(--soft);font-weight:300;line-height:1.35}
+.rsum b{font-size:32px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.vs{display:flex;align-items:center;gap:10px;margin:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px}
+.vs .k{flex:1;font-size:12.5px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.4}
+.vs .k b{color:#fff;font-weight:500}
+.vs > b{font-size:28px;font-weight:500;letter-spacing:-.05em}
+.why{margin-top:12px;display:grid;gap:8px}
+.wy{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 30px -26px rgba(0,0,0,.35)}
+.wy .n{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--soft);padding-top:3px}
+.wy b{display:block;font-size:15px;font-weight:500;letter-spacing:-.02em}
+.wy p{font-size:13.5px;font-weight:300;color:var(--soft);line-height:1.45;margin-top:3px}
+.ins{padding:14px 14px 4px}
+.in{margin-bottom:12px}
+.in .r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.in .r span{font-size:12.5px}
+.in .r b{font-family:var(--mono);font-size:12.5px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,50%),rgba(12,12,13,.1) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:rgba(12,12,13,.1)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:9px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid rgba(12,12,13,.15);box-shadow:0 2px 8px rgba(0,0,0,.18);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid rgba(12,12,13,.15);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.chart{margin:4px 12px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px}
+.chart .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chart .big{font-size:30px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;margin-top:6px}
+.chart svg{display:block;width:100%;height:110px;margin-top:10px;overflow:visible}
+.chart .ln{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.chart .ar{fill:url(#gr)}
+.chart .be{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.5}
+.chart .ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:6px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 12px 12px}
+.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font-size:20px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:2px}
+.cta{text-align:center;padding:84px 0 0}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:78px;padding:15px 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);text-decoration:none;text-align:center;transition:transform .5s var(--e)}
+.b:active{transform:scale(.985)}
+.b .bt{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.b .bt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b .bd{font-size:13px;font-weight:300;color:var(--soft)}
+.b.dark{background:var(--ink);color:#fff}
+.b.dark .bd{color:rgba(255,255,255,.62)}
+.proof{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--soft)}
+.proof span{display:inline-flex;align-items:center}
+.proof span+span::before{content:'';width:3px;height:3px;border-radius:50%;background:rgba(12,12,13,.25);margin:0 12px}
+.proof b{font-weight:500;color:var(--ink)}
+.ag{margin-top:26px;font-size:13px;font-weight:300;color:var(--soft);text-align:center}
+.ag b{font-weight:500;color:var(--ink)}
+footer{padding:56px 0 40px;text-align:center}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="top"><div class="logo">Azends<i>.</i></div><div class="lab">by @mattxwebb</div></div>
+<div class="grain"></div><div class="glow"></div>
+<div class="page">
+<div class="top"><div class="brand">Azends<i></i></div></div>
 
-<section class="hero">
-  <div class="lab">The CRM I build for clients</div>
-  <div class="x price" data-fit="1" id="price" aria-label="£5,000"></div>
-  <div class="c forcrm">for a <span class="b">CRM?</span></div>
-  <p class="t">Yep. Because it doesn't just <strong>store</strong> your leads. It <strong>works</strong> them. Answers, chases, books, invoices and asks for the review. Nobody touches it.</p>
-</section>
-</div>
-
-<div class="mwrap" aria-hidden="true"><div class="marq"><div id="mq"></div></div></div>
-
-<div class="wrap">
-<div class="live rv">
-  <div class="l"><span class="lab"><span class="dot"></span>Live right now</span><div class="now" id="now"></div></div>
-  <div class="x n" id="cnt">38</div>
-</div>
-<div class="lab" style="text-align:right;margin-top:8px">things done for you today</div>
-
-<section>
-  <div class="lab rv">01 · Your week</div>
-  <div class="c big rv" style="margin-top:10px">Your<br>Monday<span class="b">.</span></div>
-  <div class="sw rv" id="sw"><button class="on" data-v="0">Without</button><button data-v="1">With</button></div>
-  <div class="tasks rv" id="tasks">
-    <div class="tk"><span class="w">Call back 9 missed calls</span><span class="lead"></span><span class="h" data-a="2h">2h</span></div>
-    <div class="tk"><span class="w">Chase 6 quiet quotes</span><span class="lead"></span><span class="h" data-a="3h">3h</span></div>
-    <div class="tk"><span class="w">Text tomorrow's times</span><span class="lead"></span><span class="h" data-a="1h">1h</span></div>
-    <div class="tk"><span class="w">Chase 4 unpaid invoices</span><span class="lead"></span><span class="h" data-a="2h">2h</span></div>
-    <div class="tk"><span class="w">Dig out job photos</span><span class="lead"></span><span class="h" data-a="2h">2h</span></div>
-    <div class="tk"><span class="w">Ask for reviews</span><span class="lead"></span><span class="h" data-a="forgot">forgot</span></div>
+<header class="hero">
+  <span class="kick"><span class="live"></span>Client CRM · live build</span>
+  <h1 data-words>The CRM I charge <b>£5k+</b> for</h1>
+  <p class="sub rise">It doesn't store your leads. <b>It works them.</b> Here's what's actually running inside it.</p>
+  <div class="tile rise" style="text-align:left">
+    <div class="scr">
+      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></span>Activity</div><span class="pill g"><span class="live" style="width:5px;height:5px"></span>Live</span></div>
+      <div class="stat"><div><b id="sRan">47</b><span>Automations</span></div><div><b>4s</b><span>Reply time</span></div><div><b>£38k</b><span>Pipeline</span></div></div>
+      <div class="feed" id="feed"></div>
+    </div>
+    <p class="cap">Everything in this feed happened <b>without anyone touching it.</b></p>
   </div>
-  <div class="tot rv" id="tot"><div class="x n" id="hrs">10h</div><div class="lab" id="hl">of admin<br>every week</div></div>
-</section>
+</header>
 
 <section>
-  <div class="lab rv">02 · One lead</div>
-  <div class="c big rv" style="margin-top:10px">Start<br>to <span class="b">paid.</span></div>
-  <p class="t rv" style="margin-top:14px">Tap through. Nobody in the office does any of this.</p>
-  <div class="jr rv">
-    <div class="bars" id="bars"></div>
-    <div class="jstage" id="jstage"></div>
-    <div class="jnav"><button id="pv">← Back</button><button id="nx">Next →</button></div>
+  <div class="sh rise"><span class="kick">01 · Pipeline</span><h2>Every lead, <b>moving on its own</b></h2><p class="sub">Leads move stage to stage as things happen. Tap one to see its history.</p></div>
+  <div class="tile rise">
+    <div class="scr">
+      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="2" height="6" rx="1"/></svg></span>Pipeline</div><span class="mono">£38,050 open</span></div>
+      <div class="seg" id="pseg"></div>
+      <div class="plist" id="plist"></div>
+      <div class="toast" id="toast"><span class="live"></span><span id="toastT"></span></div>
+      <div class="drawer" id="drawer">
+        <div class="dh"><span class="av" id="dAv"></span><div class="fx"><b id="dName"></b><small id="dSub"></small></div><button id="dClose" aria-label="Close">✕</button></div>
+        <div class="tl" id="dTl"></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section>
-  <div class="lab rv">03 · The price</div>
-  <div class="c big rv" style="margin-top:10px">Why it's<br><span class="b">£5k+.</span></div>
+  <div class="sh rise"><span class="kick">02 · Automations</span><h2>The bit you'd <b>pay someone</b> to do</h2><p class="sub">One of the workflows running inside it. Hit run and watch a lead go through.</p></div>
+  <div class="tile rise">
+    <div class="scr">
+      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 004 4h6"/></svg></span>New enquiry flow</div><span class="pill k">Active</span></div>
+      <div class="flow" id="flow">
+        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><div class="fx"><b>Enquiry received</b><small>Website form · Google · Meta</small></div><span class="ms"></span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><div class="fx"><b>Text them back</b><small>Personal SMS, in your name</small></div><span class="ms"></span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="fx"><b>Send booking link</b><small>They pick a site visit slot</small></div><span class="ms"></span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></span><div class="fx"><b>Quote sent and tracked</b><small>You know when they open it</small></div><span class="ms"></span></div>
+        <div class="wire"><i></i></div>
+        <div class="node"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></svg></span><div class="fx"><b>Opened the quote?</b><small>Checked every hour</small></div><span class="ms"></span></div>
+        <div class="wire"><i></i></div>
+        <div class="branch">
+          <div class="node"><span class="lab">If yes</span><b>Ping you to call them</b><span class="ms"></span></div>
+          <div class="node"><span class="lab">If no</span><b>Follow up day 2, 5, 9</b><span class="ms"></span></div>
+        </div>
+      </div>
+      <div class="console" id="con"><div class="dim">// waiting for a lead</div></div>
+      <button class="runbtn" id="run"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Run a test lead</span></button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rise"><span class="kick">03 · Your week</span><h2>The admin it <b>takes off you</b></h2><p class="sub">A normal week for a trade business doing 50+ enquiries a month.</p></div>
+  <div class="tile rise">
+    <div class="scr">
+      <div class="seg" id="hseg"><button class="on" data-v="0">Manual</button><button data-v="1">With the CRM</button></div>
+      <div class="hrs" id="hrs"></div>
+      <div class="htot"><span class="mono">Admin per week</span><b id="hTot"><u>11</u>h</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh rise"><span class="kick">04 · The price</span><h2>Why it's <b>£5k+</b></h2><p class="sub">Because of what it replaces. This is roughly what running without it costs a year.</p></div>
+  <div class="tile rise">
+    <div class="scr">
+      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Cost without it</div><span class="mono">Per year</span></div>
+      <div class="rc">
+        <div class="rl h"><span>Item</span><b>Cost</b></div>
+        <div class="rl"><span>Office admin to chase leads</span><b>£28,000</b></div>
+        <div class="rl"><span>Job, booking, SMS and review apps</span><b>£2,640</b></div>
+        <div class="rl"><span>Zaps holding it together</span><b>£600</b></div>
+        <div class="rl"><span>Jobs lost from slipped leads</span><b id="rcLost">£0</b></div>
+      </div>
+      <div class="rsum"><div class="k">Running without it<br>costs you</div><b id="rcTot">£0</b></div>
+      <div class="vs"><div class="k"><b>The build</b><br>One-off. Built around your business.</div><b>£5k+</b></div>
+    </div>
+  </div>
   <div class="why">
-    <button class="wy rv"><div class="top2"><span class="c">It replaces a hire</span><span class="k">01</span></div><div class="a"><p>An office admin costs <strong>£25k to £30k a year</strong>. This does the texting, chasing and reminders 24/7, never calls in sick, and it's paid for once.</p></div></button>
-    <button class="wy rv"><div class="top2"><span class="c">It finds lost money</span><span class="k">02</span></div><div class="a"><p>Missed calls. Quotes nobody chased. Invoices nobody followed up. <strong>The money's already there.</strong> It's just leaking out of the business.</p></div></button>
-    <button class="wy rv"><div class="top2"><span class="c">Built around you</span><span class="k">03</span></div><div class="a"><p>Not a template you bend to. <strong>Your stages, your prices, your team, your wording.</strong> It works how you already work, minus the admin.</p></div></button>
-    <button class="wy rv"><div class="top2"><span class="c">One job pays for it</span><span class="k">04</span></div><div class="a"><p>For most of my clients, one saved job covers the whole build. <strong>Everything after that is profit.</strong> Do your numbers below.</p></div></button>
+    <div class="wy rise"><span class="n">01</span><div><b>It's built around you</b><p>Your stages, your prices, your team and your wording. Not a template you have to bend to.</p></div></div>
+    <div class="wy rise"><span class="n">02</span><div><b>It never forgets</b><p>Every lead answered in seconds and followed up until they reply. Every time.</p></div></div>
+    <div class="wy rise"><span class="n">03</span><div><b>One saved job pays for it</b><p>For most of my clients, a single job it wins back covers the whole build.</p></div></div>
   </div>
 </section>
 
 <section>
-  <div class="lab rv">04 · Your numbers</div>
-  <div class="mad rv">I get <span class="v" id="v1"></span> enquiries a month, my average job is <span class="v" id="v2"></span> and about <span class="v" id="v3"></span> slip through the cracks.</div>
-  <div class="sls rv">
-    <label><span class="lab">Enquiries</span><input type="range" id="s1" min="10" max="300" step="5" value="60"></label>
-    <label><span class="lab">Average job</span><input type="range" id="s2" min="500" max="50000" step="500" value="4000"></label>
-    <label><span class="lab">Slip through</span><input type="range" id="s3" min="5" max="40" step="1" value="20"></label>
+  <div class="sh rise"><span class="kick">05 · Your numbers</span><h2>What it's worth <b>to you</b></h2><p class="sub">Drag in your numbers. The dotted line is the £5k build.</p></div>
+  <div class="tile rise">
+    <div class="scr">
+      <div class="ins">
+        <div class="in"><div class="r"><span>Enquiries a month</span><b id="v1"></b></div><input type="range" id="s1" min="10" max="300" step="5" value="60"></div>
+        <div class="in"><div class="r"><span>Average job value</span><b id="v2"></b></div><input type="range" id="s2" min="500" max="50000" step="500" value="4000"></div>
+        <div class="in"><div class="r"><span>Leads that slip through</span><b id="v3"></b></div><input type="range" id="s3" min="5" max="40" step="1" value="20"></div>
+      </div>
+      <div class="chart">
+        <div class="top2"><div><span class="mono">Won back · 12 months</span><div class="big" id="cBig">£0</div></div><span class="pill g" id="cBe"></span></div>
+        <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity=".2"/><stop offset="1" stop-color="#1DB954" stop-opacity="0"/></linearGradient></defs><path class="ar" id="cAr"/><path class="ln" id="cLn"/><line class="be" id="cBl" x1="0" x2="300"/></svg>
+        <div class="ax"><span>Month 1</span><span>Month 6</span><span>Month 12</span></div>
+      </div>
+      <div class="kpis"><div><span class="mono">Extra jobs / mo</span><b id="k1"></b></div><div><span class="mono">Won back / mo</span><b id="k2"></b></div></div>
+    </div>
   </div>
-  <div class="res rv">
-    <div class="lab">walking out the door every month</div>
-    <div class="x n" data-fit="1" data-max="104" id="o1">£0</div>
-    <div class="after">That's <b class="b" id="o2">3</b> extra jobs a month. A £5k build pays itself back in <b class="b" id="o3">13 days</b>.</div>
-    <p class="fine">Assumes it wins back 1 in 4 of the leads that slip. Your real numbers will vary.</p>
-  </div>
-</section>
-
-<section>
-  <div class="lab rv">05 · The mess</div>
-  <div class="c big rv" style="margin-top:10px">Cross off<br>what you <span class="b">use.</span></div>
-  <div class="tools rv" id="tools">
-    <button class="tool" data-c="40">Job software<small>£40</small></button><button class="tool" data-c="15">Booking app<small>£15</small></button><button class="tool" data-c="50">Zaps<small>£50</small></button><button class="tool" data-c="30">Text tool<small>£30</small></button><button class="tool" data-c="60">Review app<small>£60</small></button><button class="tool" data-c="25">Invoicing<small>£25</small></button><button class="tool" data-c="0">Spreadsheets</button><button class="tool" data-c="0">WhatsApp groups</button><button class="tool" data-c="0">Paper diary</button><button class="tool" data-c="0">Sticky notes</button>
-  </div>
-  <div class="saved rv"><div class="x n" id="sv">£0</div><div class="lab" id="svl">a month<br>tap the tools</div></div>
+  <p class="cap">Assumes it wins back 1 in 4 of the leads that slip. Your numbers will vary.</p>
 </section>
 
 <section class="cta">
-  <div class="x rv">Let's<br>build<br><span class="b">yours.</span></div>
-  <p class="t rv">I only take on a few of these a month. Tell me about your business and I'll tell you straight if it's worth it.</p>
-  <a class="go rv" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span>See if you're a fit</span><span>→</span></a>
-  <a class="go2 rv" href="https://ig.me/m/mattxwebb"><span>Message me</span><span>→</span></a>
-  <p class="ag rv">Run an agency and want to build these yourself? Reply <b>"agency"</b> in my DMs.</p>
+  <span class="kick rise">06 · Next step</span>
+  <h2 class="rise">Want one built for <b>your business?</b></h2>
+  <p class="sub rise" style="max-width:330px;margin-left:auto;margin-right:auto">I only build a few of these a month. Tell me about your business and I'll tell you straight if it's worth it.</p>
+  <div class="btns rise">
+    <a class="b dark" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span class="bt">See if you're a fit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">3 quick questions, under a minute</span></a>
+    <a class="b" href="https://ig.me/m/mattxwebb"><span class="bt">Message me on Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">I reply myself</span></a>
+  </div>
+  <div class="proof rise"><span><b>60+</b>&nbsp;companies</span><span><b>£1M+</b>&nbsp;generated</span></div>
+  <p class="ag rise">Run an agency and want to build these yourself? Reply <b>"agency"</b> in my DMs.</p>
 </section>
-
-<footer><span class="logo">Azends<i>.</i></span><span class="lab">Built by Matt</span></footer>
+<footer><div class="brand">Azends<i></i></div></footer>
 </div>
 
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-function anim(el,from,to,fmt,d=700){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
-
-function fit(el){const max=+(el.dataset.max||170);const w=el.parentElement.clientWidth;el.style.fontSize=max+'px';const sw=el.scrollWidth;if(sw>0)el.style.fontSize=Math.min(max,max*w/sw)+'px'}
-function fitAll(){document.querySelectorAll('[data-fit]').forEach(fit)}
+const $=s=>document.querySelector(s);
 const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const kf=n=>n>=1000?'£'+(n>=10000?Math.round(n/1000):(n/1000).toFixed(1).replace('.0',''))+'k':gbp(n);
+function anim(el,from,to,fmt,d=700){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.innerHTML=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+const IC={mail:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',msg:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',pound:'<path d="M16 6a4 4 0 00-7 3v11M6 13h8M6 20h12"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>'};
+const svg=i=>`<svg viewBox="0 0 24 24">${IC[i]}</svg>`;
 
-const price=document.getElementById('price');
-[...'£5,000'].forEach((ch,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.animationDelay=(i*.07)+'s';price.appendChild(s)});
+document.querySelectorAll('[data-words]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(h)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 
-const M=['Texted back in 4 seconds','Quote chased','Visit booked','Deposit paid','Invoice chased','Review asked','Job page posted','Missed call caught','Old quote revived'];
-const mq=document.getElementById('mq');const mh=M.map(m=>`<span>${m}</span><span>✦</span>`).join('');mq.innerHTML=mh+mh;
+/* hero feed */
+const FEED=[['mail','New enquiry · kitchen refit','Sarah C · £18,000 · Google',0],['msg','Texted Sarah back','4 seconds after she enquired',1],['cal','Site visit booked','Thu 10:30 · she picked the slot',1],['eye','Quote opened 3 times','James R · £7,400 · you were nudged to call',0],['pound','Deposit paid · £2,400','Moved to Scheduled',1],['msg','Invoice reminder sent','Mark T · 3 days overdue',1],['star','Review request sent','Job finished yesterday',1],['phone','Missed call caught','Texted back before they rang anyone else',1],['globe','Job page added to website','Helps you rank in that town',1]];
+const feed=$('#feed');let fi=0,ran=47;const cards=[];
+function layout(){cards.forEach((c,i)=>{c.style.transform=`translateY(${12+i*62}px) scale(${1-i*.015})`;c.style.opacity=i>3?0:(1-i*.18);c.querySelector('em').textContent=i?(i*3)+'m':'now'})}
+function push(){const [ic,a,b,g]=FEED[fi%FEED.length];fi++;const el=document.createElement('div');el.className='fc';el.innerHTML=`<span class="fi${g?' g':''}">${svg(ic)}</span><div class="fx"><b>${a}</b><small>${b}</small></div><em>now</em>`;el.style.transform='translateY(-70px)';el.style.opacity='0';feed.prepend(el);cards.unshift(el);requestAnimationFrame(()=>requestAnimationFrame(layout));if(cards.length>5){const o=cards.pop();o.style.opacity='0';setTimeout(()=>o.remove(),900)}if(fi>4){ran++;$('#sRan').textContent=ran}}
+for(let i=0;i<4;i++)push();setInterval(push,2600);
 
-const NOW=['New enquiry, £18k kitchen','Texted Sarah back in 4 sec','Quote opened 3 times','Deposit paid, £2,400','Invoice reminder sent','Review request sent','Missed call caught'];
-const now=document.getElementById('now'),cnt=document.getElementById('cnt');let ni=0,c=38;
-function tick(){now.textContent=NOW[ni%NOW.length];now.classList.remove('swap');void now.offsetWidth;now.classList.add('swap');ni++;if(ni>1){c++;cnt.textContent=c}}
-tick();setInterval(tick,2400);
+/* pipeline */
+const STAGES=['New','Quoted','Won'],INIT=[0,1,1,2,0];
+const LEADS=[{n:'Sarah Collins',j:'Kitchen refit',v:18000,src:'Google'},{n:'James Reid',j:'Loft conversion',v:7400,src:'Meta ad'},{n:'Priya Shah',j:'Extension',v:6250,src:'Referral'},{n:'Mark Turner',j:'Bathroom',v:4200,src:'Website'},{n:'Leah Owen',j:'Driveway',v:2200,src:'Google'}];
+LEADS.forEach((l,i)=>l.s=INIT[i]);
+let pStage=0;const pseg=$('#pseg'),plist=$('#plist');
+const ini=n=>n.split(' ').map(x=>x[0]).join('');
+function renderSeg(){pseg.innerHTML=STAGES.map((s,i)=>`<button class="${i===pStage?'on':''}" data-i="${i}">${s}<i>${LEADS.filter(l=>l.s===i).length}</i></button>`).join('');pseg.querySelectorAll('button').forEach(b=>b.onclick=()=>{pStage=+b.dataset.i;renderSeg();renderList()})}
+function renderList(){const ls=LEADS.filter(l=>l.s===pStage);plist.innerHTML=ls.length?ls.map((l,i)=>`<button class="lead" data-n="${LEADS.indexOf(l)}" style="animation-delay:${i*60}ms"><span class="av">${ini(l.n)}</span><div class="fx"><b>${l.n}</b><small>${l.j} · ${l.src}</small></div><div class="val"><b>${gbp(l.v)}</b><span class="pill ${l.s===2?'g':l.s===1?'y':''}">${['Auto-replied','Chasing','Deposit in'][l.s]}</span></div></button>`).join(''):'<div class="empty">Nothing here right now</div>';plist.querySelectorAll('.lead').forEach(b=>b.onclick=()=>openD(LEADS[+b.dataset.n]))}
+renderSeg();renderList();
+const toast=$('#toast');let tt;
+setInterval(()=>{if($('#drawer').classList.contains('on'))return;const c=LEADS.filter(l=>l.s<2);if(!c.length){LEADS.forEach((l,i)=>l.s=INIT[i]);renderSeg();renderList();return}const l=c[Math.floor(Math.random()*c.length)];$('#toastT').textContent=`${l.n.split(' ')[0]} · ${l.s?'deposit paid, moved to Won':'quote sent, moved to Quoted'}`;l.s++;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600);renderSeg();renderList()},4200);
+function openD(l){$('#dAv').textContent=ini(l.n);$('#dName').textContent=l.n;$('#dSub').textContent=`${l.j} · ${gbp(l.v)}`;const f=l.n.split(' ')[0];
+  const ev=[[`Enquiry from ${l.src}`,'Logged, scored and tagged','21:14'],['Texted back in 4 seconds',`"Hi ${f}, thanks for getting in touch"`,'21:14'],['Site visit booked','They picked Thu 10:30','21:19']];
+  if(l.s>=1)ev.push(['Quote sent with video','Opened 3 times · you were nudged to call','Day 3'],['Follow-up sent','"Any questions on the quote?"','Day 5']);
+  if(l.s>=2)ev.push(['Deposit paid',gbp(l.v*.2)+' · job scheduled','Day 9'],['Crew and customer updated','Start date confirmed','Day 9']);
+  $('#dTl').innerHTML=ev.reverse().map(e=>`<div class="ev"><b>${e[0]}</b><small>${e[1]}</small><span class="mono">${e[2]} · automated</span></div>`).join('');$('#drawer').classList.add('on')}
+$('#dClose').onclick=()=>$('#drawer').classList.remove('on');
 
-const sw=document.getElementById('sw'),tasks=document.getElementById('tasks'),tot=document.getElementById('tot'),hrs=document.getElementById('hrs'),hl=document.getElementById('hl');
-const tks=[...tasks.querySelectorAll('.tk')];
-const st=document.createElement('style');st.textContent=tks.map((_,i)=>`.tasks.on .tk:nth-child(${i+1}) .w::after{transition-delay:${i*.08}s}`).join('');document.head.appendChild(st);
-sw.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const on=b.dataset.v==='1';if(tasks.classList.contains('on')===on)return;
-  sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  tasks.classList.toggle('on',on);tot.classList.toggle('on',on);
-  tks.forEach((t,i)=>{const h=t.querySelector('.h');setTimeout(()=>h.textContent=on?'auto':h.dataset.a,on?i*80+250:0)});
-  anim(hrs,on?10:0,on?0:10,v=>Math.round(v)+'h',900);
-  hl.innerHTML=on?'you just<br>do the job':'of admin<br>every week';
-});
+/* flow */
+const run=$('#run'),con=$('#con'),nodes=[...document.querySelectorAll('#flow .node')],wires=[...document.querySelectorAll('#flow .wire')];
+const LOG=[['enquiry.received','lead_8841 · kitchen · £18,000'],['sms.sent','4.1s after enquiry'],['booking.confirmed','Thu 10:30'],['quote.sent','Q-2291 · £17,850 · video'],['quote.opened','x3 · branch: yes'],['owner.notified','"Sarah opened it 3 times"']];
+const TMS=['0s','4.1s','2m','day 3','1h','now'];
+function line(h){const d=document.createElement('div');d.innerHTML=h;con.append(d);while(con.children.length>8)con.firstChild.remove()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let busy=false;
+run.onclick=async()=>{if(busy)return;busy=true;run.disabled=true;nodes.forEach(n=>{n.classList.remove('run','done','skip');n.querySelector('.ms').textContent=''});wires.forEach(w=>w.classList.remove('done'));con.innerHTML='';line('<span class="dim">$ run new_enquiry_flow --test</span>');
+  for(let i=0;i<6;i++){const n=nodes[i];n.classList.add('run');await wait(500);n.classList.remove('run');n.classList.add('done');n.querySelector('.ms').textContent=TMS[i];line(`<span class="ok">✓</span> ${LOG[i][0]} <span class="dim">${LOG[i][1]}</span>`);if(i===4)nodes[6].classList.add('skip');if(wires[i])wires[i].classList.add('done');await wait(200)}
+  line('<span class="ok">● complete</span> <span class="dim">6 steps · 0 people</span>');busy=false;run.disabled=false;run.querySelector('span').textContent='Run it again'};
+const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>run.click(),500);fio.disconnect()}},{threshold:.4});fio.observe($('#flow'));
 
-const J=[
- ['Enquiry','A lead lands','at 9:14pm.',`<div class="row"><span>Name</span><b>Sarah Collins</b></div><div class="row"><span>Job</span><b>Kitchen refit</b></div><div class="row"><span>Budget</span><b>£15k to £20k</b></div><div class="row"><span>Score</span><b class="b">Hot · £18k</b></div>`],
- ['Speed','Texted back','in 4 seconds.',`<div class="quote"><span class="q">“</span>Hi Sarah, thanks for getting in touch about your kitchen. Free for a quick visit this week?</div><div class="row"><span>She replied</span><b>Thursday works</b></div>`],
- ['Booking','She books','the visit herself.',`<div class="row"><span>Slot</span><b>Thu 10:30</b></div><div class="row"><span>Your calendar</span><b>Added</b></div><div class="row"><span>Reminder</span><b>Sent day before</b></div><div class="row"><span>Back and forth</span><b class="b">None</b></div>`],
- ['Quote','Quote goes out','with a video.',`<div class="row"><span>Quote</span><b>£17,850</b></div><div class="row"><span>Video watched</span><b>100%</b></div><div class="row"><span>Opened</span><b>3 times</b></div><div class="row"><span>You get</span><b class="b">A nudge to call</b></div>`],
- ['Follow up','Chased till','she answers.',`<div class="row"><span>Day 2</span><b>"Any questions?"</b></div><div class="row"><span>Day 5</span><b>"Gap in March"</b></div><div class="row"><span>Day 9</span><b class="b">She replied</b></div>`],
- ['Won','Deposit in.','Job booked.',`<div class="row"><span>Deposit</span><b>£2,400 paid</b></div><div class="row"><span>Start</span><b>Mon 9 March</b></div><div class="row"><span>Crew</span><b>Dan + Lewis</b></div><div class="row"><span>Customer</span><b>Updated automatically</b></div>`],
- ['After','Review.','Referral. Repeat.',`<div class="row"><span>Review</span><b>5 stars</b></div><div class="row"><span>Website</span><b>Job page posted</b></div><div class="row"><span>Referral</span><b>Sent to her neighbour</b></div><div class="quote">You touched this lead <span class="b">twice.</span> The visit and the job.</div>`]
-];
-const bars=document.getElementById('bars'),js=document.getElementById('jstage'),nx=document.getElementById('nx'),pv=document.getElementById('pv');
-J.forEach(()=>bars.appendChild(document.createElement('i')));
-let ji=0;
-function jr(){
-  const [k,a,b,h]=J[ji];
-  js.innerHTML=`<div class="swap"><div class="x jnum">0${ji+1}</div><div class="lab jk">${k} · automated</div><div class="c jt">${a}<span class="b">${b}</span></div><div class="jd">${h}</div></div>`;
-  [...bars.children].forEach((x,i)=>x.classList.toggle('on',i<=ji));
-  nx.textContent=ji===J.length-1?'Again ↺':'Next →';
-  pv.style.visibility=ji?'visible':'hidden';
-}
-nx.onclick=()=>{ji=(ji+1)%J.length;jr()};pv.onclick=()=>{if(ji){ji--;jr()}};
-jr();
+/* hours */
+const H=[['Calling back missed calls',2],['Chasing quotes that went quiet',3],['Texting customers their times',1.5],['Chasing unpaid invoices',2],['Digging out job photos',1.5],['Asking for reviews',1]];
+const hrs=$('#hrs');hrs.innerHTML=H.map(h=>`<div class="hrow"><span>${h[0]}</span><em>${h[1]}h</em><div class="track"><i style="width:${h[1]/3*100}%"></i></div></div>`).join('');
+let hOn=false;
+$('#hseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const on=b.dataset.v==='1';if(on===hOn)return;hOn=on;$('#hseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hrs.classList.toggle('auto',on);hrs.querySelectorAll('.hrow').forEach((r,i)=>{r.querySelector('i').style.width=on?'4%':(H[i][1]/3*100)+'%';r.querySelector('em').textContent=on?'automated':H[i][1]+'h'});anim($('#hTot'),on?11:0,on?0:11,v=>`<u>${Math.round(v)}</u>h`,900)});
 
-const wys=[...document.querySelectorAll('.wy')];
-wys.forEach(w=>w.onclick=()=>{const open=!w.classList.contains('op');wys.forEach(o=>{o.classList.remove('op');o.querySelector('.a').style.maxHeight=0});if(open){w.classList.add('op');const a=w.querySelector('.a');a.style.maxHeight=a.scrollHeight+'px'}});
-wys[0].click();
-
-const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3'),o1=document.getElementById('o1');let shown=0;
-function calc(){requestAnimationFrame(()=>fit(o1));
-  [s1,s2,s3].forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
-  const L=+s1.value,V=+s2.value,P=+s3.value/100;
-  document.getElementById('v1').textContent=L;document.getElementById('v2').textContent=gbp(V);document.getElementById('v3').textContent=Math.round(P*100)+'%';
-  const jobs=L*P*.25,money=jobs*V;
-  document.getElementById('o2').textContent=Math.round(jobs*10)/10;
-  const d=money>0?Math.max(1,Math.ceil(5000/(money/30))):0;
-  document.getElementById('o3').textContent=d>365?'over a year':d+(d===1?' day':' days');
-  const f=shown;shown=money;anim(o1,f,money,v=>{return gbp(v)},500);setTimeout(()=>fit(o1),520);
-}
+/* calc */
+const s1=$('#s1'),s2=$('#s2'),s3=$('#s3');let shown=0,shownL=0,shownT=0;
+function calc(){[s1,s2,s3].forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
+  const L=+s1.value,V=+s2.value,P=+s3.value/100;$('#v1').textContent=L;$('#v2').textContent=gbp(V);$('#v3').textContent=Math.round(P*100)+'%';
+  const jobs=L*P*.25,mo=jobs*V,yr=mo*12;$('#k1').textContent=Math.round(jobs*10)/10;$('#k2').textContent=kf(mo);
+  let f=shown;shown=yr;anim($('#cBig'),f,yr,gbp,600);
+  const d=mo>0?Math.max(1,Math.ceil(5000/(mo/30))):0;$('#cBe').textContent=d>365?'Pays off after a year':'Paid off by day '+d;
+  const max=Math.max(yr,6000)*1.08,pts=[];for(let m=0;m<=12;m++)pts.push([m/12*300,110-(mo*m)/max*104]);
+  const dL=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');$('#cLn').setAttribute('d',dL);$('#cAr').setAttribute('d',dL+' L300 110 L0 110 Z');
+  const by=110-5000/max*104;$('#cBl').setAttribute('y1',by);$('#cBl').setAttribute('y2',by);
+  f=shownL;shownL=yr;anim($('#rcLost'),f,yr,gbp,600);f=shownT;shownT=31240+yr;anim($('#rcTot'),f,31240+yr,gbp,600)}
 [s1,s2,s3].forEach(s=>s.addEventListener('input',calc));calc();
-
-const tools=[...document.querySelectorAll('.tool')],sv=document.getElementById('sv'),svl=document.getElementById('svl');let tt=0;
-tools.forEach(t=>t.onclick=()=>{t.classList.toggle('x');const sel=tools.filter(x=>x.classList.contains('x'));const sum=sel.reduce((a,x)=>a+ +x.dataset.c,0),f=tt;tt=sum;anim(sv,f,sum,v=>'£'+Math.round(v),500);svl.innerHTML=sel.length?`a month saved<br>${sel.length} thing${sel.length>1?'s':''} gone`:'a month<br>tap the tools'});
-fitAll();document.fonts&&document.fonts.ready.then(fitAll);addEventListener('resize',fitAll);
 </script>
 </body>
 </html>
