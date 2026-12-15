@@ -60,8 +60,9 @@ body[data-p="t"] .a,body[data-p="a"] .t{display:none!important}
 .spin.s2{inset:19%;animation-duration:18s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chip{position:absolute;width:46px;height:46px;margin:-23px;border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 24px -14px rgba(0,0,0,.35);display:grid;place-items:center}
-.chip div{animation:spin 26s linear infinite reverse;display:grid;place-items:center}
-.s2 .chip div{animation-duration:18s;animation-direction:normal}
+.chip{animation:spin 26s linear infinite reverse}
+.chip div{display:grid;place-items:center}
+.s2 .chip{animation-duration:18s;animation-direction:normal}
 .chip svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chip.y{background:var(--yel);border-color:transparent}
 .core{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:28px;background:var(--ink);display:grid;place-items:center;box-shadow:0 24px 40px -18px rgba(0,0,0,.55)}
