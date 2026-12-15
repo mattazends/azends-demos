@@ -614,6 +614,37 @@ body.pv-lock{overflow:hidden}
 .q-next:disabled{opacity:.25;pointer-events:none}
 /* process cta */
 .proc-cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--line2);padding-bottom:6px}
+
+/* services: four */
+@media(min-width:900px){.svc3>.sv-wide+.sv-pair+.sv-wide{margin-top:0}}
+/* form: lighter, text-only tiles */
+.tiles.plain .tile{min-height:64px;justify-content:center;padding-right:40px}
+.tiles.plain .tile span{font-size:15px}
+.q-card{box-shadow:0 0 0 1px var(--line),0 24px 40px -34px rgba(41,37,31,.22)!important}
+.tile{box-shadow:none!important;border-color:var(--line)!important}
+.tile.on{box-shadow:none!important;transform:none!important}
+#qSend,.q-next{box-shadow:none}
+.sub.conf{margin-top:-6px;font-size:13px;color:var(--mute)}
+/* behind the builds */
+.btb{position:relative;margin:10px 10px 90px;border-radius:26px;overflow:hidden;color:#fff;min-height:88svh;display:flex;align-items:center;isolation:isolate;background:#14110d}
+.btb-bg{position:absolute;inset:0;z-index:-1}
+.btb-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,.62),rgba(15,13,10,.72))}
+.btb-ph{position:absolute;inset:-6%;background:center/cover no-repeat;opacity:0;transform:scale(1.04) translate3d(0,0,0);transition:opacity 1.6s var(--ease);filter:brightness(.8) saturate(.85)}
+.btb-ph.on{opacity:1;animation:btbkb 7s linear forwards}
+@keyframes btbkb{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(var(--dx),-2%,0)}}
+.btb-in{padding-top:70px;padding-bottom:70px}
+.btb .label{color:rgba(255,255,255,.75)}
+.btb h2{font-size:clamp(38px,8vw,84px);font-weight:200;letter-spacing:-.045em;line-height:1.02;margin:18px 0 26px}
+.btb h2 b{font-weight:500}
+.btb p{max-width:46ch;color:rgba(255,255,255,.86);font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.btb p+p{margin-top:14px}
+@media(min-width:900px){.btb{margin:14px 22px 120px;min-height:92vh}}
+/* reviews */
+.rvw-list{display:grid;gap:30px;border-top:1px solid var(--line);padding-top:30px}
+.rvw-i blockquote{font-size:clamp(20px,2.4vw,26px);font-weight:300;letter-spacing:-.02em;line-height:1.45}
+.rvw-i figcaption{margin-top:14px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rvw-i figcaption span{display:block;letter-spacing:0;text-transform:none;font-weight:300;margin-top:4px}
+@media(min-width:900px){.rvw-list{grid-template-columns:repeat(3,1fr);gap:50px}}
 </style>
 </head>
 <body>
@@ -741,52 +772,45 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
 
             <!-- Step 2 -->
             <div class="q-card next" data-step="1">
-              <h3>Roughly what budget?</h3>
-              <p class="sub">A ballpark helps us plan the right team.</p>
-              <div class="tiles" data-key="budget">
-                <button type="button" class="tile" data-v="Under £250k" data-lv="1"><svg viewBox="0 0 64 48"></svg><span>Under £250k</span></button>
-                <button type="button" class="tile" data-v="£250k to £500k" data-lv="2"><svg viewBox="0 0 64 48"></svg><span>£250k to £500k</span></button>
-                <button type="button" class="tile" data-v="£500k to £1m" data-lv="3"><svg viewBox="0 0 64 48"></svg><span>£500k to £1m</span></button>
-                <button type="button" class="tile" data-v="£1m to £3m" data-lv="4"><svg viewBox="0 0 64 48"></svg><span>£1m to £3m</span></button>
-                <button type="button" class="tile" data-v="£3m+" data-lv="5"><svg viewBox="0 0 64 48"></svg><span>£3m and above</span></button>
-                <button type="button" class="tile" data-v="Not sure yet" data-lv="0"><svg viewBox="0 0 64 48"></svg><span>Not sure yet</span></button>
+              <h3>What is your anticipated project budget?</h3>
+              <p class="sub">An indication of your budget helps us understand the scale and scope of your project.</p>
+              <div class="tiles plain" data-key="budget">
+                <button type="button" class="tile"  data-v="Under £250,000"><span>Under £250,000</span></button>
+                <button type="button" class="tile"  data-v="£250,000 – £500,000"><span>£250,000 – £500,000</span></button>
+                <button type="button" class="tile"  data-v="£500,000 – £1m"><span>£500,000 – £1m</span></button>
+                <button type="button" class="tile"  data-v="£1m – £3m"><span>£1m – £3m</span></button>
+                <button type="button" class="tile"  data-v="£3m and above"><span>£3m and above</span></button>
+                <button type="button" class="tile"  data-v="To be established"><span>To be established</span></button>
               </div>
             </div>
 
             <!-- Step 3 -->
             <div class="q-card later" data-step="2">
-              <h3>When would you like to start?</h3>
-              <p class="sub">No commitment, it just helps us plan.</p>
-              <div class="tiles" data-key="timing">
-                <button type="button" class="tile" data-v="As soon as possible">
-                  <svg viewBox="0 0 64 48"><circle class="d" pathLength="100" cx="32" cy="24" r="17"/><path class="spin" d="M32 24V12"/><path d="M32 24L40 28" stroke-width="1.2"/><circle class="f" cx="32" cy="24" r="1.8"/></svg>
-                  <span>As soon as possible</span></button>
-                <button type="button" class="tile" data-v="Within 6 months">
-                  <svg viewBox="0 0 64 48"><rect x="12" y="8" width="40" height="34" rx="3"/><path d="M12 16H52M21 5V11M43 5V11"/><g><rect class="f cell" x="17" y="21" width="6" height="5" style="animation-delay:0s"/><rect class="f cell" x="26" y="21" width="6" height="5" style="animation-delay:.1s"/><rect class="f cell" x="35" y="21" width="6" height="5" style="animation-delay:.2s"/><rect class="f cell" x="44" y="21" width="4" height="5" style="animation-delay:.3s"/><rect class="f cell" x="17" y="30" width="6" height="5" style="animation-delay:.4s"/><rect class="f cell" x="26" y="30" width="6" height="5" style="animation-delay:.5s"/></g></svg>
-                  <span>Within 6 months</span></button>
-                <button type="button" class="tile" data-v="6 to 12 months">
-                  <svg viewBox="0 0 64 48"><rect x="12" y="8" width="40" height="34" rx="3"/><path d="M12 16H52M21 5V11M43 5V11"/><g><rect class="f cell" x="17" y="20" width="6" height="4"/><rect class="f cell" x="26" y="20" width="6" height="4" style="animation-delay:.08s"/><rect class="f cell" x="35" y="20" width="6" height="4" style="animation-delay:.16s"/><rect class="f cell" x="44" y="20" width="4" height="4" style="animation-delay:.24s"/><rect class="f cell" x="17" y="27" width="6" height="4" style="animation-delay:.32s"/><rect class="f cell" x="26" y="27" width="6" height="4" style="animation-delay:.4s"/><rect class="f cell" x="35" y="27" width="6" height="4" style="animation-delay:.48s"/><rect class="f cell" x="44" y="27" width="4" height="4" style="animation-delay:.56s"/><rect class="f cell" x="17" y="34" width="6" height="4" style="animation-delay:.64s"/><rect class="f cell" x="26" y="34" width="6" height="4" style="animation-delay:.72s"/><rect class="f cell" x="35" y="34" width="6" height="4" style="animation-delay:.8s"/><rect class="f cell" x="44" y="34" width="4" height="4" style="animation-delay:.88s"/></g></svg>
-                  <span>6 to 12 months</span></button>
-                <button type="button" class="tile" data-v="Still at planning stage">
-                  <svg viewBox="0 0 64 48"><rect x="8" y="8" width="48" height="34" rx="2" stroke-width="1"/><path class="d" pathLength="100" d="M14 36V16H36V26H50V36Z"/><path class="d" pathLength="100" style="animation-delay:.4s" d="M24 16V24M36 30H43"/><path d="M46 12L54 4" class="d" pathLength="100" style="animation-delay:.6s"/></svg>
-                  <span>Still at planning stage</span></button>
+              <h3>When would you like your project to commence?</h3>
+              <p class="sub">An indication of your preferred timeline helps us plan accordingly.</p>
+              <div class="tiles plain" data-key="timing">
+                <button type="button" class="tile"  data-v="As soon as possible"><span>As soon as possible</span></button>
+                <button type="button" class="tile"  data-v="Within 6 months"><span>Within 6 months</span></button>
+                <button type="button" class="tile"  data-v="6–12 months"><span>6–12 months</span></button>
+                <button type="button" class="tile"  data-v="Timeline to be established"><span>Timeline to be established</span></button>
               </div>
             </div>
 
             <!-- Step 4 -->
             <div class="q-card hidden" data-step="3">
-              <h3>Where should we send your consultation details?</h3>
-              <p class="sub">We'll be in touch personally. No mailing lists.</p>
+              <h3>Your project starts with a conversation.</h3>
+              <p class="sub">A member of the Quadra team will contact you personally to discuss your vision and requirements.</p>
+              <p class="sub conf">All enquiries are treated in confidence.</p>
               <div class="q-fields">
                 <div class="design-tag" id="designTag"><i></i><span id="designTagTxt">Your home design is attached</span></div>
-                <div class="fld"><input id="fName" name="name" placeholder=" " autocomplete="name" required><label for="fName">Your name</label></div>
+                <div class="fld"><input id="fName" name="name" placeholder=" " autocomplete="name" required><label for="fName">Full name</label></div>
                 <div class="two">
-                  <div class="fld"><input id="fPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="fPhone">Phone</label></div>
-                  <div class="fld"><input id="fPost" name="postcode" placeholder=" " autocomplete="postal-code"><label for="fPost">Postcode</label></div>
+                  <div class="fld"><input id="fPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="fPhone">Contact number</label></div>
+                  <div class="fld"><input id="fPost" name="postcode" placeholder=" " autocomplete="postal-code"><label for="fPost">Project postcode</label></div>
                 </div>
-                <div class="fld"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email</label></div>
-                <div class="fld"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote">Anything we should know?</label></div>
-                <label class="upl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg><span id="uplTxt">Add plans or photos <small style="color:var(--mute)">(optional)</small></span><input type="file" id="fFiles" multiple accept="image/*,.pdf"></label>
+                <div class="fld"><input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fEmail">Email address</label></div>
+                <div class="fld"><textarea id="fNote" name="note" placeholder=" "></textarea><label for="fNote">Tell us more about your project</label></div>
+                <label class="upl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg><span id="uplTxt">Upload drawings, plans or photographs <small style="color:var(--mute)">(optional)</small></span><input type="file" id="fFiles" multiple accept="image/*,.pdf"></label>
               </div>
             </div>
 
@@ -795,7 +819,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
               <div class="q-done" id="qDone">
                 <svg viewBox="186 154 628 692"><path pathLength="1" d="M447.89,224.5c-159.04,23.1-249.31,130.03-255.75,277.52"/><path pathLength="1" d="M537.08,766.89c-135.17,41.04-330.5-68.31-344.89-256.26"/><path pathLength="1" d="M776.8,510.63c-2.71,56.63-23.93,114.21-67.24,165.47"/><path pathLength="1" d="M486.8,160.43V839.58"/><path pathLength="1" d="M192.15,504.2H777"/><path pathLength="1" d="M490,229c131,10,280,110,287,273"/><path pathLength="1" d="M560,598L760,778"/></svg>
                 <h3>Thank you<b>.</b></h3>
-                <p id="doneTxt">We've got your project details and will be in touch to arrange your design consultation.</p>
+                <p id="doneTxt">We've got your project details and will be in touch to arrange your private consultation.</p>
               </div>
             </div>
           </form>
@@ -803,25 +827,28 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <div class="q-actions">
           <button type="button" class="q-back" id="qBack" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back</button>
           <span></span>
-          <button type="button" class="btn btn-ink" id="qSend" hidden>Request a consultation</button>
+          <button type="button" class="btn btn-ink" id="qSend" hidden>Request a private consultation</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SERVICES (three, Artico-style) ============ -->
+  <!-- ============ SERVICES (four, Artico-style) ============ -->
   <section id="services" class="svc3">
     <a class="sv sv-wide" href="#start" style="--img:url('/quadra/m/exterior-glazing.jpg')">
-      <div class="sv-in rv"><h3>Bespoke Builds</h3><p>Ground-up homes, delivered from start to finish by our own in-house team.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
-    </a>
-    <div class="sv-pair">
-      <a class="sv" href="#start" style="--img:url('/quadra/m/media-wall.jpg')">
-        <div class="sv-in rv"><h3>Luxury Interiors</h3><p>Joinery, finishes and lighting, completed to a standard you can feel.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+        <div class="sv-in rv"><h3>Bespoke New Builds</h3><p>Private residences of individual character and architectural distinction, where the quality of construction is as considered as the architecture itself.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
       </a>
-      <a class="sv" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115223_c2f23eb7-1531-4c06-8d0e-a06d4fbd695c.png')">
-        <div class="sv-in rv"><h3>Commercial</h3><p>High-end commercial fit-outs, delivered on programme and to specification.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+    <div class="sv-pair">
+      <a class="sv" href="#start" style="--img:url('/quadra/m/ext-rear.jpg')">
+        <div class="sv-in rv"><h3>Extensions &amp; Refurbishments</h3><p>The reimagining of existing residences, respecting their architectural character whilst introducing new space, purpose and refinement.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+      </a>
+      <a class="sv" href="#start" style="--img:url('/quadra/m/media-wall.jpg')">
+        <div class="sv-in rv"><h3>Luxury Interiors</h3><p>Interiors shaped by an appreciation of proportion, material and finish. From bespoke joinery to the finest architectural detail, every element is executed with precision.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
       </a>
     </div>
+    <a class="sv sv-wide" href="#start" style="--img:url('https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_115223_c2f23eb7-1531-4c06-8d0e-a06d4fbd695c.png')">
+        <div class="sv-in rv"><h3>Commercial &amp; Special Projects</h3><p>Distinctive commercial spaces, specialist fit-outs and premium co-living developments, combining architectural ambition with the expertise to deliver complex projects.</p><span class="sv-cta">Discuss your project <i>&rarr;</i></span></div>
+      </a>
   </section>
 
   <!-- ============ STATEMENT ============ -->
@@ -845,12 +872,24 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
   <!-- ============ SHUFFLE GALLERY ============ -->
   <section id="work" class="sec gal-sec">
     <div class="wrap">
-      <div class="sec-head rv"><span class="label">The finish</span><h2>Built to be <b>lived in.</b></h2></div>
+      <div class="sec-head rv"><span class="label">The Craftsmanship</span><h2>Defined by the <b>details.</b></h2></div>
     </div>
     <div class="shuf rv" id="shuf"></div>
   </section>
 
   <!-- ============ PROCESS ============ -->
+  <!-- ============ BEHIND THE BUILDS ============ -->
+  <section class="btb" id="builds">
+    <div class="btb-bg" id="btbBg"></div>
+    <div class="wrap btb-in">
+      <span class="label rv">Behind the Builds</span>
+      <h2 class="rv">The Art of <b>Construction.</b></h2>
+      <p class="rv">At Quadra, we regard construction as a distinct art, where technical mastery and architectural understanding are inseparable.</p>
+      <p class="rv">From the integrity of the structure to the refinement of the smallest detail, we place equal importance on the work that remains concealed and the craftsmanship that is ultimately revealed.</p>
+      <p class="rv">Our appreciation of excellence extends far beyond the visible finish.</p>
+    </div>
+  </section>
+
   <section id="process" class="sec" style="padding-top:30px">
     <div class="wrap proc-wrap">
       <div class="sec-head rv">
@@ -870,6 +909,14 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
     </div>
   </section>
 
+
+  <!-- ============ REVIEWS (hidden until real client reviews are added to QREVIEWS) ============ -->
+  <section id="reviews" class="sec rvw" hidden>
+    <div class="wrap">
+      <div class="sec-head rv"><span class="label">Client reviews</span><h2>In their <b>words.</b></h2></div>
+      <div class="rvw-list" id="rvwList"></div>
+    </div>
+  </section>
 
   <!-- ============ FAQ ============ -->
   <section id="faq" class="sec" style="padding-top:10px">
@@ -905,7 +952,7 @@ v.src=d?v.dataset.d:v.dataset.m;v.playbackRate=.75;v.addEventListener('loadeddat
         <img class="f-logo" src="/quadra/m/quadra-logo-stacked.svg" width="170" height="118" alt="Quadra Bespoke Homes &amp; Developments">
         <div class="f-cols">
           <div><h5>Contact</h5><a href="tel:+447457404088">07457 404088</a><a href="mailto:enquiries@quadrabespoke.co.uk">enquiries@quadrabespoke.co.uk</a><a href="https://www.instagram.com/quadra.bespoke/" target="_blank" rel="noopener">Instagram</a></div>
-          <div><h5>Services</h5><a href="#services">Bespoke Builds</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial</a></div>
+          <div><h5>Services</h5><a href="#services">Bespoke New Builds</a><a href="#services">Extensions &amp; Refurbishments</a><a href="#services">Luxury Interiors</a><a href="#services">Commercial &amp; Special Projects</a></div>
           
         </div>
       </div>
@@ -980,14 +1027,6 @@ $$('[data-count]').forEach(el=>cio.observe(el));
 const deck=$('#qDeck'),cards=$$('.q-card',deck),bar=$('#qBar'),back=$('#qBack'),send=$('#qSend');
 const names=['Your project','Budget','Timing','Your details','Sent'];
 const ans={};let step=0;
-// budget tiles: rising bars, filled up to the level
-$$('[data-key="budget"] .tile').forEach(t=>{
-  const lv=+t.dataset.lv,svg=$('svg',t);let s='<path d="M4 43H60" stroke-width="1"/>';
-  for(let i=0;i<5;i++){const h=8+i*7,x=8+i*10.5;
-    s+=lv&&i<lv?`<rect class="f bar" x="${x}" y="${43-h}" width="7" height="${h}" rx="1" style="animation-delay:${i*.12}s"/>`:`<rect x="${x}" y="${43-h}" width="7" height="${h}" rx="1" stroke-width="1" opacity=".35"/>`}
-  if(!lv)s+='<path class="d" pathLength="100" d="M26 18q6-8 12 0t-6 9v4" /><circle class="f" cx="32" cy="36" r="1.6"/>';
-  svg.innerHTML=s;
-});
 function layout(){
   cards.forEach((c,i)=>{c.className='q-card '+(i===step?'now':i===step+1&&step<3?'next':i===step+2&&step<2?'later':i<step?'gone':'hidden')});
   const cur=cards[step];deck.style.height=(cur.offsetHeight+(step<2?50:step<3?28:0))+'px';
@@ -1009,7 +1048,7 @@ $$('.tile').forEach(t=>{
   t.addEventListener('pointerleave',()=>t.style.transform='');
 });
 back.onclick=()=>go(Math.max(0,step-1));
-$('#fFiles').addEventListener('change',e=>{const n=e.target.files.length;$('#uplTxt').textContent=n?`${n} file${n>1?'s':''} added`:'Add plans or photos (optional)'});
+$('#fFiles').addEventListener('change',e=>{const n=e.target.files.length;$('#uplTxt').textContent=n?`${n} file${n>1?'s':''} added`:'Upload drawings, plans or photographs (optional)'});
 send.onclick=()=>{
   const name=$('#fName'),phone=$('#fPhone');
   if(!name.value.trim()){name.focus();name.style.borderColor='#B4442B';return}
@@ -1017,7 +1056,7 @@ send.onclick=()=>{
   const payload={...ans,name:name.value.trim(),phone:phone.value.trim(),email:$('#fEmail').value.trim(),postcode:$('#fPost').value.trim(),note:$('#fNote').value.trim(),design:window.QDESIGN||null,source:'quadra website'};
   /* CRM HOOK: send `payload` (and any files in #fFiles) to the CRM / webhook here before going live. */
   console.log('Quadra enquiry',payload);
-  $('#doneTxt').textContent=`Thanks ${payload.name.split(' ')[0]}. We've got your project details and will be in touch to arrange your design consultation.`;
+  $('#doneTxt').textContent=`Thanks ${payload.name.split(' ')[0]}. We've got your project details and will be in touch to arrange your private consultation.`;
   go(4);setTimeout(()=>{$('#qDone').classList.add('go');deck.scrollIntoView({behavior:'smooth',block:'center'})},300);
 };
 $$('.fld input').forEach(i=>i.addEventListener('input',()=>i.style.borderColor=''));
@@ -1069,7 +1108,7 @@ document.querySelectorAll('.fq-h').forEach(b=>b.addEventListener('click',()=>{co
 <script>
 /* ---------- shuffle gallery ---------- */
 (()=>{const box=document.getElementById('shuf');if(!box)return;
-const pool=['open-plan','bathroom','house-front','bedroom','hallway','bathroom-niche','media-wall','int-fireplace','exterior-glazing','ext-rear','ext-garden','mandir-3','mandir-2'].map(n=>'/quadra/m/'+n+'.jpg');
+const pool=['open-plan','bathroom','house-front','bedroom','hallway','bathroom-niche','media-wall','int-fireplace','exterior-glazing','ext-rear','mandir-3','mandir-2'].map(n=>'/quadra/m/'+n+'.jpg');
 for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
 const n=matchMedia('(min-width:900px)').matches?8:6,tiles=[];
 for(let i=0;i<n;i++){const d=document.createElement('div');d.className='sh';const im=new Image();im.alt='';im.decoding='async';im.loading='lazy';im.onload=()=>im.classList.add('on');im.src=pool.shift();d.appendChild(im);box.appendChild(d);tiles.push(d)}
@@ -1085,7 +1124,7 @@ pool.push(old.getAttribute('src'));im.src=pool.shift();t.appendChild(im)},2600);
 (()=>{
 const M='/quadra/m/',KIT='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164920_53b44042-355f-4075-bbda-1332a4837ce1.png',REAR='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261212_164923_73271bef-43f3-4ab6-ba4b-c69d0bf66980.png',HOUSE='https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_43d902d6-17ec-42f4-805a-a00686d15031.png';
 const P={
- 'the-concept-house':{c:'new-builds',n:'The Concept House',s:'Contemporary Detached New Build Concept',scope:'A concept for a contemporary detached family home: two full-height glazed gables framing a central entrance, a slate roof, handmade red brick and slim dark aluminium glazing throughout, set behind a block-paved forecourt with brick piers and box hedging. Designed to show the standard of finish we build to.',img:['https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png','https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_21cab4d8-16e7-494a-bb3a-abb6d2868388.png',HOUSE]},
+ 'concept-residence':{c:'new-builds',n:'The Quadra Concept Residence',s:'A Super-Prime Residential Concept',scopeLabel:'The concept',scope:['Designed by the architectural team at Quadra, the residence is an expression of how we believe exceptional private homes should be conceived and built.','An appreciation of scale, proportion and materiality informs the architecture, whilst the finer details reflect our understanding of what distinguishes an extraordinary residence from an ordinary one.','The concept represents more than an architectural vision. It establishes the standard to which we aspire in super-prime residential construction.'],img:['https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261211_002106_da0882a5-08d3-488f-8fc0-8ea3dabf1482.png','https://d8j0ntlcm91z4.cloudfront.net/user_3ENLM0AKeKmvf4tDqddMsnHGEvu/hf_20261214_004338_21cab4d8-16e7-494a-bb3a-abb6d2868388.png',HOUSE]},
  'the-pavilion':{c:'new-builds',n:'The Pavilion',s:'Contemporary Bespoke New Build',img:[M+'exterior-glazing.jpg']},
  'the-gable-house':{c:'new-builds',n:'The Gable House',s:'Bespoke Residential Development',img:[M+'house-front.jpg']},
  'the-lodge':{c:'new-builds',n:'The Lodge',s:'Bespoke Chalet Bungalow New Build',scope:'Complete demolition of the existing property and ground-up construction of a bespoke chalet bungalow, incorporating loft accommodation and a single-storey side extension.',img:[M+'site-brickwork.jpg']},
@@ -1093,7 +1132,7 @@ const P={
  'no-210':{c:'commercial',n:'No. 210',s:'Luxury Co-Living Development',img:[M+'no210-0.jpg',M+'no210-1.jpg',M+'no210-2.jpg',M+'no210-4.jpg',M+'no210-3.jpg',M+'no210-5.jpg',M+'no210-6.jpg']}
 };
 const C=[
- {id:'new-builds',n:'New Builds',cover:HOUSE,p:['the-concept-house','the-pavilion','the-gable-house','the-lodge']},
+ {id:'new-builds',n:'New Builds',cover:HOUSE,p:['concept-residence','the-pavilion','the-gable-house','the-lodge']},
  {id:'interiors',n:'Interiors',cover:M+'media-wall.jpg',ph:[M+'open-plan.jpg',M+'int-fireplace.jpg',M+'bathroom.jpg',KIT,M+'bedroom.jpg',M+'hallway.jpg',M+'media-wall.jpg',M+'bathroom-niche.jpg']},
  {id:'commercial',n:'Commercial & Special Developments',cover:M+'mandir-3.jpg',p:['the-mandir','no-210']},
  {id:'extensions',n:'Extensions & Loft Conversions',cover:M+'ext-rear.jpg',ph:[M+'ext-rear.jpg',REAR,M+'ext-garden.jpg',M+'ext-roof.jpg']}
@@ -1115,7 +1154,7 @@ function cat(c){parent='#projects';backT.textContent='All projects';
 function proj(id){const p=P[id],c=C.find(x=>x.id===p.c);parent='#projects/'+c.id;backT.textContent=c.n.split(' & ')[0];
  const ids=c.p,nx=P[ids[(ids.indexOf(id)+1)%ids.length]],nxId=ids[(ids.indexOf(id)+1)%ids.length];
  let h=`<div class="pv-head"><span class="label">${esc(c.n)}</span><h1>${esc(p.n)}</h1><p class="sub">${esc(p.s)}</p></div><div class="pp-cover"><img src="${p.img[0]}" alt="${esc(p.n)}"></div>`;
- if(p.scope)h+=`<div class="scope" style="padding-top:44px"><span class="label">Project scope</span><p>${esc(p.scope)}</p></div>`;
+ if(p.scope)h+=`<div class="scope" style="padding-top:44px"><span class="label">${p.scopeLabel||'Project scope'}</span>${[].concat(p.scope).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
  else h+='<div style="height:10px"></div>';
  if(p.img.length>1)h+=`<div class="pgrid" style="margin-top:10px">${p.img.slice(1).map(ph).join('')}</div>`;
  return h+`<div class="pv-end">${ids.length>1?`<a class="nx" href="#project/${nxId}"><small>Next project</small>${esc(nx.n)} &rarr;</a>`:'<span></span>'}<a class="btn btn-ink" href="#start">Start your project</a></div>`}
@@ -1136,6 +1175,21 @@ document.getElementById('pvX').onclick=close;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&wasOpen)close()});
 addEventListener('hashchange',route);addEventListener('popstate',route);route();
 })();
+</script>
+
+<script>
+/* REVIEWS: add real, verifiable client reviews only, e.g. {q:"review text", n:"Client name or initials", w:"Project, area"} */
+const QREVIEWS=[];
+(()=>{if(!QREVIEWS.length)return;const sec=document.getElementById('reviews'),l=document.getElementById('rvwList');
+l.innerHTML=QREVIEWS.map(r=>`<figure class="rvw-i rv in"><blockquote>“${r.q}”</blockquote><figcaption>${r.n}<span>${r.w||''}</span></figcaption></figure>`).join('');sec.hidden=false})();
+/* Behind the Builds: in-progress photos drifting slowly, looping */
+(()=>{const bg=document.getElementById('btbBg');if(!bg)return;
+const ph=['prog-roof-1','site-roof','prog-roof-2','site-brickwork','site-insulation'].map(n=>'/quadra/m/'+n+'.jpg');
+const els=ph.map((u,i)=>{const d=document.createElement('div');d.className='btb-ph';d.style.backgroundImage=`url(${u})`;d.style.setProperty('--dx',(i%2?-3:3)+'%');bg.appendChild(d);return d});
+let k=0;const show=()=>{els.forEach((e,i)=>e.classList.toggle('on',i===k));};show();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(bg);
+setInterval(()=>{if(!vis||document.hidden)return;k=(k+1)%els.length;show()},5200);})();
 </script>
 </body>
 </html>
