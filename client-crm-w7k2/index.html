@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The CRM I charge £5k+ for · Azends</title>
+<title>Inside a client CRM · Azends</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F6F5F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +190,22 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .ag{margin-top:26px;font-size:13px;font-weight:300;color:var(--soft);text-align:center}
 .ag b{font-weight:500;color:var(--ink)}
 footer{padding:56px 0 40px;text-align:center}
+.apps{padding:12px 12px 4px}
+.app{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 9px;margin-bottom:7px;transition:all .6s var(--e)}
+.app .fi{background:#EDEBE6}.app .fi svg{stroke:var(--ink)}
+.app .st{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);transition:color .4s}
+.app.m{opacity:.55;transform:scale(.97)}
+.app.m .fi{background:var(--green)}.app.m .fi svg{stroke:#fff}
+.app.m .st{color:#13843C}
+.app.m .fx b{text-decoration:line-through;text-decoration-color:rgba(12,12,13,.35)}
+.fork{display:grid;gap:12px;margin-top:24px;text-align:center}
+.fk{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:24px 18px 18px;color:var(--ink);text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 2px 4px rgba(0,0,0,.02),0 30px 60px -40px rgba(0,0,0,.4);transition:transform .6s var(--e)}
+.fk:active{transform:scale(.985)}
+.fk-t{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:500;letter-spacing:-.035em}
+.fk-t svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fk-d{font-size:14px;font-weight:300;color:var(--soft);max-width:260px;line-height:1.4}
+.fk-b{margin-top:10px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:500}
+.fk-b.light{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -198,13 +214,13 @@ footer{padding:56px 0 40px;text-align:center}
 <div class="top"><div class="brand">Azends<i></i></div></div>
 
 <header class="hero">
-  <span class="kick"><span class="live"></span>Client CRM · live build</span>
-  <h1 data-words>The CRM I charge <b>£5k+</b> for</h1>
-  <p class="sub rise">It doesn't store your leads. <b>It works them.</b> Here's what's actually running inside it.</p>
+  <span class="kick"><span class="live"></span>Client CRM · guided tour</span>
+  <h1 data-words>Step inside a CRM that <b>runs the business</b></h1>
+  <p class="sub rise">It doesn't just store leads. <b>It works them.</b> Take the two minute tour. Tap, run and drag as you go.</p>
   <div class="tile rise" style="text-align:left">
     <div class="scr">
       <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></span>Activity</div><span class="pill g"><span class="live" style="width:5px;height:5px"></span>Live</span></div>
-      <div class="stat"><div><b id="sRan">47</b><span>Automations</span></div><div><b>4s</b><span>Reply time</span></div><div><b>£38k</b><span>Pipeline</span></div></div>
+      <div class="stat"><div><b id="sRan">47</b><span>Automations</span></div><div><b>4s</b><span>Reply time</span></div><div><b>£38k</b><span>In pipeline</span></div></div>
       <div class="feed" id="feed"></div>
     </div>
     <p class="cap">Everything in this feed happened <b>without anyone touching it.</b></p>
@@ -212,7 +228,7 @@ footer{padding:56px 0 40px;text-align:center}
 </header>
 
 <section>
-  <div class="sh rise"><span class="kick">01 · Pipeline</span><h2>Every lead, <b>moving on its own</b></h2><p class="sub">Leads move stage to stage as things happen. Tap one to see its history.</p></div>
+  <div class="sh rise"><span class="kick">Step 1 of 5 · Pipeline</span><h2>Every lead, <b>moving on its own</b></h2><p class="sub">Leads move stage to stage as things happen. Tap one to see its history.</p></div>
   <div class="tile rise">
     <div class="scr">
       <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="16" rx="1"/><rect x="11" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="2" height="6" rx="1"/></svg></span>Pipeline</div><span class="mono">£38,050 open</span></div>
@@ -228,7 +244,7 @@ footer{padding:56px 0 40px;text-align:center}
 </section>
 
 <section>
-  <div class="sh rise"><span class="kick">02 · Automations</span><h2>The bit you'd <b>pay someone</b> to do</h2><p class="sub">One of the workflows running inside it. Hit run and watch a lead go through.</p></div>
+  <div class="sh rise"><span class="kick">Step 2 of 5 · Automations</span><h2>The work nobody <b>has to do</b></h2><p class="sub">One of the workflows running inside it. Hit run and watch a lead go through.</p></div>
   <div class="tile rise">
     <div class="scr">
       <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 004 4h6"/></svg></span>New enquiry flow</div><span class="pill k">Active</span></div>
@@ -255,7 +271,7 @@ footer{padding:56px 0 40px;text-align:center}
 </section>
 
 <section>
-  <div class="sh rise"><span class="kick">03 · Your week</span><h2>The admin it <b>takes off you</b></h2><p class="sub">A normal week for a trade business doing 50+ enquiries a month.</p></div>
+  <div class="sh rise"><span class="kick">Step 3 of 5 · The week</span><h2>The admin it <b>takes off you</b></h2><p class="sub">A normal week for a business doing 50+ enquiries a month. Flip the switch.</p></div>
   <div class="tile rise">
     <div class="scr">
       <div class="seg" id="hseg"><button class="on" data-v="0">Manual</button><button data-v="1">With the CRM</button></div>
@@ -266,30 +282,23 @@ footer{padding:56px 0 40px;text-align:center}
 </section>
 
 <section>
-  <div class="sh rise"><span class="kick">04 · The price</span><h2>Why it's <b>£5k+</b></h2><p class="sub">Because of what it replaces. This is roughly what running without it costs a year.</p></div>
+  <div class="sh rise"><span class="kick">Step 4 of 5 · One place</span><h2>Everything in <b>one system</b></h2><p class="sub">Most businesses run on six apps, a spreadsheet and a WhatsApp group. Watch them get pulled in.</p></div>
   <div class="tile rise">
     <div class="scr">
-      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Cost without it</div><span class="mono">Per year</span></div>
-      <div class="rc">
-        <div class="rl h"><span>Item</span><b>Cost</b></div>
-        <div class="rl"><span>Office admin to chase leads</span><b>£28,000</b></div>
-        <div class="rl"><span>Job, booking, SMS and review apps</span><b>£2,640</b></div>
-        <div class="rl"><span>Zaps holding it together</span><b>£600</b></div>
-        <div class="rl"><span>Jobs lost from slipped leads</span><b id="rcLost">£0</b></div>
-      </div>
-      <div class="rsum"><div class="k">Running without it<br>costs you</div><b id="rcTot">£0</b></div>
-      <div class="vs"><div class="k"><b>The build</b><br>One-off. Built around your business.</div><b>£5k+</b></div>
+      <div class="bar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg></span>Connected</div><span class="mono" id="cnCount">0 / 7 merged</span></div>
+      <div class="apps" id="apps"></div>
+      <button class="runbtn" id="merge"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Pull it all in</span></button>
     </div>
   </div>
   <div class="why">
-    <div class="wy rise"><span class="n">01</span><div><b>It's built around you</b><p>Your stages, your prices, your team and your wording. Not a template you have to bend to.</p></div></div>
+    <div class="wy rise"><span class="n">01</span><div><b>Built around how you work</b><p>Your stages, your team and your wording. Not a template you have to bend to.</p></div></div>
     <div class="wy rise"><span class="n">02</span><div><b>It never forgets</b><p>Every lead answered in seconds and followed up until they reply. Every time.</p></div></div>
-    <div class="wy rise"><span class="n">03</span><div><b>One saved job pays for it</b><p>For most of my clients, a single job it wins back covers the whole build.</p></div></div>
+    <div class="wy rise"><span class="n">03</span><div><b>It works while you're on site</b><p>Nights, weekends, mid-job. Nothing waits for someone to get back to the office.</p></div></div>
   </div>
 </section>
 
 <section>
-  <div class="sh rise"><span class="kick">05 · Your numbers</span><h2>What it's worth <b>to you</b></h2><p class="sub">Drag in your numbers. The dotted line is the £5k build.</p></div>
+  <div class="sh rise"><span class="kick">Step 5 of 5 · The numbers</span><h2>What it <b>wins back</b></h2><p class="sub">Drag in real numbers and watch what comes back over a year.</p></div>
   <div class="tile rise">
     <div class="scr">
       <div class="ins">
@@ -299,7 +308,7 @@ footer{padding:56px 0 40px;text-align:center}
       </div>
       <div class="chart">
         <div class="top2"><div><span class="mono">Won back · 12 months</span><div class="big" id="cBig">£0</div></div><span class="pill g" id="cBe"></span></div>
-        <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity=".2"/><stop offset="1" stop-color="#1DB954" stop-opacity="0"/></linearGradient></defs><path class="ar" id="cAr"/><path class="ln" id="cLn"/><line class="be" id="cBl" x1="0" x2="300"/></svg>
+        <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity=".2"/><stop offset="1" stop-color="#1DB954" stop-opacity="0"/></linearGradient></defs><path class="ar" id="cAr"/><path class="ln" id="cLn"/></svg>
         <div class="ax"><span>Month 1</span><span>Month 6</span><span>Month 12</span></div>
       </div>
       <div class="kpis"><div><span class="mono">Extra jobs / mo</span><b id="k1"></b></div><div><span class="mono">Won back / mo</span><b id="k2"></b></div></div>
@@ -309,15 +318,14 @@ footer{padding:56px 0 40px;text-align:center}
 </section>
 
 <section class="cta">
-  <span class="kick rise">06 · Next step</span>
-  <h2 class="rise">Want one built for <b>your business?</b></h2>
-  <p class="sub rise" style="max-width:330px;margin-left:auto;margin-right:auto">I only build a few of these a month. Tell me about your business and I'll tell you straight if it's worth it.</p>
-  <div class="btns rise">
-    <a class="b dark" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span class="bt">See if you're a fit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">3 quick questions, under a minute</span></a>
-    <a class="b" href="https://ig.me/m/mattxwebb"><span class="bt">Message me on Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd">I reply myself</span></a>
+  <span class="kick rise">Tour done · what next</span>
+  <h2 class="rise">Which one <b>are you?</b></h2>
+  <div class="fork rise">
+    <a class="fk" href="https://azendsmarketing.com/start?form=trade&src=ig-setup"><span class="fk-t">I run a trade business <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fk-d">Get one built around your business. 3 quick questions.</span><span class="fk-b">See if you're a fit</span></a>
+    <a class="fk" href="https://azends-demos.vercel.app/compound-capital-vsl/"><span class="fk-t">I run an agency <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fk-d">Learn how I build and sell these to clients.</span><span class="fk-b light">See how I do it</span></a>
   </div>
   <div class="proof rise"><span><b>60+</b>&nbsp;companies</span><span><b>£1M+</b>&nbsp;generated</span></div>
-  <p class="ag rise">Run an agency and want to build these yourself? Reply <b>"agency"</b> in my DMs.</p>
+  <p class="ag rise">Questions? <a href="https://ig.me/m/mattxwebb" style="color:var(--ink);font-weight:500">Message me on Instagram</a>, I reply myself.</p>
 </section>
 <footer><div class="brand">Azends<i></i></div></footer>
 </div>
@@ -377,17 +385,25 @@ let hOn=false;
 $('#hseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const on=b.dataset.v==='1';if(on===hOn)return;hOn=on;$('#hseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));hrs.classList.toggle('auto',on);hrs.querySelectorAll('.hrow').forEach((r,i)=>{r.querySelector('i').style.width=on?'4%':(H[i][1]/3*100)+'%';r.querySelector('em').textContent=on?'automated':H[i][1]+'h'});anim($('#hTot'),on?11:0,on?0:11,v=>`<u>${Math.round(v)}</u>h`,900)});
 
 /* calc */
-const s1=$('#s1'),s2=$('#s2'),s3=$('#s3');let shown=0,shownL=0,shownT=0;
+const s1=$('#s1'),s2=$('#s2'),s3=$('#s3');let shown=0;
 function calc(){[s1,s2,s3].forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
   const L=+s1.value,V=+s2.value,P=+s3.value/100;$('#v1').textContent=L;$('#v2').textContent=gbp(V);$('#v3').textContent=Math.round(P*100)+'%';
   const jobs=L*P*.25,mo=jobs*V,yr=mo*12;$('#k1').textContent=Math.round(jobs*10)/10;$('#k2').textContent=kf(mo);
-  let f=shown;shown=yr;anim($('#cBig'),f,yr,gbp,600);
-  const d=mo>0?Math.max(1,Math.ceil(5000/(mo/30))):0;$('#cBe').textContent=d>365?'Pays off after a year':'Paid off by day '+d;
+  const f=shown;shown=yr;anim($('#cBig'),f,yr,gbp,600);
+  $('#cBe').textContent='+'+Math.round(jobs*12)+' jobs a year';
   const max=Math.max(yr,6000)*1.08,pts=[];for(let m=0;m<=12;m++)pts.push([m/12*300,110-(mo*m)/max*104]);
-  const dL=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');$('#cLn').setAttribute('d',dL);$('#cAr').setAttribute('d',dL+' L300 110 L0 110 Z');
-  const by=110-5000/max*104;$('#cBl').setAttribute('y1',by);$('#cBl').setAttribute('y2',by);
-  f=shownL;shownL=yr;anim($('#rcLost'),f,yr,gbp,600);f=shownT;shownT=31240+yr;anim($('#rcTot'),f,31240+yr,gbp,600)}
+  const dL=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');$('#cLn').setAttribute('d',dL);$('#cAr').setAttribute('d',dL+' L300 110 L0 110 Z')}
 [s1,s2,s3].forEach(s=>s.addEventListener('input',calc));calc();
+
+/* merge apps */
+const APPS=[['msg','Job management app','Jobs, notes, photos'],['cal','Booking app','Site visits'],['mail','SMS and email tool','Follow-ups'],['star','Review app','Review requests'],['pound','Invoicing app','Payment reminders'],['globe','Spreadsheets','Lead tracking'],['phone','WhatsApp groups','Team updates']];
+const appsEl=$('#apps');appsEl.innerHTML=APPS.map(a=>`<div class="app"><span class="fi">${svg(a[0])}</span><div class="fx"><b>${a[1]}</b><small>${a[2]}</small></div><span class="st">Separate</span></div>`).join('');
+const mbtn=$('#merge');let mDone=false,mBusy=false;
+mbtn.onclick=async()=>{if(mBusy)return;mBusy=true;mbtn.disabled=true;const rows=[...appsEl.children];
+  if(mDone){rows.forEach(r=>{r.classList.remove('m');r.querySelector('.st').textContent='Separate'});$('#cnCount').textContent='0 / 7 merged';mDone=false;mBusy=false;mbtn.disabled=false;mbtn.querySelector('span').textContent='Pull it all in';return}
+  for(let i=0;i<rows.length;i++){rows[i].classList.add('m');rows[i].querySelector('.st').textContent='In the CRM';$('#cnCount').textContent=(i+1)+' / 7 merged';await wait(320)}
+  mDone=true;mBusy=false;mbtn.disabled=false;mbtn.querySelector('span').textContent='Reset'};
+const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>mbtn.click(),500);mio.disconnect()}},{threshold:.5});mio.observe(appsEl);
 </script>
 </body>
 </html>
