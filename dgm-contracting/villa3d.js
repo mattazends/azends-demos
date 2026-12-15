@@ -427,14 +427,14 @@ function chimney(x, z, top) { box(.9, top + .9, .62, mat('wall:brick'), x, 0, z)
 
 // ---------------- labels ----------------
 let LS = 1;
-function label(text, x, y, z) {
+function label(text, x, y, z) { return;
   const c = document.createElement('canvas'); c.width = 320; c.height = 88; const g = c.getContext('2d');
   g.fillStyle = 'rgba(10,18,48,.9)'; g.beginPath(); g.roundRect(6, 10, 308, 68, 34); g.fill();
   g.fillStyle = '#F7F3EB'; g.font = '500 34px Albert Sans, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 160, 45);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); sp.scale.set(2.9 * LS, .8 * LS, 1); sp.position.set(x, y, z); sp.renderOrder = 10; G.add(sp);
 }
-function dim(a, b) {
+function dim(a, b) { return;
   const m = new THREE.LineDashedMaterial({ color: S.mode === 'card' ? 0x5a5a52 : 0xffffff, dashSize: .3 * LS, gapSize: .18 * LS, depthTest: false, transparent: true, opacity: .9 });
   const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), m); l.computeLineDistances(); l.renderOrder = 9; G.add(l);
 }
@@ -637,7 +637,7 @@ function rebuild() {
   LS = Math.max(1, span / 11); G.traverse(o => { if (o.isSprite) o.scale.set(2.9 * LS, .8 * LS, 1); });
   const cz = (dp / 2 + rearEnd) / 2 * .55;
   tgtS.set(cx, Math.min(5, e.top * .4), cz);
-  const asp = camera.aspect; dist = cspan * (asp < 1 ? 2.7 : 1.7) + 10; minD = span * .7 + 4; maxD = cspan * 5 + 30;
+  const asp = camera.aspect; dist = cspan * (asp < 1.25 ? 2.3 : 1.7) + 10; minD = span * .7 + 4; maxD = cspan * 5 + 30;
   const sc = sun.shadow.camera; const ext = cspan * 1.5 + 8; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.far = 600; sc.updateProjectionMatrix();
   setTime(); brief(dm, tw);
 }
