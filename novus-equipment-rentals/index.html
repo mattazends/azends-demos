@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment Rentals in New York City | Skid Steers, Loaders, Snow Equipment | Novus Equipment Rentals</title>
+<meta name="description" content="Novus Equipment Rentals supplies skid steers, wheel loaders, mini excavators, sidewalk machines and snow equipment to contractors across all five NYC boroughs and North Jersey. Delivered to your job site.">
+<meta name="theme-color" content="#0A1630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://novusmaintenance.com/media/novus-hero-atv.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1630;
+  --navy-2:#12224A;
+  --ink:#0B1220;
+  --ink-2:#3B4352;
+  --mute:#6B7280;
+  --paper:#FFFFFF;
+  --stone:#F4F4F2;
+  --line:rgba(11,18,32,.12);
+  --yellow:#FFD21F;
+  --yellow-2:#F2C200;
+  --yellow-soft:#FFF4C2;
+  --gold-ink:#7A5B00;
+  --r:10px;
+  --wrap:1312px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:8px;font-weight:500;font-size:16px;transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--yellow);color:var(--navy)}
+.btn-y:hover{background:#FFE15A}
+.btn-ol{border:1px solid rgba(255,255,255,.85);color:#fff}
+.btn-ol:hover{background:rgba(255,255,255,.1)}
+.btn-ol-dark{border:1px solid var(--navy);color:var(--navy)}
+.btn-ol-dark:hover{background:var(--navy);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+
+/* ---------- tags & headings ---------- */
+.tag{display:inline-block;padding:5px 10px;border-radius:6px;background:var(--yellow-soft);color:var(--gold-ink);font-size:14px;font-weight:500;letter-spacing:.01em}
+.tag.on-dark{background:rgba(255,210,31,.14);color:var(--yellow)}
+.h1{font-size:clamp(40px,5.6vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.025em}
+.h2{font-size:clamp(32px,3.8vw,52px);line-height:1.08;font-weight:500;letter-spacing:-.02em}
+.h3{font-size:clamp(22px,2vw,30px);line-height:1.15;font-weight:500;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink-2);font-weight:300}
+.hl{color:var(--yellow)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px;display:flex;flex-direction:column;align-items:center;gap:18px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:20px;left:0;right:0;z-index:60;pointer-events:none}
+.nav .bar{pointer-events:auto;max-width:var(--wrap);margin:0 auto;width:calc(100% - 48px);height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 26px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.nav.solid .bar{background:rgba(255,255,255,.94);border-color:var(--line);box-shadow:0 10px 30px -18px rgba(10,22,48,.35)}
+.logo{display:flex;align-items:center;gap:11px;color:#fff;transition:color .35s}
+.nav.solid .logo{color:var(--navy)}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-top:4px;opacity:.85}
+.links{display:flex;align-items:center;gap:6px}
+.links > a,.links > .dd > button{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,.92);font-size:16px;font-weight:400;transition:color .3s,background .3s}
+.nav.solid .links > a,.nav.solid .links > .dd > button{color:var(--ink-2)}
+.links > a:hover,.links > .dd > button:hover{background:rgba(255,255,255,.12)}
+.nav.solid .links > a:hover,.nav.solid .links > .dd > button:hover{background:var(--stone);color:var(--ink)}
+.dd{position:relative}
+.dd svg{width:12px;height:12px;transition:transform .25s}
+.dd:hover svg,.dd:focus-within svg{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 12px);left:-8px;min-width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 24px 50px -24px rgba(10,22,48,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:none}
+.menu a{display:flex;flex-direction:column;padding:10px 12px;border-radius:8px;color:var(--ink);font-weight:500;font-size:15px}
+.menu a span{font-weight:300;font-size:13px;color:var(--mute)}
+.menu a:hover{background:var(--stone)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-phone{color:#fff;font-size:15px;font-weight:500;transition:color .35s}
+.nav.solid .nav-phone{color:var(--navy)}
+.burger{display:none;width:44px;height:44px;border-radius:8px;align-items:center;justify-content:center;color:#fff}
+.nav.solid .burger{color:var(--navy)}
+.burger svg{width:22px;height:22px}
+.mob{position:fixed;inset:0;z-index:70;background:var(--navy);color:#fff;padding:24px;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.mob.open{transform:none}
+.mob-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.mob a.ml{font-size:30px;font-weight:500;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mob .btns{margin-top:auto;display:grid;gap:12px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% center;transform:scale(1.06);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,28,.82) 0%,rgba(6,12,28,.55) 45%,rgba(6,12,28,.15) 100%),linear-gradient(0deg,rgba(6,12,28,.85) 0%,rgba(6,12,28,0) 45%)}
+.hero .wrap{position:relative;width:100%;padding-bottom:96px;padding-top:160px}
+.hero-copy{max-width:760px}
+.hero p.sub{margin:26px 0 38px;max-width:640px;font-size:17px;font-weight:300;color:rgba(255,255,255,.88)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:28px;font-size:15px;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:10px}
+.hero .note i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 rgba(255,210,31,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,210,31,.55)}80%,100%{box-shadow:0 0 0 10px rgba(255,210,31,0)}}
+.hero .word{display:inline-block;opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.fade-in{opacity:0;animation:up .9s .55s cubic-bezier(.2,.7,.2,1) forwards;transform:translateY(16px)}
+
+/* ---------- availability form ---------- */
+.avail{position:relative;z-index:3;background:var(--paper);padding:88px 0 40px}
+.avail-card{max-width:1100px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 30px 60px -40px rgba(10,22,48,.35);overflow:hidden}
+.avail-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.avail-top h2{font-size:26px;font-weight:500;letter-spacing:-.015em}
+.avail-top p{font-size:14px;color:var(--mute)}
+.steps-bar{display:flex;gap:6px;min-width:260px;flex:1;max-width:380px}
+.steps-bar span{height:4px;flex:1;border-radius:4px;background:#E7E7E3;overflow:hidden;position:relative}
+.steps-bar span::after{content:"";position:absolute;inset:0;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.steps-bar span.on::after{transform:scaleX(1)}
+.avail-body{padding:32px}
+.step{display:none}
+.step.on{display:block;animation:stepIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.step-h h3{font-size:22px;font-weight:500;letter-spacing:-.01em}
+.step-h small{font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;padding:18px 16px 16px;text-align:left;background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.tile:hover{border-color:rgba(10,22,48,.35);transform:translateY(-2px);box-shadow:0 14px 30px -22px rgba(10,22,48,.5)}
+.tile.sel{border-color:var(--navy);background:#F6F8FD;box-shadow:inset 0 0 0 1px var(--navy)}
+.tile.sel::after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23FFD21F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.tile .art{height:78px;color:var(--navy);display:flex;align-items:center}
+.tile .art svg{height:100%;width:auto;overflow:visible}
+.tile b{font-weight:500;font-size:16px}
+.tile span{font-size:13px;color:var(--mute);line-height:1.4}
+.tile.mini{flex-direction:row;align-items:center;padding:16px}
+.tile.mini .art{height:34px;width:34px;flex:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-2);font-weight:500}
+.fields .full{grid-column:1/-1}
+.fields input,.fields textarea,.fields select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:13px 14px;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.fields textarea{min-height:90px;resize:vertical}
+.fields input:focus,.fields textarea:focus,.fields select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(10,22,48,.1)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-top:20px}
+.toggle button{padding:10px 16px;border-radius:7px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.toggle button.sel{background:var(--navy);color:#fff}
+.avail-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-top:1px solid var(--line);background:#FAFAF8}
+.avail-foot .back{font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:6px;visibility:hidden}
+.avail-foot .back.show{visibility:visible}
+.avail-foot .hint{font-size:13px;color:var(--mute)}
+.avail-foot .btn[disabled]{opacity:.35;pointer-events:none}
+.done{text-align:center;padding:30px 0 10px}
+.done svg{width:76px;height:76px;margin:0 auto 18px;color:var(--navy)}
+.done h3{font-size:28px;font-weight:500;letter-spacing:-.015em;margin-bottom:8px}
+.done p{color:var(--ink-2);max-width:460px;margin:0 auto}
+
+/* svg tile animations */
+.a-tilt{transform-box:view-box;animation:tilt 2.6s ease-in-out infinite}
+.a-lift{transform-box:view-box;animation:lift 2.8s ease-in-out infinite}
+.a-boom{transform-box:view-box;animation:boom 3.2s ease-in-out infinite}
+.a-stick{transform-box:view-box;animation:stick 3.2s ease-in-out infinite}
+.a-spin{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
+.a-spin-slow{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.a-fork{animation:fork 2.4s ease-in-out infinite}
+.a-push{animation:push 2.4s ease-in-out infinite}
+.a-flake{animation:flake 1.4s linear infinite;opacity:0}
+.a-flake.d2{animation-delay:.45s}.a-flake.d3{animation-delay:.9s}
+.a-blink{animation:blink 2.4s infinite;opacity:.2}
+.a-blink.d2{animation-delay:.3s}.a-blink.d3{animation-delay:.6s}.a-blink.d4{animation-delay:.9s}.a-blink.d5{animation-delay:1.2s}
+.a-page{transform-box:fill-box;transform-origin:top;animation:page 2.8s ease-in-out infinite}
+.a-bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes lift{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes boom{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes stick{0%,100%{transform:rotate(0)}50%{transform:rotate(26deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fork{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes push{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes flake{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-22px,-14px)}}
+@keyframes blink{0%,100%{opacity:.2}15%,40%{opacity:1}}
+@keyframes page{0%,55%,100%{transform:rotateX(0)}75%{transform:rotateX(80deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tile:not(:hover):not(.sel) .art svg *{animation-play-state:paused}
+@media (hover:none){.tile .art svg *{animation-play-state:running!important}}
+
+/* ---------- options bento ---------- */
+.options{padding:96px 0 40px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bento .col{display:grid;gap:24px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;min-height:370px;display:flex;align-items:flex-end;isolation:isolate}
+.card.tall{min-height:764px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,12,28,.88) 0%,rgba(6,12,28,.5) 55%,rgba(6,12,28,.25) 100%)}
+.card .in{padding:32px;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.card .k{color:var(--yellow);font-size:15px;font-weight:500}
+.card .tag{align-self:flex-start}
+.banner .card .tag{align-self:center}
+.card p{font-weight:300;color:rgba(255,255,255,.88)}
+.card .btn{align-self:flex-start;margin-top:6px;height:46px}
+
+/* ---------- banner ---------- */
+.banner{padding:24px 0 40px}
+.banner .card{min-height:520px;align-items:center;justify-content:center;text-align:center}
+.banner .card::before{background:rgba(6,12,28,.62)}
+.banner .in{align-items:center;max-width:780px}
+.banner .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* ---------- equipment ---------- */
+.equip{padding:40px 0 96px}
+.equip-box{position:relative;background:var(--navy);border-radius:14px;color:#fff;padding:96px 48px 72px;overflow:hidden}
+.equip-box .flake-bg{position:absolute;width:520px;height:520px;color:rgba(255,255,255,.04);pointer-events:none}
+.equip-box .flake-bg.l{left:-170px;top:-120px}
+.equip-box .flake-bg.r{right:-190px;top:40px}
+.equip .sec-head p{color:rgba(255,255,255,.75);font-weight:300}
+.eq-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:40px;align-items:center;position:relative}
+.eq-side{display:grid;gap:44px}
+.eq-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:10px;border-radius:12px;transition:background .3s}
+.eq-item .ico{width:92px;height:92px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,color .3s;color:#fff}
+.eq-item .ico svg{width:62px;height:auto}
+.eq-item b{font-size:22px;font-weight:500}
+.eq-item span{font-weight:300;color:rgba(255,255,255,.75);max-width:230px;font-size:15px}
+.eq-item:hover .ico{border-color:rgba(255,255,255,.5)}
+.eq-item.on .ico{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.eq-photo{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#0d1b3a}
+.eq-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
+.eq-photo img.on{opacity:1;transform:none}
+.eq-photo .cap{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(10,22,48,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px}
+.eq-photo .cap b{font-weight:500}
+.eq-photo .cap a{color:var(--yellow);font-weight:500;white-space:nowrap}
+.eq-switch{display:flex;justify-content:center;gap:12px;margin-top:56px}
+
+/* ---------- use cases (sticky stack) ---------- */
+.uses{position:relative;border-top:1px solid var(--navy)}
+.use{position:sticky;top:0;background:var(--stone);border-bottom:1px solid var(--line);min-height:100vh;display:flex;align-items:center}
+.use:nth-child(2){background:#EEEFEC}
+.use:nth-child(3){background:#E8EAE6}
+.use .wrap{width:100%;padding-top:96px;padding-bottom:72px}
+.use .num{position:absolute;top:36px;left:0;right:0}
+.use .num .wrap{padding-top:0;padding-bottom:0;display:flex;gap:24px;color:var(--navy);font-weight:500;font-size:16px}
+.use .num em{font-style:normal;color:var(--gold-ink)}
+.use-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.use-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:560px}
+.use-copy .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.use-copy ul{list-style:none;display:grid;gap:10px;margin-top:4px}
+.use-copy li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:15px}
+.use-copy li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--navy)}
+.use-img{border-radius:var(--r);overflow:hidden;aspect-ratio:11/12;max-height:72vh;width:100%}
+.use-img img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- why / about ---------- */
+.why{padding:120px 0 80px}
+.why-top{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+.why-top .l{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.why-top .r{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.why-top .row{display:flex;gap:12px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip figure{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;position:relative}
+.strip figure:nth-child(even){margin-top:48px}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--navy);font-size:13px;font-weight:500;padding:6px 10px;border-radius:6px}
+
+/* ---------- record ---------- */
+.record{padding:40px 0 120px}
+.record-head{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+.record-head .l{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.record-head .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy)}
+.stat{padding:28px 28px 0 0;display:flex;flex-direction:column;gap:22px}
+.stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
+.stat small{font-size:15px;color:var(--mute)}
+.stat strong{font-size:clamp(56px,6vw,88px);font-weight:500;letter-spacing:-.04em;line-height:.9;color:var(--navy)}
+.stat p{font-size:15px;color:var(--ink-2);max-width:280px}
+.accred{display:flex;gap:12px;flex-wrap:wrap;margin-top:56px}
+.accred div{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff}
+.accred b{font-size:18px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.accred span{font-size:14px;color:var(--mute)}
+
+/* ---------- how it works ---------- */
+.how{padding:0 0 120px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.how-step{border-top:1px solid var(--navy);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.how-step em{font-style:normal;font-size:14px;color:var(--gold-ink);font-weight:500}
+.how-step h3{font-size:24px;font-weight:500;letter-spacing:-.01em}
+.how-step p{color:var(--ink-2);font-weight:300}
+
+/* ---------- cta ---------- */
+.cta{padding:0 0 32px}
+.cta .card{min-height:520px;align-items:center}
+.cta .card::before{background:linear-gradient(90deg,rgba(6,12,28,.88),rgba(6,12,28,.45))}
+.cta .in{padding:64px;max-width:680px}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:#fff;margin-top:96px}
+.f-top{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:40px;padding:80px 0 56px}
+.f-top h4{font-size:15px;font-weight:500;color:var(--yellow);margin-bottom:18px}
+.f-top ul{list-style:none;display:grid;gap:10px}
+.f-top li a,.f-top li{color:rgba(255,255,255,.78);font-size:15px;font-weight:300}
+.f-top li a:hover{color:#fff}
+.f-brand p{color:rgba(255,255,255,.7);font-weight:300;font-size:15px;margin:18px 0 22px;max-width:320px}
+.f-brand .logo{color:#fff}
+.f-bot{border-top:1px solid rgba(255,255,255,.12);padding:24px 0 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.6)}
+.yards{display:grid;gap:14px}
+.yards li{display:flex;flex-direction:column}
+.yards li b{color:#fff;font-weight:500;font-size:15px}
+
+/* ---------- mobile call bar ---------- */
+.callbar{display:none}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in-view{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .links,.nav-phone{display:none}
+  .burger{display:flex}
+  .eq-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .eq-photo{grid-column:1/-1;grid-row:1;aspect-ratio:16/10}
+  .eq-side{gap:20px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .f-brand{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .nav{top:12px}
+  .nav .bar{width:calc(100% - 24px);height:64px;padding:0 8px 0 16px}
+  .nav-cta .btn{display:none}
+  .hero{align-items:flex-end}
+  .hero .wrap{padding-bottom:84px;padding-top:120px}
+  .hero-bg img{object-position:62% center}
+  .hero-bg::after{background:linear-gradient(0deg,rgba(6,12,28,.92) 0%,rgba(6,12,28,.55) 60%,rgba(6,12,28,.3) 100%)}
+  .hero .ctas .btn{flex:1 1 100%}
+  /* rounded sheet over hero, expands on scroll */
+  .avail{margin-top:-28px;border-radius:calc(24px * (1 - var(--p,0))) calc(24px * (1 - var(--p,0))) 0 0;margin-left:calc(10px * (1 - var(--p,0)));margin-right:calc(10px * (1 - var(--p,0)));padding:40px 0 24px;box-shadow:0 -20px 40px -20px rgba(0,0,0,.35)}
+  .avail .wrap{padding:0 12px}
+  .avail-card{border:0;box-shadow:none}
+  .avail-top{padding:4px 8px 20px}
+  .avail-body{padding:22px 8px}
+  .avail-foot{padding:16px 8px;background:#fff}
+  .avail-foot .hint{display:none}
+  .tiles,.tiles.four{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{padding:14px 12px 12px}
+  .tile .art{height:58px}
+  .fields{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .card.tall{min-height:480px}
+  .card{min-height:360px}
+  .card .in{padding:24px}
+  .equip-box{padding:64px 18px 48px;border-radius:12px}
+  .eq-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .eq-item .ico{width:72px;height:72px}
+  .eq-item .ico svg{width:48px}
+  .eq-item b{font-size:18px}
+  .eq-item span{font-size:13px}
+  .use{position:relative;min-height:0}
+  .use .wrap{padding-top:80px;padding-bottom:56px}
+  .use .num{top:28px}
+  .use-grid{grid-template-columns:1fr;gap:32px}
+  .use-img{aspect-ratio:4/3}
+  .why{padding:88px 0 56px}
+  .why-top,.record-head{grid-template-columns:1fr;gap:24px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip figure:nth-child(even){margin-top:28px}
+  .stats{grid-template-columns:1fr}
+  .stat,.stat + .stat{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .how-grid{grid-template-columns:1fr}
+  .cta .in{padding:32px 24px}
+  .cta .card{min-height:460px}
+  .f-top{grid-template-columns:1fr 1fr;padding:56px 0 40px}
+  footer{margin-top:64px;padding-bottom:76px}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:55;padding:8px;border-radius:14px;background:rgba(10,22,48,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .callbar.show{transform:none}
+  .callbar .btn{height:46px;font-size:15px}
+}
+
+/* ---------- mobile polish ---------- */
+html,body{-webkit-tap-highlight-color:transparent}
+.sub-short{display:none}
+@media (max-width:860px){
+  .h1{font-size:clamp(36px,10.4vw,46px);line-height:1.06}
+  .h2{font-size:clamp(28px,8vw,36px)}
+  .h3{font-size:22px}
+  .lede{font-size:16px}
+  .sub-long{display:none}.sub-short{display:inline}
+  .hero p.sub{margin:18px 0 26px;font-size:16px}
+  .hero .ctas{gap:10px}
+  .hero .note{font-size:13px;margin-top:20px}
+  .hero-bg img{object-position:58% center}
+  .sec-head{margin-bottom:36px;gap:14px}
+  .options{padding:64px 0 24px}
+  .bento,.bento .col{gap:14px}
+  .card.tall{min-height:440px}
+  .card{min-height:340px}
+  .card .btn{height:44px}
+  .banner{padding:14px 0 24px}
+  .banner .card{min-height:480px}
+  .banner .row .btn,.cta .row .btn{flex:1 1 100%}
+  .equip{padding:24px 0 64px}
+  .eq-photo{aspect-ratio:4/3}
+  .eq-photo .cap{left:10px;right:10px;bottom:10px;font-size:13px}
+  .eq-side{gap:8px}
+  .eq-item{padding:8px 4px}
+  .eq-switch{margin-top:32px}
+  .eq-switch .btn{flex:1}
+  .use .wrap{padding-top:72px;padding-bottom:48px}
+  .use-img{order:-1;max-height:none}
+  .use-copy .row{width:100%}
+  .use-copy .row .btn{flex:1}
+  .why-top .row,.why-top .row .btn{width:100%}
+  .why-top .row .btn{flex:1}
+  .record{padding:24px 0 72px}
+  .stat strong{font-size:64px}
+  .accred{margin-top:32px}
+  .accred div{width:100%}
+  .how{padding:0 0 72px}
+  .f-brand .btn{width:100%}
+  .tile b{font-size:15px}
+  .tile span{font-size:12px}
+  .step-h{margin-bottom:16px}
+  .step-h h3{font-size:20px}
+  .toggle{display:flex;width:100%}
+  .toggle button{flex:1;padding:12px 8px;font-size:14px}
+  .avail-foot{position:sticky;bottom:0;z-index:4;border-top:1px solid var(--line)}
+  .avail-foot .btn{flex:1;max-width:220px}
+  .fields input,.fields textarea,.fields select{font-size:16px}
+  .callbar.hide{transform:translateY(130%)!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero .word,.fade-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<!-- snowflake mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flake" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12.5 5.5L16 8.5l3.5-3M12.5 26.5l3.5-3 3.5 3M5.3 14l4.3-1.2-1-4.4M26.7 18l-4.3 1.2 1 4.4M5.3 18l4.3 1.2-1 4.4M26.7 14l-4.3-1.2 1-4.4"/></g></symbol>
+    <symbol id="chev" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 9.3l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- machine icons (equipment section) -->
+    <symbol id="i-skid" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 32V12h18l7 9v11z"/><path d="M14 16h12l4 6H14z"/><path d="M35 19l12 5"/><path d="M46 19l10 1 2 12H47z"/><circle cx="16" cy="35" r="5"/><circle cx="30" cy="35" r="5"/></g></symbol>
+    <symbol id="i-loader" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 31V21h10V8h11v13h17v10z"/><path d="M19 11h6v8h-6z"/><path d="M44 24l8-6"/><path d="M50 12l9 1v10h-9z"/><circle cx="16" cy="34" r="7"/><circle cx="38" cy="34" r="7"/></g></symbol>
+    <symbol id="i-exc" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="33" width="30" height="8" rx="4"/><path d="M9 30V21h9V12h9v9h6v9z"/><path d="M31 18l14-10 10 15"/><path d="M55 23l3 5-7 2z"/></g></symbol>
+    <symbol id="i-sweep" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 31V21l6-9h17v9h13v10z"/><path d="M29 14h14v7H25z"/><circle cx="29" cy="34" r="5"/><circle cx="50" cy="34" r="5"/><circle cx="10" cy="33" r="7"/><path d="M10 26v14M3 33h14M5 28l10 10M15 28L5 38"/><path d="M17 30l5-1"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="bar">
+    <a href="#" class="logo" aria-label="Novus Equipment Rentals home">
+      <svg><use href="#flake"/></svg>
+      <span><b>Novus</b><small>Equipment Rentals</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <div class="dd">
+        <button aria-haspopup="true">Equipment Rentals <svg><use href="#chev"/></svg></button>
+        <div class="menu">
+          <a href="#equipment">All rentals <span>Every machine in the fleet</span></a>
+          <a href="#equipment" data-eq="0">Skid steers <span>Compact track and wheeled</span></a>
+          <a href="#equipment" data-eq="1">Wheel loaders <span>Moving material and snow</span></a>
+          <a href="#equipment" data-eq="2">Mini excavators <span>Trenching and site work</span></a>
+          <a href="#equipment" data-eq="3">Sidewalk machines <span>Rotary brooms and spreaders</span></a>
+        </div>
+      </div>
+      <a href="#snow">Snow Equipment</a>
+      <a href="#options">Attachments</a>
+      <div class="dd">
+        <button aria-haspopup="true">Resources <svg><use href="#chev"/></svg></button>
+        <div class="menu">
+          <a href="#why">About <span>Built by a snow company</span></a>
+          <a href="#how">How renting works <span>Quote, delivery, pickup</span></a>
+          <a href="#yards">Yards &amp; service areas <span>NYC and North Jersey</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+18337669688">1-833-766-9688</a>
+      <a class="btn btn-y" href="#availability" style="height:46px">Check availability</a>
+      <button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mob" id="mob">
+  <div class="mob-top">
+    <span class="logo"><svg><use href="#flake"/></svg><span><b>Novus</b><small>Equipment Rentals</small></span></span>
+    <button class="burger" id="close" aria-label="Close menu" style="display:flex;color:#fff"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <a class="ml" href="#equipment">Equipment rentals</a>
+  <a class="ml" href="#snow">Snow equipment</a>
+  <a class="ml" href="#options">Attachments</a>
+  <a class="ml" href="#how">How renting works</a>
+  <a class="ml" href="#yards">Yards &amp; areas</a>
+  <div class="btns">
+    <a class="btn btn-y" href="#availability">Check availability</a>
+    <a class="btn btn-ol" href="tel:+18337669688">Call 1-833-766-9688</a>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="https://novusmaintenance.com/media/novus-hero-atv.jpg" alt="Novus sidewalk machine with a rotary broom clearing a snowy Manhattan sidewalk" fetchpriority="high" decoding="async"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 class="h1" id="heroH"><span class="word">All</span> <span class="word">season</span> <span class="word">equipment</span> <span class="word hl">rentals</span> <span class="word">for</span> <span class="word">New</span> <span class="word">York</span> <span class="word">contractors</span></h1>
+      <p class="sub fade-in"><span class="sub-long">Novus Equipment Rentals puts skid steers, wheel loaders, mini excavators and sidewalk snow machines on your job site across all five boroughs and North Jersey. Maintained by the same team that runs them through every New York winter, so they show up ready to work.</span><span class="sub-short">Skid steers, loaders, mini excavators and sidewalk snow machines, delivered to your job site across all five boroughs and North Jersey.</span></p>
+      <div class="ctas fade-in">
+        <a class="btn btn-ol" href="#equipment">View available equipment</a>
+        <a class="btn btn-y" href="tel:+18337669688">Call now</a>
+      </div>
+      <p class="note fade-in"><i></i>Delivered to your job site · Day, week, month and full snow season rentals</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVAILABILITY (multi-step) ============ -->
+<section class="avail" id="availability">
+  <div class="wrap">
+    <div class="avail-card rv">
+      <div class="avail-top">
+        <div>
+          <h2>Check availability in 60 seconds</h2>
+          <p id="stepLabel">Step 1 of 4 · Machine</p>
+        </div>
+        <div class="steps-bar" id="stepsBar"><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+      <form class="avail-body" id="availForm" novalidate>
+
+        <!-- step 1 -->
+        <div class="step on" data-step="1">
+          <div class="step-h"><h3>What do you need on site?</h3><small>Pick one or more</small></div>
+          <div class="tiles" data-multi="1" data-name="machine">
+            <button type="button" class="tile" data-v="Skid steer">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M22 60V28h34l12 16v16z"/><path d="M28 33h24l9 12H28z"/>
+                <circle cx="34" cy="64" r="9"/><circle cx="60" cy="64" r="9"/><circle cx="34" cy="64" r="2.5"/><circle cx="60" cy="64" r="2.5"/>
+                <g class="a-tilt" style="transform-origin:66px 38px"><path d="M66 38l22 8"/><path d="M86 38l16 2 3 20H88z"/></g>
+              </g></svg></div>
+              <b>Skid steer</b><span>Track or wheeled, bucket on</span>
+            </button>
+            <button type="button" class="tile" data-v="Wheel loader">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M12 56V40h20V16h22v24h30v16z"/><path d="M37 21h12v14H37z"/>
+                <circle cx="30" cy="62" r="11"/><circle cx="74" cy="62" r="11"/><circle cx="30" cy="62" r="3"/><circle cx="74" cy="62" r="3"/>
+                <g class="a-lift" style="transform-origin:84px 46px"><path d="M84 46l14-10"/><path d="M96 26l16 2v16H98z"/></g>
+              </g></svg></div>
+              <b>Wheel loader</b><span>Material, stockpiles, snow</span>
+            </button>
+            <button type="button" class="tile" data-v="Mini excavator">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="12" y="60" width="52" height="12" rx="6"/><circle cx="20" cy="66" r="2"/><circle cx="38" cy="66" r="2"/><circle cx="56" cy="66" r="2"/>
+                <path d="M16 56V40h18V24h16v16h10v16z"/><path d="M37 28h10v10H37z"/>
+                <g class="a-boom" style="transform-origin:56px 34px"><path d="M56 34l26-18"/>
+                  <g class="a-stick" style="transform-origin:82px 16px"><path d="M82 16l14 22"/><path d="M96 38l6 8-11 3z"/></g>
+                </g>
+              </g></svg></div>
+              <b>Mini excavator</b><span>Trenching, footings, utilities</span>
+            </button>
+            <button type="button" class="tile" data-v="Sidewalk machine">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M42 58V42l10-14h30v14h22v16z"/><path d="M54 31h24v11H48z"/>
+                <circle cx="54" cy="62" r="8"/><circle cx="92" cy="62" r="8"/>
+                <path d="M34 54l8-2"/>
+                <g class="a-spin"><circle cx="22" cy="58" r="12"/><path d="M22 46v24M10 58h24M13.5 49.5l17 17M30.5 49.5l-17 17"/></g>
+                <circle class="a-flake" cx="10" cy="50" r="1.6" fill="currentColor"/><circle class="a-flake d2" cx="8" cy="58" r="1.6" fill="currentColor"/><circle class="a-flake d3" cx="12" cy="64" r="1.6" fill="currentColor"/>
+              </g></svg></div>
+              <b>Sidewalk machine</b><span>Rotary broom, plow, spreader</span>
+            </button>
+            <button type="button" class="tile" data-v="Snow pusher or plow">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <g class="a-push">
+                  <path d="M40 58V30h30l10 14v14z"/><path d="M46 35h20l7 10H46z"/>
+                  <circle cx="50" cy="62" r="8"/><circle cx="72" cy="62" r="8"/>
+                  <path d="M40 46H30"/><path d="M14 30h16v38H14"/><path d="M14 30v38"/>
+                </g>
+                <path d="M2 68c4-6 8-8 12-8" opacity=".6"/>
+                <circle class="a-flake" cx="10" cy="54" r="1.8" fill="currentColor"/><circle class="a-flake d2" cx="8" cy="46" r="1.8" fill="currentColor"/><circle class="a-flake d3" cx="12" cy="40" r="1.8" fill="currentColor"/>
+              </g></svg></div>
+              <b>Snow pusher or plow</b><span>Lots, loading bays, access roads</span>
+            </button>
+            <button type="button" class="tile" data-v="Attachments">
+              <div class="art"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M30 70V10"/><path d="M50 70V10"/><path d="M30 18h20M30 40h20M30 62h20"/>
+                <g class="a-fork"><path d="M56 44h10v18H56z"/><path d="M66 60h34"/><path d="M66 50h30"/>
+                  <rect x="72" y="38" width="24" height="10" rx="1"/></g>
+              </g></svg></div>
+              <b>Attachments</b><span>Buckets, forks, grapples, brooms</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- step 2 -->
+        <div class="step" data-step="2">
+          <div class="step-h"><h3>How long do you need it?</h3><small>Longer rentals get better rates</small></div>
+          <div class="tiles four" data-name="duration">
+            <button type="button" class="tile" data-v="A day">
+              <div class="art"><svg viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="40" cy="40" r="12"/><g class="a-spin-slow"><path d="M40 14v8M40 58v8M14 40h8M58 40h8M21.6 21.6l5.7 5.7M52.7 52.7l5.7 5.7M21.6 58.4l5.7-5.7M52.7 27.3l5.7-5.7"/></g></g></svg></div>
+              <b>A day</b><span>Quick jobs and one-offs</span>
+            </button>
+            <button type="button" class="tile" data-v="A week">
+              <div class="art"><svg viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="56" height="50" rx="6"/><path d="M12 30h56M26 10v12M54 10v12"/></g>
+                <g fill="currentColor"><rect class="a-blink" x="18" y="40" width="8" height="8" rx="2"/><rect class="a-blink d2" x="30" y="40" width="8" height="8" rx="2"/><rect class="a-blink d3" x="42" y="40" width="8" height="8" rx="2"/><rect class="a-blink d4" x="54" y="40" width="8" height="8" rx="2"/><rect class="a-blink d5" x="18" y="52" width="8" height="8" rx="2"/></g></svg></div>
+              <b>A week</b><span>Short phases of work</span>
+            </button>
+            <button type="button" class="tile" data-v="A month or more">
+              <div class="art"><svg viewBox="0 0 80 80" style="perspective:200px"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="56" height="50" rx="6"/><path d="M26 10v12M54 10v12"/><g class="a-page"><path d="M12 30h56"/><path d="M26 44h28M26 54h18"/></g></g></svg></div>
+              <b>A month or more</b><span>Longer builds, best rate</span>
+            </button>
+            <button type="button" class="tile" data-v="Full snow season">
+              <div class="art"><svg viewBox="0 0 32 32"><g class="a-spin-slow"><use href="#flake"/></g></svg></div>
+              <b>Full snow season</b><span>On site, November to March</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- step 3 -->
+        <div class="step" data-step="3">
+          <div class="step-h"><h3>Where is the job?</h3><small>We deliver across NYC and North Jersey</small></div>
+          <div class="tiles" data-name="area">
+            <button type="button" class="tile mini" data-v="Manhattan"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>Manhattan</b></button>
+            <button type="button" class="tile mini" data-v="Brooklyn"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>Brooklyn</b></button>
+            <button type="button" class="tile mini" data-v="Queens"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>Queens</b></button>
+            <button type="button" class="tile mini" data-v="The Bronx"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>The Bronx</b></button>
+            <button type="button" class="tile mini" data-v="Staten Island"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>Staten Island</b></button>
+            <button type="button" class="tile mini" data-v="New Jersey"><div class="art"><svg viewBox="0 0 34 34"><g class="a-bob" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 31s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="17" cy="15" r="3.2"/></g></svg></div><b>New Jersey</b></button>
+          </div>
+          <div class="toggle" data-name="handover">
+            <button type="button" class="sel" data-v="Delivered to site">Deliver to my site</button>
+            <button type="button" data-v="Pick up from yard">I'll pick up from the yard</button>
+          </div>
+        </div>
+
+        <!-- step 4 -->
+        <div class="step" data-step="4">
+          <div class="step-h"><h3>Where should we send availability and rates?</h3><small>A Novus rental manager replies, usually the same day</small></div>
+          <div class="fields">
+            <label>Full name<input name="fullname" autocomplete="name" required></label>
+            <label>Company<input name="company" autocomplete="organization"></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email"></label>
+            <label>Start date<input name="start" type="date"></label>
+            <label>Job site address or zip<input name="site"></label>
+            <label class="full">Anything else? (optional)<textarea name="note" placeholder="Attachments, access, operator questions"></textarea></label>
+          </div>
+        </div>
+
+        <div class="step" data-step="5">
+          <div class="done">
+            <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 39l9 9 20-21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"><animate attributeName="stroke-dashoffset" to="0" dur=".7s" begin=".2s" fill="freeze"/></path></svg>
+            <h3>Request received</h3>
+            <p id="doneText">A Novus rental manager will be in touch with availability and rates. Need it today? Call 1-833-766-9688.</p>
+          </div>
+        </div>
+      </form>
+      <div class="avail-foot" id="availFoot">
+        <button type="button" class="back" id="backBtn"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+        <span class="hint" id="hint">Pick a machine to continue</span>
+        <button type="button" class="btn btn-navy" id="nextBtn" disabled style="height:48px">Continue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPTIONS ============ -->
+<section class="options" id="options">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Options</span>
+      <h2 class="h2">Rent it, run it all winter, or add on</h2>
+      <p class="lede">Choose the setup that matches your job site.</p>
+    </div>
+    <div class="bento">
+      <a href="#equipment" class="card tall rv">
+        <img src="https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Skid steer loader on a construction site" loading="lazy">
+        <div class="in">
+          <span class="k">Rent</span>
+          <h3 class="h3">Skid steers, loaders and mini excavators</h3>
+          <p>Get the machine when the job needs it. No long-term commitment, no storage, no maintenance bills.</p>
+          <span class="btn btn-ol">Explore</span>
+        </div>
+      </a>
+      <div class="col">
+        <a href="#snow" class="card rv d1">
+          <img src="https://novusmaintenance.com/photos/novus-plowing.jpg" alt="Novus plow truck clearing a commercial parking lot in falling snow" loading="lazy">
+          <div class="in">
+            <span class="k">Snow season</span>
+            <h3 class="h3">Snow equipment on site from the first storm to the last</h3>
+            <p>Sidewalk machines, pushers and loaders that stay on your property all season.</p>
+            <span class="btn btn-ol">Explore</span>
+          </div>
+        </a>
+        <a href="#availability" class="card rv d2">
+          <img src="https://images.pexels.com/photos/6313630/pexels-photo-6313630.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/6313630/pexels-photo-6313630.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/6313630/pexels-photo-6313630.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/6313630/pexels-photo-6313630.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Yellow loader clearing snow" loading="lazy" style="object-position:center 60%">
+          <div class="in">
+            <span class="k">Attachments</span>
+            <h3 class="h3">Add buckets, forks, brooms and pushers</h3>
+            <p>One machine covers more of the job without renting a second unit.</p>
+            <span class="btn btn-ol">Explore</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
+<section class="banner" id="snow">
+  <div class="wrap">
+    <div class="card rv">
+      <img src="https://images.pexels.com/photos/27306450/pexels-photo-27306450.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/27306450/pexels-photo-27306450.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/27306450/pexels-photo-27306450.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/27306450/pexels-photo-27306450.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Heavy machine clearing snow on a city street" loading="lazy">
+      <div class="in">
+        <span class="tag on-dark">Snow ready fleet</span>
+        <h2 class="h2">Built by a snow company. Rented to yours.</h2>
+        <p>Novus clears commercial sites across New York every winter. The same machines, the same maintenance and the same winter know-how now go to your crew.</p>
+        <div class="row">
+          <a class="btn btn-ol" href="#equipment">Explore the fleet</a>
+          <a class="btn btn-y" href="#availability">Request a machine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPMENT ============ -->
+<section class="equip" id="equipment">
+  <div class="wrap">
+    <div class="equip-box">
+      <svg class="flake-bg l"><use href="#flake"/></svg>
+      <svg class="flake-bg r"><use href="#flake"/></svg>
+      <div class="sec-head rv">
+        <span class="tag on-dark">Equipment</span>
+        <h2 class="h2">Find the machine for your next job</h2>
+        <p>Compact, nimble machines that fit New York job sites, plus the snow gear we run ourselves.</p>
+      </div>
+      <div class="eq-grid">
+        <div class="eq-side">
+          <button class="eq-item on rv" data-i="0"><span class="ico"><svg viewBox="0 0 64 44"><use href="#i-skid"/></svg></span><b>Skid steers</b><span>Versatile and nimble for tight city sites and quick work.</span></button>
+          <button class="eq-item rv d1" data-i="1"><span class="ico"><svg viewBox="0 0 64 44"><use href="#i-loader"/></svg></span><b>Wheel loaders</b><span>Power and capacity for moving material and snow.</span></button>
+        </div>
+        <div class="eq-photo rv">
+          <img class="on" src="https://images.pexels.com/photos/12835184/pexels-photo-12835184.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/12835184/pexels-photo-12835184.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/12835184/pexels-photo-12835184.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/12835184/pexels-photo-12835184.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Skid steer loader" loading="lazy">
+          <img src="https://novusmaintenance.com/photos/novus-hauling.jpg" alt="Loader filling a dump truck with snow" loading="lazy">
+          <img src="https://images.pexels.com/photos/31461653/pexels-photo-31461653.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/31461653/pexels-photo-31461653.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/31461653/pexels-photo-31461653.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/31461653/pexels-photo-31461653.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Mini excavator parked in a city lot" loading="lazy">
+          <img src="https://novusmaintenance.com/media/novus-hero-atv.jpg" alt="Novus sidewalk machine with rotary broom" loading="lazy" style="object-position:58% center">
+          <div class="cap"><b id="capName">Skid steers</b><a href="#availability" id="capLink">Check availability →</a></div>
+        </div>
+        <div class="eq-side">
+          <button class="eq-item rv" data-i="2"><span class="ico"><svg viewBox="0 0 64 44"><use href="#i-exc"/></svg></span><b>Mini excavators</b><span>Dig with precision for trenching, footings and utilities.</span></button>
+          <button class="eq-item rv d1" data-i="3"><span class="ico"><svg viewBox="0 0 64 44"><use href="#i-sweep"/></svg></span><b>Sidewalk machines</b><span>Rotary brooms and spreaders for frontages and walkways.</span></button>
+        </div>
+      </div>
+      <div class="eq-switch rv">
+        <a class="btn btn-ol" href="#availability">Rent</a>
+        <a class="btn btn-y" href="tel:+18337669688">Call now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section class="uses">
+  <article class="use">
+    <div class="num"><div class="wrap"><em>01</em>Construction work</div></div>
+    <div class="wrap">
+      <div class="use-grid">
+        <div class="use-copy rv">
+          <span class="tag">Contractors</span>
+          <h2 class="h2">Get the right machine for your job site</h2>
+          <p class="lede">Breaking ground, clearing out or backfilling, we keep your crew moving. Rent by the day, week or month and keep your money on the job instead of in a yard.</p>
+          <ul>
+            <li><svg><use href="#tick"/></svg>Compact machines sized for tight New York lots</li>
+            <li><svg><use href="#tick"/></svg>Delivered and collected on your schedule</li>
+            <li><svg><use href="#tick"/></svg>Buckets and attachments matched to the work</li>
+          </ul>
+          <div class="row"><a class="btn btn-ol-dark" href="#equipment">Explore</a><a class="btn btn-y" href="tel:+18337669688">Call now</a></div>
+        </div>
+        <div class="use-img rv d1"><img src="https://images.pexels.com/photos/38245846/pexels-photo-38245846.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/38245846/pexels-photo-38245846.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/38245846/pexels-photo-38245846.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/38245846/pexels-photo-38245846.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Mini excavator working on a busy city construction site" loading="lazy"></div>
+      </div>
+    </div>
+  </article>
+  <article class="use">
+    <div class="num"><div class="wrap"><em>02</em>Snow season</div></div>
+    <div class="wrap">
+      <div class="use-grid">
+        <div class="use-copy rv">
+          <span class="tag">All winter</span>
+          <h2 class="h2">Clear lots and sidewalks when snow arrives</h2>
+          <p class="lede">Winter doesn't wait. Rent the same sidewalk machines, pushers and loaders Novus runs on its own commercial accounts, and skip the storage headache when spring comes.</p>
+          <ul>
+            <li><svg><use href="#tick"/></svg>Season-long rentals, on site before the first storm</li>
+            <li><svg><use href="#tick"/></svg>Rotary brooms and spreaders for frontages</li>
+            <li><svg><use href="#tick"/></svg>Loaders for stacking and hauling</li>
+          </ul>
+          <div class="row"><a class="btn btn-ol-dark" href="#equipment">Explore</a><a class="btn btn-y" href="tel:+18337669688">Call now</a></div>
+        </div>
+        <div class="use-img rv d1"><img src="https://novusmaintenance.com/photos/novus-hauling.jpg" alt="Loader filling a dump truck with snow while a Novus supervisor watches" loading="lazy"></div>
+      </div>
+    </div>
+  </article>
+  <article class="use">
+    <div class="num"><div class="wrap"><em>03</em>Property &amp; facilities</div></div>
+    <div class="wrap">
+      <div class="use-grid">
+        <div class="use-copy rv">
+          <span class="tag">Property managers</span>
+          <h2 class="h2">Reliable equipment for sites that can't close</h2>
+          <p class="lede">Warehouses, campuses, hospitals and multi-unit buildings need machines that start every time. Novus supplies commercial-grade equipment backed by people who run it in the worst conditions.</p>
+          <ul>
+            <li><svg><use href="#tick"/></svg>Machines kept on site for the whole contract</li>
+            <li><svg><use href="#tick"/></svg>Serviced between storms and between jobs</li>
+            <li><svg><use href="#tick"/></svg>One call for equipment across several sites</li>
+          </ul>
+          <div class="row"><a class="btn btn-ol-dark" href="#availability">Explore</a><a class="btn btn-y" href="tel:+18337669688">Call now</a></div>
+        </div>
+        <div class="use-img rv d1"><img src="https://images.pexels.com/photos/36165451/pexels-photo-36165451.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/36165451/pexels-photo-36165451.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/36165451/pexels-photo-36165451.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/36165451/pexels-photo-36165451.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Skid steer clearing snow on a bright winter day" loading="lazy"></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="why-top">
+      <div class="l rv">
+        <span class="tag">About</span>
+        <h2 class="h2">Why contractors rent from Novus</h2>
+      </div>
+      <div class="r rv d1">
+        <p class="lede">Most rental fleets sit in a yard until someone calls. Ours works through every New York winter, so it's maintained like it matters. Contractors across the city get dependable machines, delivered to the site, from a team that knows what a long shift in bad weather asks of a machine.</p>
+        <div class="row"><a class="btn btn-ol-dark" href="#how">How renting works</a><a class="btn btn-y" href="tel:+18337669688">Call now</a></div>
+      </div>
+    </div>
+    <div class="strip">
+      <figure class="rv"><img src="https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/8808933/pexels-photo-8808933.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Skid steer for rent" loading="lazy"><figcaption>Skid steers</figcaption></figure>
+      <figure class="rv d1"><img src="https://images.pexels.com/photos/20609454/pexels-photo-20609454.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/20609454/pexels-photo-20609454.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/20609454/pexels-photo-20609454.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/20609454/pexels-photo-20609454.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Compact excavator for rent" loading="lazy"><figcaption>Mini excavators</figcaption></figure>
+      <figure class="rv d2"><img src="https://novusmaintenance.com/photos/novus-plowing.jpg" alt="Novus plow truck" loading="lazy" style="object-position:40% center"><figcaption>Snow equipment</figcaption></figure>
+      <figure class="rv d3"><img src="https://images.pexels.com/photos/41597394/pexels-photo-41597394.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/41597394/pexels-photo-41597394.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/41597394/pexels-photo-41597394.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/41597394/pexels-photo-41597394.jpeg?auto=compress&cs=tinysrgb&w=1920 1920w" sizes="(max-width:860px) 100vw, 50vw" alt="Skid steer clearing ice on a street" loading="lazy"><figcaption>Delivered to site</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECORD ============ -->
+<section class="record">
+  <div class="wrap">
+    <div class="record-head">
+      <div class="l rv"><span class="tag">Coverage</span><h2 class="h2">Close to every job in the city</h2></div>
+      <div class="r rv d1"><p>Yards and offices across New York and North Jersey mean shorter delivery runs and machines on site faster.</p><a class="btn btn-ol-dark" href="#yards">See our yards</a></div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><small>Boroughs covered</small><strong data-count="5">5</strong><p>Manhattan, Brooklyn, Queens, the Bronx and Staten Island.</p></div>
+      <div class="stat rv d1"><small>Offices &amp; yards</small><strong data-count="6">6</strong><p>Across NYC and North Jersey, including Long Island City and Sayreville.</p></div>
+      <div class="stat rv d2"><small>Snow season dispatch</small><strong>24/7</strong><p>When the forecast turns, our team is already on it.</p></div>
+    </div>
+    <div class="accred rv">
+      <div><b>SIMA</b><span>Snow &amp; Ice Management Association</span></div>
+      <div><b>CSP</b><span>Certified Snow Professional</span></div>
+      <div><b>ASCA</b><span>Accredited Snow Contractors Association</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:48px">
+      <span class="tag">How it works</span>
+      <h2 class="h2">From call to machine on site</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step rv"><em>Step 01</em><h3>Tell us the job</h3><p>Pick the machine, the dates and the site. Not sure what fits? Describe the work and we'll match it.</p></div>
+      <div class="how-step rv d1"><em>Step 02</em><h3>Get availability and a rate</h3><p>A rental manager confirms the unit, attachments and delivery window for your site.</p></div>
+      <div class="how-step rv d2"><em>Step 03</em><h3>We deliver, you work</h3><p>The machine arrives ready to run. When you're done, we collect it. No storage, no upkeep.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="wrap">
+    <div class="card rv">
+      <img src="https://novusmaintenance.com/media/novus-hero.jpg" alt="Plow truck on a snowy New York waterfront at dawn" loading="lazy">
+      <div class="in">
+        <span class="tag on-dark">Ready when you are</span>
+        <h2 class="h2">Get a machine on your site this week</h2>
+        <p>Check availability in under a minute, or call and talk to a rental manager now.</p>
+        <div class="row"><a class="btn btn-y" href="#availability">Check availability</a><a class="btn btn-ol" href="tel:+18337669688">Call 1-833-766-9688</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="yards">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <span class="logo"><svg><use href="#flake"/></svg><span><b>Novus</b><small>Equipment Rentals</small></span></span>
+        <p>Skid steers, loaders, mini excavators and snow equipment for contractors and property teams across New York City and North Jersey.</p>
+        <a class="btn btn-y" href="tel:+18337669688" style="height:46px">1-833-766-9688</a>
+      </div>
+      <div><h4>Rentals</h4><ul><li><a href="#equipment">All equipment</a></li><li><a href="#equipment">Skid steers</a></li><li><a href="#equipment">Wheel loaders</a></li><li><a href="#equipment">Mini excavators</a></li><li><a href="#options">Attachments</a></li></ul></div>
+      <div><h4>Snow</h4><ul><li><a href="#snow">Sidewalk machines</a></li><li><a href="#snow">Pushers &amp; plows</a></li><li><a href="#snow">Season rentals</a></li><li><a href="https://novusmaintenance.com" target="_blank" rel="noopener">Snow removal service</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#why">About</a></li><li><a href="#how">How renting works</a></li><li><a href="#availability">Check availability</a></li></ul></div>
+      <div><h4>Yards</h4><ul class="yards">
+        <li><b>Long Island City</b>52-10 35th Street, Long Island City, NY 11101</li>
+        <li><b>Sayreville, NJ</b>708 Hartle Street, Sayreville, NJ 08872</li>
+      </ul></div>
+    </div>
+    <div class="f-bot"><span>© 2026 Novus Equipment Rentals. All rights reserved.</span><span>Serving Manhattan, Brooklyn, Queens, the Bronx, Staten Island and North Jersey</span></div>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar">
+  <a class="btn btn-y" href="#availability">Check availability</a>
+  <a class="btn btn-ol" href="tel:+18337669688">Call now</a>
+</div>
+
+<script>
+(function(){
+  /* stagger hero words */
+  document.querySelectorAll('#heroH .word').forEach(function(w,i){w.style.animationDelay=(0.08*i)+'s'});
+
+  /* nav solid on scroll + mobile sheet progress + call bar */
+  var nav=document.getElementById('nav'),avail=document.getElementById('availability'),callbar=document.getElementById('callbar');
+  function onScroll(){
+    var y=window.scrollY,h=window.innerHeight;
+    nav.classList.toggle('solid',y>h*0.7);
+    var top=avail.getBoundingClientRect().top;
+    var p=Math.min(1,Math.max(0,1-top/(h*0.9)));
+    avail.style.setProperty('--p',p.toFixed(3));
+    callbar.classList.toggle('show',y>h*0.9);
+    var ar=avail.getBoundingClientRect();callbar.classList.toggle('hide',ar.top<h&&ar.bottom>0);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* mobile menu */
+  var mob=document.getElementById('mob');
+  document.getElementById('burger').onclick=function(){mob.classList.add('open')};
+  document.getElementById('close').onclick=function(){mob.classList.remove('open')};
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open')})});
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  /* equipment switcher */
+  var names=['Skid steers','Wheel loaders','Mini excavators','Sidewalk machines'];
+  var items=document.querySelectorAll('.eq-item'),imgs=document.querySelectorAll('.eq-photo img'),cap=document.getElementById('capName');
+  var cur=0,timer;
+  function setEq(i){cur=i;items.forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});cap.textContent=names[i]}
+  items.forEach(function(b){b.addEventListener('click',function(){setEq(+b.dataset.i);clearInterval(timer)})});
+  document.querySelectorAll('[data-eq]').forEach(function(a){a.addEventListener('click',function(){setEq(+a.dataset.eq);clearInterval(timer)})});
+  var eqBox=document.querySelector('.equip-box');
+  new IntersectionObserver(function(es){es.forEach(function(e){clearInterval(timer);if(e.isIntersecting){timer=setInterval(function(){setEq((cur+1)%4)},3800)}})},{threshold:.35}).observe(eqBox);
+
+  /* availability form */
+  var step=1,data={machine:[],duration:'',area:'',handover:'Delivered to site'};
+  var steps=document.querySelectorAll('.step'),bars=document.querySelectorAll('#stepsBar span');
+  var next=document.getElementById('nextBtn'),back=document.getElementById('backBtn'),hint=document.getElementById('hint'),label=document.getElementById('stepLabel'),foot=document.getElementById('availFoot');
+  var labels=['Machine','Duration','Location','Details'];
+  var hints=['Pick a machine to continue','Pick how long you need it','Pick where the job is','Add your name and phone'];
+  document.querySelectorAll('.tiles').forEach(function(g){
+    var multi=g.dataset.multi==='1',name=g.dataset.name;
+    g.querySelectorAll('.tile').forEach(function(t){
+      t.addEventListener('click',function(){
+        if(multi){t.classList.toggle('sel');data[name]=[].map.call(g.querySelectorAll('.sel'),function(x){return x.dataset.v})}
+        else{g.querySelectorAll('.tile').forEach(function(x){x.classList.remove('sel')});t.classList.add('sel');data[name]=t.dataset.v;
+          setTimeout(function(){if(step<4&&valid())go(step+1)},350)}
+        update();
+      });
+    });
+  });
+  document.querySelectorAll('.toggle button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');data.handover=b.dataset.v})});
+  var form=document.getElementById('availForm');
+  form.addEventListener('input',update);
+  function valid(){
+    if(step===1)return data.machine.length>0;
+    if(step===2)return !!data.duration;
+    if(step===3)return !!data.area;
+    if(step===4)return form.fullname.value.trim().length>1&&form.phone.value.replace(/\D/g,'').length>=10;
+    return true;
+  }
+  function update(){
+    next.disabled=!valid();
+    next.textContent=step===4?'Send request':'Continue';
+    back.classList.toggle('show',step>1&&step<5);
+    hint.textContent=hints[step-1]||'';
+    label.textContent=step<5?'Step '+step+' of 4 · '+labels[step-1]:'Done';
+    bars.forEach(function(b,i){b.classList.toggle('on',i<Math.min(step,4)||step===5)});
+  }
+  function go(n){
+    step=n;steps.forEach(function(s){s.classList.toggle('on',+s.dataset.step===n)});
+    if(n===5)foot.style.display='none';
+    update();
+    var r=avail.getBoundingClientRect();if(r.top<0)window.scrollTo({top:window.scrollY+r.top-90,behavior:'smooth'});
+  }
+  next.addEventListener('click',function(){
+    if(!valid())return;
+    if(step<4){go(step+1)}
+    else{
+      /* demo: wire to CRM webhook before go-live */
+      var payload={machine:data.machine.join(', '),duration:data.duration,area:data.area,handover:data.handover,name:form.fullname.value,company:form.company.value,phone:form.phone.value,email:form.email.value,start:form.start.value,site:form.site.value,note:form.note.value};
+      console.log('Novus rental request',payload);
+      document.getElementById('doneText').textContent='Thanks '+payload.name.split(' ')[0]+'. A Novus rental manager will come back with availability and rates for your '+payload.machine.toLowerCase()+'. Need it today? Call 1-833-766-9688.';
+      go(5);
+    }
+  });
+  back.addEventListener('click',function(){if(step>1)go(step-1)});
+  update();
+
+  /* count up */
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,t=+el.dataset.count,s=null;cio.unobserve(el);
+    function f(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/1100);el.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+})();
+</script>
+</body>
+</html>
