@@ -3,149 +3,119 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#f0ede8" />
 <meta name="robots" content="noindex" />
 <title>Halden Build · Extensions, lofts and new homes · North West London</title>
-<link rel="preload" href="/halden/fonts/heros-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/halden/assets/site-ZIyxOC15.js"></script>
-  <link rel="modulepreload" crossorigin href="/halden/assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="stylesheet" crossorigin href="/halden/assets/site-BK0gkXeC.css">
+<link rel="preload" href="/halden/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/halden/assets/site-DCvDGStq.js"></script>
+  <link rel="modulepreload" crossorigin href="/halden/assets/lucide.gen-w7Tb87SL.js">
+  <link rel="stylesheet" crossorigin href="/halden/assets/site-Cm8Xsihy.css">
 </head>
 <body>
-<canvas class="strip" id="strip" aria-hidden="true"></canvas>
-
-<div class="corner" aria-hidden="true"><span class="corner-l" id="cl">HALDEN</span><span class="corner-r" id="cr">BUILD</span></div>
-
-<a href="#survey" class="cta-fixed" id="ctaFixed"><span>Book a free survey</span><span>→</span></a>
+<nav class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Halden Build"><svg viewBox="0 0 30 30" width="26" height="26"><path d="M0 0h8v30H0zM8 0h9l13 13v17h-8V16L8 2z" fill="currentColor"/></svg><span>Halden<sup>®</sup></span></a>
+  <div class="nav-pills"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#price">Prices</a></div>
+  <a class="nav-tel" href="tel:02012345678">020 1234 5678</a>
+  <a class="nav-cta" href="#survey">Book a free survey</a>
+</nav>
 
 <main id="top">
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <svg class="pix" id="pixHero" role="img" aria-label="Halden"></svg>
-    <div class="g hero-meta">
-      <p class="c1">Halden Build® <span class="x">×</span> North West London</p>
-      <p class="c2"><a href="#work" class="u">Halden</a> — design and build. 17 years.<br>340 homes extended, converted or built.</p>
-      <ol class="index c34" id="services"></ol>
+  <div class="stack" id="services">
+    <header class="hero">
+      <h1 class="split" data-now>Homes extended, converted and built to last.</h1>
+      <p class="hero-sub">Design and build · North West London · Since 2009</p>
+    </header>
+    <div id="panels"></div>
+  </div>
+
+  <section class="about">
+    <div class="about-l">
+      <h4>Halden<sup>®</sup><br>Est.<br>2009</h4>
+      <h2 class="fade-words" id="aboutText"><span class="indent"></span>One team for the drawings, the steel, the brickwork and the snag list. We give you a fixed price before we start, a project manager who picks up the phone, and a ten-year guarantee when we hand back the keys.</h2>
     </div>
-    <div class="hero-foot">
-      <span class="scroll-hint">Scroll to explore</span>
-      <a class="call" href="tel:02012345678">020 1234 5678</a>
+    <div class="about-r">
+      <p class="label">By the numbers ↓</p>
+      <div class="stats">
+        <div class="stat"><b data-count="340">0</b><span>homes extended, converted or built</span></div>
+        <div class="stat"><b data-count="4.9" data-dec="1">0</b><span>from 212 reviews on Google and Checkatrade</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- mobile only: full-bleed photo under the hero, next section slides over it -->
-  <div class="m-photo" aria-hidden="true"><img data-px="28885519" alt=""></div>
-
-  <!-- ============ WORK ============ -->
-  <section class="work sheet" id="work">
-    <div class="g work-intro">
-      <p class="c1 small-label">Recent work</p>
-      <p class="c3 lead">Every job is drawn on a grid first.<br>Then built to it. These are the last eight.</p>
-    </div>
-    <div id="projects"></div>
+  <section class="recent" id="work">
+    <p class="label pad">Recently finished ↓</p>
+    <div class="tiles" id="tiles"></div>
   </section>
 
-  <!-- ============ PROCESS (pinned grid) ============ -->
+  <section class="collections">
+    <p class="label center">What we build</p>
+    <div class="coll" id="coll"></div>
+  </section>
+
+  <section class="quote">
+    <div class="quote-l">
+      <div class="who"><div class="ph wipe"><img data-px="6474449" alt="On site"></div><div><p>James Rowe</p><p class="dim">Founder and director</p></div></div>
+      <p class="bio">Halden started as two bricklayers in Pinner. Seventeen years on we run our own carpenters, bricklayers and project managers, so nothing gets passed between strangers.<br><br>Every job gets a written programme, photo updates each Friday and one number to call.</p>
+      <div class="q">
+        <h2 class="split">"The price we agree is the price you pay. That shouldn't be unusual, but it is."</h2>
+        <a href="#process" class="btn-line">How we work <span>→</span></a>
+      </div>
+    </div>
+    <figure class="quote-r"><div class="ph wipe"><img data-px="7587878" alt="Finished extension with garden"></div><figcaption>Rear extension, Northwood</figcaption></figure>
+  </section>
+
   <section class="process" id="process">
-    <div class="proc-pin" id="procPin">
-      <div class="proc-cols g" id="procCols"></div>
-      <ul class="proc-steps" id="procSteps">
-        <li class="on">Free survey</li><li>Fixed price</li><li>The build</li><li>Handover</li>
-      </ul>
-      <div class="proc-note" id="procNote"></div>
-      <div class="proc-words">
-        <div class="pw-l"><span id="pwL">FREE</span></div>
-        <div class="pw-r"><span id="pwR">SURVEY</span></div>
-      </div>
-    </div>
+    <div class="steps" id="steps"></div>
   </section>
 
-  <!-- ============ STATEMENT ============ -->
-  <section class="statement" id="statement">
-    <div class="st-line i0"><span>BRICKS</span></div>
-    <div class="st-line i1"><span>ARE JUST</span></div>
-    <div class="st-line i2"><span>BRICKS</span></div>
-    <p class="st-small">...until someone<br>lays them</p>
-    <div class="st-line i0 last"><span>PROPERLY.</span></div>
-  </section>
-
-  <!-- ============ PRICE ============ -->
   <section class="price" id="price">
-    <div class="bar-row g"><i class="bar c14"></i></div>
-    <div class="g cap">
-      <span class="c1">06</span>
-      <span class="c3">Price your project:<br>A ballpark in ten seconds,<br>from 340 finished jobs.</span>
-      <span class="c4 r">00:10</span>
-    </div>
-    <div class="g price-body">
-      <div class="c12 controls" id="controls"></div>
-      <div class="c34 result">
-        <p class="res-label">Typical range, including design and VAT</p>
-        <p class="res-num"><span id="lo">£63k</span><span class="dash">–</span><span id="hi">£75k</span></p>
-        <div class="res-meta"><span>Build time</span><span id="wk">~12 weeks</span></div>
-        <div class="res-meta"><span>Survey</span><span>Free, within 48 hours</span></div>
-        <a href="#survey" class="blockbtn">Get my exact fixed price <span>→</span></a>
+    <div class="price-head"><p class="label">Ballpark in ten seconds ↓</p><h2 class="split">What will it roughly cost?</h2></div>
+    <div class="calc">
+      <div class="calc-l" id="controls"></div>
+      <div class="calc-r">
+        <p class="dimw">Typical range, including design and VAT</p>
+        <p class="res"><span id="lo">£63k</span> – <span id="hi">£75k</span></p>
+        <div class="res-row"><span>Build time</span><b id="wk">~12 weeks</b></div>
+        <div class="res-row"><span>Survey</span><b>Free, within 48 hours</b></div>
+        <a class="pillbtn lime" href="#survey"><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Get my exact fixed price</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ REVIEWS ============ -->
-  <section class="reviews" id="reviews">
-    <div class="g rev-head">
-      <p class="c1 small-label">Homeowners</p>
-      <p class="c3 lead">4.9 from 212 reviews on<br>Google, Checkatrade and Houzz.</p>
-      <p class="c4 r rev-score" id="revScore">4.9</p>
-    </div>
-    <ol class="index rev-list" id="revList"></ol>
+  <section class="reviews">
+    <p class="label pad">What homeowners say ↓</p>
+    <div class="rev" id="rev"></div>
   </section>
 
-  <!-- ============ SURVEY / CONTACT ============ -->
-  <section class="survey" id="survey">
-    <div class="bar-row g"><i class="bar c14"></i></div>
-    <div class="g cap">
-      <span class="c1">08</span>
-      <span class="c3">Book a free survey:<br>We text you back in about<br>sixty seconds, even on site.</span>
-      <span class="c4 r">01:00</span>
-    </div>
-    <div class="g survey-body">
-      <div class="c12 about">
-        <p class="small-label">About Halden:</p>
-        <p class="about-p">Halden began as two bricklayers in Pinner in 2009 and has since extended, converted or built more than 340 homes across North West London and South Herts. One team does the drawings, the structural calcs, the build and the snag list, so the price we agree is the price you pay.</p>
-        <ol class="index ways">
-          <li><span class="n">01</span><span class="t">Free survey:<br>Measure, photos and a<br>ballpark on the day.</span><a class="u" href="#survey-form">Book now</a></li>
-          <li><span class="n">02</span><span class="t">Call the office:<br>Monday to Saturday,<br>7am to 7pm.</span><a class="u" href="tel:02012345678">020 1234 5678</a></li>
-          <li><span class="n">03</span><span class="t">WhatsApp:<br>Send photos of the space<br>and we'll reply with ideas.</span><a class="u" href="#survey-form">Message us</a></li>
-        </ol>
-      </div>
-      <form class="c34 form" id="survey-form" autocomplete="on">
-        <div class="f-row"><label for="fn">Name</label><input id="fn" name="name" required placeholder="Your name"></div>
-        <div class="f-row"><label for="fp">Mobile</label><input id="fp" name="phone" type="tel" required placeholder="07..."></div>
-        <div class="f-row"><label for="fc">Postcode</label><input id="fc" name="pc" placeholder="HA5"></div>
-        <div class="f-row opts" id="jobOpts"><label>Project</label><div class="o-list"></div></div>
-        <div class="f-row"><label for="fm">Notes</label><input id="fm" name="notes" placeholder="Anything we should know"></div>
-        <button class="blockbtn" type="submit">Book my free survey <span>→</span></button>
-        <p class="f-small">We only use your number to arrange the survey.</p>
-        <div class="sent" id="sent" hidden>
-          <p class="small-label">Booked in. Check your phone.</p>
-          <div class="sms" id="sms"></div>
-        </div>
-      </form>
-    </div>
-    <div class="g credits">
-      <p class="c1"><span class="mute">Office:</span><br>14 Bridge Street, Pinner HA5</p>
-      <p class="c2"><span class="mute">Director:</span><br>James Rowe</p>
-      <p class="c3"><span class="mute">Guarantee:</span><br>10 years, insurance backed</p>
-      <p class="c4"><span class="mute">Typography:</span><br>TeX Gyre Heros (GUST licence)</p>
-    </div>
+  <section class="cta" id="survey">
+    <h3 class="split">Made to last, priced to stick.</h3>
+    <form class="form" id="form">
+      <p class="form-t">Book a free survey. We text you back in about sixty seconds.</p>
+      <input name="name" required placeholder="Your name *">
+      <input name="phone" type="tel" required placeholder="Mobile number *">
+      <input name="pc" placeholder="Postcode">
+      <div class="chips" id="jobs"></div>
+      <button class="pillbtn dark" type="submit"><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Book my free survey</span></button>
+      <p class="small">We only use your number to arrange the survey.</p>
+      <div class="sent" id="sent" hidden><p class="form-t">You're booked in. Check your phone.</p><div id="sms"></div></div>
+    </form>
   </section>
 
   <footer class="foot">
-    <svg class="pix" id="pixFoot" role="img" aria-label="Halden"></svg>
-    <div class="g foot-row">
-      <p class="c1">All rights reserved. ©2026 Halden Build Ltd</p>
-      <p class="c2">Demo website</p>
-      <p class="c3">Photos: Pexels</p>
-      <p class="c4 r"><a href="#top" class="u">Back to top</a></p>
+    <svg class="foot-mark" viewBox="0 0 30 30"><path d="M0 0h8v30H0zM8 0h9l13 13v17h-8V16L8 2z"/></svg>
+    <div class="foot-body">
+      <svg class="wire w1" viewBox="0 0 260 120"><path d="M0 119h260M20 119V60l50-40 50 40v59M120 119V78h110v41M140 119V92h70v27M157 92v27M175 92v27M193 92v27M45 119V85h24v34M58 40V22h10v10M35 62h20v16H35zM85 62h20v16H85z"/></svg>
+      <div class="foot-cols">
+        <div><h5>Office</h5><p>14 Bridge Street<br>Pinner HA5 3HR<br>hello@haldenbuild.co.uk<br>020 1234 5678</p></div>
+        <div><h5>Yard</h5><p>Unit 6, Wealdstone Works<br>Harrow HA3 7QT<br>Mon to Sat, 7am to 7pm</p></div>
+        <div><h5>Areas</h5><p>Pinner, Northwood, Harrow,<br>Ruislip, Stanmore, Eastcote,<br>Hatch End, Moor Park</p></div>
+      </div>
+      <div class="foot-links">
+        <div class="big"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#price">Prices</a></div>
+        <svg class="wire w2" viewBox="0 0 200 140"><path d="M0 139h200M30 139V70h140v69M20 70l80-55 80 55M70 139V95h26v44M110 100h40v24h-40zM130 100v24M118 44h44v26M118 44v-6h44v6M128 50h24v14h-24z"/></svg>
+        <div class="sm"><span>Privacy Policy</span><span>Terms</span><span>Guarantee</span><span>Careers</span></div>
+      </div>
+      <div class="foot-end"><span>© 2026 Halden Build Ltd · Demo website</span><span>Photos: Pexels · Icons: Lucide</span></div>
     </div>
   </footer>
 </main>
