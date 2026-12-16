@@ -1,1 +1,0 @@
-import{Fn as e}from"./ui-BVd3Z0a4.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};
