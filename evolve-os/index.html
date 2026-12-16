@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Evolve OS · Built for Evolve Landscaping</title>
+<style>
+@font-face{font-family:Figtree;src:url(/halden/fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{
+  --bg:#f0ede8;--tile:#e6e1d9;--ink:#241f21;--grey:#8b857f;--grey2:#b5aea6;
+  --lime:#e9e778;--teal:#06302f;--teal2:#0d4442;
+  --or:#f2693d;--tan:#dcbd8f;--blue:#9fb6e3;--green:#b9d5a3;--pink:#e2c3cf;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:Figtree,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:500;background:var(--bg);color:var(--ink);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+svg{flex-shrink:0}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)}
+.g{color:var(--grey)}
+
+/* press feel */
+.press{transition:transform .18s var(--ease),filter .18s var(--ease),background .2s,box-shadow .3s}
+.press:active{transform:translateY(1px) scale(.975);filter:blur(.35px)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(240,237,232,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topin{max-width:1320px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.04em;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:var(--lime)}
+.navwrap{flex:1;min-width:0;display:flex;justify-content:center}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.nav::-webkit-scrollbar{display:none}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;white-space:nowrap}
+.pill.on{background:var(--ink);color:#fff}
+.pill .ct{background:var(--lime);color:var(--ink);font-size:11px;border-radius:7px;padding:1px 6px;min-width:18px;text-align:center}
+.pill.on .ct{background:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 16px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.b-lime{background:var(--lime);color:var(--ink)}
+.b-ink{background:var(--ink);color:#fff}
+.b-white{background:#fff}
+.b-tile{background:var(--tile)}
+.b-teal{background:var(--teal);color:var(--lime)}
+.av{width:38px;height:38px;border-radius:12px;background:var(--tan);display:grid;place-items:center;font-size:13px}
+
+main{max-width:1320px;margin:0 auto;padding:18px 22px 140px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:18px 0 26px}
+h1{font-size:clamp(34px,5.4vw,62px);font-weight:500;letter-spacing:-.05em;line-height:.98}
+h1 span{color:var(--grey2)}
+h2{font-size:24px;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+h3{font-size:17px;font-weight:500;letter-spacing:-.02em}
+.sub{color:var(--grey);font-size:15px;margin-top:10px;max-width:560px;line-height:1.45}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.c{background:#fff;border-radius:18px;padding:20px;min-width:0}
+.c.tile{background:var(--tile)}
+.c.teal{background:var(--teal);color:#fff}
+.c.lime{background:var(--lime)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.big{font-size:clamp(44px,6vw,76px);letter-spacing:-.06em;line-height:.9;margin-top:16px}
+.mid{font-size:34px;letter-spacing:-.05em;line-height:1;margin-top:14px}
+.teal .big,.teal .mid{color:var(--lime)}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:5px 9px;font-size:12px;white-space:nowrap}
+.t-or{background:var(--or);color:#fff}.t-tan{background:var(--tan)}.t-blue{background:var(--blue)}.t-green{background:var(--green)}.t-pink{background:var(--pink)}.t-lime{background:var(--lime)}.t-tile{background:var(--tile)}.t-ink{background:var(--ink);color:#fff}
+.ico{width:16px;height:16px}
+
+/* chart */
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:20px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:8px;background:rgba(233,231,120,.22);transition:height 1s var(--ease)}
+.bar.now i{background:var(--lime)}
+.bar small{font-size:11px;color:rgba(255,255,255,.55)}
+
+/* feed */
+.feed{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.fi{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.fi .fx{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.fi p{font-size:14px;line-height:1.35}
+.fi small{font-size:12px;color:var(--grey)}
+.fi.new{animation:slide .6s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* enquiries */
+.enq{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.enq + .enq{margin-top:10px}
+.msg{font-size:15px;line-height:1.45;margin-top:10px}
+.ai{display:flex;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.4}
+.ai b{font-weight:600}
+.acts{display:flex;flex-direction:column;gap:8px}
+
+/* builder */
+.field{display:flex;flex-direction:column;gap:7px}
+.field input[type=text],.field select{background:var(--bg);border:0;border-radius:12px;padding:13px 14px;font-size:15px;outline:none;width:100%}
+.field input:focus,.field select:focus{box-shadow:0 0 0 2px var(--ink)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.type{background:var(--bg);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.2;min-height:84px}
+.type.on{background:var(--teal);color:#fff}
+.type.on svg{color:var(--lime)}
+.size{display:flex;align-items:center;gap:14px}
+.size output{font-size:40px;letter-spacing:-.05em;min-width:110px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:var(--tile);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:9px;background:var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:9px;background:var(--ink);border:0}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left}
+.ex .bx{width:20px;height:20px;border-radius:6px;background:#fff;display:grid;place-items:center}
+.ex.on .bx{background:var(--ink);color:var(--lime)}
+.ex:not(.on) .bx svg{opacity:0}
+.line{display:flex;justify-content:space-between;padding:9px 0;font-size:14.5px}
+.line + .line{border-top:1px solid rgba(255,255,255,.08)}
+.tot{background:var(--teal2);border-radius:14px;padding:16px;margin-top:14px}
+.tot .num{font-size:46px;letter-spacing:-.055em;color:var(--lime);line-height:1}
+.sw{width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,.18);position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:7px;background:#fff;top:3px;left:3px;transition:left .25s var(--ease)}
+.sw.on{background:var(--lime)}.sw.on::after{left:21px;background:var(--teal)}
+.sw.dark{background:var(--tile)}.sw.dark.on{background:var(--ink)}.sw.dark.on::after{background:var(--lime)}
+
+/* list rows */
+.lr{display:grid;grid-template-columns:90px 1.3fr 1.2fr 110px 130px 130px;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px 16px}
+.lr + .lr{margin-top:8px}
+.lr .n{font-size:13px;color:var(--grey)}
+.lr .v{font-size:17px;letter-spacing:-.03em}
+.ra{display:flex;gap:6px;justify-content:flex-end}
+.mini{padding:8px 11px;font-size:11.5px;border-radius:10px}
+
+/* kanban */
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:var(--tile);border-radius:18px;padding:12px;min-height:200px}
+.col .between{padding:4px 6px 12px}
+.jc{background:#fff;border-radius:14px;padding:14px}
+.jc + .jc{margin-top:8px}
+.prog{height:6px;border-radius:6px;background:var(--tile);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.crew{display:flex;margin-top:12px}
+.crew span{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;margin-right:-5px;border:2px solid #fff}
+
+/* autopilot */
+.auto{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center}
+.auto + .auto{margin-top:8px}
+.auto .ax{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--grey)}
+
+/* plan */
+.step{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0}
+.step + .step{border-top:1px solid var(--tile)}
+.step .d{font-size:13px;color:var(--grey)}
+.ba{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center;padding:12px 0}
+.ba + .ba{border-top:1px solid rgba(255,255,255,.1)}
+.ba .old{color:rgba(255,255,255,.5);text-decoration:line-through;text-decoration-color:rgba(242,105,61,.8)}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(36,31,33,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.scrim.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--bg);border-radius:22px;padding:28px;max-width:520px;width:100%;animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.phone{width:340px;max-width:100%;background:#111;border-radius:44px;padding:10px;animation:pop .45s var(--ease);max-height:calc(100vh - 40px)}
+.screen{background:#fff;border-radius:35px;overflow:auto;max-height:calc(100vh - 60px)}
+.qhead{background:var(--teal);color:#fff;padding:46px 20px 22px}
+.qbody{padding:20px}
+.ql{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--tile)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;display:flex;gap:10px;align-items:center;z-index:120;transition:all .4s var(--ease);max-width:calc(100% - 32px);pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast svg{color:var(--lime)}
+
+/* guide */
+.guide{position:fixed;right:22px;bottom:22px;width:370px;max-width:calc(100% - 32px);background:var(--teal);color:#fff;border-radius:20px;padding:20px;z-index:90;display:none;box-shadow:0 30px 60px -20px rgba(6,48,47,.55)}
+.guide.show{display:block;animation:pop .45s var(--ease)}
+.guide h3{font-size:21px;letter-spacing:-.035em;margin-top:12px}
+.guide p{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:8px}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:4px;border-radius:3px;background:rgba(255,255,255,.2)}
+.dots i.on{background:var(--lime)}
+.ring{box-shadow:0 0 0 3px var(--ink),0 0 0 8px var(--lime)!important;position:relative;z-index:5;transition:box-shadow .4s}
+.gfab{position:fixed;right:22px;bottom:22px;z-index:85}
+
+.view{animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:1000px){
+  .s3{grid-column:span 6}.s4,.s5,.s7,.s8{grid-column:span 12}.s6{grid-column:span 12}
+  .kb{grid-template-columns:1fr 1fr}
+  .lr{grid-template-columns:1fr auto;row-gap:6px}
+  .lr .hide-m{display:none}
+}
+@media (max-width:720px){
+  .topin{flex-wrap:wrap;padding:12px 16px;gap:10px}
+  .navwrap{order:3;flex-basis:100%;justify-content:flex-start}
+  .logo{flex:1}
+  .av{display:none}
+  main{padding:10px 16px 150px}
+  .s3{grid-column:span 6}
+  .mid{font-size:28px}
+  .kb{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr 1fr}
+  .exs{grid-template-columns:1fr}
+  .enq{grid-template-columns:1fr}
+  .acts{flex-direction:row;flex-wrap:wrap}
+  .ba{grid-template-columns:1fr 22px 1fr;font-size:14px}
+  .guide{right:16px;left:16px;width:auto;bottom:16px}
+  .gfab{right:16px;bottom:16px}
+  .hd .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="logo"><div class="mark"><i data-lucide="sprout" class="ico"></i></div>Evolve<span class="g">&nbsp;OS</span></div>
+    <div class="navwrap"><nav class="nav" id="nav"></nav></div>
+    <button class="btn b-lime press" onclick="startGuide()"><i data-lucide="play" class="ico"></i>Guide</button>
+    <div class="av">LD</div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<button class="btn b-teal press gfab" id="gfab" onclick="startGuide()" style="display:none"><i data-lucide="compass" class="ico"></i>Take the tour</button>
+
+<div class="guide" id="guide"></div>
+
+<div class="scrim" id="welcome">
+  <div class="modal">
+    <div class="mark" style="width:46px;height:46px;border-radius:14px"><i data-lucide="sprout"></i></div>
+    <h2 style="font-size:32px;margin-top:20px">Hi Lloyd, this is what Evolve could run on.</h2>
+    <p class="sub">One place for every enquiry, quote, job and invoice. No more spreadsheets, no more digging through WhatsApp. Everything here is clickable, so have a play.</p>
+    <div class="row" style="margin-top:24px;flex-wrap:wrap">
+      <button class="btn b-ink press" onclick="closeWelcome(true)"><i data-lucide="play" class="ico"></i>Start the 2 minute tour</button>
+      <button class="btn b-white press" onclick="closeWelcome(false)">Look around myself</button>
+    </div>
+    <p class="lbl" style="margin-top:22px">Demo with sample customers · Built by Azends</p>
+  </div>
+</div>
+
+<div class="scrim" id="phoneScrim" onclick="if(event.target===this)closePhone()">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+</div>
+
+<div class="toast" id="toast"><i data-lucide="check-circle-2" class="ico"></i><span id="toastT"></span></div>
+
+<script>
+/* ---------------- data ---------------- */
+const TYPES={
+  porcelain:{label:'Porcelain patio',icon:'grid-3x3',unit:'m²',mat:52,lab:38,max:120},
+  sandstone:{label:'Indian sandstone',icon:'layers',unit:'m²',mat:42,lab:38,max:120},
+  block:{label:'Block paving drive',icon:'brick-wall',unit:'m²',mat:38,lab:40,max:160},
+  resin:{label:'Resin bound drive',icon:'car',unit:'m²',mat:58,lab:36,max:160},
+  grass:{label:'Artificial grass',icon:'trees',unit:'m²',mat:34,lab:24,max:200},
+  turf:{label:'Turf and prep',icon:'sprout',unit:'m²',mat:9,lab:16,max:300},
+  fence:{label:'Fencing',icon:'fence',unit:'m',mat:42,lab:30,max:80},
+  deck:{label:'Composite decking',icon:'rows-3',unit:'m²',mat:95,lab:55,max:80}
+};
+const EXTRAS={
+  dig:{label:'Dig out and muck away',calc:s=>s*22},
+  skip:{label:'Skip hire',calc:()=>320},
+  edging:{label:'Edging and kerbs',calc:s=>Math.round(4*Math.sqrt(s))*16},
+  drain:{label:'Drainage channel',calc:()=>340}
+};
+const SRC={Instagram:['t-pink','instagram'],WhatsApp:['t-green','message-circle'],Website:['t-blue','globe'],'Missed call':['t-or','phone-missed'],Facebook:['t-blue','facebook']};
+
+let S={
+  view:'overview',
+  enquiries:[
+    {id:'E1',name:'Sarah Mitchell',src:'Instagram',time:'9 min ago',msg:'Hi! Love the patio you posted last week. How much for something similar? Garden is roughly 8m x 4m.',ai:'Porcelain patio, about 32m². Wants it done before Easter.',type:'porcelain',size:32,ex:['dig','edging'],status:'New'},
+    {id:'E2',name:'Dan Okafor',src:'WhatsApp',time:'1 hr ago',msg:'Can you do resin on the front? Our old block paving is sinking near the gate.',ai:'Resin driveway, about 45m². Old block paving to lift and take away.',type:'resin',size:45,ex:['dig','skip','drain'],status:'New'},
+    {id:'E3',name:'Helen Brooks',src:'Website',time:'Yesterday',msg:'Looking for artificial grass for the back garden. Two kids and a dog so it needs to be tough.',ai:'Artificial grass, about 50m², pet friendly. Asked for a site visit.',type:'grass',size:50,ex:['dig','edging'],status:'New'},
+    {id:'E4',name:'Marcus Reid',src:'Missed call',time:'Yesterday',msg:'Missed call, auto text sent. He replied: fence blew down in the storm, needs about 12m replacing.',ai:'Fencing, 12m replacement. Site visit booked Thu 10am.',type:'fence',size:12,ex:['skip'],status:'Site visit booked'}
+  ],
+  quotes:[
+    {id:'Q-1045',name:'Aisha Khan',job:'Porcelain patio · 28m²',total:5180,status:'Opened 3x',sent:'2 days ago'},
+    {id:'Q-1044',name:'James Porter',job:'Block paving drive · 60m²',total:5280,status:'Accepted',sent:'4 days ago'},
+    {id:'Q-1043',name:'Rachel Green',job:'Composite decking · 18m²',total:3360,status:'Not opened',sent:'3 days ago'},
+    {id:'Q-1042',name:'Paul Davies',job:'Turf and prep · 70m²',total:2090,status:'Accepted',sent:'1 week ago'}
+  ],
+  jobs:[
+    {id:'J-301',name:'James Porter',job:'Block paving drive',value:5280,stage:0,when:'Starts Mon 12 Jan',crew:['LD','KM','RS'],p:0},
+    {id:'J-302',name:'Paul Davies',job:'Turf and prep',value:2090,stage:0,when:'Starts Thu 15 Jan',crew:['KM','RS'],p:0},
+    {id:'J-298',name:'Claire Simmons',job:'Indian sandstone patio',value:4600,stage:1,when:'Day 3 of 5',crew:['LD','KM','RS'],p:60},
+    {id:'J-296',name:'Ben Taylor',job:'Fencing · 22m',value:1980,stage:2,when:'2 snags left',crew:['RS'],p:92},
+    {id:'J-293',name:'Nina Patel',job:'Artificial grass',value:2640,stage:3,when:'Finished Fri',crew:['LD','KM'],p:100}
+  ],
+  invoices:[
+    {id:'INV-2207',name:'James Porter',kind:'Deposit',amt:1320,due:'Due in 5 days',status:'Due'},
+    {id:'INV-2206',name:'Claire Simmons',kind:'Stage 2',amt:1725,due:'Due in 3 days',status:'Due'},
+    {id:'INV-2203',name:'Ben Taylor',kind:'Final',amt:1980,due:'9 days overdue',status:'Overdue',chased:1},
+    {id:'INV-2205',name:'Claire Simmons',kind:'Deposit',amt:1150,due:'Paid 2 Dec',status:'Paid'},
+    {id:'INV-2204',name:'Nina Patel',kind:'Final',amt:2640,due:'Paid 12 Dec',status:'Paid'}
+  ],
+  feed:[
+    {i:'instagram',c:'t-pink',t:'New Instagram enquiry from Sarah Mitchell, instant reply sent',w:'9 min ago'},
+    {i:'message-circle',c:'t-green',t:'Dan Okafor messaged on WhatsApp, added to Enquiries',w:'1 hr ago'},
+    {i:'eye',c:'t-tan',t:'Aisha Khan opened her patio quote for the 3rd time',w:'2 hrs ago'},
+    {i:'bell-ring',c:'t-or',t:'Polite reminder sent to Ben Taylor for INV-2203',w:'This morning'},
+    {i:'star',c:'t-lime',t:'Review request sent to Nina Patel after job finished',w:'Yesterday'}
+  ],
+  auto:[
+    {on:true,i:'instagram',c:'t-pink',t:'Instagram and WhatsApp messages become enquiries',f:['Message comes in','Enquiry created','Instant reply'],n:38},
+    {on:true,i:'phone-missed',c:'t-or',t:'Missed call text back',f:['Missed call','Text in 30 seconds','Logged as enquiry'],n:11},
+    {on:true,i:'eye-off',c:'t-tan',t:'Nudge quotes nobody has opened',f:['Quote unopened 48 hrs','Friendly WhatsApp nudge'],n:7},
+    {on:true,i:'badge-check',c:'t-green',t:'Quote accepted, everything else follows',f:['Customer taps accept','Deposit invoice','Job booked','Crew told'],n:6},
+    {on:true,i:'calendar-clock',c:'t-blue',t:'Day before reminders',f:['Day before job','Customer reminder','Crew job sheet'],n:9},
+    {on:true,i:'star',c:'t-lime',t:'Final invoice and Google review request',f:['Job marked done','Final invoice','Review request'],n:5},
+    {on:true,i:'bell-ring',c:'t-or',t:'Chase late payments for you',f:['7 days overdue','Polite reminder','Again at 14 days'],n:4}
+  ],
+  qn:1046,jn:303,inv:2208
+};
+let BQ={name:'',addr:'',type:'porcelain',size:30,ex:{dig:true,skip:false,edging:false,drain:false},vat:false,from:null};
+
+/* ---------------- helpers ---------------- */
+const M=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const $=s=>document.querySelector(s);
+const ic=(n,cls='ico')=>`<i data-lucide="${n}" class="${cls}"></i>`;
+function icons(){window.lucide&&lucide.createIcons()}
+let tT;function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('show');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('show'),3400)}
+function feed(i,c,t){S.feed.unshift({i,c,t,w:'Just now',new:true});S.feed=S.feed.slice(0,7)}
+
+const VIEWS=[
+  ['overview','Overview','layout-dashboard'],
+  ['enquiries','Enquiries','inbox'],
+  ['quotes','Quotes','file-text'],
+  ['jobs','Jobs','hammer'],
+  ['invoices','Invoices','receipt'],
+  ['autopilot','Autopilot','zap'],
+  ['plan','Your setup','sparkles']
+];
+function nav(){
+  const counts={enquiries:S.enquiries.filter(e=>e.status==='New').length,invoices:S.invoices.filter(i=>i.status==='Overdue').length};
+  $('#nav').innerHTML=VIEWS.map(([k,l,i])=>`<button class="pill press ${S.view===k?'on':''}" onclick="go('${k}')">${ic(i)}${l}${counts[k]?`<span class="ct">${counts[k]}</span>`:''}</button>`).join('');
+}
+function go(v,keep){S.view=v;render();if(!keep)window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+  nav();
+  $('#app').innerHTML=`<div class="view">${({overview:vOverview,enquiries:vEnq,quotes:vQuotes,jobs:vJobs,invoices:vInv,autopilot:vAuto,plan:vPlan})[S.view]()}</div>`;
+  if(S.view==='quotes')updateSum();
+  icons();
+  S.feed.forEach(f=>f.new=false);
+}
+
+/* ---------------- overview ---------------- */
+function vOverview(){
+  const pipe=S.quotes.filter(q=>!['Accepted','Lost'].includes(q.status)).reduce((a,q)=>a+q.total,0);
+  const toCollect=S.invoices.filter(i=>i.status!=='Paid').reduce((a,i)=>a+i.amt,0);
+  const overdue=S.invoices.filter(i=>i.status==='Overdue');
+  const live=S.jobs.filter(j=>j.stage<3).length;
+  const newE=S.enquiries.filter(e=>e.status==='New').length;
+  const months=[['Jul',18.4],['Aug',22.9],['Sep',26.2],['Oct',31.6],['Nov',24.8],['Dec',29.4]];
+  return `
+  <div class="hd"><div><p class="lbl">Wednesday 16 December</p><h1 style="margin-top:10px">Morning Lloyd.<br><span>Here's Evolve today.</span></h1></div>
+  <button class="btn b-ink press" onclick="go('quotes')">${ic('plus')}New quote</button></div>
+  <div class="grid">
+    <div class="c lime s5" data-g="pipe">
+      <div class="between"><span class="lbl" style="color:var(--ink)">Quotes waiting on a yes</span>${ic('trending-up')}</div>
+      <div class="big">${M(pipe)}</div>
+      <p style="margin-top:14px;font-size:14px">${S.quotes.filter(q=>!['Accepted','Lost'].includes(q.status)).length} quotes out. Unopened ones get nudged for you.</p>
+    </div>
+    <div class="c teal s7">
+      <div class="between"><span class="lbl" style="color:rgba(255,255,255,.6)">Work won per month</span><span class="tag t-lime">${ic('arrow-up-right')}+18% vs Nov</span></div>
+      <div class="bars">${months.map(([m,v],i)=>`<div class="bar ${i===5?'now':''}"><small style="color:${i===5?'var(--lime)':''}">£${v}k</small><i style="height:${v/32*100}%"></i><small>${m}</small></div>`).join('')}</div>
+    </div>
+    <div class="c s3"><span class="lbl">New enquiries</span><div class="mid">${newE}</div><button class="btn b-tile press mini" style="margin-top:14px" onclick="go('enquiries')">Open inbox</button></div>
+    <div class="c s3"><span class="lbl">Jobs on the go</span><div class="mid">${live}</div><button class="btn b-tile press mini" style="margin-top:14px" onclick="go('jobs')">See jobs</button></div>
+    <div class="c s3"><span class="lbl">Still to collect</span><div class="mid">${M(toCollect)}</div><button class="btn b-tile press mini" style="margin-top:14px" onclick="go('invoices')">Invoices</button></div>
+    <div class="c s3 tile"><span class="lbl">Time saved this month</span><div class="mid">36 hrs</div><p class="g" style="font-size:13px;margin-top:12px">Admin the system did for you</p></div>
+    <div class="c s7">
+      <div class="between"><h2>What happened today</h2><span class="tag t-tile">${ic('zap')}Autopilot</span></div>
+      <div class="feed">${S.feed.map(f=>`<div class="fi ${f.new?'new':''}"><div class="fx ${f.c}">${ic(f.i)}</div><div><p>${f.t}</p><small>${f.w}</small></div></div>`).join('')}</div>
+    </div>
+    <div class="c s5 tile">
+      <h2>Needs you</h2>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+        ${newE?`<button class="c press" style="text-align:left;padding:14px" onclick="go('enquiries')"><div class="between"><span>${newE} enquiries ready to quote</span>${ic('arrow-right')}</div></button>`:''}
+        ${overdue.map(o=>`<button class="c press" style="text-align:left;padding:14px" onclick="go('invoices')"><div class="between"><span>${o.name} owes ${M(o.amt)}, ${o.due}</span>${ic('arrow-right')}</div></button>`).join('')}
+        <button class="c press" style="text-align:left;padding:14px" onclick="go('jobs')"><div class="between"><span>Ben Taylor fence, 2 snags to sign off</span>${ic('arrow-right')}</div></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- enquiries ---------------- */
+function vEnq(){
+  return `
+  <div class="hd"><div><p class="lbl">Instagram · WhatsApp · Website · Calls</p><h1 style="margin-top:10px">Every enquiry.<br><span>One inbox.</span></h1>
+  <p class="sub">DMs, WhatsApps, form fills and missed calls all land here on their own, with a short summary of what they want.</p></div>
+  <button class="btn b-white press" onclick="simEnq()">${ic('instagram')}Simulate a new DM</button></div>
+  <div id="enqList">${S.enquiries.map(enqCard).join('')}</div>`;
+}
+function enqCard(e,i){
+  const [c,ico]=SRC[e.src];
+  const st=e.status==='New'?'t-lime':e.status==='Quoted'?'t-green':'t-tile';
+  return `<div class="c enq" ${i===0?'data-g="enq"':''}>
+    <div>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><h3>${e.name}</h3><span class="tag ${c}">${ic(ico)}${e.src}</span><span class="tag ${st}">${e.status}</span><span class="g" style="font-size:13px">${e.time}</span></div>
+      <p class="msg">"${e.msg}"</p>
+      <div class="ai">${ic('sparkles')}<span><b>Summary:</b> ${e.ai}</span></div>
+    </div>
+    <div class="acts">
+      ${e.status==='Quoted'?`<button class="btn b-tile press" onclick="go('quotes')">${ic('file-check')}View quote</button>`:`<button class="btn b-ink press" ${i===0?'data-g="quotethis"':''} onclick="quoteFrom('${e.id}')">${ic('file-plus')}Quote this</button>`}
+      <button class="btn b-white press" style="background:var(--bg)" onclick="toast('Site visit slot sent to ${e.name.split(' ')[0]} by WhatsApp')">${ic('calendar')}Book visit</button>
+    </div>
+  </div>`;
+}
+function simEnq(){
+  const pool=[
+    {name:'Oliver Grant',src:'Instagram',msg:'How much would you charge for a sandstone patio about 5m x 5m?',ai:'Indian sandstone patio, about 25m².',type:'sandstone',size:25,ex:['dig']},
+    {name:'Emma Collins',src:'Website',msg:'We want the whole front garden turned into a driveway for two cars.',ai:'Block paving drive, about 55m², front garden conversion.',type:'block',size:55,ex:['dig','skip','edging']}
+  ];
+  const p=pool[S.enquiries.length%2];
+  const e={...p,id:'E'+Date.now(),time:'Just now',status:'New'};
+  S.enquiries.unshift(e);feed(SRC[e.src][1],SRC[e.src][0],`New ${e.src} enquiry from ${e.name}, instant reply sent`);
+  render();toast(`${e.name} enquired on ${e.src}. Auto reply sent.`);
+}
+function quoteFrom(id){
+  const e=S.enquiries.find(x=>x.id===id);
+  BQ={name:e.name,addr:'',type:e.type,size:e.size,ex:{dig:false,skip:false,edging:false,drain:false},vat:false,from:id};
+  (e.ex||[]).forEach(k=>BQ.ex[k]=true);
+  go('quotes');setTimeout(()=>document.getElementById('builder')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+/* ---------------- quotes ---------------- */
+function calc(){
+  const t=TYPES[BQ.type],s=BQ.size;
+  const mat=t.mat*s,lab=t.lab*s;
+  const ex=Object.keys(BQ.ex).filter(k=>BQ.ex[k]).map(k=>[EXTRAS[k].label,EXTRAS[k].calc(s)]);
+  const exT=ex.reduce((a,x)=>a+x[1],0);
+  const sub=mat+lab+exT,vat=BQ.vat?sub*.2:0,total=sub+vat;
+  const days=Math.max(1,Math.ceil(lab/(3*200)));
+  return{mat,lab,ex,sub,vat,total,dep:total*.25,days};
+}
+function vQuotes(){
+  const t=TYPES[BQ.type];
+  return `
+  <div class="hd"><div><p class="lbl">Quotes</p><h1 style="margin-top:10px">Quote in two minutes.<br><span>From your phone.</span></h1>
+  <p class="sub">Pick the job, slide to the size. Your own prices fill in the rest. The customer gets a clean link they can accept from their phone.</p></div></div>
+  <div class="grid" id="builder" style="scroll-margin-top:90px">
+    <div class="c s7" data-g="builder">
+      <div class="grid" style="gap:12px">
+        <label class="field s6"><span class="lbl">Customer</span><input type="text" value="${BQ.name}" placeholder="Customer name" oninput="BQ.name=this.value"></label>
+        <label class="field s6"><span class="lbl">Address</span><input type="text" value="${BQ.addr}" placeholder="Street, postcode" oninput="BQ.addr=this.value"></label>
+      </div>
+      <p class="lbl" style="margin:20px 0 9px">Job</p>
+      <div class="types">${Object.entries(TYPES).map(([k,v])=>`<button class="type press ${BQ.type===k?'on':''}" onclick="setType('${k}')">${ic(v.icon)}${v.label}</button>`).join('')}</div>
+      <p class="lbl" style="margin:22px 0 4px">Size</p>
+      <div class="size" data-g="size"><output id="szo">${BQ.size}${t.unit}</output><input type="range" min="3" max="${t.max}" value="${BQ.size}" oninput="BQ.size=+this.value;updateSum()"></div>
+      <p class="lbl" style="margin:20px 0 9px">Extras</p>
+      <div class="exs">${Object.entries(EXTRAS).map(([k,v])=>`<button class="ex press ${BQ.ex[k]?'on':''}" onclick="togEx('${k}',this)"><span>${v.label}</span><span class="bx">${ic('check','ico')}</span></button>`).join('')}</div>
+    </div>
+    <div class="c teal s5" id="sum" style="align-self:start"></div>
+  </div>
+  <div class="between" style="margin:40px 0 14px"><h2>Sent quotes</h2><span class="g" style="font-size:14px">Tap one to see what the customer sees</span></div>
+  <div data-g="qlist">${S.quotes.map(q=>{
+    const c=q.status==='Accepted'?'t-green':q.status==='Not opened'?'t-or':q.status==='Lost'?'t-tile':'t-tan';
+    return `<div class="lr"><span class="n hide-m">${q.id}</span><div><h3>${q.name}</h3><span class="g" style="font-size:13px">${q.job}</span></div><span class="g hide-m" style="font-size:13.5px">Sent ${q.sent}</span><span class="v">${M(q.total)}</span><span class="hide-m"><span class="tag ${c}">${q.status}</span></span>
+    <div class="ra">${q.status==='Not opened'?`<button class="btn b-tile press mini" onclick="nudge('${q.id}')">Nudge</button>`:''}<button class="btn b-tile press mini" onclick="openPhone('${q.id}')">${ic('smartphone')}</button></div></div>`}).join('')}</div>`;
+}
+function setType(k){BQ.type=k;BQ.size=Math.min(BQ.size,TYPES[k].max);render();}
+function togEx(k,el){BQ.ex[k]=!BQ.ex[k];el.classList.toggle('on');updateSum()}
+function updateSum(){
+  const r=calc(),t=TYPES[BQ.type];
+  const o=$('#szo');if(o)o.textContent=BQ.size+t.unit;
+  $('#sum').innerHTML=`
+    <div class="between"><span class="lbl" style="color:rgba(255,255,255,.6)">Live quote</span><span class="tag t-lime">${ic('clock')}About ${r.days} day${r.days>1?'s':''}, 3 crew</span></div>
+    <h2 style="margin-top:14px">${t.label}, ${BQ.size}${t.unit}</h2>
+    <div style="margin-top:14px">
+      <div class="line"><span>Materials</span><span>${M(r.mat)}</span></div>
+      <div class="line"><span>Labour</span><span>${M(r.lab)}</span></div>
+      ${r.ex.map(x=>`<div class="line"><span>${x[0]}</span><span>${M(x[1])}</span></div>`).join('')}
+      <div class="line"><span class="row" style="gap:10px">Add VAT <button class="sw ${BQ.vat?'on':''}" onclick="BQ.vat=!BQ.vat;updateSum()"></button></span><span>${BQ.vat?M(r.vat):'Off'}</span></div>
+    </div>
+    <div class="tot"><span class="lbl" style="color:rgba(255,255,255,.6)">Total</span><div class="num" style="margin-top:8px">${M(r.total)}</div><p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:8px">25% deposit ${M(r.dep)} taken when they accept</p></div>
+    <button class="btn b-lime press" style="width:100%;margin-top:14px;padding:15px" data-g="send" onclick="sendQuote()">${ic('send')}Send to customer</button>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:10px;text-align:center">Goes by WhatsApp and email as a link, with your logo</p>`;
+  icons();
+}
+function sendQuote(){
+  const r=calc(),t=TYPES[BQ.type];
+  const name=BQ.name.trim()||'Sarah Mitchell';
+  const q={id:'Q-'+(S.qn++),name,job:`${t.label} · ${BQ.size}${t.unit}`,total:r.total,status:'Sent',sent:'just now',r:{...r},type:BQ.type,size:BQ.size};
+  S.quotes.unshift(q);
+  if(BQ.from){const e=S.enquiries.find(x=>x.id===BQ.from);if(e)e.status='Quoted'}
+  feed('send','t-tan',`Quote ${q.id} sent to ${name} for ${M(q.total)}`);
+  BQ.from=null;render();toast(`Quote sent to ${name}. Opening their view...`);
+  setTimeout(()=>openPhone(q.id),700);
+}
+function nudge(id){const q=S.quotes.find(x=>x.id===id);q.status='Nudged';feed('message-circle','t-green',`Friendly nudge sent to ${q.name} about ${q.id}`);render();toast(`Nudge sent to ${q.name} on WhatsApp`)}
+
+/* customer phone view */
+let PQ=null;
+function openPhone(id){
+  const q=S.quotes.find(x=>x.id===id);PQ=q;
+  const lines=q.r?[['Materials',q.r.mat],['Labour',q.r.lab],...q.r.ex.map(x=>[x[0],x[1]]),...(q.r.vat?[['VAT',q.r.vat]]:[])]:[['Materials and labour',q.total*.92],['Extras',q.total*.08]];
+  const acc=q.status==='Accepted';
+  $('#screen').innerHTML=`
+    <div class="qhead"><div class="row"><div class="mark" style="background:var(--lime);color:var(--teal)">${ic('sprout')}</div><span style="font-size:18px;letter-spacing:-.03em">Evolve Landscaping</span></div>
+    <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:22px">Quote ${q.id} for ${q.name}</p><h2 style="margin-top:6px;font-size:26px">${q.job}</h2>
+    <div style="font-size:44px;letter-spacing:-.055em;color:var(--lime);margin-top:14px">${M(q.total)}</div></div>
+    <div class="qbody">
+      <p class="lbl" style="margin-bottom:6px">What's included</p>
+      ${lines.map(l=>`<div class="ql"><span>${l[0]}</span><span>${M(l[1])}</span></div>`).join('')}
+      <div class="ai" style="margin-top:16px">${ic('shield-check')}<span>10 year guarantee on all paving. Fully insured.</span></div>
+      <div class="ai">${ic('calendar')}<span>Next free start date: <b>Mon 19 Jan</b></span></div>
+      ${acc?`<div class="btn b-tile" style="width:100%;margin-top:18px;padding:16px">${ic('check')}Accepted, thank you</div>`:
+      `<button class="btn b-ink press" style="width:100%;margin-top:18px;padding:16px" onclick="accept()">${ic('check')}Accept and pay ${M(q.total*.25)} deposit</button>
+      <button class="btn b-tile press" style="width:100%;margin-top:8px" onclick="toast('Question sent to Lloyd on WhatsApp')">Ask a question</button>`}
+      <p class="g" style="font-size:12px;text-align:center;margin:16px 0 8px">This is what your customer sees</p>
+      <button class="btn press" style="width:100%" onclick="closePhone()">Close</button>
+    </div>`;
+  $('#phoneScrim').classList.add('show');icons();
+}
+function closePhone(){$('#phoneScrim').classList.remove('show')}
+function accept(){
+  const q=PQ;q.status='Accepted';
+  S.jobs.unshift({id:'J-'+(S.jn++),name:q.name,job:q.job.split(' · ')[0],value:q.total,stage:0,when:'Starts Mon 19 Jan',crew:['LD','KM','RS'],p:0,fresh:true});
+  S.invoices.unshift({id:'INV-'+(S.inv++),name:q.name,kind:'Deposit',amt:q.total*.25,due:'Paid just now',status:'Paid'});
+  feed('badge-check','t-green',`${q.name} accepted ${q.id}. Deposit paid, job booked for 19 Jan`);
+  closePhone();render();toast(`${q.name.split(' ')[0]} accepted. Deposit in, job booked, crew told.`);
+}
+
+/* ---------------- jobs ---------------- */
+const STAGES=[['Booked','t-blue'],['On site','t-or'],['Snagging','t-tan'],['Done','t-green']];
+const CREWC={LD:'var(--lime)',KM:'var(--blue)',RS:'var(--pink)'};
+function vJobs(){
+  return `
+  <div class="hd"><div><p class="lbl">Jobs</p><h1 style="margin-top:10px">Every job, start to finish.<br><span>Nothing in your head.</span></h1>
+  <p class="sub">Accepted quotes drop straight in. Move a job along and the customer, crew and invoices update with it.</p></div></div>
+  <div class="kb" data-g="kb">${STAGES.map(([s,c],si)=>{
+    const js=S.jobs.filter(j=>j.stage===si);
+    return `<div class="col"><div class="between"><span class="tag ${c}">${s}</span><span class="g" style="font-size:13px">${js.length} · ${M(js.reduce((a,j)=>a+j.value,0))}</span></div>
+    ${js.map(j=>`<div class="jc ${j.fresh?'fi new':''}"><div class="between"><span class="g" style="font-size:12px">${j.id}</span><span style="font-size:15px;letter-spacing:-.02em">${M(j.value)}</span></div>
+      <h3 style="margin-top:8px">${j.name}</h3><p class="g" style="font-size:13.5px;margin-top:3px">${j.job}</p>
+      <div class="prog"><i style="width:${j.p}%"></i></div>
+      <div class="between" style="margin-top:12px"><span style="font-size:12.5px">${j.when}</span><div class="crew" style="margin-top:0">${j.crew.map(x=>`<span style="background:${CREWC[x]}">${x}</span>`).join('')}</div></div>
+      ${si<3?`<button class="btn b-tile press mini" style="width:100%;margin-top:12px" onclick="advance('${j.id}')">Move to ${STAGES[si+1][0]} ${ic('arrow-right')}</button>`:`<div class="tag t-lime" style="margin-top:12px">${ic('star')}Review requested</div>`}
+    </div>`).join('')||`<p class="g" style="font-size:13px;padding:8px 6px">Nothing here</p>`}
+    </div>`}).join('')}</div>`;
+}
+function advance(id){
+  const j=S.jobs.find(x=>x.id===id);j.stage++;j.fresh=false;
+  if(j.stage===1){j.p=20;j.when='Day 1 on site';feed('truck','t-or',`Crew on site at ${j.name}'s, customer told`);toast(`${j.name.split(' ')[0]} got a "we're on our way" text`)}
+  if(j.stage===2){j.p=90;j.when='Snag list sent';feed('list-checks','t-tan',`Snag list shared with ${j.name}`);toast('Snag list shared with the customer')}
+  if(j.stage===3){j.p=100;j.when='Finished today';
+    S.invoices.unshift({id:'INV-'+(S.inv++),name:j.name,kind:'Final',amt:j.value*.5,due:'Due in 7 days',status:'Due'});
+    feed('star','t-lime',`${j.name} job done. Final invoice and Google review request sent`);toast('Final invoice and review request sent automatically')}
+  render();
+}
+
+/* ---------------- invoices ---------------- */
+function vInv(){
+  const paid=S.invoices.filter(i=>i.status==='Paid').reduce((a,i)=>a+i.amt,0);
+  const due=S.invoices.filter(i=>i.status==='Due').reduce((a,i)=>a+i.amt,0);
+  const od=S.invoices.filter(i=>i.status==='Overdue').reduce((a,i)=>a+i.amt,0);
+  return `
+  <div class="hd"><div><p class="lbl">Invoices</p><h1 style="margin-top:10px">Invoices go out on their own.<br><span>Late ones get chased.</span></h1>
+  <p class="sub">Deposit on accept, stage payments while on site, final on finish. Customers pay by card from the link.</p></div></div>
+  <div class="grid" style="margin-bottom:14px">
+    <div class="c s4 teal"><span class="lbl" style="color:rgba(255,255,255,.6)">Paid this month</span><div class="mid">${M(paid)}</div></div>
+    <div class="c s4"><span class="lbl">Due</span><div class="mid">${M(due)}</div></div>
+    <div class="c s4" style="background:${od?'#fbe3d9':'#fff'}"><span class="lbl">Overdue</span><div class="mid">${M(od)}</div></div>
+  </div>
+  <div data-g="inv">${S.invoices.map(i=>{
+    const c=i.status==='Paid'?'t-green':i.status==='Overdue'?'t-or':'t-tan';
+    return `<div class="lr"><span class="n hide-m">${i.id}</span><div><h3>${i.name}</h3><span class="g" style="font-size:13px">${i.kind} invoice</span></div><span class="g hide-m" style="font-size:13.5px">${i.due}${i.chased?` · chased ${i.chased}x`:''}</span><span class="v">${M(i.amt)}</span><span class="hide-m"><span class="tag ${c}">${i.status}</span></span>
+    <div class="ra">${i.status!=='Paid'?`<button class="btn b-tile press mini" onclick="chase('${i.id}')">${ic('bell-ring')}Chase</button><button class="btn b-ink press mini" onclick="paid('${i.id}')">Paid</button>`:`<span class="tag t-green">${ic('check')}</span>`}</div></div>`}).join('')}</div>`;
+}
+function chase(id){const i=S.invoices.find(x=>x.id===id);i.chased=(i.chased||0)+1;feed('bell-ring','t-or',`Reminder sent to ${i.name} for ${i.id}`);render();toast(`Polite reminder sent to ${i.name.split(' ')[0]} by WhatsApp and email`)}
+function paid(id){const i=S.invoices.find(x=>x.id===id);i.status='Paid';i.due='Paid just now';i.chased=0;feed('pound-sterling','t-green',`${i.name} paid ${M(i.amt)}`);render();toast(`${M(i.amt)} marked paid. Thank you message sent.`)}
+
+/* ---------------- autopilot ---------------- */
+function vAuto(){
+  return `
+  <div class="hd"><div><p class="lbl">Autopilot</p><h1 style="margin-top:10px">The admin runs itself.<br><span>You stay on site.</span></h1>
+  <p class="sub">These run in the background on every job. Switch any of them off whenever you like.</p></div>
+  <div class="c lime" style="padding:16px 20px"><span class="lbl" style="color:var(--ink)">Saved this month</span><div class="mid" style="margin-top:6px">36 hours</div></div></div>
+  <div data-g="auto">${S.auto.map((a,k)=>`<div class="c auto"><div class="ax ${a.c}">${ic(a.i)}</div>
+    <div><h3>${a.t}</h3><div class="flow">${a.f.map((x,j)=>`${j?ic('arrow-right','ico'):''}<span>${x}</span>`).join('')}</div></div>
+    <div class="row" style="gap:14px"><span class="g hide-m" style="font-size:13px">${a.n}x this month</span><button class="sw dark ${a.on?'on':''}" onclick="S.auto[${k}].on=!S.auto[${k}].on;this.classList.toggle('on');toast(S.auto[${k}].on?'Switched on':'Switched off')"></button></div></div>`).join('')}</div>`;
+}
+
+/* ---------------- plan ---------------- */
+function vPlan(){
+  const ba=[['Spreadsheets','One dashboard'],['WhatsApp threads','Enquiry inbox'],['Quotes in Word','2 minute quotes'],['Chasing payments','Auto reminders'],['Jobs in your head','Job board']];
+  const steps=[['Day 1','Kick off call','We grab your price list, logo, crew and how you like to work.'],['Day 2 to 4','We build it','Your prices, your quote template, your job stages. We move your spreadsheet across so nothing is lost.'],['Day 5','Connect everything','Instagram, WhatsApp, your website form and missed calls all feed the inbox.'],['Day 7','Live','We walk you and the lads through it on your phones. Then we stay on hand for tweaks.']];
+  return `
+  <div class="hd"><div><p class="lbl">Built for Evolve</p><h1 style="margin-top:10px">What we'd set up<br><span>for you, Lloyd.</span></h1>
+  <p class="sub">A system built around how Evolve already works, not a generic app you have to learn.</p></div></div>
+  <div class="grid">
+    <div class="c teal s6" data-g="ba">
+      <h2>What it replaces</h2>
+      <div style="margin-top:12px">${ba.map(([a,b])=>`<div class="ba"><span class="old">${a}</span><span style="color:var(--lime)">${ic('arrow-right')}</span><span>${b}</span></div>`).join('')}</div>
+    </div>
+    <div class="c s6">
+      <h2>Live in about a week</h2>
+      <div style="margin-top:6px">${steps.map(s=>`<div class="step"><span class="d">${s[0]}</span><div><h3>${s[1]}</h3><p class="g" style="font-size:14px;margin-top:4px;line-height:1.45">${s[2]}</p></div></div>`).join('')}</div>
+    </div>
+    <div class="c tile s6">
+      <h2>What we need from you</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${[['list','Your price list','t-tan'],['image','Logo','t-pink'],['sheet','Current spreadsheet','t-green'],['instagram','Instagram login','t-pink'],['message-circle','WhatsApp number','t-green'],['users','Crew names','t-blue']].map(x=>`<span class="tag ${x[2]}" style="padding:9px 12px;font-size:13px">${ic(x[0])}${x[1]}</span>`).join('')}</div>
+    </div>
+    <div class="c lime s6">
+      <h2>Works on your phone</h2>
+      <p style="font-size:14.5px;line-height:1.45;margin-top:10px">Quote from the driveway, check tomorrow's jobs from the van, see who's paid from the sofa. Your crew get their own simple login.</p>
+      <button class="btn b-ink press" style="margin-top:18px" onclick="toast('Speak to Matt on the call to get this started')">${ic('arrow-right')}Let's build it</button>
+    </div>
+  </div>`;
+}
+
+/* ---------------- guide ---------------- */
+const GUIDE=[
+  {v:'overview',g:'pipe',t:'Your whole business on one screen',p:'Money waiting on quotes, jobs on the go, what\'s owed, and everything the system did for you today. This replaces the spreadsheet.'},
+  {v:'enquiries',g:'enq',t:'Every enquiry lands in one place',p:'Instagram DMs, WhatsApps, website forms and missed calls. Each one gets an instant reply and a short summary, so nothing slips through.'},
+  {v:'enquiries',g:'quotethis',t:'Turn it into a quote in one tap',p:'Press "Quote this" and the job type, size and extras fill in from what they asked for. Try it after the tour.'},
+  {v:'quotes',g:'builder',t:'Quote in two minutes',p:'Pick the job, slide to the size. Your own rates work out materials, labour and extras live. Go on, move the slider.'},
+  {v:'quotes',g:'send',t:'They accept from their phone',p:'Send it and the customer gets a clean link. They tap accept, pay the deposit, and the job books itself. Press send to see their side.'},
+  {v:'jobs',g:'kb',t:'Jobs move along on their own',p:'Accepted quotes drop into Booked. Move a job forward and the customer gets updates. Mark it done and the final invoice and review request go out.'},
+  {v:'invoices',g:'inv',t:'Invoices that chase themselves',p:'Deposit, stage and final invoices, paid by card from a link. Late payers get a polite reminder so you don\'t have to have the awkward chat.'},
+  {v:'autopilot',g:'auto',t:'The admin runs in the background',p:'Text backs, nudges, reminders, reviews and chasing. Around 9 hours a week back in your pocket.'},
+  {v:'plan',g:'ba',t:'Live in about a week',p:'Built around your prices and how Evolve works. Have a click around, everything here works.'}
+];
+let gi=-1;
+function startGuide(){closeWelcome(null);gi=0;showStep()}
+function showStep(){
+  document.querySelectorAll('.ring').forEach(e=>e.classList.remove('ring'));
+  const s=GUIDE[gi];
+  if(S.view!==s.v)go(s.v,true);
+  $('#gfab').style.display='none';
+  const g=$('#guide');
+  g.innerHTML=`<div class="between"><div class="dots">${GUIDE.map((_,k)=>`<i class="${k<=gi?'on':''}"></i>`).join('')}</div><button class="press" onclick="endGuide()" style="color:rgba(255,255,255,.6)">${ic('x')}</button></div>
+    <h3>${s.t}</h3><p>${s.p}</p>
+    <div class="between" style="margin-top:18px"><span style="font-size:12px;color:rgba(255,255,255,.5)">${gi+1} of ${GUIDE.length}</span>
+    <div class="row" style="gap:8px">${gi?`<button class="btn press" style="background:rgba(255,255,255,.1);color:#fff" onclick="gi--;showStep()">Back</button>`:''}
+    <button class="btn b-lime press" onclick="${gi<GUIDE.length-1?'gi++;showStep()':'endGuide()'}">${gi<GUIDE.length-1?'Next':'Explore'}</button></div></div>`;
+  g.classList.add('show');icons();
+  setTimeout(()=>{const el=document.querySelector(`[data-g="${s.g}"]`);if(el){el.classList.add('ring');const r=el.getBoundingClientRect();const off=window.innerWidth<720?120:110;window.scrollTo({top:Math.max(0,window.scrollY+r.top-off),behavior:'smooth'})}},120);
+}
+function endGuide(){gi=-1;$('#guide').classList.remove('show');document.querySelectorAll('.ring').forEach(e=>e.classList.remove('ring'));$('#gfab').style.display='inline-flex';icons()}
+function closeWelcome(start){$('#welcome').classList.remove('show');if(start===true)startGuide();else if(start===false)$('#gfab').style.display='inline-flex'}
+
+/* boot */
+render();
+setTimeout(()=>$('#welcome').classList.add('show'),350);
+</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="icons()"></script>
+</body>
+</html>
