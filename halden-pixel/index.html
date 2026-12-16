@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#f3f3ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Halden Build · Pixel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#121212;--ink2:#46443f;--ink3:#8c8a84;--paper:#f5f4f0;--card:#fff;--line:#e9e7e1;--duo:#2b59ff;--good:#1f9d5c;--warn:#c98a12;--bad:#d9452e;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--paper)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.014em;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+svg{display:block;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes dash{to{stroke-dashoffset:-16}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,89,255,.45)}80%,100%{box-shadow:0 0 0 7px rgba(43,89,255,0)}}
+
+.phone{position:relative;height:100%;width:100%;max-width:480px;margin:0 auto;overflow:hidden;background:var(--paper);isolation:isolate}
+@media (min-width:600px){.phone{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+#root{position:absolute;inset:0}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--paper);-webkit-overflow-scrolling:touch;scrollbar-width:none;transition:transform .5s var(--ease),opacity .5s}
+.scr::-webkit-scrollbar{display:none}
+.scr.fadein{animation:fin .4s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.scr.pushed{transform:translateX(100%);box-shadow:-1px 0 0 var(--line),-24px 0 40px rgba(0,0,0,.06);z-index:5}
+.scr.pushed.in{transform:none}
+.scr.back{transform:translateX(-24%);opacity:.6}
+
+/* header */
+.hero{position:relative;padding:calc(var(--st) + 12px) 20px 18px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;min-height:42px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.brand .lg{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.hr{display:flex;align-items:center;gap:8px}
+.gbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);position:relative;transition:transform .2s var(--ease)}
+.gbtn:active,.press:active{transform:scale(.95)}
+.gbtn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--duo);border:2px solid #fff}
+.gbtn.flip svg{transform:scaleX(-1)}
+.avt{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--ink)}
+.hero .eyebrow{font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:6px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.hero.sm h1{font-size:28px}
+.hsub{font-size:14px;color:var(--ink3);margin-top:8px;font-weight:500;line-height:1.4}
+.hero .hl{position:relative;white-space:nowrap}
+.hero .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:3px;height:10px;background:var(--duo);opacity:.22;border-radius:3px;z-index:-1;transform:rotate(-1deg)}
+
+.body{position:relative;padding:4px 16px calc(var(--sb) + 112px)}
+.body.notab{padding-bottom:calc(var(--sb) + 40px)}
+.c{background:var(--card);border-radius:24px;padding:16px;border:1px solid var(--line)}
+.c+.c{margin-top:10px}
+.st{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 10px}
+.st:first-child{margin-top:6px}
+.st h3{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.cnt{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--duo)}
+.lnk{font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--duo);text-decoration-thickness:2px;text-underline-offset:4px}
+.lp{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.lp i{width:7px;height:7px;border-radius:50%;background:var(--duo);animation:ping 1.8s infinite}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.ch h3{font-size:16px;font-weight:800;letter-spacing:-.025em}
+.ch p{font-size:13px;color:var(--ink3);margin-top:3px;font-weight:500}
+.mut{color:var(--ink3)}
+
+/* icon tiles */
+.fic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;color:var(--ink);background:color-mix(in srgb,var(--t,#888) 11%,#fff);border:1px solid color-mix(in srgb,var(--t,#888) 16%,#fff)}
+
+/* supervisor card on home */
+.supc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:24px;background:var(--ink);color:#fff;margin-bottom:12px;position:relative;overflow:hidden}
+.supc .sic{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:#fff;color:var(--ink);flex-shrink:0}
+.supc>div{flex:1;min-width:0}
+.supc b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.supc b i{width:7px;height:7px;border-radius:50%;background:var(--duo);animation:ping 1.8s infinite}
+.supc small{display:block;font-size:13px;color:rgba(255,255,255,.62);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.supc .arr{color:#fff;opacity:.9}
+
+/* kpis */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi{position:relative;background:var(--card);border-radius:24px;padding:15px;border:1px solid var(--line);animation:rise .5s var(--ease) both}
+.kpi:nth-child(2){animation-delay:.05s}.kpi:nth-child(3){animation-delay:.1s}.kpi:nth-child(4){animation-delay:.15s}
+.kpi .ki{display:block;color:var(--ink)}
+.kpi b{display:block;font-size:27px;font-weight:800;letter-spacing:-.05em;margin-top:14px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:12.5px;color:var(--ink3);font-weight:600;margin-top:1px}
+.kpi .kc{position:absolute;top:15px;right:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.chip.g{background:#e9f6ef;color:#17804a}.chip.w{background:#fbf2df;color:#9a6505}.chip.b{background:#fbe9e5;color:#b8341f}
+.chip.n{background:var(--paper);color:var(--ink2);border:1px solid var(--line)}.chip.a,.chip.v,.chip.t{background:#eaf0ff;color:#2346c8}.chip.dk{background:var(--ink);color:#fff}
+.chip .sd{width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.g .sd{animation:blink 1.6s infinite}
+
+.seg{display:flex;padding:4px;border-radius:16px;background:var(--paper);border:1px solid var(--line);gap:2px;margin-bottom:14px}
+.seg button{flex:1;height:34px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink3);transition:all .3s var(--ease)}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* bars */
+.mbars{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:24px}
+.mb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.mb i{width:100%;border-radius:9px;height:0;background:repeating-linear-gradient(-45deg,#ecebe6 0 5px,#e3e1da 5px 10px);transition:height .9s var(--ease)}
+.mb i.hi{background:var(--ink);box-shadow:inset 0 4px 0 var(--duo)}
+.mb small{font-size:11.5px;color:var(--ink3);margin-top:8px;font-weight:600}
+.mv{position:absolute;font-size:12px;font-weight:800;opacity:0;transition:opacity .4s .6s;white-space:nowrap}
+.mv.show{opacity:1}
+
+/* rows */
+.fr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.fr:first-child{border-top:0;padding-top:2px}.fr:last-child{padding-bottom:0}
+.fr.new{animation:rise .55s var(--ease)}
+.fr .fb{flex:1;min-width:0;padding-top:2px}
+.fr b{display:block;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.fr p{font-size:13px;color:var(--ink3);margin-top:2px;line-height:1.35}
+.fr time{font-size:11.5px;color:var(--ink3);white-space:nowrap;padding-top:3px;font-weight:600}
+.jr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.jr:first-child{border-top:0;padding-top:0}.jr:last-child{padding-bottom:0}
+.jp{width:54px;height:54px;border-radius:16px;background:#e6e3dc center/cover;flex-shrink:0}
+.jr>div{flex:1;min-width:0}
+.jr b{display:block;font-size:14px;font-weight:700}
+.jr small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.pc{font-size:13.5px;font-weight:800}
+.pg{height:6px;border-radius:6px;background:var(--paper);overflow:hidden;margin-top:9px;border:1px solid var(--line)}
+.pg i{display:block;height:100%;width:0;border-radius:6px;background:var(--ink);transition:width 1.1s var(--ease)}
+.apr{background:var(--card);border-radius:24px;padding:15px;border:1px solid var(--line);transition:all .4s var(--ease)}
+.apr+.apr{margin-top:10px}
+.apr.gone{opacity:0;transform:translateX(40px) scale(.96)}
+.apr .fr{padding:0;border:0}
+.ab{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}
+
+.btn{height:48px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:750;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.lt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ac{background:#2b59ff;color:#fff}.btn.ac svg,.fs svg,.bolt svg{--duo:#fff}
+.btn.sm{height:40px;border-radius:14px;font-size:13.5px;padding:0 14px}
+.btn.wide{width:100%}
+
+/* agents / supervisor */
+.supHero{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 18px 18px;text-align:center}
+.orb{position:relative;width:118px;height:118px;margin:0 auto;display:grid;place-items:center}
+.orb svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.orb .oc{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--duo) 10%,#fff);border:1.5px solid var(--ink)}
+.orb.bump .oc{animation:bump .7s var(--ease)}
+@keyframes bump{35%{transform:scale(1.08) rotate(-4deg)}}
+.supHero h2{font-size:24px;font-weight:800;letter-spacing:-.04em;margin-top:12px}
+.supHero .hsub{margin-top:3px;font-size:13.5px}
+.think{margin-top:14px;padding:13px 14px;border-radius:18px;text-align:left;background:var(--paper);border:1px dashed #d6d3ca;min-height:72px}
+.think .tl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--duo)}
+.think .tl svg{width:16px;height:16px}
+.think p{font-size:14px;line-height:1.45;margin-top:4px;font-weight:550}
+.think p::after{content:"";display:inline-block;width:2px;height:15px;background:var(--duo);margin-left:2px;vertical-align:-2px;animation:blink 1s infinite}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hstats div{border:1px solid var(--line);border-radius:16px;padding:10px 6px}
+.hstats b{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em}
+.hstats small{font-size:11px;color:var(--ink3);font-weight:600}
+.supHero .seg{margin:12px 0 0}
+.spw{position:relative}
+.spw>svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sp{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-opacity:.25;transition:stroke-opacity .3s,stroke-width .3s,stroke .3s}
+.sp.hot{stroke:var(--duo);stroke-opacity:1;stroke-width:2.4}
+.trunk{fill:none;stroke:var(--ink);stroke-opacity:.18;stroke-width:1.5;stroke-dasharray:3 5}
+.agr{position:relative;margin-left:40px;display:flex;gap:12px;padding:14px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:box-shadow .3s}
+.agr+.agr{margin-top:10px}
+.agr.flash{animation:agf 1s var(--ease)}
+@keyframes agf{25%{box-shadow:0 0 0 2px var(--duo)}}
+.agi{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;background:color-mix(in srgb,var(--c,#888) 11%,#fff);border:1px solid color-mix(in srgb,var(--c,#888) 18%,#fff)}
+.agi.big{width:60px;height:60px;border-radius:19px}
+.agb{flex:1;min-width:0}
+.agt1{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.agt1 b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agb p{font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.4;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.agb p.typing{animation:rise .5s var(--ease)}
+.agb .pg i{background:var(--c,var(--ink))}
+.agm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:7px;font-weight:600}
+.srow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0;padding-top:0}.srow:last-child{padding-bottom:0}
+.srow>div{flex:1;min-width:0}
+.srow b{display:block;font-size:14px;font-weight:700}
+.srow small{display:block;font-size:12.5px;color:var(--ink3);margin-top:1px}
+.tg{width:50px;height:30px;border-radius:999px;background:#e4e2db;position:relative;transition:background .3s var(--ease);flex-shrink:0;cursor:pointer}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .35s var(--spring)}
+.tg.on{background:var(--ink)}
+.tg.on::after{transform:translateX(20px);box-shadow:inset 0 0 0 7px var(--duo),0 2px 5px rgba(0,0,0,.2)}
+
+/* flows */
+.wfc{display:block;width:100%;text-align:left;background:var(--card);border-radius:24px;padding:16px;border:1px solid var(--line);transition:transform .2s var(--ease)}
+.wfc:active{transform:scale(.98)}
+.wfc+.wfc{margin-top:10px}
+.wfh{display:flex;align-items:flex-start;gap:12px}
+.wfh>div{flex:1;min-width:0}
+.wfh b{display:block;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+.wfh small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink3);margin-top:4px;font-weight:600}
+.wfh small i{width:7px;height:7px;border-radius:50%}
+.strip{display:flex;align-items:center;margin-top:14px;padding:10px;border-radius:18px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.strip span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex-shrink:0}
+.strip em{flex:1;height:0;min-width:5px;border-top:1.5px dashed #c9c6bc}
+.strip .more{font-size:11.5px;font-weight:800;color:var(--ink3);margin-left:8px;flex:0;background:none;border:0;width:auto}
+.wff{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink3);font-weight:600}
+.buildai{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:16px;border-radius:24px;color:#fff;margin-bottom:12px;background:var(--ink)}
+.buildai .bi{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--ink)}
+.buildai b{display:block;font-size:15.5px;font-weight:800}
+.buildai small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:2px}
+
+.canvas{position:relative;padding:8px 16px calc(var(--sb) + 120px);min-height:70vh;background-image:radial-gradient(circle,#d8d5cc 1.1px,transparent 1.4px);background-size:22px 22px}
+.fn{position:relative;display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:22px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 8px 20px -16px rgba(0,0,0,.25);cursor:pointer;transition:box-shadow .3s,transform .2s var(--ease);animation:rise .45s var(--ease) both}
+.fn:active{transform:scale(.98)}
+.fn.k-trigger{border-radius:32px 22px 22px 32px}
+.fn.k-ai{border:1.5px solid var(--ink)}
+.fn.k-if{border-style:dashed;border-color:#c9c6bc}
+.fn .fi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:var(--paper);border:1px solid var(--line)}
+.fn .fb{flex:1;min-width:0}
+.fn .fk{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.fn b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin-top:2px;line-height:1.25}
+.fn .fsub{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;font-weight:550}
+.fn .bolt{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#2b59ff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper);color:#fff}
+.fn .bolt svg{width:12px;height:12px}
+.subs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.subs span{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 4px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--paper);border:1px dashed #c9c6bc;color:var(--ink2);transition:all .3s}
+.subs span i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.subs span i svg{width:14px;height:14px}
+.subs span.on{border-style:solid;border-color:var(--good);background:#e9f6ef}
+.fs{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;color:#fff;border:2px solid var(--paper)}
+.fs svg{width:13px;height:13px}
+.fn.run{box-shadow:0 0 0 2px var(--duo),0 0 0 8px rgba(43,89,255,.12)}
+.fn.run .fs{display:grid;background:#2b59ff}.fn.run .fs svg{animation:spin 1s linear infinite}
+.fn.ok{box-shadow:0 0 0 2px var(--good)}
+.fn.ok .fs{display:grid;background:var(--good)}
+.cn{position:relative;height:44px;display:flex;justify-content:center}
+.cn i{position:absolute;left:50%;top:0;bottom:0;width:0;margin-left:-1px;border-left:2px dashed #c9c6bc}
+.cn i::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:0;background:var(--good);transition:height .45s var(--ease)}
+.cn.on i::after{height:100%}
+.cn .cadd{position:relative;z-index:2;align-self:center;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.cn .cadd svg{width:16px;height:16px}
+.cn .lbl{position:absolute;left:calc(50% + 20px);top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;color:var(--ink3)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lane{position:relative;min-width:0}
+.lane .bl{display:flex;justify-content:center}
+.lane .bl span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.lane .bl.t span{background:#e9f6ef;color:#17804a}
+.lane .bl.f span{background:#fbe9e5;color:#b8341f}
+.lane .fn{padding:11px;gap:9px;border-radius:19px}
+.lane .fn .fi{width:36px;height:36px;border-radius:11px}
+.lane .fn .fi svg{width:22px;height:22px}
+.lane .fn b{font-size:13px}.lane .fn .fsub{font-size:11.5px}.lane .fn .fk{font-size:9.5px}
+.split{height:26px;position:relative}
+.split::before{content:"";position:absolute;left:25%;right:25%;top:12px;height:14px;border:2px dashed #c9c6bc;border-bottom:0;border-radius:12px 12px 0 0}
+.split::after{content:"";position:absolute;left:50%;top:0;height:12px;margin-left:-1px;border-left:2px dashed #c9c6bc}
+.merge{height:26px;position:relative}
+.merge::before{content:"";position:absolute;left:25%;right:25%;top:0;height:14px;border:2px dashed #c9c6bc;border-top:0;border-radius:0 0 12px 12px}
+.merge::after{content:"";position:absolute;left:50%;top:14px;height:12px;margin-left:-1px;border-left:2px dashed #c9c6bc}
+.addend{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:20px;border:2px dashed #c9c6bc;color:var(--ink2);font-size:14px;font-weight:700;margin-top:2px;background:rgba(255,255,255,.6)}
+.addend svg{width:18px;height:18px}
+.dock{animation:rise .5s var(--ease) .15s both;position:absolute;left:14px;right:14px;bottom:calc(var(--sb) + 14px);z-index:20;display:flex;gap:8px;padding:8px;border-radius:26px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.3)}
+.dock .btn{flex:1;height:50px;border-radius:18px}
+.dock .sq{flex:0 0 50px;background:var(--paper);border:1px solid var(--line)}
+
+/* tab bar */
+.tabs{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 10px);height:72px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:0 6px;border-radius:28px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--line);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.28);transition:transform .45s var(--ease),opacity .3s}
+.phone.notabs .tabs{transform:translateY(130%);opacity:0}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);position:relative}
+.tb .ti{position:relative;width:50px;height:34px;border-radius:13px;display:grid;place-items:center;transition:background .35s var(--ease),color .3s}
+.tb .ti svg{width:24px;height:24px}
+.tb small{font-size:11px;font-weight:700;color:var(--ink3);transition:color .25s}
+.tb.on .ti{background:var(--ink);color:#fff}
+.tb.on small{color:var(--ink)}
+.tbb{position:absolute;top:-4px;right:4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--duo);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+
+.isl{position:absolute;top:calc(var(--st) + 8px);left:50%;z-index:150;width:calc(100% - 24px);max-width:400px;display:flex;align-items:center;gap:11px;padding:10px 14px 10px 10px;border-radius:24px;
+  background:var(--ink);color:#fff;box-shadow:0 20px 40px -12px rgba(0,0,0,.4);transform:translate(-50%,-180%) scale(.92);opacity:0;transition:transform .55s var(--spring),opacity .3s}
+.isl.on{transform:translate(-50%,0) scale(1);opacity:1}
+.isl .fic{width:40px;height:40px;border-radius:13px;background:#fff;border:0}
+.isl b{display:block;font-size:13.5px;font-weight:750}
+.isl p{font-size:12.5px;color:rgba(255,255,255,.62);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isl>div{flex:1;min-width:0}
+
+.scrim{position:absolute;inset:0;z-index:90;background:rgba(18,18,18,.32);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.bs{position:absolute;left:0;right:0;bottom:0;z-index:100;max-height:90%;overflow-y:auto;border-radius:30px 30px 0 0;background:var(--paper);padding:8px 18px calc(var(--sb) + 26px);
+  transform:translateY(105%);transition:transform .5s var(--ease);box-shadow:0 -20px 50px -20px rgba(0,0,0,.35);scrollbar-width:none}
+.bs.on{transform:none}
+.bs .hd{width:40px;height:5px;border-radius:3px;background:#d6d3ca;margin:4px auto 16px}
+.bs h3{font-size:22px;font-weight:800;letter-spacing:-.035em}
+.sx{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.sx svg{width:18px;height:18px}
+.sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:22px 2px 9px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:700;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{width:100%;height:48px;border-radius:15px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:16px;outline:none;transition:box-shadow .2s,border-color .2s;-webkit-appearance:none;appearance:none}
+.fld select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 13px center/16px no-repeat;padding-right:38px}
+.fld textarea{height:104px;padding:12px 14px;resize:none;line-height:1.45}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(18,18,18,.08)}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.vars button{height:30px;padding:0 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+pre.out{background:var(--ink);color:#f3efe6;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;padding:13px 14px;border-radius:16px;overflow:auto;white-space:pre-wrap}
+.lib{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:#fff;width:100%;text-align:left;border:1px solid var(--line)}
+.lib+.lib{margin-top:7px}
+.lib b{display:block;font-size:14.5px;font-weight:700}
+.lib small{display:block;font-size:12.5px;color:var(--ink3);margin-top:1px}
+.lib>div{flex:1;min-width:0}
+.search{display:flex;align-items:center;gap:9px;height:48px;padding:0 14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.search svg{width:20px;height:20px}
+.search input{flex:1;border:0;outline:none;background:none;font-size:16px;min-width:0}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;text-align:left;padding:16px;border-radius:24px;background:var(--card);border:1px solid var(--line);animation:rise .45s var(--ease) both;transition:transform .2s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile .fic{width:52px;height:52px;border-radius:17px}
+.tile .fic svg{width:30px;height:30px}
+.tile b{display:block;font-size:15px;font-weight:800;margin-top:16px;letter-spacing:-.025em}
+.tile small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;font-weight:600}
+.tile .cnt{position:absolute;top:14px;right:14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.row:first-child{border-top:0;padding-top:2px}.row:last-child{padding-bottom:2px}
+.row>div{flex:1;min-width:0}
+.row b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink);flex-shrink:0;position:relative;border:1px solid var(--line)}
+.av .src{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;background:#fff}
+.av .src svg{width:15px;height:15px}
+.num{font-weight:800;font-variant-numeric:tabular-nums;font-size:14.5px}
+.qcard{background:var(--card);border-radius:26px;padding:8px;border:1px solid var(--line);transition:all .5s var(--ease)}
+.qcard+.qcard{margin-top:12px}
+.qcard.gone{opacity:0;transform:scale(.92) translateY(10px);filter:blur(6px)}
+.qimg{height:180px;border-radius:20px;background:#e6e3dc center/cover;position:relative}
+.qimg span{position:absolute;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.92)}
+.qimg span svg{width:14px;height:14px}
+.qimg .tl{top:10px;left:10px}.qimg .tr{top:10px;right:10px}
+.qb{padding:13px 8px 6px}
+.qb .pr{font-size:25px;font-weight:800;letter-spacing:-.05em}
+.qb .tt{font-size:14.5px;font-weight:700;margin-top:2px}
+.qb .lc{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink3);margin-top:6px}
+.qb .lc svg{width:16px;height:16px}
+.qb .chks{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:11px 14px;border-radius:22px;font-size:14.5px;line-height:1.42;animation:rise .4s var(--ease)}
+.m.in{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.out{align-self:flex-end;color:#fff;background:var(--duo);border-bottom-right-radius:6px}
+.m.ai{background:var(--ink)}
+.m .tag{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;opacity:.7;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;--duo:#fff}
+.m .tag svg{width:14px;height:14px}
+.m.sys{align-self:center;background:transparent;border:1px dashed #c9c6bc;color:var(--ink2);font-size:12px;font-weight:650;border-radius:999px;padding:6px 12px;max-width:none;text-align:center}
+.comp{animation:rise .5s var(--ease) .15s both;position:absolute;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:center;padding:10px 12px calc(var(--sb) + 10px);background:rgba(245,244,240,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line)}
+.comp input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:#fff;padding:0 16px;font-size:16px;outline:none}
+.cbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.cbtn svg{width:24px;height:24px}
+.cbtn.ai{background:#fff;border:1px solid var(--line)}
+.cbtn.go{background:var(--ink);color:#fff}
+.empty{text-align:center;color:var(--ink3);font-size:14px;padding:26px 10px}
+.bld div{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#17804a;padding:5px 0;animation:rise .4s var(--ease)}
+.bld svg{width:20px;height:20px}
+.credit{text-align:center;font-size:11.5px;color:var(--ink3);margin-top:26px}
+.credit a{color:var(--ink2)}
+
+:root{--paper:#f3f3ee;--line:#e3e2db;--px:'Pixelify Sans',Inter,sans-serif}
+.hero h1,.supHero h2,.kpi b,.qb .pr,.hstats b,.bs h3{font-family:var(--px);font-weight:600;letter-spacing:-.01em}
+.hero h1{font-size:36px;line-height:1.02}.hero.sm h1{font-size:29px}
+.kpi b{font-size:30px}.qb .pr{font-size:27px}.bs h3{font-size:24px}
+.hero .eyebrow,.sec,.fn .fk,.think .tl,.lane .bl span{font-family:var(--px);font-weight:500;letter-spacing:.04em}
+.hero .hl::after{border-radius:0;transform:none;height:12px;bottom:2px}
+.c,.kpi,.apr,.agr,.wfc,.tile,.qcard,.supHero,.lib,.fn{border-radius:14px}
+.fn.k-trigger{border-radius:24px 14px 14px 24px}
+.fic,.agi,.fn .fi,.strip span{border-radius:10px}
+.btn{border-radius:11px}.btn.sm{border-radius:10px}
+.btn.dk{box-shadow:3px 3px 0 var(--duo)}
+.btn.dk:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--duo)}
+.btn.ac{box-shadow:3px 3px 0 var(--ink)}
+.chip{border-radius:6px}
+.seg,.seg button{border-radius:10px}
+.pg{border-radius:3px;height:8px}
+.pg i{border-radius:0;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 8px)!important}
+.agb .pg i{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 8px)!important}
+.mb i{border-radius:2px;background:repeating-linear-gradient(0deg,#dad8d0 0 9px,transparent 9px 11px)}
+.mb i.hi{background:repeating-linear-gradient(0deg,var(--ink) 0 9px,transparent 9px 11px);box-shadow:none;border-top:9px solid var(--duo)}
+.tg{border-radius:9px}.tg::after{border-radius:6px}
+.lp i,.supc b i{border-radius:1px}
+.cnt,.tbb{border-radius:6px}
+.tabs{border-radius:18px}.tb .ti{border-radius:10px}
+.tb.on .ti{background:var(--ink);box-shadow:3px 3px 0 var(--duo)}
+.isl{border-radius:14px}
+.bs{border-radius:20px 20px 0 0}
+.think{border-radius:12px}
+.think p::after{width:8px;height:15px}
+.supc{border-radius:16px}.supc .sic{border-radius:10px}
+.buildai{border-radius:16px}.buildai .bi{border-radius:10px}
+.orb .oc{border-radius:20px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--duo)}
+.av{border-radius:10px}.av .src{border-radius:6px}
+.m{border-radius:14px}.m.in{border-bottom-left-radius:3px}.m.out{border-bottom-right-radius:3px}
+.comp input{border-radius:12px}.cbtn{border-radius:12px}
+.dock{border-radius:18px}.dock .btn{border-radius:12px}
+.gbtn,.avt{border-radius:12px}.brand .lg{border-radius:10px}
+.sx{border-radius:10px}
+.fld input,.fld select,.fld textarea,.search{border-radius:11px}
+.qimg{border-radius:10px}.qimg span{border-radius:6px}
+.jp{border-radius:10px}
+.cn i,.split::before,.split::after,.merge::before,.merge::after,.trunk{border-style:dotted}
+.addend{border-style:dotted;border-radius:14px}
+.hstats div{border-radius:10px}
+.cn .cadd{border-radius:8px}
+.subs span{border-radius:7px}.subs span i{border-radius:4px}
+.blinkpx{animation:blink 1s steps(2) infinite}
+.orb svg.ring{animation:none}.orb svg.ring rect:first-child{animation:dash 1.2s steps(6) infinite}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div id="root"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="isl" id="isl"></div>
+  <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+  <div class="bs" id="bs"></div>
+</div>
+<script>
+const ICONS={"house": "<path fill=\"currentColor\" d=\"M6.855 13.71v-1.52h1.53v-1.52h1.52V9.14h1.52V7.62h1.53V6.1h1.52V4.57h3.05V6.1h1.52v1.52h1.53v1.52h1.52v1.53h1.52v1.52h1.53v1.52h1.52v16.77h1.53V16.76h1.52v-1.52h1.52v-1.53h-1.52v-1.52h-1.52v-1.52h-1.53V9.14h-1.52V7.62h-1.53V6.1h-1.52V4.57h-1.52V3.05h-1.53V1.52h-1.52V0h-3.05v1.52h-1.52v1.53h-1.53v1.52h-1.52V6.1h-1.52v1.52h-1.53v1.52h-1.52v1.53h-1.52v1.52h-1.53v1.52H.765v1.53h1.52v1.52h1.53v13.72h1.52V13.71z\"/><path fill=\"currentColor\" d=\"M26.665 32v-1.52h-6.09V18.29h-1.53v12.19h-6.09V18.29h-1.53v12.19h-6.09V32z\"/><path fill=\"currentColor\" d=\"M22.095 19.81h3.05v3.05h-3.05Zm-4.57-10.67h1.52v3.05h-1.52Zm-3.05-1.52h3.05v1.52h-3.05Zm0 15.24h1.53v1.52h-1.53Zm-1.52-6.1h6.09v1.53h-6.09Zm1.52-4.57h3.05v1.52h-3.05Z\"/><path fill=\"currentColor\" d=\"M12.955 9.14h1.52v3.05h-1.52Zm-6.1 10.67h3.05v3.05h-3.05Z\"/>", "brain-circuit": "<path fill=\"currentColor\" d=\"M28.955 16.76h1.52v7.62h-1.52Zm-1.53-15.24h1.53v6.1h-1.53Z\"/><path fill=\"currentColor\" d=\"M27.425 16.76h1.53v-1.52h-1.53v-1.53h-1.52v15.24h1.52V25.9h1.53v-1.52h-1.53zm-1.52-9.14h1.52v1.52h-1.52Zm0-7.62h1.52v1.52h-1.52Zm-1.53 28.95h1.53v1.53h-1.53Zm0-16.76h1.53v1.52h-1.53Zm-1.52 4.57h1.52v3.05h-1.52Zm0-13.71h1.52v3.04h-1.52ZM7.615 30.48h16.76V32H7.615Zm12.19-15.24h3.05v1.52h-3.05Zm1.53-9.15h1.52v1.53h-1.52Zm0-4.57h1.52v1.53h-1.52Zm-1.53 18.29h3.05v1.52h-3.05Zm-9.14 4.57v1.52h1.52v1.53h1.53v1.52h4.57v-1.52h1.52V25.9h1.53v-1.52zm7.62-7.62h1.52v3.05h-1.52Zm-4.57 6.1h4.57v-1.53h-1.53v-1.52h-1.52v1.52h-1.52zm-1.53-6.1h1.53v3.05h-1.53Zm-3.04 3.05h3.04v1.52h-3.04Zm0-4.57h3.04v1.52h-3.04Z\"/><path fill=\"currentColor\" d=\"M24.375 12.19v-1.52h-7.62V7.62h1.53V6.09h1.52V1.52h-1.52V0h-4.57v1.52h-1.53v4.57h1.53v1.53h1.52v3.05h-7.62v1.52z\"/><path fill=\"currentColor\" d=\"M9.145 6.09h1.52v1.53h-1.52Zm0-4.57h1.52v1.53h-1.52Zm-1.53 15.24h1.53v3.05h-1.53Zm0-13.71h1.53v3.04h-1.53Zm-1.52 25.9h1.52v1.53h-1.52Zm0-16.76h1.52v1.52h-1.52Zm0 1.52h-1.53v1.53h-1.52v1.52h1.52v7.62h-1.52v1.52h1.52v3.05h1.53zm-1.53-6.09h1.53v1.52h-1.53Zm0-7.62h1.53v1.52h-1.53Zm-1.52 1.52h1.52v6.1h-1.52Z\"/><path fill=\"currentColor\" d=\"M1.525 16.76h1.52v7.62h-1.52Z\"/>", "workflow": "<path fill=\"currentColor\" d=\"M30.47 23.615H32v4.57h-1.53Zm-4.57 4.57h4.57v1.53H25.9Zm4.57-4.57v-1.52h-1.52v-4.57h-1.53v4.57H25.9v1.52zm-4.57-7.62h1.52v1.53H25.9Zm-1.52 7.62h1.52v4.57h-1.52Z\"/><path fill=\"currentColor\" d=\"M16.76 14.475v-4.57h1.52v-1.53h-4.57v1.53h1.52v4.57H6.09v1.52h9.14v6.1h-1.52v1.52h4.57v-1.52h-1.52v-6.1h9.14v-1.52zm1.52 9.14h1.52v4.57h-1.52Zm0-19.81h1.52v4.57h-1.52Zm-4.57 24.38h4.57v1.53h-4.57Zm0-25.9h4.57v1.52h-4.57Zm-1.52 21.33h1.52v4.57h-1.52Zm0-19.81h1.52v4.57h-1.52Zm-6.1 19.81h1.52v4.57H6.09Zm-1.52-7.62h1.52v1.53H4.57Zm-3.05 12.19h4.57v1.53H1.52Zm1.52-6.09H1.52v1.52h4.57v-1.52H4.57v-4.57H3.04zM0 23.615h1.52v4.57H0Z\"/>", "inbox": "<path fill=\"currentColor\" d=\"M30.47 18.29h-1.52v-3.05h-1.52v-1.52H25.9V1.53h-1.52v1.52h-1.52v1.53h1.52v9.14h-9.14v-6.1h6.09V6.1H7.62v1.52h6.09v6.1h-1.52v1.52h-1.53v7.62H9.14v1.52h1.52v1.53h10.67v-1.53h-9.14v-7.61h1.52v-1.53H25.9v1.53h1.53v4.57h-4.57v1.52h7.61v1.52h-7.61v1.53h-1.53v1.52H10.66v-1.52H9.14v-1.53H1.52v-1.52h7.62v-1.52H4.57V4.58h1.52V3.05H4.57V1.53H3.05v16.76H1.52v1.52H0v10.67h1.52V32h28.95v-1.52H32V19.81h-1.53z\"/><path fill=\"currentColor\" d=\"M24.38 16.77h1.52v1.52h-1.52Zm-1.52 1.52h1.52v1.52h-1.52Zm-1.53 4.57h1.53v1.52h-1.53Zm-4.57-3.05h6.1v1.53h-6.1Zm4.57-15.23h1.53V6.1h-1.53Zm-6.09 13.71h1.52v1.52h-1.52Zm-1.53-1.52h1.53v1.52h-1.53ZM6.09 4.58h1.53V6.1H6.09ZM4.57 0h19.81v1.53H4.57Z\"/>", "layout-grid": "<path fill=\"currentColor\" d=\"M28.185 10.665h1.53v10.67h-1.53Zm-1.52 10.67h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-3.05 1.52h3.05v1.52h-3.05Zm0 12.19h3.05v1.53h-3.05Zm1.53-13.71v-1.53h-1.53v-1.52h-3.04v1.52h-1.53v1.53h1.53v1.52h3.04v-1.52zm-4.57 3.04h3.04v1.53h-3.04Zm0 12.2h3.04v1.52h-3.04Zm-3.05 4.57v-1.53h3.05v-1.52h-3.05v-10.67h-3.05v1.53h1.52v10.66h-1.52v1.53z\"/><path fill=\"currentColor\" d=\"M17.525 13.715h3.05v1.52h-3.05Zm0-1.53h1.52v-1.52h-1.52v-1.52h-3.05v1.52h-1.52v1.52h1.52v1.53h3.05zm-3.05-9.14v1.53h-1.52v1.52h1.52v1.52h3.05v-1.52h1.52v-1.52h-1.52v-1.53zm-3.05 22.86h3.05v1.52h-3.05Zm0-12.19h3.05v1.52h-3.05Zm-3.04 10.67h3.04v1.52h-3.04Zm3.04-15.24h1.53v-1.53h-1.53v-1.52h-3.04v1.52h-1.53v1.53h1.53v1.52h3.04zm-3.04 3.04h3.04v1.53h-3.04Zm-3.05 10.67h3.05v1.53h-3.05Zm0-12.19h3.05v1.52h-3.05Zm-1.53 10.67h1.53v1.52h-1.53Zm0-12.19h1.53v1.52h-1.53Zm-1.52 1.52h1.52v10.67h-1.52Z\"/>", "bell": "<path fill=\"currentColor\" d=\"M30.47 25.9H32v3.05h-1.53Zm0-22.85H32V6.1h-1.53Zm-1.52 25.9h1.52v1.53h-1.52Zm0-27.43h1.52v1.53h-1.52ZM27.43 25.9h1.52v1.53h-1.52Zm0-6.09h1.52v3.05h-1.52Zm0-15.24h1.52V6.1h-1.52ZM25.9 0h3.05v1.52H25.9Zm0 30.48h3.05V32H25.9Zm0-3.05h1.53v1.52H25.9Zm0-4.57h1.53v1.52H25.9Zm0-4.57h1.53v1.52H25.9Zm0-15.24h1.53v1.52H25.9Zm-3.05 21.33h3.05v1.52h-3.05Zm1.53-13.71h1.52v7.62h-1.52Zm-1.53 10.66h1.53v1.53h-1.53Zm0-13.71h1.53v3.05h-1.53ZM9.14 21.33h3.05v1.53h1.52v1.52h4.57v-1.52h1.53v-1.53h3.04v-1.52H9.14zM21.33 6.1h1.52v1.52h-1.52ZM9.14 25.9h13.71v1.53H9.14Zm9.14-21.33h3.05V6.1h-3.05Zm-4.57-1.52h4.57v1.52h-4.57Zm-3.05 1.52h3.05V6.1h-3.05ZM9.14 6.1h1.52v1.52H9.14ZM6.09 24.38h3.05v1.52H6.09Zm1.53-3.05h1.52v1.53H7.62Zm0-13.71h1.52v3.05H7.62Zm-1.53 3.05h1.53v7.62H6.09ZM4.57 27.43h1.52v1.52H4.57Zm0-4.57h1.52v1.52H4.57Zm0-4.57h1.52v1.52H4.57Zm0-15.24h1.52v1.52H4.57ZM3.05 0h3.04v1.52H3.05Zm0 30.48h3.04V32H3.05Zm0-4.58h1.52v1.53H3.05Zm0-6.09h1.52v3.05H3.05Zm0-15.24h1.52V6.1H3.05ZM1.52 28.95h1.53v1.53H1.52Zm0-27.43h1.53v1.53H1.52ZM0 25.9h1.52v3.05H0ZM0 3.05h1.52V6.1H0Z\"/>", "building-2": "<path fill=\"currentColor\" d=\"M28.949 18.285v-4.57h-1.52v1.52h-3.05v-1.52h-1.52v4.57h-3.05v-1.52h1.52v-1.53h-1.52V12.2h-1.52v3.04h-6.1v-1.52h-1.52v4.57h-1.53V32h1.53V19.805h3.05v3.05h4.57v-3.05h4.57v1.53h4.57v-1.53h3.05V32H32V18.285Zm-10.66 0h-1.53v3.05h-1.52v-3.05h-3.05v-1.52h6.1Zm9.14 0h-1.52v1.52h-1.53v-3.04h3.05Z\"/><path fill=\"currentColor\" d=\"M24.379 24.385h3.05v3.04h-3.05Zm-3.05 4.57h3.05v3.04h-3.05Zm-3.04-4.57h3.04v3.04h-3.04Zm-3.05 4.57h3.05v3.04h-3.05Zm-3.05-4.57h3.05v3.04h-3.05Zm15.24-15.24v3.05h1.52v-3.05h1.53v-1.53h-1.53v-1.52h-1.52v1.52H9.139v-1.52h18.29v-1.52H7.619v-3.05h-1.52v3.05h-1.53v-3.05h1.53v-1.53h-3.05v4.58h-3.05v1.52h1.52v3.05h1.53v-3.05h4.57v3.05z\"/><path fill=\"currentColor\" d=\"M3.049 9.145v22.85h1.52v-21.33h1.53v21.33h1.52V9.145z\"/>", "calendar": "<path fill=\"currentColor\" d=\"M2.29 9.14h27.42v21.34h1.53V4.57h-1.53V3.05h-4.57V6.1h-1.52V3.05H8.38V6.1H6.86V3.05H2.29v1.52H.76v25.91h1.53zm0 21.34h27.42V32H2.29ZM23.62 0h1.52v3.05h-1.52Z\"/><path fill=\"currentColor\" d=\"M17.52 15.24v6.09h4.57v3.05h-4.57v1.52h6.1v-6.09h-4.57v-3.05h4.57v-1.52zm-4.57 0h-1.52v1.52H8.38v1.53h3.05v6.09H8.38v1.52H16v-1.52h-3.05zM6.86 0h1.52v3.05H6.86Z\"/>", "check": "<path fill=\"currentColor\" d=\"M28.955 15.245h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.52h-1.53Zm0-3.05h1.53v1.53h-1.53Zm-1.52 4.57h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.52 12.19h-4.58v1.52h6.1v-6.09h-1.52zm-9.15-7.62h-1.52v-1.52h-1.53v-1.53h-1.52v1.53h-1.52v1.52h1.52v1.52h1.52v1.53h1.53v1.52h1.52v-1.52h1.53v-1.53h1.52v-1.52h1.52v-1.52h1.53v-1.53h1.52v-1.52h-1.52v-1.53h-1.53v1.53h-1.52v1.52h-1.52v1.53h-1.53zm9.15-9.14v4.57h1.52v-6.1h-6.1v1.53zm-6.1 18.28h1.52v1.53h-1.52Zm0-21.33h1.52v1.52h-1.52Zm-1.52 22.86h1.52v1.52h-1.52Zm0-24.38h1.52v1.52h-1.52Zm-1.53 25.9h1.53v1.52h-1.53Zm0-27.43h1.53v1.53h-1.53Zm-1.52 25.91h1.52v1.52h-1.52Zm0-24.38h1.52v1.52h-1.52Zm-1.53 22.85h1.53v1.53h-1.53Zm0-21.33h1.53v1.52h-1.53Zm-4.57 19.81v-4.57h-1.52v6.09h6.09v-1.52z\"/><path fill=\"currentColor\" d=\"M7.615 7.625h4.57v-1.53h-6.09v6.1h1.52zm-3.04 10.66h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.53 4.57h1.53v1.52h-1.53Zm0-3.05h1.53v1.53h-1.53Zm-1.52 1.53h1.52v1.52h-1.52Z\"/>", "circle-check": "<path fill=\"currentColor\" d=\"M28.955 15.245h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.52h-1.53Zm0-3.05h1.53v1.53h-1.53Zm-1.52 4.57h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.52 12.19h-4.58v1.52h6.1v-6.09h-1.52zm-9.15-7.62h-1.52v-1.52h-1.53v-1.53h-1.52v1.53h-1.52v1.52h1.52v1.52h1.52v1.53h1.53v1.52h1.52v-1.52h1.53v-1.53h1.52v-1.52h1.52v-1.52h1.53v-1.53h1.52v-1.52h-1.52v-1.53h-1.53v1.53h-1.52v1.52h-1.52v1.53h-1.53zm9.15-9.14v4.57h1.52v-6.1h-6.1v1.53zm-6.1 18.28h1.52v1.53h-1.52Zm0-21.33h1.52v1.52h-1.52Zm-1.52 22.86h1.52v1.52h-1.52Zm0-24.38h1.52v1.52h-1.52Zm-1.53 25.9h1.53v1.52h-1.53Zm0-27.43h1.53v1.53h-1.53Zm-1.52 25.91h1.52v1.52h-1.52Zm0-24.38h1.52v1.52h-1.52Zm-1.53 22.85h1.53v1.53h-1.53Zm0-21.33h1.53v1.52h-1.53Zm-4.57 19.81v-4.57h-1.52v6.09h6.09v-1.52z\"/><path fill=\"currentColor\" d=\"M7.615 7.625h4.57v-1.53h-6.09v6.1h1.52zm-3.04 10.66h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.53 4.57h1.53v1.52h-1.53Zm0-3.05h1.53v1.53h-1.53Zm-1.52 1.53h1.52v1.52h-1.52Z\"/>", "chevron-right": "<path fill=\"currentColor\" d=\"M30.48 9.14h-1.53V6.09h-1.52V4.57h-1.52V3.05h-3.05V1.52h-3.05V0h-7.62v1.52H9.14v1.53H6.1v1.52H4.57v1.52H3.05v3.05H1.52v3.05H0v7.62h1.52v3.05h1.53v3.04h1.52v1.53H6.1v1.52h3.04v1.53h3.05V32h7.62v-1.52h3.05v-1.53h3.05v-1.52h1.52V25.9h1.52v-3.04h1.53v-3.05H32v-7.62h-1.52Zm-4.57 6.1h-1.53v1.52h-1.52v1.53h-1.53v1.52h-1.52v1.52h-1.52v-3.04h-6.1v1.52h-1.52v1.52h1.52v1.53h1.52v1.52H9.14v-1.52H7.62v-1.53H6.1v-7.62h1.52v-1.52h1.52v-1.52h9.15V7.62h1.52v1.52h1.52v1.53h1.53v1.52h1.52v1.52h1.53Z\"/>", "chevron-left": "<path fill=\"currentColor\" d=\"M30.48 12.19H32v7.62h-1.52Zm-1.53 7.62h1.53v3.05h-1.53Zm0-10.67h1.53v3.05h-1.53Zm-1.52 13.72h1.52v3.04h-1.52Zm0-16.77h1.52v3.05h-1.52ZM25.9 25.9h1.53v1.53H25.9Zm0-21.33h1.53v1.52H25.9Zm-3.04 22.86h3.04v1.52h-3.04Zm1.52-15.24h-1.52v-1.52h-9.15V7.62h-1.52v1.52h-1.52v1.53H9.14v1.52H7.62v1.52H6.09v1.53h1.53v1.52h1.52v1.53h1.53v1.52h1.52v1.52h1.52v-3.04h6.1v1.52h1.52v1.52h-1.52v1.53h-1.52v1.52h3.04v-1.52h3.05v-1.53h1.52v-7.62h-1.52zm-1.52-9.14h3.04v1.52h-3.04Zm-3.05 25.9h3.05v1.53h-3.05Zm0-27.43h3.05v1.53h-3.05Zm-7.62 28.96h7.62V32h-7.62Zm0-30.48h7.62v1.52h-7.62ZM9.14 28.95h3.05v1.53H9.14Zm0-27.43h3.05v1.53H9.14ZM6.09 27.43h3.05v1.52H6.09Zm0-24.38h3.05v1.52H6.09ZM4.57 25.9h1.52v1.53H4.57Zm0-21.33h1.52v1.52H4.57ZM3.05 22.86h1.52v3.04H3.05Zm0-16.77h1.52v3.05H3.05ZM1.52 19.81h1.53v3.05H1.52Zm0-10.67h1.53v3.05H1.52ZM0 12.19h1.52v7.62H0Z\"/>", "play": "<path fill=\"currentColor\" d=\"M29.71 3.05h1.53v25.9h-1.53Zm-1.52 25.9h1.52v1.52h-1.52Zm0-27.43h1.52v1.53h-1.52ZM3.81 30.47h24.38V32H3.81Zm21.33-6.09h1.52v1.52h-1.52Zm-1.52 1.52h1.52v1.53h-1.52Zm0-3.05h1.52v1.53h-1.52ZM9.9 19.81h1.53v-1.53h15.23v-1.52H11.43v-1.52H9.9v1.52H5.33v1.52H9.9zm13.72-7.62h3.04v1.52h-3.04Zm0-3.05h3.04v1.52h-3.04Zm-1.53 18.29h1.53v1.52h-1.53Zm0-6.1h1.53v1.52h-1.53Zm-4.57-9.14h3.05v1.52h-3.05Zm0-3.05h3.05v1.52h-3.05Zm0-3.05h3.05v1.53h-3.05Zm0 16.76H16v-1.52h-1.53v7.62H16v-1.52h1.52V25.9h1.53v-1.52h-1.53zm-6.09-10.66h3.04v1.52h-3.04Zm0-3.05h3.04v1.52h-3.04Zm0-3.05h3.04v1.53h-3.04Zm0-3.04h3.04v1.52h-3.04ZM8.38 27.43H9.9v1.52H8.38Zm0-6.1H9.9v1.52H8.38ZM6.85 25.9h1.53v1.53H6.85Zm0-3.05h1.53v1.53H6.85ZM5.33 12.19h3.05v1.52H5.33Zm0-3.05h3.05v1.52H5.33Zm0 15.24h1.52v1.52H5.33ZM3.81 0h24.38v1.52H3.81ZM2.28 28.95h1.53v1.52H2.28Zm0-27.43h1.53v1.53H2.28ZM.76 3.05h1.52v25.9H.76Z\"/>", "search": "<path fill=\"currentColor\" d=\"M24.38 19.81h-1.53v3.05h-3.04v1.52h-3.05v1.52h4.57v1.53h1.52v1.52h1.53v1.53h1.52V32h1.53v-1.52h1.52v-1.53h1.52v-1.52H32V25.9h-1.53v-1.52h-1.52v-1.52h-1.52v-1.53H25.9v-4.57h-1.52zm1.52-9.14h1.53v6.09H25.9Zm-1.52-3.05h1.52v3.05h-1.52Zm-1.53-3.05h1.53v3.05h-1.53Zm-1.52 7.62h1.52v3.05h-1.52Zm-1.52-3.05h1.52v3.05h-1.52Zm0-6.09h3.04v1.52h-3.04Zm-3.05 4.57h3.05v1.52h-3.05Zm0-6.1h3.05v1.53h-3.05ZM13.71 6.1h3.05v1.52h-3.05Zm-3.05 19.8h6.1v1.53h-6.1Zm0-25.9h6.1v1.52h-6.1ZM7.62 24.38h3.04v1.52H7.62Zm0-22.86h3.04v1.53H7.62ZM4.57 22.86h3.05v1.52H4.57Zm0-19.81h3.05v1.52H4.57ZM3.05 19.81h1.52v3.05H3.05Zm0-15.24h1.52v3.05H3.05ZM1.52 16.76h1.53v3.05H1.52Zm0-9.14h1.53v3.05H1.52ZM0 10.67h1.52v6.09H0Z\"/>", "refresh-cw": "<path fill=\"currentColor\" d=\"M27.43 12.19h1.52v7.62h-1.52Zm-1.52 7.62h1.52v3.05h-1.52Zm0-10.67h1.52v3.05h-1.52Zm1.52-1.52V6.1h1.52V4.57h-7.62v7.62h1.53v-1.52h1.52V9.14h1.53V7.62zm-3.05 15.24h1.53v1.52h-1.53Zm-1.52 1.52h1.52v1.53h-1.52Zm-3.05 1.53h3.05v1.52h-3.05Zm-6.1 1.52h6.1v1.52h-6.1ZM12.19 3.05h6.1v1.52h-6.1ZM9.14 4.57h3.05V6.1H9.14ZM7.62 6.1h1.52v1.52H7.62ZM6.1 7.62h1.52v1.52H6.1ZM4.57 24.38v1.53H3.05v1.52h7.62v-7.62H9.14v1.52H7.62v1.53H6.1v1.52z\"/><path fill=\"currentColor\" d=\"M4.57 19.81H6.1v3.05H4.57Zm0-10.67H6.1v3.05H4.57Zm-1.52 3.05h1.52v7.62H3.05Z\"/>", "trash-2": "<path fill=\"currentColor\" d=\"M25.905 8.38v16.76h1.53V8.38h3.04V6.86h-1.52V5.33h-6.1V2.28h-1.52v3.05h-10.67V2.28h-1.52v3.05h-6.09v1.53h-1.53v1.52h3.05v16.76h1.52V8.38zm-1.52 16.76h1.52v4.57h-1.52Zm-16.76 4.57h16.76v1.53H7.625Z\"/><path fill=\"currentColor\" d=\"M21.335 11.43h1.52v12.19h-1.52Zm-1.52 12.19h1.52v3.04h-1.52Zm-4.57-12.19h1.52v15.23h-1.52ZM10.665.76h10.67v1.52h-10.67Zm0 22.86h1.53v3.04h-1.53Zm-1.52-12.19h1.52v12.19h-1.52Zm-3.05 13.71h1.53v4.57h-1.53Z\"/>", "eye": "<path fill=\"currentColor\" d=\"M29.71 14.475h1.53v3.05h-1.53Zm-1.52 3.05h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-1.52 6.09h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm-3.05 9.15h3.05v1.52h-3.05Zm0-10.67h3.05v1.52h-3.05Zm-3.05 12.19h3.05v1.52h-3.05Zm0-9.14h1.52v6.09h-1.52Zm0-4.57h3.05v1.52h-3.05Zm-1.52 10.66h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm-7.62 12.19h9.14v1.53h-9.14Zm1.52-3.04h6.1v1.52h-6.1Zm4.57-7.62h-3.04v1.52h-1.53v3.05h1.53v1.52h3.04v-1.52h1.53v-3.05h-1.53zm-4.57-3.05h6.1v1.52h-6.1Zm-1.52-3.05h9.14v1.53h-9.14Z\"/><path fill=\"currentColor\" d=\"M11.43 19.045h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm-3.05 10.67h3.05v1.52H8.38Zm1.52-9.14h1.53v6.09H9.9Zm-1.52-4.57h3.05v1.52H8.38Zm-3.05 12.19h3.05v1.52H5.33Zm0-10.67h3.05v1.52H5.33Zm-1.52 9.14h1.52v1.53H3.81Zm0-7.62h1.52v1.53H3.81Zm-1.52 6.1h1.52v1.52H2.29Zm0-4.57h1.52v1.52H2.29Zm-1.53 1.52h1.53v3.05H.76Z\"/>", "headphones": "<path fill=\"currentColor\" d=\"M29.715 12.955h1.52v6.09h-1.52Zm-19.81 0h1.52v-1.53h1.53v-1.52h6.09v1.52h1.53v-1.52h4.57v1.52h1.52v12.19h1.53v-3.04h1.52v-1.53h-1.52v-6.09h1.52v-1.53h-1.52v-6.09h-1.53v1.52h-1.52v-1.52h-3.05v-1.53h-10.67v1.53h-1.52v1.52h-1.52v3.05h-1.53v-4.57h-1.52v4.57h-1.52v1.52h6.09z\"/><path fill=\"currentColor\" d=\"M25.145 23.615h1.52v1.53h-1.52Zm0-19.81h1.52v1.53h-1.52Zm-1.53 16.77h1.53v1.52h-1.53Zm0-4.58h1.53v3.05h-1.53Zm0-13.71h1.53v1.52h-1.53Zm-12.19 22.86V28.2h-3.04v1.52h-3.05v1.52h24.38v-1.52h-3.05V28.2h-3.05v-1.53h1.53v-1.52Zm10.67 4.57h-6.09V28.2h-3.05v-1.53H22.1Zm-3.05-7.62h4.57v1.52h-4.57Zm-1.52-1.52h1.52v1.52h-1.52Zm-1.52-4.58h1.52v3.05h-1.52Zm0-4.57h3.04v1.53h-3.04Zm-4.58 1.53h1.53v6.09h-1.53ZM9.905.765h13.71v1.52H9.905Zm0 22.85h1.52v1.53h-1.52Zm0-4.57h1.52v1.53h-1.52Zm-6.09 1.53v1.52h4.57v1.52h1.52v-3.04zm4.57-18.29h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.53h-1.53Zm-1.52 9.15h1.52v1.52h-1.52Zm-1.52 1.52h1.52v3.05h-1.52Zm-1.53 4.57h1.53v1.53h-1.53Zm0-7.62h1.53v1.53h-1.53Zm-1.52 1.53h1.52v6.09H.765Z\"/>", "history": "<path fill=\"currentColor\" d=\"M30.47 12.19H32v7.62h-1.53Zm-1.52 7.62h1.52v3.05h-1.52Zm0-10.67h1.52v3.05h-1.52Zm-1.52 13.72h1.52v3.04h-1.52Zm0-16.76h1.52v3.04h-1.52ZM25.9 25.9h1.53v1.53H25.9Zm0-21.33h1.53V6.1H25.9Zm-3.05 22.86h3.05v1.52h-3.05Zm0-24.38h3.05v1.52h-3.05Zm-9.14 15.24h1.53v1.52h1.52v-1.52h1.52v-1.53h6.1v-1.52h-6.1v-1.53h-1.52V4.57h-1.52v9.14h-1.53v1.53h-1.52v1.52h1.52zm6.1 10.66h3.04v1.53h-3.04Zm0-27.43h3.04v1.53h-3.04Zm-7.62 28.96h7.62V32h-7.62Zm0-30.48h7.62v1.52h-7.62ZM9.14 28.95h3.05v1.53H9.14Zm0-27.43h3.05v1.53H9.14ZM6.09 27.43h3.05v1.52H6.09Zm0-24.38h3.05v1.52H6.09ZM4.57 25.9h1.52v1.53H4.57Zm0-21.33h1.52V6.1H4.57ZM3.05 22.86h1.52v3.04H3.05Zm0-16.76h1.52v3.04H3.05ZM1.52 19.81h1.53v3.05H1.52Zm0-10.67h1.53v3.05H1.52ZM0 12.19h1.52v7.62H0Z\"/>", "images": "<path fill=\"currentColor\" d=\"M30.48 16.76h-1.53v1.52h1.53v7.62H32V6.09h-1.52z\"/><path fill=\"currentColor\" d=\"M28.95 25.9h1.53v1.53h-1.53Zm0-21.33h1.53v1.52h-1.53Zm-1.52 7.62h1.52v1.52h-1.52ZM13.72 27.43V25.9h-3.05v1.53H3.05v1.52h25.9v-1.52zm12.19-10.67h-1.53v-1.52h-4.57v1.52h-1.52v1.52h-3.05v1.53h3.05v1.52h1.52v1.52h3.05v-1.52h3.05v-1.52h3.04v-1.53h-3.04zm0-3.05h1.52v1.53h-1.52Zm-4.57-3.05h1.52v3.05h-1.52Zm-4.58 12.19h3.05v1.53h-3.05Zm0-9.14h1.53v1.53h-1.53Zm-1.52-1.52h1.52v1.52h-1.52Zm-1.52 12.19h3.04v1.52h-3.04Zm-1.53-7.62h3.05v1.52h-3.05Zm-4.57-1.52h4.57v1.52H7.62Zm-3.05 1.52h3.05v1.52H4.57ZM3.05 3.05h25.9v1.52H3.05Zm0 15.23h1.52v1.53H3.05ZM1.53 25.9h1.52v1.53H1.53Zm0-21.33h1.52v1.52H1.53Zm0 16.76h1.52v-1.52H1.53V6.09H0V25.9h1.53z\"/>", "map-pin": "<path fill=\"currentColor\" d=\"M25.905 7.61h1.52v7.62h-1.52Zm-1.52 7.62h1.52v4.57h-1.52Zm0-10.66h1.52v3.04h-1.52Zm-1.53 15.23h1.53v3.05h-1.53Zm0-16.76h1.53v1.53h-1.53Zm-1.52 19.81h1.52v3.05h-1.52Zm0-10.66h-1.52V9.14h-1.53V7.61h-1.52V6.09h1.52V4.57h-4.57v1.52h-1.52v1.52h-1.53v1.53h-1.52v4.57h1.52v1.52h1.53v1.53h1.52v1.52h4.57v-1.52h1.53v-1.53h1.52v-1.52h1.52V9.14h-1.52zm-1.52 13.71h1.52v1.52h-1.52Z\"/><path fill=\"currentColor\" d=\"M19.815 7.61h1.52v1.53h-1.52Zm0-6.09h3.04v1.52h-3.04Zm-1.53 25.9h1.53v1.53h-1.53Zm0-21.33h1.53v1.52h-1.53Zm-1.52 22.86h1.52v1.52h-1.52Zm-1.53 1.52h1.53V32h-1.53Zm-1.52-1.52h1.52v1.52h-1.52ZM12.195 0h7.62v1.52h-7.62Zm0 27.42h1.52v1.53h-1.52Zm-1.53-1.52h1.53v1.52h-1.53ZM9.145 1.52h3.05v1.52h-3.05Zm0 21.33h1.52v3.05h-1.52Zm-1.53-3.05h1.53v3.05h-1.53Zm0-16.76h1.53v1.53h-1.53Zm-1.52 12.19h1.52v4.57h-1.52Zm0-10.66h1.52v3.04h-1.52Zm-1.52 3.04h1.52v7.62h-1.52Z\"/>", "phone": "<path fill=\"currentColor\" d=\"M30.48 18.29h-9.15v3.04h1.53v1.53h7.62v3.04H32V15.24h-1.52zm-1.53 7.61h1.53v1.53h-1.53Zm0-12.19h1.53v1.53h-1.53Zm-1.52-1.52h1.52v1.52h-1.52Zm0 13.71H25.9v1.53h-1.52v1.52h4.57v-1.52h-1.52zm-3.05-1.52h1.52v1.52h-1.52Zm0-22.86h1.52v1.53h-1.52ZM22.86 25.9h1.52v1.53h-1.52Zm0-22.85h1.52v1.52h-1.52Zm-3.05 25.9h4.57v1.53h-4.57Zm1.52-24.38h1.53V6.1h-1.53ZM10.67 16.76h10.66v1.53H10.67Zm4.57-15.24h1.52V6.1h-1.52Zm-6.1 3.05h1.53V6.1H9.14ZM1.52 18.29v-3.05H0v6.09h1.52v1.53h7.62v-1.53h1.53v-3.04zm6.1-15.24h1.52v1.52H7.62Zm-3.05 7.62h22.86v1.52H4.57Zm1.52-9.15h1.53v1.53H6.09ZM3.05 12.19h1.52v1.52H3.05Z\"/><path fill=\"currentColor\" d=\"M1.52 13.71h1.53v1.53H1.52Z\"/>", "send": "<path fill=\"currentColor\" d=\"M18.29 6.1v1.52h-1.52v3.05h1.52V9.14h1.52V7.62h10.67v1.52h-1.52v1.53h1.52v1.52H32V6.1zm10.67 6.09h1.52v3.05h-1.52Zm-1.53 4.57H15.24v-1.52h-1.52v3.05h15.24v-3.05h-1.53z\"/><path fill=\"currentColor\" d=\"M27.43 10.67h1.53v1.52h-1.53Zm-1.52-7.62h1.52v1.52h-1.52ZM1.53 19.81V3.05H0v21.33h1.53v1.53h7.62v1.52h1.52v-1.52h6.1v1.52h1.52v-1.52h7.62v-1.53h1.52v-4.57zm21.33-7.62h4.57v1.53h-4.57Zm-1.52-1.52h1.52v1.52h-1.52Zm-1.53-1.53h1.53v1.53h-1.53ZM9.15 28.95v-1.52H7.62v3.05h12.19v-3.05h-1.52v1.52z\"/><path fill=\"currentColor\" d=\"M15.24 10.67h1.53v4.57h-1.53Zm-6.09 0h4.57v1.52H9.15Zm-1.53 3.05h4.57v1.52H7.62Zm0-6.1h4.57v1.52H7.62ZM6.1 10.67h1.52v1.52H6.1Zm-1.53 3.05H6.1v1.52H4.57Zm0-6.1H6.1v1.52H4.57Zm-3.04-6.1h24.38v1.53H1.53Z\"/>", "sparkles": "<path fill=\"currentColor\" d=\"M25.905 10.665h4.57v1.52h-4.57Zm1.52 7.62h1.53v1.52h-1.53Zm0-15.24h1.53v1.52h-1.53Zm-1.52 13.71h1.52v1.53h-1.52Zm0-12.19h1.52v1.53h-1.52Zm-1.52 10.67h1.52v1.52h-1.52Zm0-9.14h1.52v1.52h-1.52Zm-7.62 9.14h1.52v1.52h1.53v-1.52h1.52v-1.52h1.52v-3.05h-1.52v-1.52h-3.05v1.52h-1.52v1.52h-1.53v1.53h1.53zm3.05-13.71h1.52v4.57h-1.52Zm-3.05 15.23h1.52v1.53h-1.52Zm-1.53 1.53h1.53v1.52h-1.53Zm0-12.19h1.53v1.52h-1.53Zm-1.52 13.71h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm0-9.15h1.52v1.53h-1.52Zm-1.52 16.77h1.52v1.52h-1.52Zm0-6.1h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 19.81h1.53v1.52h-1.53Zm0-6.1h1.53v1.53h-1.53Zm-1.52 7.62h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.52 7.62h1.52v1.52h-1.52Zm0-6.1h1.52v1.53h-1.52Zm-1.53 7.62h1.53v1.52h-1.53Zm0-6.09h1.53v1.52h-1.53Zm-1.52 1.52h1.52v1.52h-1.52Zm-1.53 6.09h3.05v1.53h-3.05Zm0-4.57h1.53v1.53h-1.53Zm-1.52 1.53h1.52v3.04h-1.52Z\"/>", "trending-up": "<path fill=\"currentColor\" d=\"M30.48 21.34h-1.52v1.52h1.52v1.52H32v-4.57h-1.52zm-1.52 3.04h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-6.1 4.57h6.1v1.52h-6.1Zm0-6.1h6.1v1.53h-6.1Zm0 9.15h6.1v1.52h-6.1Zm-1.52-7.62h1.52v1.52h-1.52Zm-1.53 4.57h-1.52v1.52h1.52v1.53h-1.52v1.52h1.52v1.52h1.53v-7.61h-1.53zm-1.52 6.09h1.52v1.53h-1.52Zm0-9.14h1.52v1.53h-1.52Zm-7.62 10.67h7.62V32h-7.62Zm0-3.05h7.62v1.52h-7.62Zm0-3.05h7.62v1.53h-7.62Zm0-6.09h7.62v1.52h-7.62Zm0-3.05v1.52h3.05v-3.04h-1.53v1.52zm0-3.05h1.52v1.53h-1.52ZM9.15 28.95h1.52v1.53H9.15Z\"/><path fill=\"currentColor\" d=\"M10.67 27.43v-1.52H9.15v-1.53h1.52v-1.52H9.15v-1.52H7.62v7.61h1.53v-1.52zm-1.52-7.62h1.52v1.53H9.15Zm-6.1-3.05h7.62v1.53H3.05Zm25.91-7.62V0h-9.15v1.53h1.53v1.52h1.52v1.52h-1.52V6.1h-3.05V4.57h-1.52V3.05h-1.53V1.53h-3.05v1.52h-1.52v1.52H9.15V6.1H7.62v1.52H6.1v1.52h3.05V7.62h1.52V6.1h1.52V4.57h3.05V6.1h1.53v1.52h1.52v1.52h3.05V7.62h1.52V6.1h3.05v1.52h1.52v1.52zM3.05 10.67h7.62v1.52H3.05Zm0 16.76H6.1v1.52H3.05Zm0-4.57H6.1v1.52H3.05Zm0-3.05H6.1v1.53H3.05Zm-1.52 6.1h1.52v1.52H1.53Zm0-13.72h1.52v1.53H1.53Z\"/><path fill=\"currentColor\" d=\"M1.53 16.76h1.52v-1.52H1.53v-1.52H0v12.19h1.53v-3.05h1.52v-1.52H1.53v-1.53h1.52v-1.52H1.53z\"/>", "triangle-alert": "<path fill=\"currentColor\" d=\"M30.48 27.43H32v3.05h-1.52Zm-1.53-3.05h1.53v3.05h-1.53Zm-27.43 6.1h28.96V32H1.52Zm25.91-9.15h1.52v3.05h-1.52Zm-1.53-3.04h1.53v3.04H25.9Zm-1.52-3.05h1.52v3.05h-1.52Zm-1.52-3.05h1.52v3.05h-1.52Zm-1.53-3.05h1.53v3.05h-1.53Zm-1.52-3.05h1.52v3.05h-1.52Zm-1.52-3.04h1.52v3.04h-1.52Zm0 18.28h-4.58v1.53h-1.52v4.57h1.52v1.52h4.58v-1.52h1.52v-4.57h-1.52zm0-12.19h-4.58v1.53h-1.52v6.09h1.52v3.05h4.58v-3.05h1.52v-6.09h-1.52Zm0 6.1h-1.53v-3.05h-1.52v-1.52h1.52v1.52h1.53ZM16.76 1.52h1.53v1.53h-1.53ZM15.24 0h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.53h-1.53Zm-1.52 1.53h1.52v3.04h-1.52Zm-1.52 3.04h1.52v3.05h-1.52ZM9.14 9.14h1.53v3.05H9.14Zm-1.52 3.05h1.52v3.05H7.62Zm-1.53 3.05h1.53v3.05H6.09Zm-1.52 3.05h1.52v3.04H4.57Zm-1.52 3.04h1.52v3.05H3.05Zm-1.53 3.05h1.53v3.05H1.52ZM0 27.43h1.52v3.05H0Z\"/>", "zap": "<path fill=\"currentColor\" d=\"M29.71 8.38h1.53V9.9h-1.53ZM28.19 9.9h1.52v1.53h-1.52Zm0-3.04h1.52v1.52h-1.52Zm-1.52 1.52h1.52V9.9h-1.52Zm0 19.81v-1.53h1.52v-1.52h-1.52v-1.52h-1.53v1.52h-1.52v1.52h1.52v1.53zm-1.53-15.24h1.53V16h-1.53ZM23.62 16h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 13.71h1.53v1.53h-1.53Zm0-12.19h1.53v1.53h-1.53Zm-1.52 13.72h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.52 13.71h1.52v1.52h-1.52Zm0-12.19h1.52V9.9h-1.52Zm-1.53 21.33h1.53v1.53h-1.53Zm0-7.62h1.53v1.53h-1.53Zm0-12.19v1.53H16v1.52h9.14v-1.52h-6.09V9.9zM16 23.62h1.52v1.52H16Zm9.14-21.34v1.53h1.53V.76H14.48v1.52zM14.48 25.14H16v1.52h-1.52Zm-1.53 1.52h1.53v1.53h-1.53Zm0-24.38h1.53v1.53h-1.53Zm-1.52 25.91h1.52v1.52h-1.52ZM12.95 16H3.81v1.52h7.62v3.05h1.52zM11.43 3.81h1.52v1.52h-1.52ZM9.9 29.71h1.53v1.53H9.9Zm0-9.14h1.53v4.57H9.9Zm0-15.24h1.53v1.53H9.9ZM8.38 25.14H9.9v4.57H8.38Zm0-18.28H9.9v1.52H8.38ZM6.86 8.38h1.52V9.9H6.86ZM5.33 9.9h1.53v1.53H5.33ZM3.81 22.09h1.52v1.53H3.81Zm0-10.66h1.52v1.52H3.81Zm0-10.67v1.52H2.29v1.53h1.52v1.52h1.52V3.81h1.53V2.28H5.33V.76zM2.29 23.62h1.52v1.52H2.29Zm0-3.05h1.52v1.52H2.29Zm0-7.62h1.52V16H2.29ZM.76 22.09h1.53v1.53H.76Z\"/>", "banknote": "<path fill=\"currentColor\" d=\"M30.47 4.575H32v16.76h-1.53ZM0 27.425h32v1.53H0Zm0-3.04h32v1.52H0Zm1.52-3.05h28.95v1.52H1.52Zm25.91-3.05h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 4.57h1.53v4.57H25.9v1.53h3.05v-7.62H25.9zm-1.52 7.62h-4.57v1.52h6.09v-3.04h-1.52zm0-6.1h1.52v1.53h-1.52Zm-4.57-6.09v1.52h4.57v1.53h1.52v-3.05zm3.04 7.62h1.53v1.52h-1.53Zm0-3.05h1.53v1.52h-1.53Zm-1.52 1.52h1.52v1.53h-1.52Zm-3.05 1.53h1.53v3.05h-1.53Zm0-4.57h1.53v1.52h-1.53Zm-1.52 4.57h1.52v-1.53h-1.52v-3.04h1.52v-1.53h-1.52v-1.52h-1.52v1.52h-1.53v1.53h1.53v3.04h-1.53v1.53h1.53v3.05h-1.53v1.52h1.53v1.52h1.52v-1.52h1.52v-1.52h-1.52zm-4.57 1.52h1.52v1.53h-1.52Zm0-6.09h1.52v3.04h-1.52Zm-4.57 9.14v-1.52H6.09v3.04h6.1v-1.52zm1.52-6.1h1.52v1.53H9.14Zm-1.52 1.53h1.52v1.52H7.62Zm0-3.05h1.52v1.52H7.62Zm-1.53 1.52h1.53v1.53H6.09Zm1.53-4.57h4.57v-1.52h-6.1v3.05h1.53zm-3.05 7.62v-4.57h1.52v-1.52H3.04v7.62h3.05v-1.53zm-1.53 3.05h1.53v1.52H3.04Zm0-12.19h1.53v1.52H3.04Zm-1.52-3.05h28.95v1.53H1.52ZM0 4.575h1.52v16.76H0Z\"/>", "briefcase": "<path fill=\"currentColor\" d=\"M29.715 8.38h1.52v6.1h-1.52Zm-1.53-1.52h1.53v1.52h-1.53Zm-1.52 21.33h1.52v1.53h-1.52Zm0-12.19h1.52v12.19h1.53V14.48h-3.05zm-3.05 0h3.05v1.53h-3.05ZM5.335 29.72h21.33v1.52H5.335Zm15.24-12.19h3.04v1.52h-3.04Zm-6.1 3.04v3.05h3.05v-3.05h3.05v-1.52h-3.05v-1.52h-3.05v1.52h-3.05v1.52zM8.375.76h15.24v1.53H8.375Z\"/><path fill=\"currentColor\" d=\"M8.375 17.53h3.05v1.52h-3.05ZM5.335 16h3.04v1.53h-3.04Zm22.85-9.14V5.34h-3.04V2.29h-1.53v3.05H8.375V2.29h-1.52v3.05h-3.05v1.52zM3.805 28.19h1.53v1.53h-1.53Zm0-12.19h1.53v-1.52h-3.05v13.71h1.52zm-1.52-9.14h1.52v1.52h-1.52ZM.765 8.38h1.52v6.1H.765Z\"/>", "chart-column": "<path fill=\"currentColor\" d=\"M27.43 6.09h-4.57V1.52h1.52V0H3.05v32h25.9V4.57h-1.52Zm0 24.39H4.57V1.52h16.76v6.1h6.1Z\"/><path fill=\"currentColor\" d=\"M25.91 3.05h1.52v1.52h-1.52Zm-1.53-1.53h1.53v1.53h-1.53Zm-3.05 21.34h-1.52v-9.15h-3.05v9.15h-1.52v-6.1h-3.05v6.1H7.62v-3.05h1.52v-1.52H7.62v-3.05h1.52v-1.53H7.62v-3.04H6.1v13.71h19.81v-1.52h-1.53v-7.62h-3.05z\"/>", "cloud-rain": "<path fill=\"currentColor\" d=\"M30.47 15.24H32v4.57h-1.53Zm-1.52 4.57h1.52v1.53h-1.52Zm0-7.62h1.52v3.05h-1.52Zm-1.52 6.1h1.52v1.52h-1.52Zm0-9.14h1.52v3.04h-1.52Zm-3.05 7.62h3.05v1.52h-3.05Zm1.52-9.15h1.53v1.53H25.9ZM24.38 6.1h1.52v1.52h-1.52Zm-1.53 12.19h1.53v1.52h-1.53Zm-1.52-6.1h1.52v3.05h-1.52Zm0-7.62h3.05V6.1h-3.05Zm-1.52 15.24h3.04v1.53h-3.04Zm0-10.66h1.52v3.04h-1.52Zm-1.53 9.14h1.53v1.52h-1.53Zm0-10.67h1.53v1.53h-1.53Zm-4.57 9.15v1.52h1.53v12.19h1.52V18.29h1.52v-1.52zm-1.52 13.71h3.05V32h-3.05Zm0-12.19h1.52v1.52h-1.52Zm0-10.67h1.52v1.53h-1.52Zm9.14-3.05V3.05h-4.57V0h-1.52v3.05h-4.58v1.52zM10.66 28.96h1.53v1.52h-1.53Zm0-19.81h1.53v3.04h-1.53ZM9.14 19.81h3.05v1.53H9.14Zm0-7.62h1.52v3.05H9.14ZM7.62 4.57h3.04V6.1H7.62Zm0 13.72h1.52v1.52H7.62Zm-3.05-1.52h3.05v1.52H4.57ZM6.09 6.1h1.53v1.52H6.09ZM4.57 7.62h1.52v1.53H4.57ZM3.05 18.29h1.52v1.52H3.05Zm0-9.14h1.52v3.04H3.05ZM1.52 19.81h1.53v1.53H1.52Zm0-7.62h1.53v3.05H1.52ZM0 15.24h1.52v4.57H0Z\"/>", "clock": "<path fill=\"currentColor\" d=\"M30.47 12.19H32v7.62h-1.53Zm-1.52 7.62h1.52v3.05h-1.52Zm0-10.67h1.52v3.05h-1.52Zm-1.52 13.72h1.52v3.04h-1.52Zm0-16.76h1.52v3.04h-1.52ZM25.9 25.9h1.53v1.53H25.9Zm0-21.33h1.53V6.1H25.9Zm-3.05 22.86h3.05v1.52h-3.05Zm0-24.38h3.05v1.52h-3.05Zm-9.14 15.24h1.53v1.52h1.52v-1.52h1.52v-1.53h6.1v-1.52h-6.1v-1.53h-1.52V4.57h-1.52v9.14h-1.53v1.53h-1.52v1.52h1.52zm6.1 10.66h3.04v1.53h-3.04Zm0-27.43h3.04v1.53h-3.04Zm-7.62 28.96h7.62V32h-7.62Zm0-30.48h7.62v1.52h-7.62ZM9.14 28.95h3.05v1.53H9.14Zm0-27.43h3.05v1.53H9.14ZM6.09 27.43h3.05v1.52H6.09Zm0-24.38h3.05v1.52H6.09ZM4.57 25.9h1.52v1.53H4.57Zm0-21.33h1.52V6.1H4.57ZM3.05 22.86h1.52v3.04H3.05Zm0-16.76h1.52v3.04H3.05ZM1.52 19.81h1.53v3.05H1.52Zm0-10.67h1.53v3.05H1.52ZM0 12.19h1.52v7.62H0Z\"/>", "credit-card": "<path fill=\"currentColor\" d=\"M16.765 22.85v-1.52h10.67v-1.52H4.575v1.52h10.67v1.52H1.525V32h28.95v-9.15Zm12.19 7.62h-25.9v-6.09h25.9Zm-1.52-28.95h1.52v18.29h-1.52Zm-3.05 9.14h1.52v3.05h-1.52Zm0-4.57h1.52v1.53h-1.52Z\"/><path fill=\"currentColor\" d=\"M6.095 27.42h19.81v1.53H6.095Zm16.77-22.85V3.04h-1.53v1.53h-1.52v1.52h1.52v3.05h-1.52v1.52h1.52v3.05h-1.52v1.52h1.52v1.53h1.53v-1.53h1.52v-1.52h-1.52v-3.05h1.52V9.14h-1.52V6.09h1.52V4.57z\"/><path fill=\"currentColor\" d=\"M18.285 12.19h1.53v1.52h-1.53Zm0-6.1h1.53v3.05h-1.53Zm-3.04 9.14h1.52v1.53h-1.52Zm0-3.04h1.52v1.52h-1.52Zm-4.58 3.04h3.05v1.53h-3.05Zm0-3.04h3.05v1.52h-3.05Zm-4.57 3.04h3.05v1.53h-3.05Zm0-3.04h3.05v1.52h-3.05Zm.005-1.53h10.67V3.04H6.1Zm6.1-6.09h1.52v1.52H12.2Zm-3.05 0h1.52v1.52H9.145Zm0 3.05h4.57v1.52H9.145ZM4.575 0h22.86v1.52H4.575Zm-1.52 1.52h1.52v18.29h-1.52Z\"/>", "database": "<path fill=\"currentColor\" d=\"M28.19 27.43h1.53v-1.52h1.52V6.1h-1.52v1.52h-1.53v1.52h-4.57v1.53H8.38v1.52H22.1v7.62h1.52v-1.52h4.57v-1.53h1.53v1.53h-1.53v1.52h-4.57v1.52H22.1v7.62H8.38v1.53h15.24v-1.53h4.57zM26.67 4.57h3.05V6.1h-3.05ZM22.1 3.05h4.57v1.52H22.1Z\"/><path fill=\"currentColor\" d=\"M8.38 19.81H22.1v1.52H8.38Zm1.53 4.57h4.57v1.53H9.91Zm0-9.14h4.57v1.52H9.91Zm0-13.72H22.1v1.53H9.91Zm-6.1 25.91h4.57v1.52H3.81Zm0-9.14h4.57v1.52H3.81Zm0-9.15h4.57v1.53H3.81Zm1.52-6.09h4.58v1.52H5.33ZM3.81 21.33h3.05v3.05H3.81Zm0-9.14h3.05v3.05H3.81ZM2.29 4.57h3.04V6.1H2.29Zm0 21.34h1.52v1.52H2.29Zm0-7.62h1.52v-1.53H2.29V9.14h1.52V7.62H2.29V6.1H.76v19.81h1.53z\"/>", "file-check": "<path fill=\"currentColor\" d=\"M27.432 4.575h1.52v25.9h-1.52Zm-1.53-1.53h1.53v1.53h-1.53Zm-1.52-1.52h1.52v1.52h-1.52Zm1.518 6.09h-1.52V6.1h-1.52V4.575h-1.53v-1.53H3.052V32H25.9Zm-1.52 22.86H4.572v-25.9h13.71v6.09h6.1ZM4.572-.005h19.81v1.53H4.572Z\"/><path fill=\"currentColor\" d=\"M7.622 25.905h13.71v1.52H7.622Zm0-6.1h13.71v1.53H7.622Zm0-6.09h13.71v1.52H7.622Zm0-6.1h6.09v1.53h-6.09Z\"/>", "file-text": "<path fill=\"currentColor\" d=\"M28.2 30.48V18.29h3.04V3.05H28.2V1.52h-1.53v28.96Zm0-25.91h1.52v3.05H28.2Zm0 4.57h1.52v3.05H28.2Zm0 4.58h1.52v3.04H28.2ZM3.815 30.48h22.85V32H3.815Zm18.28-6.1h1.53v1.53h-1.53Zm-3.05 3.05h4.58v1.52h-4.58ZM22.1 16.76v-1.52h1.53V7.62H22.1V6.1H9.9v1.52H8.385v7.62H9.9v1.52ZM11.435 9.14h9.14v1.53h-9.14Zm0 3.05h9.14v1.53h-9.14Zm7.61 12.19h1.53v1.53h-1.53ZM3.815 0h22.85v1.52H3.815Zm1.52 27.43v-1.52h-1.52v-4.58h1.52v-1.52h-1.52v-3.05h1.52v-1.52h-1.52v-3.05h1.52v-1.52h-1.52V6.1h1.52V4.57h-1.52V1.52h-1.53v3.05H.765V6.1h1.52v4.57H.765v1.52h1.52v3.05H.765v1.52h1.52v3.05H.765v1.52h1.52v4.58H.765v1.52h1.52v3.05h1.53v-3.05z\"/>", "globe": "<path fill=\"currentColor\" d=\"M30.47 9.14h-1.52v1.53H25.9V9.14h-1.52v1.53H7.62V9.14H6.09v1.53H3.05V9.14H1.52v3.05H0v7.62h1.52v3.05h1.53v-1.53h3.04v1.53h1.53v-1.53h16.76v1.53h1.52v-1.53h3.05v1.53h1.52v-3.05H32v-7.62h-1.53Zm-19.81 9.14H9.14v1.53H7.62v-1.53H6.09v1.53H4.57v-1.53H3.05v-4.57h1.52v4.57h1.52v-3.04h1.53v3.04h1.52v-4.57h1.52Zm9.15 0h-1.53v1.53h-1.52v-1.53h-1.52v1.53h-1.53v-1.53h-1.52v-4.57h1.52v4.57h1.53v-3.04h1.52v3.04h1.52v-4.57h1.53Zm9.14 0h-1.52v1.53H25.9v-1.53h-1.52v1.53h-1.53v-1.53h-1.52v-4.57h1.52v4.57h1.53v-3.04h1.52v3.04h1.53v-4.57h1.52Z\"/><path fill=\"currentColor\" d=\"M27.43 22.86h1.52v3.04h-1.52Zm0-16.77h1.52v3.05h-1.52ZM25.9 25.9h1.53v1.53H25.9Zm0-21.33h1.53v1.52H25.9Zm0 3.05V6.09h-4.57V4.57h-1.52v3.05h3.04v1.52h1.53V7.62zm-3.05 19.81h3.05v1.52h-3.05Z\"/><path fill=\"currentColor\" d=\"M22.85 24.38h-3.04v3.05h1.52V25.9h4.57v-1.52h-1.52v-1.52h-1.53zm0-21.33h3.05v1.52h-3.05Zm-3.04 25.9h3.04v1.53h-3.04Zm0-27.43h3.04v1.53h-3.04Zm-1.53 25.91h1.53v1.52h-1.53Zm0-24.38h1.53v1.52h-1.53Zm0 25.9h-1.52v1.53h-1.52v-1.53h-1.53v1.53h-1.52V32h7.62v-1.52h-1.53zM12.19 7.62h7.62v1.52h-7.62Zm0 15.24h7.62v1.52h-7.62Zm1.52-19.81h1.53V1.52h1.52v1.53h1.52V1.52h1.53V0h-7.62v1.52h1.52zm-1.52 24.38h1.52v1.52h-1.52Zm0-24.38h1.52v1.52h-1.52Zm-3.05 25.9h3.05v1.53H9.14Zm0-27.43h3.05v1.53H9.14ZM6.09 27.43h3.05v1.52H6.09Z\"/><path fill=\"currentColor\" d=\"M9.14 7.62h3.05V4.57h-1.53v1.52H6.09v1.53h1.53v1.52h1.52zM6.09 3.05h3.05v1.52H6.09Zm0 21.33v1.52h4.57v1.53h1.53v-3.05H9.14v-1.52H7.62v1.52zM4.57 25.9h1.52v1.53H4.57Zm0-21.33h1.52v1.52H4.57ZM3.05 22.86h1.52v3.04H3.05Zm0-16.77h1.52v3.05H3.05Z\"/>", "hammer": "<path fill=\"currentColor\" d=\"M30.48 11.43H32v1.52h-1.52Zm-1.53 1.52h1.53v1.53h-1.53Zm0-3.04h1.53v1.52h-1.53Zm-1.52 4.57h1.52V16h-1.52Zm0-6.1h1.52v1.53h-1.52ZM25.91 16h1.52v1.52h-1.52Zm0-6.09h1.52v1.52h-1.52Zm0-3.05h1.52v1.52h-1.52Zm-1.53 10.66h1.53v1.53h-1.53Zm0-6.09h1.53v1.52h-1.53Zm0-6.1h1.53v1.53h-1.53ZM22.86 16h1.52v1.52h-1.52Zm0-3.05h1.52v1.53h-1.52Zm0-9.14h1.52v1.52h-1.52Zm-1.52 10.67h1.52V16h-1.52ZM19.81 2.29h3.05v1.52h-3.05Zm0 10.66v-1.52h-1.52V9.91h-1.53v1.52h-1.52v1.52h1.52v1.53h-1.52V16h-1.52v1.52h-1.53V16h-1.52v1.52H9.15v1.53H7.62v1.52H6.1v1.53H4.57v1.52H3.05v1.52H1.53v1.53H0v3.05h1.53v1.52h3.04v-1.52H6.1v-1.53h1.52v-1.52h1.53v-1.53h1.52v-1.52h1.52V22.1h1.53v-1.53h1.52v-1.52h1.52v-1.53h1.53V16h1.52v-1.52h1.53v-1.53zm-3.05-9.14h3.05v1.52h-3.05Zm-1.52 4.57h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Z\"/><path fill=\"currentColor\" d=\"M13.72 12.95h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm0-6.1h1.52v1.53h-1.52Zm-1.53 13.72h1.53V16h-1.53Zm0-9.15h1.53v1.53h-1.53Zm0-3.04h1.53v1.52h-1.53Zm-1.52 1.52h1.52v1.52h-1.52Z\"/>", "hard-hat": "<path fill=\"currentColor\" d=\"M30.48 25.9h-1.53v1.53H32v-6.1h-1.52zm-1.53-6.09h1.53v1.52h-1.53Zm-1.52 4.57h1.52v1.52h-1.52Zm-4.57-1.52v4.57h1.52v1.52h1.53v1.53h-4.57V32h6.09v-4.57h-1.52v-3.05h1.52v-1.52zm-3.05 6.09h1.53v1.53h-1.53Zm0-9.14h1.53v1.52h-1.53Zm-1.52 3.05h1.52v6.09h-1.52Zm0-4.58h1.52v1.53h-1.52Zm-1.53 3.05h1.53v1.53h-1.53Zm0-4.57h1.53v1.52h-1.53Zm-1.52 3.05h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-1.52 3.04h1.52v1.53h-1.52Zm0-4.57h1.52v1.53h-1.52Zm-1.53 3.05h1.53v1.52h-1.53Zm0-4.57h1.53v1.52h-1.53Zm-1.52 3.05h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-1.52 3.04h1.52v1.53H9.15Zm-6.1-1.52h6.1v1.52h-6.1ZM6.1 3.05h1.52v1.52H6.1Z\"/><path fill=\"currentColor\" d=\"M10.67 1.52v1.53h1.52v6.09h1.53v1.53h1.52v1.52h1.52v1.52h1.53v1.53h1.52v1.52h1.53v1.52h1.52v1.53h6.09v-1.53h-4.57v-1.52h-1.52v-1.52h-1.52v-1.53h-1.53v-1.52h-1.52v-1.52h-1.53V9.14h-1.52V3.05h-1.52V1.52h-1.53V0H4.57v3.05H6.1V1.52zm-9.14 9.15h1.52v1.52H1.53Z\"/><path fill=\"currentColor\" d=\"M1.53 6.09h1.52v1.53h1.52v1.52h4.58V4.57H7.62v3.05H6.1V6.09H4.57V4.57H0v6.1h1.53z\"/>", "hourglass": "<path fill=\"currentColor\" d=\"M19.81 26.67v1.52h3.04v1.53H9.14v-1.53h3.05v-1.52H9.14v-3.05H7.62v6.1H4.57v1.52h22.86v-1.52h-3.05v-6.1h-1.53v3.05z\"/><path fill=\"currentColor\" d=\"M21.33 20.57h1.52v3.05h-1.52Zm0-12.19h1.52v3.05h-1.52Zm-1.52 10.67h1.52v1.52h-1.52Zm-1.53-1.52h1.53v1.52h-1.53Zm-1.52 7.61h3.05v1.53h-3.05Z\"/><path fill=\"currentColor\" d=\"M19.81 14.48v-1.53h1.52v-1.52H10.66v1.52h1.53v1.53h1.52v3.05h1.53v7.61h1.52v-7.61h1.52v-3.05zm-7.62 10.66h3.05v1.53h-3.05Z\"/><path fill=\"currentColor\" d=\"M12.19 17.53h1.52v1.52h-1.52Zm-1.53 1.52h1.53v1.52h-1.53Zm-1.52 1.52h1.52v3.05H9.14Zm0-12.19h1.52v3.05H9.14Zm0-6.09h13.71v6.09h1.53V2.29h3.05V.76H4.57v1.53h3.05v6.09h1.52z\"/>", "layers": "<path fill=\"currentColor\" d=\"M29.715 8.38h1.52V9.9h-1.52Zm-3.05 1.52h3.05v1.53h-3.05Zm0-3.04h3.05v1.52h-3.05Zm-3.05 16.76v1.52h-3.04v1.53h-3.05v1.52h-3.05v-1.52h-3.05v-1.53h-3.04v-1.52h-3.05v-1.53H.765v1.53h1.52v1.52h3.05v1.53h3.05v1.52h3.04v1.52h3.05v1.53h3.05v-1.53h3.05v-1.52h3.04v-1.52h3.05v-1.53h3.05v-1.52h1.52v-1.53h-4.57v1.53z\"/><path fill=\"currentColor\" d=\"M23.615 19.05v1.52h-3.04v1.52h-3.05v1.53h-3.05v-1.53h-3.05v-1.52h-3.04v-1.52h-3.05v-1.53H.765v1.53h1.52v1.52h3.05v1.52h3.05v1.53h3.04v1.52h3.05v1.53h3.05v-1.53h3.05v-1.52h3.04v-1.53h3.05v-1.52h3.05v-1.52h1.52v-1.53h-4.57v1.53z\"/><path fill=\"currentColor\" d=\"M23.615 14.48V16h-3.04v1.52h-3.05v1.53h-3.05v-1.53h-3.05V16h-3.04v-1.52h-3.05v-1.53H.765v1.53h1.52V16h3.05v1.52h3.05v1.53h3.04v1.52h3.05v1.52h3.05v-1.52h3.05v-1.52h3.04v-1.53h3.05V16h3.05v-1.52h1.52v-1.53h-4.57v1.53zm0-3.05h3.05v1.52h-3.05Zm0-6.1h3.05v1.53h-3.05Z\"/><path fill=\"currentColor\" d=\"M20.575 12.95h3.04v1.53h-3.04Zm0-9.14h3.04v1.52h-3.04Zm-3.05 10.67h3.05V16h-3.05Zm0-12.19h3.05v1.52h-3.05ZM14.475 16h3.05v1.52h-3.05Zm0-15.24h3.05v1.53h-3.05Zm-3.05 13.72h3.05V16h-3.05Zm0-12.19h3.05v1.52h-3.05Zm-3.04 10.66h3.04v1.53h-3.04Zm0-9.14h3.04v1.52h-3.04Zm-3.05 7.62h3.05v1.52h-3.05Zm0-6.1h3.05v1.53h-3.05ZM2.285 9.9h3.05v1.53h-3.05Zm0-3.04h3.05v1.52h-3.05ZM.765 8.38h1.52V9.9H.765Z\"/>", "list-checks": "<path fill=\"currentColor\" d=\"M29.72 23.62h1.52v3.05h-1.52Zm0-9.15h1.52v3.05h-1.52Zm0-9.14h1.52v3.05h-1.52ZM11.43 26.67h18.29v1.52H11.43Zm0-9.15h18.29v1.53H11.43Zm0-9.14h18.29V9.9H11.43Zm0 13.71h18.29v1.53H11.43Zm0-9.14h18.29v1.52H11.43Zm0-9.14h18.29v1.52H11.43ZM9.91 23.62h1.52v3.05H9.91Zm0-9.15h1.52v3.05H9.91Zm0-9.14h1.52v3.05H9.91ZM.76 26.67h1.53v1.52h3.05v-1.52h1.52v-3.05H5.34v-1.53H2.29v1.53H.76zm0-9.15h1.53v1.53h3.05v-1.53h1.52v-3.05H5.34v-1.52H2.29v1.52H.76zM2.29 5.33H.76v3.05h1.53V9.9h3.05V8.38h1.52V5.33H5.34V3.81H2.29z\"/>", "mail": "<path fill=\"currentColor\" d=\"M30.47 9.145h-1.52v1.53h1.52v1.52h-1.52v1.52h1.52v1.53h-1.52v1.52h1.52v1.52h-1.52v1.53h1.52v1.52h-1.52v1.53h1.52v1.52H32V7.625h-1.53zm-3.04 13.72H25.9v1.52h-1.52v-1.52h-1.52v1.52h-1.53v-1.52h-1.52v1.52h-1.53v-1.52h-1.52v1.52h-1.52v-1.52h-1.53v1.52h-1.52v-1.52h-1.53v1.52H9.14v-1.52H7.62v1.52H6.09v-1.52H4.57v1.52H1.52v1.52h28.95v-1.52h-3.04zm-1.53-12.19h-3.04v1.52h-1.53v3.05h1.53v1.52h3.04v-1.52h1.53v-3.05H25.9zm-21.33 9.14h9.14v1.52H4.57Zm0-3.05h6.09v1.52H4.57Zm0-7.62h1.52v-1.52h1.53v1.52h1.52v-1.52h1.52v1.52h1.53v-1.52h1.52v1.52h1.53v-1.52h1.52v1.52h1.52v-1.52h1.53v1.52h1.52v-1.52h1.53v1.52h1.52v-1.52h1.52v1.52h1.53v-1.52h3.04v-1.53H1.52v1.53h3.05z\"/><path fill=\"currentColor\" d=\"M3.05 22.865v-1.53H1.52v-1.52h1.53v-1.53H1.52v-1.52h1.53v-1.52H1.52v-1.53h1.53v-1.52H1.52v-1.52h1.53v-1.53H1.52v-1.52H0v16.76h1.52v-1.52z\"/>", "merge": "<path fill=\"currentColor\" d=\"M30.47 22.86H32v6.09h-1.53Zm-1.52 6.09h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm-6.1 9.15h6.1V32h-6.1Zm6.1-9.15v-1.52h-4.57v-1.52h-1.53v3.04zm-7.62 7.62h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm0-6.09h1.52v3.05h-1.52Zm0 7.62H19.8v3.04h-7.61v-3.04h-1.53v6.09h1.53v-1.52h7.61v1.52h1.53zM19.8 12.19h1.53v3.05H19.8Zm0-9.14h1.53v6.09H19.8Zm-1.52-1.53h1.52v1.53h-1.52ZM12.19 0h6.09v1.52h-6.09Zm7.61 12.19V9.14h-1.52v1.53h-6.09V9.14h-1.53v3.05zM10.66 1.52h1.53v1.53h-1.53ZM9.14 28.95h1.52v1.53H9.14Zm0-7.62h1.52v1.53H9.14Zm0-9.14h1.52v3.05H9.14Zm0-9.14h1.52v6.09H9.14ZM7.61 15.24h1.53v3.05H7.61ZM3.04 30.48h6.1V32h-6.1Zm6.1-9.15v-1.52H7.61v-1.52H6.09v1.52H3.04v1.52zm-7.62 7.62h1.52v1.53H1.52Zm0-7.62h1.52v1.53H1.52ZM0 22.86h1.52v6.09H0Z\"/>", "message-circle": "<path fill=\"currentColor\" d=\"M29.715 8.38h1.52v12.19h-1.52Zm-1.52 12.19h1.52v1.52h-1.52Zm0-13.71h1.52v1.52h-1.52Zm-1.53 15.23h1.53v1.53h-1.53Zm0-16.76h1.53v1.53h-1.53Zm-1.52 18.29h1.52v1.52h-1.52Zm0-19.81h1.52v1.52h-1.52Zm-1.53 21.33h1.53v1.52h-1.53Zm-1.52-12.19h3.05V16h-3.05Zm0-10.67h3.05v1.53h-3.05Zm-1.52 24.38h3.04v1.53h-3.04Zm-3.05 1.53h3.05v1.52h-3.05Z\"/><path fill=\"currentColor\" d=\"M6.855 29.71v-1.52h-1.52v1.52h-1.52v1.53h13.71v-1.53zm7.62-16.76h3.05V16h-3.05ZM11.425.76h10.67v1.52h-10.67Z\"/><path fill=\"currentColor\" d=\"M8.385 2.28h3.04v1.53h-3.04Zm0 24.38h1.52v-1.52h-3.05v3.05h1.53zm-1.53-13.71h3.05V16h-3.05Zm-1.52-9.14h3.05v1.52h-3.05Zm0 19.81h1.52v1.52h-1.52Zm-1.52-1.53h1.52v1.53h-1.52Zm0-16.76h1.52v1.53h-1.52Zm-1.53 15.24h1.53v1.52h-1.53Zm0-13.71h1.53v1.52h-1.53ZM.765 8.38h1.52v12.19H.765Z\"/>", "phone-missed": "<path fill=\"currentColor\" d=\"M30.48 3.05H32v25.9h-1.52Zm-1.53 25.9h1.53v1.52h-1.53Zm-1.52-9.14h1.52v4.57h-1.52ZM3.05 30.47h25.9V32H3.05ZM25.9 18.28h1.53v1.53H25.9Zm-1.52 3.05h1.52v3.05h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-1.52 3.05h1.52v1.52h-1.52Zm-1.53-4.57h3.05v1.52h-3.05Zm0 7.61h1.53v1.53h-1.53Zm-1.52-4.57h3.05v1.53h-3.05Zm0 3.05h1.52v1.52h-1.52Zm-3.05-1.52h1.52v6.09h-1.52Zm0-13.72h1.52v4.57h-1.52ZM15.24 25.9h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm0-13.71h1.52v1.52h-1.52Zm-3.05 7.62h3.05v1.52h-3.05ZM9.14 27.43h6.1v1.52h-6.1Zm3.05-1.53h1.52v-1.52h1.53v-3.05h-3.05zm1.52-19.81h-1.52v4.57h3.05V7.62h-1.53zm-3.04 7.62h1.52v3.05h-1.52ZM9.14 3.05h6.1v1.52h-6.1ZM7.62 25.9h1.52v1.53H7.62Zm0-21.33h1.52v1.52H7.62ZM6.09 6.09h1.53v3.05H6.09ZM4.57 9.14h1.52v13.71H4.57Z\"/><path fill=\"currentColor\" d=\"M4.57 28.95v-1.52h1.52V25.9h1.53v-1.52h1.52v-1.53h1.53v-1.52h1.52v-1.52h1.52v-1.53h1.53v-1.52h1.52v-1.52h1.52v-1.53h1.53v-1.52h1.52v-1.53h1.53V9.14h1.52V7.62h1.52V6.09h1.53V4.57h1.52V3.05h1.53V1.52h-1.53V0H3.05v1.52h24.38v1.53H25.9v1.52h-1.52v1.52h-1.52v1.53h-1.53v1.52h-1.52v1.52h-1.53v1.53h-1.52v1.52h-1.52v1.53h-1.53v1.52h-1.52v1.52h-1.52v1.53H9.14v1.52H7.62v1.52H6.09v1.53H4.57v1.52H3.05v1.53H1.52V3.05H0v25.9h1.52v1.52h1.53v-1.52z\"/><path fill=\"currentColor\" d=\"M1.52 1.52h1.53v1.53H1.52Z\"/>", "receipt": "<path fill=\"currentColor\" d=\"M30.475 32V0h-3.05v1.53h1.52v28.95h-1.52V32zm-4.57-3.04h1.52v1.52h-1.52Zm0-27.43h1.52v1.52h-1.52Zm-1.53 25.9h1.53v1.53h-1.53Zm0-9.14h1.53v3.05h-1.53Zm0-4.57h1.53v1.52h-1.53Zm0-10.67h1.53v1.52h-1.53Zm-1.52 25.91h1.52v1.52h-1.52Zm0-16.77v-1.52h-1.52v1.52h-1.53v1.53h1.53v3.04h-1.53v1.53h1.53v3.05h-1.53v1.52h1.53v1.52h1.52v-1.52h1.52v-1.52h-1.52v-3.05h1.52v-1.53h-1.52v-3.04h1.52v-1.53zm0-10.66h1.52v1.52h-1.52Zm-1.52 28.95h1.52V32h-1.52Zm0-30.48h1.52v1.53h-1.52Zm-1.53 28.96h1.53v1.52h-1.53Zm0-27.43h1.53v1.52h-1.53Zm-1.52 25.9h1.52v1.53h-1.52Zm0-7.62h1.52v1.53h-1.52Zm0-6.09h1.52v3.04h-1.52Zm0-10.67h1.52v1.52h-1.52Zm-1.53 25.91h1.53v1.52h-1.53Zm0-27.43h1.53v1.52h-1.53Zm-1.52 28.95h1.52V32h-1.52Zm0-30.48h1.52v1.53h-1.52Zm-1.52 28.96h1.52v1.52h-1.52Zm0-27.43h1.52v1.52h-1.52Zm-1.53 25.9h1.53v1.53h-1.53Zm-1.52-4.57h4.57v1.52h-4.57Zm0-4.57h4.57v1.52h-4.57Zm0-4.57h4.57v1.52h-4.57Zm0-4.57h4.57v1.52h-4.57Zm1.52-6.1h1.53v1.52h-1.53Zm-1.52 25.91h1.52v1.52h-1.52Zm0-27.43h1.52v1.52h-1.52Zm-1.52 28.95h1.52V32h-1.52Zm0-30.48h1.52v1.53h-1.52Zm-1.53 28.96h1.53v1.52h-1.53Zm0-27.43h1.53v1.52h-1.53Zm-1.52 25.9h1.52v1.53h-1.52Zm0-6.09h3.05v3.04h-3.05Zm0-4.58h3.05v3.05h-3.05Zm0-4.57h3.05v3.05h-3.05Zm0-4.57h3.05v3.05h-3.05Zm0-4.57h1.52v1.52h-1.52Zm-1.53 25.91h1.53v1.52h-1.53Zm0-27.43h1.53v1.52h-1.53Zm-1.52 0h1.52V0h-3.04v32h3.04v-1.52h-1.52z\"/>", "repeat": "<path fill=\"currentColor\" d=\"M28.195 7.62h1.52v16.76h-1.52Zm-1.53 16.76h1.53v1.52h-1.53Zm0-18.29h1.53v1.53h-1.53Zm-6.09-1.52h6.09v1.52h-6.09Zm0 21.33v-4.57h-1.53v1.53h-1.52v1.52h-1.52v1.52h-1.53v1.53h1.53v1.52h1.52v1.53h1.52V32h1.53v-4.57h6.09V25.9zm-6.1-18.28h1.53V6.09h1.52V4.57h-1.52V3.05h-1.53V1.52h-1.52V0h-1.52v4.57h-6.1v1.52h6.1v4.58h1.52V9.14h1.52zM5.335 25.9h6.1v1.53h-6.1Zm-1.52-1.52h1.52v1.52h-1.52Zm0-18.29h1.52v1.53h-1.52Z\"/><path fill=\"currentColor\" d=\"M2.285 7.62h1.53v16.76h-1.53Z\"/>", "scan-text": "<path fill=\"currentColor\" d=\"M29.72 23.62h-1.53v-1.53h-1.52v-1.52h-1.53v-3.05h-1.52v3.05H22.1v1.52h-1.53v1.53h-3.04v1.52h3.04v1.52h1.53v1.53h1.52v1.52h1.52v1.53h4.58v-1.53h1.52v-4.57h-1.52Zm0 4.57h-1.53v-1.53h-1.52v-1.52h-1.53v-1.52h1.53v1.52h1.52v1.52h1.53ZM25.14 9.9h1.53v7.62h-1.53Zm-1.52-3.05h1.52V9.9h-1.52ZM22.1 5.33h1.52v1.52H22.1Zm-1.53-1.52h1.53v1.52h-1.53Zm-1.52 9.14h1.52v4.57h-1.52Zm0-1.52H8.38v1.52h4.57v10.67h1.53V12.95h4.57zm-1.52-9.15h3.04v1.53h-3.04Zm-4.58 25.91v1.52H9.91v1.53h7.62v-1.53h-3.05v-1.52zm-3.04-3.05h7.62v1.52H9.91Zm0-24.38h7.62v1.52H9.91ZM6.86 23.62h3.05v1.52H6.86Zm0-21.34h3.05v1.53H6.86Zm0 10.67h1.52v4.57H6.86Zm-1.52 9.14h1.52v1.53H5.34Zm0-18.28h1.52v1.52H5.34ZM3.81 20.57h1.53v1.52H3.81Zm0-15.24h1.53v1.52H3.81ZM2.29 17.52h1.52v3.05H2.29Zm0-10.67h1.52V9.9H2.29ZM.76 9.9h1.53v7.62H.76Z\"/>", "shield-check": "<path fill=\"currentColor\" d=\"M27.425 4.57h1.53v16.76h-1.53Zm-1.52 16.76h1.52v3.05h-1.52Zm-1.52 3.05h1.52v1.53h-1.52Zm0-21.33h3.04v1.52h-3.04Zm-1.53 22.86h1.53v1.52h-1.53Zm0-12.2h1.53v9.15h-1.53Zm-1.52 13.72h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52Zm0-21.34h3.05v1.53h-3.05Zm-3.05 27.43h3.05v1.53h-3.05Zm-7.62-4.57h10.67v1.53h-10.67Zm7.62-6.09h-1.52v-1.53h-1.53v-1.52h-1.52v1.52h-1.52v3.05h1.52v1.52h1.52v1.53h1.53v-1.53h1.52v-1.52h1.53v-3.05h-1.53zm0-13.72h1.53V6.1h-1.53Z\"/><path fill=\"currentColor\" d=\"M16.765 15.24h1.52v1.52h-1.52Zm-3.05 15.24h4.57V32h-4.57Zm0-27.43h4.57v1.52h-4.57Zm-3.05 25.9h3.05v1.53h-3.05Zm1.53-24.38h1.52V6.1h-1.52ZM10.665 0h10.67v1.52h-10.67Zm12.19 13.71v-1.52h-1.52V6.1h-1.52v6.09h-7.62V6.1h-1.53v6.09h-1.52v1.52zM9.145 27.43h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52ZM7.625 1.52h3.04v1.53h-3.04Zm0 24.39h1.52v1.52h-1.52Zm0-12.2h1.52v9.15h-1.52Zm-1.53 10.67h1.53v1.53h-1.53ZM4.575 3.05h3.05v1.52h-3.05Zm0 18.28h1.52v3.05h-1.52ZM3.045 4.57h1.53v16.76h-1.53Z\"/>", "split": "<path fill=\"currentColor\" d=\"M30.47 24.38h-1.52v-3.05h-1.53v3.05H25.9v1.52h-1.52v4.58h1.52V32h4.57v-1.52H32V25.9h-1.53zm-4.57-4.57h1.52v1.52H25.9Z\"/><path fill=\"currentColor\" d=\"M16.76 18.29v-4.58h3.04v-1.52h-7.61v1.52h3.04v4.58H6.09v1.52h9.14v4.57h-1.52v1.52h-1.52v4.58h1.52V32h4.57v-1.52h1.52V25.9h-1.52v-1.52h-1.52v-4.57h9.14v-1.52zm4.57-15.24h1.52v7.62h-1.52Zm-1.53 7.62h1.53v1.52H19.8Zm0-9.15h1.53v1.53H19.8Zm-1.52 6.1h1.52v1.52h-1.52Zm0-3.05h1.52v1.52h-1.52Zm-4.57 4.57h4.57v1.53h-4.57ZM12.19 0h7.61v1.52h-7.61Zm0 7.62h1.52v1.52h-1.52Zm0-3.05h1.52v1.52h-1.52Zm-1.53 6.1h1.53v1.52h-1.53Zm0-9.15h1.53v1.53h-1.53ZM9.14 3.05h1.52v7.62H9.14ZM4.57 19.81h1.52v1.52H4.57Zm-1.53 4.57H1.52v1.52H0v4.58h1.52V32h4.57v-1.52h1.52V25.9H6.09v-1.52H4.57v-3.05H3.04z\"/>", "sprout": "<path fill=\"currentColor\" d=\"M30.48 24.38H32v-9.14h-1.52v1.53h-1.53v1.52h1.53zm-1.53 0h1.53v1.53h-1.53Zm-1.52 1.53h1.52v1.52h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-3.05 1.52h3.05v1.52h-3.05Zm0 4.57h3.05v1.53h-3.05Zm-1.52-9.14h6.09v1.52h-6.09Zm4.57-13.72h1.52V3.05h1.53V1.53h-1.53V0h-1.52v1.53h-1.52V0h-1.53v1.53h-1.52v1.52h1.52v1.52h1.53V6.1h1.52zm-6.1 19.81h3.05v1.53h-3.05Zm-3.04 4.58h6.09v1.52h-6.09Zm1.52-9.15h3.05v1.53h-3.05Z\"/><path fill=\"currentColor\" d=\"M13.72 19.81v1.53H9.14v1.52h4.58V32h1.52v-4.57h1.52v1.53h1.53v-1.53h3.04v-1.52h-4.57v-1.53h-1.52v-3.04h1.52v-7.62h-1.52v6.09z\"/><path fill=\"currentColor\" d=\"M18.29 21.34h1.52v1.52h-1.52Zm4.57-4.57v-1.53h1.52v-1.52h1.53v-1.53h1.52V9.15h-1.52V7.62h-3.05v1.53h-1.53V7.62h-3.04v1.53h-1.53v3.04h1.53v1.53h1.52v1.52h1.52v1.53zm-6.1 6.09h1.53v1.52h-1.53Zm-3.04-10.67h1.52v1.53h-1.52Zm-1.53 4.58h1.53v3.04h-1.53Zm0-6.1h1.53v1.52h-1.53Zm-1.52 4.57h1.52v1.53h-1.52Zm-3.05-1.52h3.05v1.52H7.62Zm1.52-4.57h3.05v1.52H9.14ZM6.1 19.81h3.04v1.53H6.1Zm0-7.62h1.52v1.53H6.1Zm-1.53 6.1H6.1v1.52H4.57Zm0-7.62H6.1v1.52H4.57Zm0-3.05h4.57v1.53H4.57Zm-1.52 7.62h1.52v3.05H3.05Zm0-9.14h1.52v1.52H3.05Zm-1.53 6.09h1.53v3.05H1.52Z\"/><path fill=\"currentColor\" d=\"M1.52 6.1h1.53V4.57H0v7.62h1.52z\"/>", "star": "<path fill=\"currentColor\" d=\"M30.48 12.19H32v1.52h-1.52Zm-1.53 1.52h1.53v1.52h-1.53Zm-1.52 13.72h1.52v3.04h-1.52Zm-1.53-3.05h1.53v3.05H25.9Zm0-9.15h3.05v1.53H25.9Zm-1.52 15.24h3.05V32h-3.05Zm0-9.14h1.52v3.05h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-1.52 12.19h1.52v1.52h-1.52Zm0-10.67h1.52v3.05h-1.52Zm-3.05 9.15h3.05v1.52h-3.05Zm1.52-16.77h9.15v1.53h-9.15Zm-1.52-3.04h1.52v3.04h-1.52ZM18.29 25.9h1.52v1.53h-1.52Zm0-9.14h1.52v1.52h-1.52Zm0-12.19h1.52v3.05h-1.52Zm-1.53 19.81h1.53v1.52h-1.53Zm0-10.67h1.53v1.52h-1.53Zm0-12.19h1.53v3.05h-1.53Zm-1.52 21.33h1.52v1.53h-1.52Zm-1.53-4.57h4.58v1.53h-4.58ZM15.24 0h1.52v1.52h-1.52Zm-1.53 24.38h1.53v1.52h-1.53Zm0-10.67h1.53v1.52h-1.53Zm0-12.19h1.53v3.05h-1.53ZM12.19 25.9h1.52v1.53h-1.52Zm0-9.14h1.52v1.52h-1.52Zm0-12.19h1.52v3.05h-1.52Zm-1.52 3.05h1.52v3.04h-1.52ZM9.14 27.43h3.05v1.52H9.14Zm-1.52 1.52h1.52v1.52H7.62Zm0-10.67h1.52v3.05H7.62ZM6.1 21.33h1.52v3.05H6.1Zm0-4.57h1.52v1.52H6.1ZM4.57 30.47h3.05V32H4.57Zm0-6.09H6.1v3.05H4.57Zm-1.52-9.15H6.1v1.53H3.05Zm0 12.2h1.52v3.04H3.05ZM1.52 10.66h9.15v1.53H1.52Zm0 3.05h1.53v1.52H1.52ZM0 12.19h1.52v1.52H0Z\"/>", "tag": "<path fill=\"currentColor\" d=\"M30.47 18.29H32v1.52h-1.53Zm-1.52 1.52h1.52v1.52h-1.52Zm0-3.05h1.52v1.53h-1.52Zm-1.52 4.57h1.52v1.53h-1.52Zm0-6.09h1.52v1.52h-1.52Zm-1.53 7.62h1.53v1.52H25.9Zm0-9.14h1.53v1.52H25.9Zm-1.52 10.66h1.52v1.53h-1.52Zm0-12.19h1.52v1.53h-1.52Zm-1.52 13.72h1.52v1.52h-1.52Zm0-15.24h1.52v1.52h-1.52Zm-1.53 16.76h1.53v1.52h-1.53Zm0-6.1h1.53v1.53h-1.53Zm0-4.57h1.53v3.05h-1.53Zm0-7.62h1.53v1.53h-1.53Zm-1.52 19.81h1.52v1.53h-1.52Zm0-9.14h1.52v1.52h-1.52Zm-1.53-4.57h3.05v1.52h-3.05Zm1.53-7.62h1.52v1.52h-1.52Zm-1.53 22.86h1.53V32h-1.53Zm0-12.19h1.53v1.52h-1.53Zm0-12.19h1.53v1.52h-1.53Zm-1.52 22.85h1.52v1.53h-1.52Zm0-7.62h3.05v1.53h-3.05Zm0-4.57h1.52v1.53h-1.52Zm-1.52-4.57h3.04v1.53h-3.04Zm1.52-7.62h1.52V6.1h-1.52Zm-1.52 22.86h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 22.86h1.53v1.52h-1.53Zm0-7.62h3.05v1.52h-3.05Zm0-4.57h1.53v1.52h-1.53Zm-1.52 10.66h1.52v1.53h-1.52Zm0-9.14h1.52v3.05h-1.52Zm0-3.05h1.52v1.53h-1.52Zm-1.53 10.67h1.53v1.52h-1.53Zm-1.52-1.53h1.52v1.53H9.14Zm0-13.71H7.62v1.52H6.09V7.62H4.57v3.05h6.09v-6.1H7.62V6.1h1.52zM7.62 19.81h1.52v1.52H7.62Zm-1.53-1.52h1.53v1.52H6.09Z\"/><path fill=\"currentColor\" d=\"M6.09 6.1h1.53v1.52H6.09ZM4.57 1.52h10.67v1.53H4.57Zm0 15.24h1.52v1.53H4.57Zm0-12.19h1.52V6.1H4.57ZM3.05 15.24h1.52v1.52H3.05Zm0-12.19h1.52v1.52H3.05ZM1.52 4.57h1.53v10.67H1.52Zm0-3.05h1.53v1.53H1.52ZM0 0h1.52v1.52H0Z\"/>", "user-plus": "<path fill=\"currentColor\" d=\"M30.47 12.19h-1.52v3.05h-1.52v1.52h1.52v3.05h1.52v-3.05H32v-1.52h-1.53zm-3.04 7.62h1.52v3.05h-1.52Z\"/><path fill=\"currentColor\" d=\"M27.43 9.14h1.52v3.05h-1.52ZM25.9 22.86h1.53v3.04H25.9Zm0-16.77h1.53v3.05H25.9Zm-1.52 18.29h-1.53v3.05h3.05V25.9h-1.52zM22.85 4.57h3.05v1.52h-3.05Zm-3.04 22.86h3.04v1.52h-3.04Zm0-4.57h3.04v1.52h-3.04Zm0-3.05h1.52v1.52h-1.52Zm0-16.76h3.04v1.52h-3.04Zm-1.53 10.66h1.53v3.05h-1.53Zm-1.52 13.72h-1.53v1.52h-3.04v1.53h3.04V32h1.53v-1.52h3.05v-1.53h-3.05zm-4.57-6.1h7.62v1.53h-7.62Zm1.52-3.05h4.57v1.53h-4.57Zm1.52-13.71h1.53V3.05h3.05V1.52h-3.05V0h-1.53v1.52h-3.04v1.53h3.04zm-3.04 9.14h1.52v3.05h-1.52ZM9.14 27.43h3.05v1.52H9.14Zm0-4.57h3.05v1.52H9.14Zm1.52-3.05h1.53v1.52h-1.53ZM9.14 3.05h3.05v1.52H9.14Z\"/><path fill=\"currentColor\" d=\"M10.66 12.19h1.53v-1.52h7.62v1.52h1.52v7.62h1.52V9.14h-1.52V7.62h-1.52V6.09h-7.62v1.53h-1.53v1.52H9.14v10.67h1.52zM7.62 24.38v1.52H6.09v1.53h3.05v-3.05zM6.09 4.57h3.05v1.52H6.09ZM4.57 22.86h1.52v3.04H4.57Zm0-16.77h1.52v3.05H4.57ZM3.04 19.81h1.53v3.05H3.04Zm0-10.67h1.53v3.05H3.04Z\"/><path fill=\"currentColor\" d=\"M4.57 16.76v-1.52H3.04v-3.05H1.52v3.05H0v1.52h1.52v3.05h1.52v-3.05z\"/>", "users": "<path fill=\"currentColor\" d=\"M30.48 18.285H32v1.53h-1.52Zm-3.05-1.52h3.05v1.52h-3.05Zm0-3.05h1.52v1.53h-1.52Z\"/><path fill=\"currentColor\" d=\"M22.86 15.245v-3.05h-1.52v-1.53h-1.53v-3.04h1.53v-1.53h6.09v1.53h1.52v6.09h1.53v-9.14h-1.53v-1.53h-1.52v-1.52h-6.09v1.52h-1.53v1.53h-1.52v4.57h-4.57v-4.57h-1.53v-1.53h-1.52v-1.52h-6.1v1.52H3.05v1.53H1.53v9.14h1.52v-6.09h1.52v-1.53h6.1v1.53h1.52v3.04h-1.52v1.53H9.15v3.05H4.57v1.52h4.58v6.09h1.52v-7.61h1.52v-1.53h7.62v1.53h1.53v7.61h1.52v-6.09h4.57v-1.52zm1.52 13.71h1.53v1.52h-1.53Zm-1.52-1.52h1.52v1.52h-1.52Zm-3.05-1.53h3.05v1.53h-3.05Zm0-3.05h1.53v1.53h-1.53Z\"/><path fill=\"currentColor\" d=\"M18.29 16.765h1.52v3.05h-1.52Zm-6.1 7.62h7.62v1.52h-7.62Zm1.53-3.05h4.57v1.52h-4.57Zm-1.53-4.57h1.53v3.05h-1.53Zm-1.52 6.09h1.52v1.53h-1.52Zm-1.52 3.05h3.04v1.53H9.15Zm-1.53 1.53h1.53v1.52H7.62Zm-1.52 1.52h1.52v1.52H6.1Zm-3.05-15.24h1.52v1.53H3.05Zm-1.52 3.05h3.04v1.52H1.53ZM0 18.285h1.53v1.53H0Z\"/>", "package": "<path fill=\"currentColor\" d=\"M0 6.1v19.81h32V6.1Zm18.29 18.29H1.52V7.625h16.77Zm6.09 0h-4.57V7.625h3.05v6.09h1.52Zm6.1 0h-4.57V13.715h1.52v-6.09h3.05Z\"/><path fill=\"currentColor\" d=\"M15.24 9.145h1.52v3.05h-1.52Zm-4.57 0h1.52v3.05h-1.52Zm-7.62 12.19h4.57v1.53H3.05Zm0-3.05h4.57v1.53H3.05Z\"/>", "pound-sterling": "<path fill=\"currentColor\" d=\"M18.285 6.095h3.05v1.52h1.52v1.53h1.53v3.05h1.52v7.61h-1.52v3.05h-1.53v1.53h-1.52v1.52h-3.05v1.52h-7.62v1.53h10.67v-1.53h3.05v-1.52h1.52v-1.52h1.53v-1.53h1.52v-3.05h1.52v-7.61h-1.52v-3.05h-1.52v-1.53h-1.53v-1.52h-1.52v-1.52h-3.05v-1.53h-10.67v1.53h7.62z\"/><path fill=\"currentColor\" d=\"M22.855 12.195h1.53v7.61h-1.53Zm-1.52 7.61h1.52v1.53h-1.52Zm0-9.14h1.52v1.53h-1.52Zm-1.52 10.67h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 13.71h1.53v1.53h-1.53Zm0-15.24h1.53v1.53h-1.53Zm-7.62 16.77h7.62v1.52h-7.62Zm6.1-7.62h1.52v3.04h-1.52Zm0-4.57h1.52v1.52h-1.52Zm-6.1-6.1h7.62v1.52h-7.62Zm3.05 15.24v1.52h1.52v-1.52h1.53v-1.53h-1.53v-3.04h1.53v-1.53h-1.53v-3.04h1.53v-1.53h-1.53v-1.52h-1.52v1.52h-1.52v1.53h1.52v3.04h-1.52v1.53h1.52v3.04h-1.52v1.53zm-3.05-3.05h1.53v1.52h-1.53Zm0-6.09h1.53v3.04h-1.53Zm-3.04 13.71h3.04v1.52h-3.04Zm1.52-3.05h1.52v1.53h-1.52Zm0-15.24h1.52v1.53h-1.52Zm-1.52-3.04h3.04v1.52h-3.04Zm0 16.76h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm-1.53 15.24h1.53v1.52h-1.53Zm0-4.58h1.53v1.53h-1.53Zm0-9.14h1.53v1.53h-1.53Z\"/><path fill=\"currentColor\" d=\"M6.095 6.095h1.53v1.52h-1.53Zm-1.52 16.76h1.52v1.53h-1.52Zm0-10.66h1.52v7.61h-1.52Zm0-4.58h1.52v1.53h-1.52Zm-1.53 12.19h1.53v3.05h-1.53Zm0-10.66h1.53v3.05h-1.53Zm-1.52 3.05h1.52v7.61h-1.52Z\"/>", "timer": "<path fill=\"currentColor\" d=\"M25.91 11.43h3.04V8.38h-1.52V6.85h-3.05V9.9h1.53zm0 3.04h1.52v10.67h-1.52Zm-1.53 10.67h1.53v3.05h-1.53Zm0-13.71h1.53v3.04h-1.53Zm-1.52 10.66h1.52v1.53h-1.52Zm0-3.05h1.52v1.53h-1.52Zm0-3.04h1.52v1.52h-1.52Zm-1.52 12.19h3.04v1.52h-3.04Zm0-3.05h1.52v1.52h-1.52Zm0-12.19h1.52v1.52h-1.52Zm0-3.05h3.04v1.53h-3.04Zm0-7.62h1.52v3.05h-1.52Zm-7.62 18.29h1.52v1.52h1.52v-1.52h4.58v-1.53h-4.58V16h-1.52v3.04h-1.52zm-3.05 9.14h10.67v1.53H10.67Zm7.62-3.05h1.52v1.53h-1.52Zm0-15.23h1.52v1.52h-1.52Zm-3.05 15.23h1.52v1.53h-1.52Zm0-15.23h1.52v1.52h-1.52Zm-3.05 15.23h1.53v1.53h-1.53Zm0-15.23h1.53v1.52h-1.53Zm9.15-1.53V8.38h-3.05V6.85h3.05V5.33h-1.53V2.28h1.53V.76H10.67v1.52h1.52v3.05h-1.52v1.52h3.05v1.53h-3.05V9.9Zm-4.58-7.62h1.53v3.05h-1.53Zm0 6.1h-1.52V6.85h1.52Zm-3.04-6.1h1.52v3.05h-1.52Zm-6.1 25.91h3.05v1.52H7.62Zm1.53-3.05h1.52v1.52H9.15Zm0-12.19h1.52v1.52H9.15Z\"/><path fill=\"currentColor\" d=\"M9.15 2.28h1.52v3.05H9.15ZM7.62 22.09h1.53v1.53H7.62Zm0-3.05h1.53v1.53H7.62Zm0-3.04h1.53v1.52H7.62Zm0-6.1h3.05v1.53H7.62ZM6.1 25.14h1.52v3.05H6.1Zm0-13.71h1.52v3.04H6.1ZM4.57 6.85v1.53H3.05v3.05H6.1V9.9h1.52V6.85zm0 7.62H6.1v10.67H4.57Z\"/>", "power": "<path fill=\"currentColor\" d=\"M30.48 3.05H32v25.9h-1.52Zm-1.53 25.9h1.53v1.53h-1.53Zm0-27.43h1.53v1.53h-1.53ZM27.43 25.9h1.52v1.53h-1.52Zm0-21.33h1.52v1.52h-1.52ZM3.05 30.48h25.9V32H3.05ZM22.86 6.09h-3.05V4.57h-1.52V3.05H7.62v1.52h7.62v1.52H7.62V4.57H6.1v4.57h1.52V7.62h10.67v1.52h1.52v1.53h1.53v1.52h1.52v1.52H12.19v-1.52h-1.52v12.19h1.52v-9.14h10.67v9.14h1.52V7.62h-1.52zM12.19 24.38h10.67v1.52H12.19Z\"/><path fill=\"currentColor\" d=\"M19.81 19.81h1.53v1.52h-1.53Zm0-3.05h1.53v1.52h-1.53Zm-4.57 4.57h4.57v1.53h-4.57Zm-1.52-1.52h1.52v1.52h-1.52Zm0-3.05h1.52v1.52h-1.52Zm-4.57-6.09h1.52v1.52H9.15ZM7.62 9.14h1.53v1.53H7.62ZM3.05 0h25.9v1.52H3.05Zm0 25.9h1.52v1.53H3.05Zm0-21.33h1.52v1.52H3.05ZM1.53 28.95h1.52v1.53H1.53Zm0-27.43h1.52v1.53H1.53ZM0 3.05h1.53v25.9H0Z\"/>", "pause": "<path fill=\"currentColor\" d=\"M30.48 3.05H32v25.9h-1.52Zm-1.53 25.9h1.53v1.53h-1.53Zm0-27.43h1.53v1.53h-1.53ZM27.43 25.9h1.52v1.53h-1.52Zm0-21.33h1.52v1.52h-1.52ZM3.05 30.48h25.9V32H3.05ZM22.86 6.09H12.19v1.53h-1.52v6.09h1.52v-1.52h9.15v1.52h-1.53v1.53h-1.52v1.52h-1.53v1.52H7.62v-1.52H6.1v4.57h1.52v-1.52h7.62v1.52H7.62v1.53h3.05v1.52h1.52v-1.52h6.1v-1.53h1.52v-3.05h1.53v-1.52h1.52v7.62h1.52V7.62h-1.52z\"/><path fill=\"currentColor\" d=\"M12.19 24.38h10.67v1.52H12.19ZM9.15 13.71h1.52v1.53H9.15Zm-1.53 1.53h1.53v1.52H7.62ZM3.05 0h25.9v1.52H3.05Zm0 25.9h1.52v1.53H3.05Zm0-21.33h1.52v1.52H3.05ZM1.53 28.95h1.52v1.53H1.53Zm0-27.43h1.52v1.53H1.53ZM0 3.05h1.53v25.9H0Z\"/>", "mouse-pointer-click": "<path fill=\"currentColor\" d=\"M22.85 24.38v3.05h1.53V25.9h3.05v-3.04H25.9v1.52zm1.53 3.05h1.52v3.05h-1.52Zm0-6.1h1.52v1.53h-1.52Zm-1.53-1.52h1.53v1.52h-1.53Zm-1.52 10.67h3.05V32h-3.05Zm0-12.19h1.52v1.52h-1.52Zm0-13.72h1.52v9.14h-1.52Zm-1.52 22.86h1.52v3.05h-1.52Zm0-10.67h1.52v1.53h-1.52Zm0-13.71h1.52v1.52h-1.52ZM18.28 25.9h1.53v1.53h-1.53Zm0-10.66h1.53v1.52h-1.53Zm0-9.14h1.53v6.09h-1.53Zm0-4.58h1.53v1.53h-1.53Zm-1.52 3.05h1.52V6.1h-1.52Zm0 10.67h1.52v-1.53h-1.52v-1.52h-1.52v18.29h1.52v-1.53h1.52v-1.52h-1.52zm-3.05-3.05v-1.52h3.05V7.62h-1.52V6.1h-3.05v1.52h-1.53v3.05h1.53v1.52zm-3.05-9.14h6.1v1.52h-6.1ZM9.14 16.76h4.57v1.53H9.14Zm1.52-3.05h3.05v1.53h-3.05ZM9.14 0h9.14v1.52H9.14Zm0 12.19h1.52v1.52H9.14Zm0-7.62h1.52V6.1H9.14ZM7.62 15.24h1.52v1.52H7.62Zm0-9.14h1.52v6.09H7.62Zm0-4.58h1.52v1.53H7.62ZM6.09 13.71h1.53v1.53H6.09Zm0-10.66h1.53v1.52H6.09ZM4.57 4.57h1.52v9.14H4.57Z\"/>", "megaphone": "<path fill=\"currentColor\" d=\"M30.47 5.33H32v18.29h-1.53Zm-1.52 18.29h1.52v1.52h-1.52Zm0-19.81h1.52v1.52h-1.52Zm-1.52 21.33h1.52v1.52h-1.52Zm0-22.86h1.52v1.53h-1.52ZM25.9 20.57h1.53v1.52H25.9Zm0-13.71h1.53v1.52H25.9Zm-3.05 19.8h4.58v1.53h-4.58Zm1.53-7.61h1.52v1.52h-1.52Zm0-10.67h1.52V9.9h-1.52ZM22.85.76h4.58v1.52h-4.58Zm0 9.14h1.53v9.15h-1.53Zm-3.04 15.24h3.04v1.52h-3.04Zm0-22.86h3.04v1.53h-3.04Zm-3.05 21.34h3.05v1.52h-3.05Zm0-19.81h3.05v1.52h-3.05Zm-4.57 18.28h4.57v1.53h-4.57Zm0-16.76h4.57v1.53h-4.57ZM9.14 20.57V8.38h3.05V6.86H4.57v1.52H1.52V9.9H0v9.15h1.52v1.52h3.05v9.14h1.52v-7.62h3.05v7.62h1.52v-7.62h1.53v-1.52Zm-4.57-9.14H3.05v3.04H1.52v-3.04h1.53V9.9h1.52Zm1.52 18.28h3.05v1.53H6.09Z\"/>", "bot": "<path fill=\"currentColor\" d=\"M30.47 18.28V7.62h-1.52v9.14h-1.52v-1.52H25.9v12.19h1.53V25.9h3.04v-1.52H32v-6.1zm-6.09-6.09h1.52v3.05h-1.52ZM6.09 27.43v1.52h1.53v1.53h1.52v-1.53h13.71v1.53h1.53v-1.53h1.52v-1.52zm16.76-9.15h1.53v3.05h-1.53Zm0-7.61h1.53v1.52h-1.53Zm-3.04 6.09h3.04v1.52h-3.04ZM9.14 30.48h13.71V32H9.14Zm10.67-9.15h3.04v1.53h-3.04Zm-1.53-3.05h1.53v3.05h-1.53Zm0-16.76h1.53v1.53h-1.53Zm-4.57 22.86h4.57v1.52h-4.57Zm0-24.38h4.57v1.52h-4.57Zm-1.52 18.28h1.52v3.05h-1.52Zm0-16.76h1.52v1.53h-1.52ZM9.14 16.76h3.05v1.52H9.14Zm13.71-6.09V9.14h-6.09V4.57h1.52V3.05h-4.57v1.52h1.52v4.57H9.14v1.53z\"/><path fill=\"currentColor\" d=\"M9.14 21.33h3.05v1.53H9.14Zm-1.52-3.05h1.52v3.05H7.62Zm0-7.61h1.52v1.52H7.62Zm-1.53 1.52h1.53v3.05H6.09Zm0 3.05H4.57v1.52H3.04V7.62H1.52v10.66H0v6.1h1.52v1.52h3.05v1.53h1.52z\"/>", "plus": "<path fill=\"currentColor\" d=\"M12 4h4v4h-4zM12 8h4v4h-4zM12 12h4v4h-4zM12 16h4v4h-4zM12 20h4v4h-4zM12 24h4v4h-4zM16 4h4v4h-4zM16 8h4v4h-4zM16 12h4v4h-4zM16 16h4v4h-4zM16 20h4v4h-4zM16 24h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM12 12h4v4h-4zM16 12h4v4h-4zM20 12h4v4h-4zM24 12h4v4h-4zM4 16h4v4h-4zM8 16h4v4h-4zM12 16h4v4h-4zM16 16h4v4h-4zM20 16h4v4h-4zM24 16h4v4h-4z\"/>", "x": "<path fill=\"currentColor\" d=\"M4 4h4v4h-4zM8 8h4v4h-4zM12 12h4v4h-4zM16 16h4v4h-4zM20 20h4v4h-4zM24 24h4v4h-4zM24 4h4v4h-4zM20 8h4v4h-4zM16 12h4v4h-4zM12 16h4v4h-4zM8 20h4v4h-4zM4 24h4v4h-4z\"/>"};
+const ic=(n,s=22)=>{s=Math.max(s+4,18);return ICONS[n]?`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 32 32" shape-rendering="crispEdges">${ICONS[n]}</svg>`:''};
+const PX=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+const $=s=>document.querySelector(s);
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const k=n=>n>=1000?'£'+(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'M':'£'+n+'K';
+const S={};
+const DIVS=[
+  {id:'ext',name:'Extensions',c:'#5b5bf6',v:[62,71,58,80,74,69,88,77,96]},
+  {id:'loft',name:'Loft conversions',c:'#d46ab0',v:[41,38,52,47,55,49,51,60,58]},
+  {id:'new',name:'New builds',c:'#f2a42b',v:[55,0,72,40,90,65,48,85,110]},
+  {id:'ref',name:'Refurbs',c:'#ee6a4c',v:[22,30,26,35,28,33,31,29,38]},
+];
+const MONTHS=['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const AVC=['linear-gradient(145deg,#7c6cff,#a06bff)','linear-gradient(145deg,#f2a42b,#ee6a4c)','linear-gradient(145deg,#8b7bff,#7c6cff)','linear-gradient(145deg,#a06bff,#16a36b)','linear-gradient(145deg,#ee6a4c,#d14b8f)','linear-gradient(145deg,#33475e,#0b1520)'];
+const avc=s=>AVC[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const ini=s=>s.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const av=(name,cls='')=>`<span class="av ${cls}" style="background:${avc(name)}">${ini(name)}</span>`;
+
+let QUOTES=[
+ {id:'Q-2041',price:86400,title:'Rear kitchen extension, 6m × 4m',loc:'Pinner · 14 Elm Park Rd',est:'Tom Hayes',ago:'2 h ago',div:'ext',img:30924413,pics:18,st:'review',checks:[['g','All checks passed']],client:'Sarah & Mike Patel',mat:38,lab:33,sub:12,margin:17},
+ {id:'Q-2039',price:142000,title:'Double-storey side extension',loc:'Ruislip · 3 Windmill Hill',est:'Priya Nair',ago:'4 h ago',div:'ext',img:4692281,pics:9,st:'review',checks:[['w','Margin under 18%'],['w','Check drawings']],client:'Daniel Okafor',mat:41,lab:35,sub:10,margin:14},
+ {id:'Q-2038',price:58750,title:'Dormer loft conversion with en-suite',loc:'Harrow · 27 Kenton Ln',est:'Dan Webb',ago:'5 h ago',div:'loft',img:8146154,pics:14,st:'review',checks:[['g','All checks passed']],client:'Hannah Brooks',mat:34,lab:36,sub:9,margin:21},
+ {id:'Q-2036',price:412000,title:'New-build 4-bed detached, Plot 2',loc:'Radlett · Watling St',est:'Sophie Clarke',ago:'1 d ago',div:'new',img:19344325,pics:22,st:'review',checks:[['b','No soil report']],client:'Greystone Homes Ltd',mat:44,lab:28,sub:11,margin:17},
+ {id:'Q-2035',price:34900,title:'Full bathroom refurb into a wet room',loc:'Northwood · 8 Green Ln',est:'Dan Webb',ago:'1 d ago',div:'ref',img:30786732,pics:6,st:'review',checks:[['w','Short description']],client:'Margaret Hill',mat:36,lab:37,sub:6,margin:21},
+ {id:'Q-2033',price:64200,title:'Orangery with lantern roof',loc:'Stanmore · 19 Gordon Ave',est:'Priya Nair',ago:'2 d ago',div:'ext',img:34784665,pics:11,st:'review',checks:[['g','All checks passed']],client:'The Lawson family',mat:40,lab:31,sub:9,margin:20},
+ {id:'Q-2029',price:71800,title:'Hip-to-gable loft with juliet balcony',loc:'Eastcote · 41 Field End Rd',est:'Tom Hayes',ago:'3 d ago',div:'loft',img:20290907,pics:16,st:'approved',checks:[['g','Sent to client']],client:'Raj Mehta',mat:35,lab:35,sub:10,margin:20},
+ {id:'Q-2027',price:128500,title:'Wraparound extension & open plan',loc:'Northwood · 2 Copse Wood Way',est:'Sophie Clarke',ago:'4 d ago',div:'ext',img:1974596,pics:20,st:'approved',checks:[['g','Client signed']],client:'Laura & Ben Fisher',mat:39,lab:32,sub:11,margin:18},
+ {id:'Q-2024',price:22000,title:'Garage conversion to home office',loc:'Pinner · 6 Paines Ln',est:'Dan Webb',ago:'6 d ago',div:'ref',img:323781,pics:5,st:'rejected',checks:[['b','Under minimum job size']],client:'Owen Price',mat:42,lab:40,sub:8,margin:10},
+];
+
+let PAYS=[
+ {n:'Liam Carter',tr:'Electrician',job:'Rear extension, Pinner',amt:3850,due:'2 days overdue',st:'over',tab:'due'},
+ {n:'Marek Nowak',tr:'Plasterer',job:'Loft conversion, Harrow',amt:2400,due:'Due today',st:'due',tab:'due'},
+ {n:'Ash Patel',tr:'Roofer',job:'Side extension, Ruislip',amt:6200,due:'Due Fri 18 Dec',st:'due',tab:'due'},
+ {n:'Kev Brennan',tr:'Groundworks',job:'New build, Radlett',amt:9750,due:'Due Mon 21 Dec',st:'due',tab:'due'},
+ {n:'Sam Ellis',tr:'Plumber',job:'Wet room, Northwood',amt:1980,due:'In 9 days',st:'sch',tab:'up'},
+ {n:'Gary Holt',tr:'Scaffolding',job:'Side extension, Ruislip',amt:2750,due:'In 12 days',st:'sch',tab:'up'},
+ {n:'Nina Kowalski',tr:'Tiler',job:'Orangery, Stanmore',amt:1640,due:'Paid 9 Dec',st:'paid',tab:'paid'},
+ {n:'Chris Dunn',tr:'Joiner',job:'Loft conversion, Eastcote',amt:3120,due:'Paid 5 Dec',st:'paid',tab:'paid'},
+];
+
+let ANN=[
+ {id:1,t:'New RAMS sign-off starts Monday',b:'Every crew signs the RAMS in the app before first fix. Jobs without a signed RAMS won\'t be released to site.',to:'Everyone',at:'Dec 12, 9:32 AM',rd:[9,13],st:'sent',pin:true},
+ {id:2,t:'Yard closed for the bank holiday',b:'Collect materials by Friday 2pm. Deliveries booked for the 25th and 26th have been moved to the 29th automatically.',to:'Everyone',at:'Dec 22, 7:00 AM',st:'scheduled',pin:false},
+ {id:3,t:'December targets are live',b:'Your site targets are on your profile. Speak to James if anything looks off before Friday.',to:'Site managers',at:'Dec 1, 10:15 AM',rd:[4,5],st:'sent',pin:false},
+ {id:4,t:'Toolbox talk: working at height',b:'Ten minutes before start on Wednesday. Harnesses checked and logged in the app, photos please.',to:'Crews',at:'Not sent yet',st:'draft',pin:false},
+];
+
+let TASKS=[
+ {t:'Call back Mrs Patel, AI flagged high intent',who:'James Rowe',when:'Today',tag:['t','From automation'],d:false},
+ {t:'Sign off Q-2039 margin with Priya',who:'James Rowe',when:'Today',tag:['w','Quote'],d:false},
+ {t:'Order steels for Ruislip side extension',who:'Tom Hayes',when:'Today',tag:['a','Materials'],d:true},
+ {t:'Chase soil report for Radlett plot 2',who:'Sophie Clarke',when:'Today',tag:['b','Blocking'],d:false},
+ {t:'Building control visit, Harrow loft',who:'Dan Webb',when:'This week',tag:['a','Site'],d:false},
+ {t:'Review weather reschedule for Pinner roof',who:'James Rowe',when:'This week',tag:['t','From automation'],d:false},
+ {t:'Upload completion photos, Eastcote',who:'Chris Dunn',when:'This week',tag:['n','Marketing'],d:false},
+ {t:'Renew public liability insurance',who:'James Rowe',when:'Later',tag:['n','Admin'],d:false},
+];
+
+const TEAM=[
+ {n:'Tom Hayes',r:'Site manager',st:['g','On site · Pinner'],h:38,ty:'emp'},
+ {n:'Priya Nair',r:'Estimator',st:['a','Office'],h:34,ty:'emp'},
+ {n:'Dan Webb',r:'Site manager',st:['g','On site · Harrow'],h:41,ty:'emp'},
+ {n:'Sophie Clarke',r:'Project manager',st:['g','On site · Radlett'],h:36,ty:'emp'},
+ {n:'Jordan Reid',r:'Bricklayer',st:['g','On site · Ruislip'],h:40,ty:'emp'},
+ {n:'Aisha Khan',r:'Office manager',st:['a','Office'],h:32,ty:'emp'},
+ {n:'Callum Ross',r:'Labourer',st:['n','Off today'],h:24,ty:'emp'},
+ {n:'Ellie Grant',r:'Apprentice',st:['g','On site · Pinner'],h:30,ty:'emp'},
+ {n:'Liam Carter',r:'Electrician · NICEIC',st:['g','On site · Pinner'],h:22,ty:'sub'},
+ {n:'Marek Nowak',r:'Plasterer',st:['g','On site · Harrow'],h:28,ty:'sub'},
+ {n:'Ash Patel',r:'Roofer',st:['w','Rain delay'],h:12,ty:'sub'},
+ {n:'Kev Brennan',r:'Groundworks',st:['g','On site · Radlett'],h:40,ty:'sub'},
+ {n:'Sam Ellis',r:'Plumber · Gas Safe',st:['n','Booked Thu'],h:16,ty:'sub'},
+ {n:'Gary Holt',r:'Scaffolding',st:['g','Ruislip'],h:18,ty:'sub'},
+];
+
+const STAGES=[['enq','Enquiry','n'],['survey','Survey booked','a'],['quote','Quote sent','w'],['won','Won','g'],['site','On site','t'],['done','Complete','dk']];
+let CLIENTS=[
+ {n:'Sarah & Mike Patel',p:'Rear kitchen extension',s:'quote',v:86400,src:'Google Ads',lt:'AI follow-up · 2h ago'},
+ {n:'Daniel Okafor',p:'Double-storey side extension',s:'quote',v:142000,src:'Referral',lt:'Quote viewed · 4h ago'},
+ {n:'Hannah Brooks',p:'Dormer loft conversion',s:'survey',v:58750,src:'Meta Ads',lt:'Survey booked by AI · Thu'},
+ {n:'Greystone Homes Ltd',p:'New-build detached, Plot 2',s:'quote',v:412000,src:'Website',lt:'Email · yesterday'},
+ {n:'Laura & Ben Fisher',p:'Wraparound extension',s:'site',v:128500,src:'Google Ads',lt:'Stage 3 invoice paid'},
+ {n:'Raj Mehta',p:'Hip-to-gable loft',s:'won',v:71800,src:'Meta Ads',lt:'Contract signed · 3d ago'},
+ {n:'Margaret Hill',p:'Wet room refurb',s:'survey',v:34900,src:'Google Business',lt:'Text-back · 1d ago'},
+ {n:'The Lawson family',p:'Orangery, lantern roof',s:'quote',v:64200,src:'Referral',lt:'Follow-up #2 sent'},
+ {n:'Chloe Bennett',p:'Kitchen extension enquiry',s:'enq',v:70000,src:'Missed call',lt:'Texted back in 6s · 18m ago'},
+ {n:'Mark & Jo Sutton',p:'Loft conversion',s:'site',v:61200,src:'Website',lt:'Site photos uploaded'},
+ {n:'Peter Walsh',p:'Single-storey extension',s:'done',v:79400,src:'Google Ads',lt:'5★ Google review left'},
+ {n:'Fiona Grant',p:'Basement conversion enquiry',s:'enq',v:150000,src:'Meta Ads',lt:'AI qualifying on WhatsApp'},
+];
+
+const SRC={wa:['#1fb57a','message-circle'],call:['#ee6a4c','phone-missed'],web:['#5b5bf6','globe'],mail:['#8b7bff','mail']};
+let ENQ=[
+ {n:'Chloe Bennett',src:'call',t:'18m',prev:'Hi, yes I called about a kitchen extension…',chip:['t','AI qualifying'],msgs:[
+   ['sys','Missed call from 07700 900412 · 14:21'],
+   ['ai','Hi, it\'s Halden Build. Sorry we missed your call, we\'re on site. Is this about a new project? Happy to help by text.'],
+   ['in','Hi, yes I called about a kitchen extension. Rear of the house, roughly 5m across.'],
+   ['ai','Lovely. Is it a detached, semi or terrace, and roughly when are you hoping to start? We\'re booking surveys from early January.'],
+   ['in','Semi in Pinner. Ideally spring, budget around 70k']]},
+ {n:'Fiona Grant',src:'wa',t:'42m',prev:'Do you do basement conversions?',chip:['t','AI qualifying'],msgs:[
+   ['in','Hi do you do basement conversions? We\'re in Northwood'],
+   ['ai','Hi Fiona, yes we do. Is the basement already there and you\'d like it finished, or would it need digging out?'],
+   ['in','It\'s there but damp and unused. Want a gym and a guest room'],
+   ['ai','That\'s a great use of the space. A tanked conversion like that usually starts from £60k. Would Thursday at 10am or Friday at 2pm suit for a free survey?']]},
+ {n:'Hannah Brooks',src:'web',t:'2h',prev:'Survey booked Thu 10:00',chip:['g','Survey booked'],msgs:[
+   ['sys','Web form · Loft conversion · Harrow · Budget £50–60k'],
+   ['ai','Hi Hannah, thanks for your enquiry. Could you send a photo of the loft hatch area and the back of the house?'],
+   ['in','[2 photos]'],
+   ['ai','Perfect, a dormer looks very doable. Thursday at 10am is free for a survey with Dan, shall I book it?'],
+   ['in','Yes please!'],
+   ['sys','Survey booked · Thu 17 Dec 10:00 · Dan Webb · added to calendar']]},
+ {n:'Owen Price',src:'mail',t:'5h',prev:'Can you come down on the price?',chip:['w','Needs you'],msgs:[
+   ['in','Thanks for the quote. Is there any flexibility on price? Another builder came in at 18k.'],
+   ['sys','AI paused: price negotiation goes to James']]},
+ {n:'Margaret Hill',src:'call',t:'1d',prev:'Thank you, see you then',chip:['g','Survey booked'],msgs:[
+   ['sys','Missed call · 07700 900877'],
+   ['ai','Hi, it\'s Halden Build. Sorry we missed you. How can we help?'],
+   ['in','I want my bathroom turned into a wet room, I\'m finding the bath hard now.'],
+   ['ai','Of course, we do a lot of these. We can come and measure up on Wednesday at 11, would that work?'],
+   ['in','Thank you, see you then']]},
+];
+
+let LOG=[
+ {i:'phone-missed',c:'#ee6a4c',t:'Missed call texted back in 6s',p:'Chloe Bennett · kitchen extension, Pinner',a:'auto',tm:'18m ago'},
+ {i:'calendar',c:'#a06bff',t:'Survey booked by AI',p:'Hannah Brooks · Thu 10:00 with Dan Webb',a:'auto',tm:'2h ago'},
+ {i:'banknote',c:'#16a36b',t:'Stage 3 invoice paid · £25,700',p:'Laura & Ben Fisher · synced to Xero',a:'money',tm:'3h ago'},
+ {i:'file-check',c:'#0b1520',t:'Priya Nair submitted Q-2039 for review',p:'Double-storey side extension · £142,000',a:'team',tm:'4h ago'},
+ {i:'cloud-rain',c:'#7c6cff',t:'Roof strip in Pinner moved to Thursday',p:'82% rain forecast · crew and client notified',a:'auto',tm:'Today 6:00'},
+ {i:'star',c:'#f5b82e',t:'New 5★ Google review',p:'Peter Walsh · "Tidy, on time, brilliant team"',a:'auto',tm:'Yesterday'},
+ {i:'hammer',c:'#33475e',t:'Tom Hayes signed off first fix',p:'Rear extension, Pinner · invoice raised automatically',a:'team',tm:'Yesterday'},
+ {i:'send',c:'#5b5bf6',t:'Quote follow-up #2 sent',p:'The Lawson family · orangery',a:'auto',tm:'Yesterday'},
+ {i:'receipt',c:'#8b7bff',t:'Payment reminder sent (day 7)',p:'Mark & Jo Sutton · stage 2 · £14,200',a:'money',tm:'2d ago'},
+];
+
+const INTS=[
+ ['Gmail','Supplier emails, quotes and client threads synced to each job','G','#ea4335',true],
+ ['Google Calendar','Surveys and site visits booked straight into calendars','C','#5b5bf6',true],
+ ['WhatsApp Business','AI agent replies and books from your business number','W','#1fb57a',true],
+ ['Xero','Invoices, payments and subbie bills kept in sync','X','#13b5ea',true],
+ ['Stripe','Pay-by-link on every stage invoice','S','#635bff',true],
+ ['Google Ads','Leads and cost per lead pulled into reports','A','#f2a42b',true],
+ ['Meta Ads','Lead form leads land in the CRM instantly','M','#0866ff',true],
+ ['Google Business Profile','Reviews, calls and messages in one place','B','#34a853',true],
+ ['Twilio','Calls, missed-call text-back and SMS','T','#e0533d',true],
+ ['Met Office','Forecasts for the rain-check automation','☁','#7c6cff',true],
+ ['Companies House','Checks new commercial clients automatically','CH','#33475e',false],
+ ['Google Drive','Drawings and site photos filed per job','D','#1fa463',false],
+];
+
+const ONSITE=[
+ {j:'Rear kitchen extension',c:'Pinner · Tom Hayes',p:62,img:30924413},
+ {j:'Wraparound extension',c:'Northwood · Sophie Clarke',p:84,img:1974596},
+ {j:'Dormer loft conversion',c:'Harrow · Dan Webb',p:35,img:8146154},
+ {j:'Double-storey side extension',c:'Ruislip · Jordan Reid',p:18,img:4692281},
+];
+
+const INV=[
+ {c:'Laura & Ben Fisher',j:'Wraparound extension',stg:'Stage 4 of 5 · Second fix',amt:25700,prog:84,st:'sent',d:'Sent today'},
+ {c:'Mark & Jo Sutton',j:'Loft conversion',stg:'Stage 2 of 4 · Structure',amt:14200,prog:48,st:'over',d:'7 days overdue · chased twice'},
+ {c:'Raj Mehta',j:'Hip-to-gable loft',stg:'Deposit · 10%',amt:7180,prog:4,st:'sent',d:'Sent 3d ago · opened'},
+ {c:'Sarah & Mike Patel',j:'Rear kitchen extension',stg:'Stage 3 of 5 · First fix',amt:17280,prog:62,st:'draft',d:'Raised automatically'},
+ {c:'Greystone Homes Ltd',j:'Groundworks package',stg:'Valuation 2',amt:48600,prog:30,st:'paid',d:'Paid 10 Dec'},
+ {c:'Peter Walsh',j:'Single-storey extension',stg:'Final · retention',amt:3970,prog:100,st:'paid',d:'Paid 2 Dec'},
+];
+
+
+/* ================= AI OPS: AGENTS + SUPERVISOR ================= */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const AGENTS=[
+ {id:'lead',n:'Lead Responder',r:'Replies to every new lead in under 60 seconds and qualifies them',i:'zap',c:'#5b5bf6',st:'work',q:3,done:148,p:42,ti:0,wf:['lead','missed'],
+  tasks:['Qualifying Grace Lee · Meta Ads · loft conversion','Replying to Tom Ward · missed call 2 min ago','Asking Imran Shah for photos of the back of the house']},
+ {id:'nurture',n:'Nurture Agent',r:'Keeps not-ready leads warm until they are ready to build',i:'sprout',c:'#d46ab0',st:'work',q:27,done:61,p:65,ti:0,wf:['nurture'],
+  tasks:['Nurturing Fiona Grant · day 3 of 21','Sending extension inspiration to Becky Moss','Checking in with Joel Price · still planning for spring?']},
+ {id:'seq',n:'Sequence Agent',r:'Runs quote follow-ups and email or WhatsApp sequences',i:'send',c:'#8b7bff',st:'work',q:9,done:84,p:30,ti:0,wf:['quote'],
+  tasks:['Sending quote follow-up #2 to the Lawsons','Queued day-5 message for Daniel Okafor','Resending the proposal by SMS to Sarah Patel']},
+ {id:'sched',n:'Scheduler',r:'Books surveys and site visits, and moves work around the weather',i:'calendar',c:'#16a36b',st:'work',q:4,done:37,p:80,ti:0,wf:['rain'],
+  tasks:['Booking a survey for Chloe Bennett · Thu 10:00','Moving the Pinner roof strip to Thursday · 82% rain','Confirming Dan Webb for Harrow building control']},
+ {id:'money',n:'Payments Agent',r:'Raises stage invoices, chases payments and keeps Xero in sync',i:'receipt',c:'#f2a42b',st:'wait',q:2,done:22,p:55,ti:0,wf:['pay'],
+  tasks:['Waiting for your OK on a late fee for the Suttons','Chasing Mark & Jo Sutton · day 7 reminder','Matching £25,700 to INV-0412 in Xero']},
+ {id:'site',n:'Site Ops Agent',r:'Turns site photos into client updates and checks subbie paperwork',i:'hard-hat',c:'#33475e',st:'work',q:5,done:19,p:20,ti:0,wf:['report'],
+  tasks:['Writing today\'s update for the Fishers · 14 photos','Checking Ash Patel\'s insurance · expires in 9 days','Logging RAMS sign-off for the Ruislip crew']},
+ {id:'supply',n:'Supplier Agent',r:'Reads supplier emails, tracks prices and reorders materials',i:'package',c:'#ee6a4c',st:'work',q:3,done:12,p:70,ti:0,wf:['supply'],
+  tasks:['Reading a new quote from Brookfield Timber','Steel up 6% · flagging the margin on Q-2039','Reordering 40 bags of plaster for Harrow']},
+ {id:'rep',n:'Reputation Agent',r:'Asks happy clients for reviews and turns jobs into case studies',i:'star',c:'#f5b82e',st:'idle',q:1,done:9,p:10,ti:0,wf:['review'],
+  tasks:['Asking Peter Walsh for a Google review','Drafting a case study from the Eastcote photos','Replying to a new 5★ review']},
+];
+const ag=id=>AGENTS.find(a=>a.id===id)||AGENTS[0];
+const AGI={lead:'Reply within 60 seconds. Be friendly and local. Find out the job, area, budget and start date. Offer two survey slots if it fits. Never give a fixed price before a survey.',
+ nurture:'Check in every few days with something useful: a similar job nearby, a cost guide, a planning tip. Never push. If they reply with interest, hand them back to the Lead Responder.',
+ seq:'Follow up on quotes at day 2, 5 and 10. Answer worries, remind them what is included. Stop the moment they reply and hand to the estimator.'};
+
+let SUPLOG=[
+ {a:'nurture',t:'Handed Fiona Grant to the Nurture Agent',p:'No reply in 3 days · budget fits · wants a spring start',tm:'2m ago'},
+ {a:'sched',t:'Told the Scheduler to move the Pinner roof strip',p:'82% rain forecast · crew and client will be texted',tm:'9m ago'},
+ {a:'seq',t:'Paused follow-ups for Owen Price',p:'He asked about price · sent to James',tm:'14m ago'},
+ {a:'lead',t:'Gave the Lead Responder 3 new leads',p:'2 from Meta Ads, 1 missed call · all answered in under 40s',tm:'21m ago'},
+ {a:'supply',t:'Flagged a steel price rise on Q-2039',p:'Brookfield quote up 6% · Priya asked to re-check margin',tm:'38m ago'},
+ {a:'money',t:'Retried the Xero sync after a timeout',p:'Worked on the 2nd attempt · nothing for you to do',tm:'1h ago'},
+ {a:'rep',t:'Woke the Reputation Agent',p:'Peter Walsh paid his final invoice',tm:'2h ago'},
+];
+let APPROVALS=[
+ {id:1,a:'money',t:'Add a 2% late fee for Mark & Jo Sutton?',p:'Stage 2 (£14,200) is 7 days overdue. Your contract allows it.'},
+ {id:2,a:'seq',t:'Offer Owen Price a 5% saving?',p:'He has a cheaper quote. Margin would drop from 10% to 5%.'},
+ {id:3,a:'sched',t:'Move the Radlett concrete pour to Monday?',p:'Frost forecast Thursday night. Kev Brennan is free Monday.'},
+];
+let RULES=[['Send price talk to James','Agents stop and hand it to you',true],['Max 3 messages without a reply','Then pause and try another channel',true],['Quiet hours 9pm to 8am','Messages wait until the morning',true],
+ ['Ask before any discount or late fee','Shows up in Needs your OK',true],['Pause an agent if errors pass 5%','Supervisor retries first, then tells you',true],['Book surveys without asking','Only inside estimator working hours',false]];
+const SUPMSG={
+ lead:[['Gave the Lead Responder a new Meta lead','Grace Lee · loft conversion · Hatch End'],['Sent a missed call to the Lead Responder','Tom Ward · texted back in 5s'],['Lead Responder qualified Imran Shah','£80k extension · survey offered']],
+ nurture:[['Moved Becky Moss into the 21-day nurture','Wants to start after the summer'],['Nurture Agent woke up Joel Price','He replied "still planning" · back to the Lead Responder']],
+ seq:[['Sequence Agent sent follow-up #2','The Lawson family · orangery quote'],['Stopped a sequence early','Daniel Okafor replied · handed to Priya']],
+ sched:[['Scheduler booked a survey','Chloe Bennett · Thu 10:00 with Dan'],['Scheduler moved outside work','Pinner roof strip moved to Thursday']],
+ money:[['Payments Agent sent a day-7 reminder','Mark & Jo Sutton · £14,200'],['Payment matched in Xero','Laura & Ben Fisher · £25,700']],
+ site:[['Site Ops sent the daily update','Laura & Ben Fisher · 14 photos'],['Site Ops flagged expiring insurance','Ash Patel · 9 days left']],
+ supply:[['Supplier Agent read a new quote','Brookfield Timber · prices up 6%'],['Supplier Agent reordered materials','40 bags of plaster · Harrow']],
+ rep:[['Reputation Agent asked for a review','Peter Walsh · scored us 5 out of 5'],['Reputation Agent drafted a case study','Eastcote loft · 16 photos']],
+};
+
+/* ================= WORKFLOWS (n8n style) ================= */
+const F=(l,ty,v,o)=>({l,ty,v,o});
+const VARS=['{{first_name}}','{{job_type}}','{{area}}','{{budget}}','{{survey_slot}}','{{estimator}}','{{quote_value}}','{{quote_link}}','{{ai_message}}'];
+const AGN=()=>AGENTS.map(a=>a.n);
+const fMsg=(ch,msg)=>[F('Channel','select',ch,['WhatsApp','SMS','Email']),F('Message','area',msg),F('Send as','select','Halden Build',['Halden Build','Assigned estimator','James Rowe'])];
+const fWait=(n,u)=>[F('Wait for','number',n),F('Unit','select',u,['Seconds','Minutes','Hours','Days']),F('Only continue between','text','8am and 8pm')];
+const fIf=(a,b)=>[F('Condition','text',a),F('And','text',b||''),F('If data is missing','select','Go to false',['Go to false','Go to true','Stop'])];
+const fAI=(agent,goal)=>[F('Agent','select',agent,AGN()),F('Goal','area',goal),F('Tone','select','Friendly & local',['Friendly & local','Professional','Short & direct']),F('Hand to a person after','number',6)];
+const fMem=n=>[F('Source','select',n,['Lead history','Job notes','Quote details','Past projects']),F('Remember last','number',20)];
+const fTool=n=>[F('Tool','select',n,['Google Calendar','Price guide','Xero','Photo library','CRM']),F('Access','select','Read & write',['Read only','Read & write'])];
+const fTrig=src=>[F('Listens to','text',src),F('Run','select','Every time',['Every time','Once per contact','Working hours only'])];
+const fCRM=(st,src)=>[F('Stage','select',st,STAGES.map(s=>s[1])),F('Source tag','text',src||'Auto'),F('Assign to','select','Round robin',['Round robin','Tom Hayes','Priya Nair','Dan Webb'])];
+const fCal=()=>[F('Calendar','select','Estimators',['Estimators','Tom Hayes','Priya Nair','Dan Webb']),F('Slot length','select','60 min',['45 min','60 min','90 min']),F('Slots to offer','number',2)];
+const fNote=(who,msg)=>[F('Who','select',who,['James Rowe','Assigned estimator','Whole office','Site manager']),F('Message','text',msg),F('Also create a task','select','Yes',['Yes','No'])];
+function N(id,k,t,s,i,c,x,y,f){return {id,k,t,s,i,c,x,y,f:f||[F('Settings','text','Default')]}}
+const T=(id,t,s,i,c,x,y,src)=>N(id,'trigger',t,s,i,c,x,y,fTrig(src||s));
+const A=(id,t,s,i,c,x,y,f)=>N(id,'action',t,s,i,c,x,y,f);
+const W=(id,n,u,x,y)=>N(id,'wait',`Wait ${n} ${n==1?u.toLowerCase().replace(/s$/,''):u.toLowerCase()}`,'Then carry on','hourglass','#7c8b9c',x,y,fWait(n,u));
+const I=(id,t,s,x,y,f)=>N(id,'if',t,s,'split','#33475e',x,y,f);
+const AI=(id,s,x,y,agent,goal)=>N(id,'ai','AI Agent',s,'bot','#8b7bff',x,y,fAI(agent,goal));
+const CL=(id,x,y)=>N(id,'sub','Claude','Chat model','sparkles','#d97757',x,y,[F('Model','select','Claude Opus',['Claude Opus','Claude Sonnet','Claude Haiku']),F('Creativity','number',0.4)]);
+const MEM=(id,t,x,y)=>N(id,'sub',t,'Memory','database','#33475e',x,y,fMem(t==='Lead history'||t==='Job notes'||t==='Quote details'||t==='Past projects'?t:'Job notes'));
+const TOOL=(id,t,i,c,x,y)=>N(id,'sub',t,'Tool',i,c,x,y,fTool(t));
+const E=(a,b,o=0)=>[a,b,o];const SB=(a,b)=>[a,b,'s'];
+
+const WF={
+ lead:{n:'New lead → qualify → book survey',agent:'lead',active:true,nodes:[
+  T('t1','Lead received','Meta · Google · website','globe','#5b5bf6',0,200,'Meta Ads, Google Ads, website form'),
+  A('n2','Create CRM card','Stage: Enquiry','users','#16a36b',220,200,fCRM('Enquiry','Ads')),
+  AI('a3','Qualify the lead',440,200,'Lead Responder','Find out the job type, area, budget and start date. If it fits, offer two survey slots. Never give a fixed price.'),
+  CL('m1',448,350),MEM('m2','Lead history',528,350),TOOL('m3','Calendar','calendar','#a06bff',608,350),
+  I('i4','Budget over £25k?','and in our area',740,200,fIf('{{budget}} ≥ 25000','{{postcode}} is in our service area')),
+  A('n5','Book survey','Google Calendar','calendar','#16a36b',960,80,fCal()),
+  A('n6','Send confirmation','WhatsApp','message-circle','#1fb57a',1180,80,fMsg('WhatsApp',"Hi {{first_name}}, you're booked in for a free survey on {{survey_slot}} with {{estimator}}. Any questions, just reply here.")),
+  A('n8','Tell the estimator','Push + email','bell','#f2a42b',1400,80,fNote('Assigned estimator','New survey booked · chat summary attached')),
+  A('n7','Hand to Nurture','Nurture Agent','sprout','#a06bff',960,330,[F('Hand to','select','Nurture Agent',AGN()),F('Sequence','select','21-day warm-up',['21-day warm-up','90-day long nurture']),F('Tag','text','Not ready yet')])],
+  edges:[E('t1','n2'),E('n2','a3'),E('a3','i4'),E('i4','n5',0),E('i4','n7',1),E('n5','n6'),E('n6','n8'),SB('a3','m1'),SB('a3','m2'),SB('a3','m3')]},
+ missed:{n:'Missed call → text back → book',agent:'lead',active:true,nodes:[
+  T('t1','Missed call','Twilio · main line','phone-missed','#ee6a4c',0,200,'Main business line'),
+  W('w2',5,'Seconds',220,200),
+  A('n3','Send text-back','SMS from your number','message-circle','#5b5bf6',440,200,fMsg('SMS',"Hi, it's Halden Build. Sorry we missed your call, we're on site. Is this about a new project? Happy to help by text.")),
+  AI('a4','Qualify by text',660,200,'Lead Responder','Find out what they need and where. If it is a new project, book a free survey.'),
+  CL('m1',668,350),MEM('m2','Lead history',748,350),TOOL('m3','Calendar','calendar','#a06bff',828,350),
+  A('n5','Create CRM card','Source: Missed call','users','#16a36b',960,200,fCRM('Enquiry','Missed call')),
+  A('n6','Book survey','Google Calendar','calendar','#16a36b',1180,200,fCal())],
+  edges:[E('t1','w2'),E('w2','n3'),E('n3','a4'),E('a4','n5'),E('n5','n6'),SB('a4','m1'),SB('a4','m2'),SB('a4','m3')]},
+ nurture:{n:'21-day nurture for not-ready leads',agent:'nurture',active:true,nodes:[
+  T('t1','Tagged: not ready','From Lead Responder','tag','#a06bff',0,200,'Any lead tagged "Not ready yet"'),
+  W('w2',1,'Days',220,200),
+  AI('a3','Write a personal check-in',440,200,'Nurture Agent','Write a short, personal message about their project. Mention a similar job we finished nearby. No hard sell.'),
+  CL('m1',448,350),MEM('m2','Past projects',528,350),TOOL('m3','Photo library','images','#8b7bff',608,350),
+  A('n4','Send WhatsApp','with 2 photos','message-circle','#1fb57a',740,200,fMsg('WhatsApp','{{ai_message}}')),
+  W('w5',3,'Days',960,200),
+  I('i6','Replied?','within 3 days',1180,200,fIf('{{last_reply}} is not empty')),
+  A('n7','Back to Lead Responder','Ready to talk','zap','#5b5bf6',1400,80,[F('Hand to','select','Lead Responder',AGN()),F('Note','text','Warm lead · back from nurture')]),
+  A('n8','Send inspiration email','Before & afters','mail','#8b7bff',1400,330,fMsg('Email','Hi {{first_name}}, here are 3 {{job_type}} projects we finished near {{area}} this year...')),
+  W('w9',7,'Days',1620,330),
+  A('n10','Ask: still planning?','SMS','message-circle','#5b5bf6',1840,330,fMsg('SMS','Hi {{first_name}}, are you still planning your {{job_type}}? Happy to pop round for a free survey.'))],
+  edges:[E('t1','w2'),E('w2','a3'),E('a3','n4'),E('n4','w5'),E('w5','i6'),E('i6','n7',0),E('i6','n8',1),E('n8','w9'),E('w9','n10'),SB('a3','m1'),SB('a3','m2'),SB('a3','m3')]},
+ quote:{n:'Quote follow-up sequence',agent:'seq',active:true,nodes:[
+  T('t1','Quote approved','From Quote review','file-check','#0b1520',0,200,'Any quote you approve'),
+  A('n2','Send proposal','Email + WhatsApp + PDF','send','#5b5bf6',220,200,[F('Channels','text','Email, WhatsApp'),F('Attach','select','Quote PDF + brochure',['Quote PDF','Quote PDF + brochure']),F('E-sign link','select','Yes',['Yes','No'])]),
+  W('w3',2,'Days',440,200),
+  I('i4','Opened?','tracked link',660,200,fIf('{{quote_opened}} is true')),
+  AI('a5','Write the follow-up',880,60,'Sequence Agent','Follow up on the quote. Answer any worries, remind them what is included and suggest a quick call.'),
+  CL('m1',888,210),MEM('m2','Quote details',968,210),TOOL('m3','Price guide','file-text','#f2a42b',1048,210),
+  A('n6','Resend by SMS','short link','message-circle','#5b5bf6',880,380,fMsg('SMS','Hi {{first_name}}, just checking you got your quote for the {{job_type}}? Here it is: {{quote_link}}')),
+  A('n7','Send follow-up','WhatsApp','message-circle','#1fb57a',1180,60,fMsg('WhatsApp','{{ai_message}}')),
+  W('w8',3,'Days',1400,220),
+  I('i9','Signed?','e-sign',1620,220,fIf('{{quote_signed}} is true')),
+  A('n10','Deposit invoice','Xero + pay link','receipt','#8b7bff',1840,100,[F('Deposit','select','10%',['10%','15%','20%']),F('Due in','text','7 days')]),
+  A('n11','Move to Won','CRM','circle-check','#16a36b',2060,100,fCRM('Won','Quote signed')),
+  A('n12','Send to James','Push + task','bell','#ee6a4c',1840,350,fNote('James Rowe','Quote not signed after 5 days'))],
+  edges:[E('t1','n2'),E('n2','w3'),E('w3','i4'),E('i4','a5',0),E('i4','n6',1),E('a5','n7'),E('n7','w8'),E('n6','w8'),E('w8','i9'),E('i9','n10',0),E('n10','n11'),E('i9','n12',1),SB('a5','m1'),SB('a5','m2'),SB('a5','m3')]},
+ pay:{n:'Stage payment auto-chase',agent:'money',active:true,nodes:[
+  T('t1','Stage signed off','Site manager in app','hammer','#33475e',0,200,'Any stage marked complete'),
+  A('n2','Create invoice','Xero','receipt','#13b5ea',220,200,[F('Amount','select','Stage value',['Stage value','Custom']),F('Account','text','200 · Sales')]),
+  A('n3','Send pay link','Stripe · email + SMS','credit-card','#635bff',440,200,fMsg('Email','Hi {{first_name}}, this stage is done. Here is your invoice with a secure pay link.')),
+  W('w4',3,'Days',660,200),
+  I('i5','Paid?','checks Xero',880,200,fIf('{{invoice_status}} is paid')),
+  A('n6','Thank you + next stage','WhatsApp','message-circle','#1fb57a',1100,80,fMsg('WhatsApp','Thanks {{first_name}}, payment received. Next up: {{next_stage}}.')),
+  A('n7','Chase','SMS + email','refresh-cw','#f2a42b',1100,330,fMsg('SMS','Hi {{first_name}}, a friendly reminder that invoice {{invoice_no}} is now due.')),
+  W('w8',4,'Days',1320,330),
+  A('n9','Send to James','Call task','bell','#ee6a4c',1540,330,[F('Create task','select','Call the client',['Call the client','Email only']),F('Late fee','select','Ask James first',['Ask James first','Add automatically','Never'])])],
+  edges:[E('t1','n2'),E('n2','n3'),E('n3','w4'),E('w4','i5'),E('i5','n6',0),E('i5','n7',1),E('n7','w8'),E('w8','n9')]},
+ rain:{n:'Rain check → reschedule outside work',agent:'sched',active:true,nodes:[
+  T('t1','Every day 6:00','Schedule','clock','#7c6cff',0,200,'06:00 every day'),
+  A('n2','Get forecast','Met Office · per site','cloud-rain','#7c6cff',220,200,[F('Method','select','GET',['GET','POST']),F('URL','text','forecast/{{site_postcode}}')]),
+  A('n3','Loop outside jobs','Roofing · groundworks','repeat','#33475e',440,200,[F('Loop over','select',"Today's outside tasks",["Today's outside tasks",'All site tasks']),F('Batch size','number',1)]),
+  I('i4','Rain over 70%?','in working hours',660,200,fIf('{{rain_chance}} > 70','between 8am and 4pm')),
+  A('n5','Reschedule','next dry day','calendar','#16a36b',880,80,[F('Move to','select','Next dry working day',['Next dry working day','Ask James']),F('Keep the same crew','select','Yes',['Yes','No'])]),
+  A('n6','Text crew + client','SMS','send','#5b5bf6',1100,80,fMsg('SMS','Morning {{first_name}}, rain is forecast today so we have moved {{task}} to {{new_date}}.')),
+  A('n7','No change','log only','check','#7c8b9c',880,330,[F('Write to log','select','Yes',['Yes','No'])])],
+  edges:[E('t1','n2'),E('n2','n3'),E('n3','i4'),E('i4','n5',0),E('n5','n6'),E('i4','n7',1)]},
+ supply:{n:'Supplier price watch',agent:'supply',active:true,nodes:[
+  T('t1','New supplier email','Gmail · Suppliers label','mail','#ea4335',0,200,'Gmail label: Suppliers'),
+  AI('a2','Read the quote',220,200,'Supplier Agent','Pull out each item, price and delivery date. Match items to the job they are for.'),
+  CL('m1',228,350),MEM('m2','Job notes',308,350),TOOL('m3','Xero','receipt','#13b5ea',388,350),
+  I('i3','Over budget by 5%?','per job',520,200,fIf('{{price_change}} > 5%')),
+  A('n4','Tell James','Push + email','bell','#ee6a4c',740,80,fNote('James Rowe','Supplier price rise on {{job}}')),
+  A('n5','Ask estimator to re-check','Task','list-checks','#f2a42b',960,80,fNote('Assigned estimator','Re-check margin on this quote')),
+  A('n6','Update job costs','CRM + Xero','layers','#16a36b',740,330,[F('Update','select','Job budget + Xero',['Job budget + Xero','Job budget only'])])],
+  edges:[E('t1','a2'),E('a2','i3'),E('i3','n4',0),E('n4','n5'),E('i3','n6',1),SB('a2','m1'),SB('a2','m2'),SB('a2','m3')]},
+ review:{n:'Job done → Google review → case study',agent:'rep',active:true,nodes:[
+  T('t1','Final payment in','Xero','banknote','#16a36b',0,200,'Final invoice paid'),
+  W('w2',2,'Days',220,200),
+  A('n3','Ask for feedback','SMS','message-circle','#5b5bf6',440,200,fMsg('SMS','Hi {{first_name}}, how did we do on your {{job_type}}? Reply with a score out of 5.')),
+  I('i4','4 or 5 stars?','from their reply',660,200,fIf('{{score}} ≥ 4')),
+  A('n5','Send review link','Google','star','#f5b82e',880,80,fMsg('SMS','Thank you! Would you mind sharing that on Google? It really helps a local builder: {{review_link}}')),
+  A('n6','Draft case study','Photos → website','images','#8b7bff',1100,80,[F('Use photos from','select','Job gallery',['Job gallery','Final day only']),F('Publish','select','Save as draft',['Save as draft','Publish'])]),
+  A('n7','Tell James','Call within 24h','bell','#ee6a4c',880,330,fNote('James Rowe','Unhappy client · call within 24 hours'))],
+  edges:[E('t1','w2'),E('w2','n3'),E('n3','i4'),E('i4','n5',0),E('n5','n6'),E('i4','n7',1)]},
+ report:{n:'Daily client update from site photos',agent:'site',active:true,nodes:[
+  T('t1','Every day 17:00','Schedule','clock','#33475e',0,200,'17:00 on work days'),
+  A('n2','Collect site photos','From the crew app','images','#8b7bff',220,200,[F('From','select',"Today's uploads",["Today's uploads",'Last 2 days']),F('Max photos','number',8)]),
+  AI('a3','Write the client update',440,200,'Site Ops Agent','Write a short, upbeat update on what was done today and what happens next. Use the photos.'),
+  CL('m1',448,350),MEM('m2','Job notes',528,350),
+  A('n4','Send to client','WhatsApp + photos','send','#1fb57a',740,200,fMsg('WhatsApp','{{ai_message}}')),
+  A('n5','Log in CRM','Job timeline','users','#16a36b',960,200,[F('Add to','select','Job timeline',['Job timeline','Client notes'])])],
+  edges:[E('t1','n2'),E('n2','a3'),E('a3','n4'),E('n4','n5'),SB('a3','m1'),SB('a3','m2')]},
+};
+
+
+/* automations library */
+let AUTOS=[
+ {n:'Missed call → instant text-back',d:'Every missed call gets a text within 10 seconds, then AI qualifies the lead and books a survey.',c:'#ee6a4c',i:'phone-missed',cat:'leads',agent:'lead',wf:'missed',runs:412,on:true},
+ {n:'New lead → qualify → book survey',d:'Ads, website and Google leads get a reply in under a minute and a survey slot if they fit.',c:'#5b5bf6',i:'user-plus',cat:'leads',agent:'lead',wf:'lead',runs:531,on:true},
+ {n:'WhatsApp AI answers 24/7',d:'Answers questions in your tone, sends price guides and books free surveys from your business number.',c:'#1fb57a',i:'message-circle',cat:'leads',agent:'lead',runs:268,on:true,
+  steps:[['trigger','WhatsApp message','Business number','message-circle','#1fb57a'],['ai','Answer + qualify','',''],['action','Book survey','Google Calendar','calendar','#16a36b'],['action','Tell the estimator','Push + email','bell','#f2a42b']]},
+ {n:'Survey reminders + no-show rebook',d:'Reminds clients the day before and the morning of, then rebooks anyone who misses it.',c:'#16a36b',i:'calendar',cat:'leads',agent:'sched',runs:88,on:true,
+  steps:[['trigger','Survey booked','Google Calendar','calendar','#16a36b'],['wait','1 day before',''],['action','Send reminder','SMS','message-circle','#5b5bf6'],['action','Mark no-shows','CRM','users','#16a36b'],['action','Offer new slots','WhatsApp','message-circle','#1fb57a']]},
+ {n:'21-day nurture for not-ready leads',d:'Keeps leads warm with useful check-ins and nearby projects until they are ready to talk.',c:'#a06bff',i:'sprout',cat:'nurture',agent:'nurture',wf:'nurture',runs:61,on:true},
+ {n:'Old lead reactivation',d:'Every Monday finds leads that went quiet 90+ days ago and sends a personal note.',c:'#a06bff',i:'refresh-cw',cat:'nurture',agent:'nurture',runs:140,on:true,
+  steps:[['trigger','Every Monday 9:00','Schedule','clock','#33475e'],['action','Find quiet leads','90+ days, no job','users','#16a36b'],['ai','Write a personal note','',''],['action','Send WhatsApp','','message-circle','#1fb57a'],['action','Tag replies','CRM','tag','#16a36b']]},
+ {n:'Quote follow-up sequence',d:'Chases unsigned quotes at 2, 5 and 10 days and stops the moment they reply.',c:'#8b7bff',i:'file-check',cat:'nurture',agent:'seq',wf:'quote',runs:189,on:true},
+ {n:'Hot quote → call task',d:'When a client opens their quote 3+ times, the estimator gets a "call now" task.',c:'#8b7bff',i:'eye',cat:'nurture',agent:'seq',runs:46,on:true,
+  steps:[['trigger','Quote opened 3+ times','Tracked link','eye','#8b7bff'],['action','Create call task','For the estimator','list-checks','#f2a42b'],['action','Push alert','Mobile','bell','#f2a42b']]},
+ {n:'Rain check → reschedule outside work',d:'Checks the forecast at 6am and moves roofing or groundworks if rain is over 70%.',c:'#7c6cff',i:'cloud-rain',cat:'jobs',agent:'sched',wf:'rain',runs:23,on:true},
+ {n:'Daily client update from site photos',d:'Turns crew photos into a friendly update for the client every evening.',c:'#33475e',i:'images',cat:'jobs',agent:'site',wf:'report',runs:74,on:true},
+ {n:'Subbie RAMS & insurance check',d:'Subcontractors can\'t be booked until RAMS and insurance are signed and in date.',c:'#33475e',i:'shield-check',cat:'jobs',agent:'site',runs:57,on:false,
+  steps:[['trigger','Subbie booked','On any job','hard-hat','#33475e'],['action','Check documents','RAMS + insurance','shield-check','#33475e'],['action','Send upload link','SMS','send','#5b5bf6'],['action','Release to site','When cleared','circle-check','#16a36b']]},
+ {n:'Supplier price watch',d:'Reads supplier emails, compares prices to the job budget and flags anything over 5%.',c:'#ee6a4c',i:'package',cat:'jobs',agent:'supply',wf:'supply',runs:31,on:true},
+ {n:'Stage payment auto-chase',d:'Invoices each stage when it is signed off and chases at 3, 7 and 14 days.',c:'#f2a42b',i:'receipt',cat:'money',agent:'money',wf:'pay',runs:96,on:true},
+ {n:'Deposit + contract e-sign',d:'When a quote is accepted, the contract and deposit invoice go out together.',c:'#f2a42b',i:'credit-card',cat:'money',agent:'money',runs:17,on:true,
+  steps:[['trigger','Quote accepted','E-sign','file-check','#0b1520'],['action','Send contract','E-sign','file-text','#5b5bf6'],['action','Deposit invoice','Xero + pay link','receipt','#13b5ea'],['action','Book kickoff call','Calendar','calendar','#16a36b']]},
+ {n:'Xero matching + expenses',d:'Matches every bank transaction to the right job and flags anything it is unsure of.',c:'#13b5ea',i:'banknote',cat:'money',agent:'money',runs:302,on:true,
+  steps:[['trigger','New bank transaction','Xero','banknote','#13b5ea'],['ai','Match to a job','',''],['action','Update Xero','','receipt','#13b5ea'],['action','Flag unknowns','Task for Aisha','list-checks','#f2a42b']]},
+ {n:'Weekly owner report',d:'Every Monday at 7am: leads, wins, cash in, cash owed and what needs you this week.',c:'#0b1520',i:'chart-column',cat:'money',agent:'money',runs:12,on:true,
+  steps:[['trigger','Monday 7:00','Schedule','clock','#33475e'],['action','Pull the numbers','CRM + Xero + ads','layers','#16a36b'],['ai','Write the summary','',''],['action','Email James','','mail','#8b7bff']]},
+ {n:'Job done → Google review → case study',d:'Asks happy clients for a review at handover and turns the photos into a case study.',c:'#f5b82e',i:'star',cat:'rep',agent:'rep',wf:'review',runs:74,on:true},
+ {n:'Referral ask after a 5★ review',d:'Three days after a 5★ review, offers a thank-you for any friends they refer.',c:'#f5b82e',i:'users',cat:'rep',agent:'rep',runs:21,on:true,
+  steps:[['trigger','5★ review left','Google Business','star','#f5b82e'],['wait','3 days',''],['action','Send referral offer','WhatsApp','message-circle','#1fb57a'],['action','Add to referral list','CRM','users','#16a36b']]},
+];
+const CATS=[['all','All'],['leads','Leads'],['nurture','Nurture & sequences'],['jobs','Jobs & site'],['money','Money'],['rep','Reviews']];
+
+function genWF(a,key){const nodes=[],edges=[];let x=0,prev=null,c=0;
+ a.steps.forEach((s,i)=>{const id='n'+i;let n;
+  if(s[0]==='ai'){n=AI(id,s[1],x,200,ag(a.agent).n,s[1]+'. Keep it short and in the Halden Build tone.');nodes.push(n,CL(id+'m',x+8,350),MEM(id+'k','Job notes',x+88,350));edges.push(SB(id,id+'m'),SB(id,id+'k'))}
+  else if(s[0]==='wait'){n=N(id,'wait','Wait '+s[1],'Then carry on','hourglass','#7c8b9c',x,200,fWait(1,'Days'));nodes.push(n)}
+  else{n=(s[0]==='trigger'?T:A)(id,s[1],s[2]||'',s[3],s[4],x,200,s[0]==='trigger'?s[2]:/send|whatsapp|offer|reminder/i.test(s[1])?fMsg(/sms/i.test(s[2])?'SMS':'WhatsApp','Hi {{first_name}}, ...'):undefined);nodes.push(n)}
+  if(prev)edges.push(E(prev,id));prev=id;x+=s[0]==='ai'?280:190});
+ return {n:a.n,agent:a.agent,active:a.on,nodes,edges}}
+
+
+/* node library */
+const LIB=[['Triggers',[['trigger','Lead received','Meta, Google, website forms','globe','#5b5bf6'],['trigger','Missed call','Twilio business line','phone-missed','#ee6a4c'],['trigger','WhatsApp message','Your business number','message-circle','#1fb57a'],['trigger','New email','Gmail label or sender','mail','#ea4335'],['trigger','Schedule','Every day, week or month','clock','#7c6cff'],['trigger','Stage signed off','From the site app','hammer','#33475e'],['trigger','Quote approved','From Quote review','file-check','#0b1520']]],
+ ['AI',[['ai','AI Agent','Talks, decides and uses tools','bot','#8b7bff'],['action','AI write message','A personal message in your tone','sparkles','#8b7bff'],['action','AI extract data','Pull prices, dates and names','scan-text','#8b7bff'],['action','AI sort leads','Hot, warm or cold','tag','#8b7bff'],['sub','Claude','Chat model for an AI Agent','sparkles','#d97757'],['sub','Memory','Lead or job history','database','#33475e'],['sub','Tool','Calendar, Xero, price guide','calendar','#a06bff']]],
+ ['Actions',[['action','Send WhatsApp','From your business number','message-circle','#1fb57a'],['action','Send SMS','From your number','message-circle','#5b5bf6'],['action','Send email','From Gmail','mail','#8b7bff'],['action','Create CRM card','New client or job','users','#16a36b'],['action','Update stage','Move a deal along','layers','#16a36b'],['action','Book in calendar','Survey or site visit','calendar','#16a36b'],['action','Create Xero invoice','With a pay link','receipt','#13b5ea'],['action','Tell the team','Push, email or task','bell','#f2a42b'],['action','Hand to an agent','Pass to another AI agent','brain-circuit','#5b5bf6'],['action','HTTP request','Any other app','globe','#33475e']]],
+ ['Logic',[['if','IF','Split into true and false','split','#33475e'],['wait','Wait','Minutes, hours or days','hourglass','#7c8b9c'],['action','Loop','Run for each item','repeat','#33475e'],['action','Merge','Join two branches','merge','#33475e']]]];
+
+const fic=(i,c)=>`<span class="fic" style="--t:${c}">${ic(i,22)}</span>`;
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const today=()=>new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const M={tab:'home',range:6,mode:'auto',inflight:49,hand:63,stack:[],acat:'all',qTab:'review',cq:'',tick:0};
+const V={};
+
+/* ---------- shell ---------- */
+const TABS=[['home','Home','house'],['agents','Agents','brain-circuit'],['flows','Flows','workflow'],['inbox','Inbox','inbox'],['more','More','layout-grid']];
+function tabbar(){$('#tabs').innerHTML=TABS.map(([id,l,i])=>`<button class="tb ${M.tab===id?'on':''}" onclick="setTab('${id}')"><span class="ti">${ic(i,21,1.9)}${id==='inbox'?`<b class="tbb">${ENQ.filter(e=>e.chip[0]!=='g').length}</b>`:''}${id==='agents'&&APPROVALS.length?`<b class="tbb">${APPROVALS.length}</b>`:''}</span><small>${l}</small></button>`).join('')}
+function setTab(t){M.stack.forEach(s=>{(s.el._fl||[]).forEach(f=>f.remove());s.el.remove()});M.stack=[];M.tab=t;const r=$('#root');r.innerHTML=`<div class="scr fadein" id="tabscr">${V[t]()}</div>`;tabbar();noTabs();after(t)}
+const topEl=()=>M.stack.length?M.stack[M.stack.length-1].el:$('#tabscr');
+const topKey=()=>M.stack.length?M.stack[M.stack.length-1].key:M.tab;
+function hoist(el){(el._fl||[]).forEach(f=>f.remove());el._fl=[...el.querySelectorAll('[data-float]')];el._fl.forEach(f=>$('#phone').appendChild(f))}
+function push(key,arg){const prev=topEl();const el=document.createElement('div');el.className='scr pushed';el.innerHTML=V[key](arg);$('#root').appendChild(el);hoist(el);M.stack.push({key,arg,el});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('in');prev.classList.add('back')}));noTabs();after(key,arg)}
+function pop(){const t=M.stack.pop();if(!t)return;(t.el._fl||[]).forEach(f=>{f.style.transition='opacity .25s';f.style.opacity=0;setTimeout(()=>f.remove(),260)});t.el.classList.remove('in');const p=topEl();p.classList.remove('back');setTimeout(()=>t.el.remove(),500);noTabs();rr()}
+function rr(){const el=topEl();if(!el)return;const t=M.stack[M.stack.length-1];const st=el.scrollTop;el.innerHTML=t?V[t.key](t.arg):V[M.tab]();hoist(el);el.scrollTop=st;tabbar();after(t?t.key:M.tab,t&&t.arg,true)}
+function noTabs(){$('#phone').classList.toggle('notabs',['chat','flow'].includes(topKey()))}
+function after(key,arg,quick){requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.querySelectorAll('.mb i[data-h]').forEach((b,i)=>{b.style.transitionDelay=(quick?0:i*50)+'ms';b.style.height=b.dataset.h+'%'});
+  document.querySelectorAll('[data-w]').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w,quick?0:80+i*40));
+  if(key==='agents')drawSpine();const m=topEl().querySelector('.msgs');if(m&&key==='chat')topEl().scrollTop=topEl().scrollHeight}))}
+function hero({title,sub,back,right,extra='',big,sm,eyebrow}){return `<header class="hero ${sm?'sm':''}">
+ <div class="hrow">${back?`<button class="gbtn" onclick="pop()">${ic('chevron-left',20)}</button>`:`<div class="brand"><span class="lg">${ic('building-2',20)}</span>Halden Build</div>`}<div class="hr">${right!==undefined?right:topRight()}</div></div>
+ ${eyebrow?`<div class="eyebrow">${eyebrow}</div>`:''}${title?`<h1>${title}</h1>`:''}${sub?`<p class="hsub">${sub}</p>`:''}${extra}</header>`}
+const topRight=()=>`<button class="gbtn" onclick="notifSheet()">${ic('bell',18)}<span class="dot" id="bdot"></span></button><span class="avt">JR</span>`;
+function seg(items,cur,fn,dark){return `<div class="seg ${dark?'dark':''}">${items.map(([v,l])=>`<button class="${cur===v?'on':''}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`}
+const chip=(c,t,dot)=>`<span class="chip ${c}">${dot?'<i class="sd"></i>':''}${t}</span>`;
+const TINT=['#fff0e9','#eef2ff','#e9f6ef','#fbf2df','#f4eefe','#eaf6fb'];const av2=(name,extra='')=>`<span class="av" style="background:${TINT[[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%TINT.length]}">${ini(name)}${extra}</span>`;
+
+/* ---------- island + sheets ---------- */
+let islT;function island(i,c,t,p,ms=3200){const el=$('#isl');el.innerHTML=`${fic(i,c,16)}<div><b>${t}</b><p>${p||''}</p></div>`;el.classList.add('on');clearTimeout(islT);islT=setTimeout(()=>el.classList.remove('on'),ms)}
+function sheet(html){$('#bs').innerHTML=`<div class="hd"></div><button class="sx" onclick="closeSheet()">${ic('x',15,2.2)}</button>${html}`;$('#bs').scrollTop=0;$('#scrim').classList.add('on');$('#bs').classList.add('on')}
+function closeSheet(){$('#scrim').classList.remove('on');$('#bs').classList.remove('on')}
+const sheetOpen=()=>$('#bs').classList.contains('on');
+function notifSheet(){const d=$('#bdot');d&&(d.style.display='none');sheet(`<h3>Notifications</h3><p class="mut" style="font-size:13px;margin-top:4px">From your agents and team</p><div class="c" style="margin-top:14px">${SUPLOG.slice(0,6).map(feedRow).join('')}</div>`)}
+
+/* ---------- shared bits ---------- */
+const feedRow=l=>{const a=ag(l.a);return `<div class="fr">${fic(a.i,a.c)}<div class="fb"><b>${l.t}</b><p>${l.p}</p></div><time>${l.tm}</time></div>`};
+const aprCard=x=>{const a=ag(x.a);return `<div class="apr" id="apr-${x.id}"><div class="fr">${fic(a.i,a.c)}<div class="fb"><b>${x.t}</b><p>${x.p}</p></div></div><div class="ab"><button class="btn lt sm" onclick="apAct(${x.id},0)">Decline</button><button class="btn dk sm" onclick="apAct(${x.id},1)">${ic('check',15,2.4)}Approve</button></div></div>`};
+function apAct(id,yes){const x=APPROVALS.find(a=>a.id===id);if(!x)return;const el=$('#apr-'+id);el&&el.classList.add('gone');
+ setTimeout(()=>{APPROVALS=APPROVALS.filter(a=>a.id!==id);const a=ag(x.a);if(a.st==='wait')a.st='work';SUPLOG.unshift({a:x.a,t:(yes?'You approved: ':'You declined: ')+x.t.replace('?',''),p:yes?'Passed back to '+a.n:'Nothing sent · '+a.n+' moved on',tm:'Just now'});rr()},400);
+ island(yes?'circle-check':'x',yes?'#16a36b':'#8a87a3',yes?'Approved':'Declined',x.t.replace('?',''))}
+const kpi=(i,v,l,c)=>`<div class="kpi"><span class="ki">${ic(i,34)}</span>${c?`<span class="kc chip g">${ic('trending-up',11,2.2)}${c}</span>`:''}<b>${v}</b><small>${l}</small></div>`;
+const emptyC=t=>`<div class="c empty">${t}</div>`;
+
+/* ---------- HOME ---------- */
+const setRange=v=>{M.range=+v;rr()};
+V.home=()=>{const n=M.range,lab=MONTHS.slice(-n),vals=lab.map((_,i)=>DIVS.reduce((a,d)=>a+d.v[d.v.length-n+i],0)),tot=vals.reduce((a,b)=>a+b,0),mx=Math.max(...vals);
+ const work=AGENTS.filter(a=>a.st==='work').length;
+ return hero({eyebrow:today(),title:`${greet()},<br><span class="hl">James</span>`,sub:(APPROVALS.length+QUOTES.filter(q=>q.st==='review').length)+' things need you today'})+
+ `<main class="body"><button class="supc press" onclick="setTab('agents')"><span class="sic">${ic('brain-circuit',30)}</span><div><b><i></i>Supervisor · ${work} agents working</b><small id="hpTask">${SUPLOG[0].t}</small></div><span class="arr">${ic('chevron-right',18)}</span></button>
+  <div class="kgrid">${kpi('pound-sterling','£302K','Won this month','9%')}${kpi('user-plus','46','New leads · 7 days','22%')}${kpi('phone-missed','19','Missed calls saved')}${kpi('timer','47s','Average first reply')}</div>
+  <div class="c"><div class="ch"><div><h3>Contract value won</h3><p>${gbp(tot*1000)} · last ${n} months</p></div><span class="chip v">${ic('trending-up',11,2.2)}9%</span></div>
+   ${seg([['3','3 months'],['6','6 months'],['9','9 months']],String(n),'setRange')}
+   <div class="mbars">${vals.map((v,i)=>`<div class="mb"><span class="mv ${i===vals.length-1?'show':''}" style="bottom:calc(${v/mx*100}% * .78 + 30px)">£${v}K</span><i class="${i===vals.length-1?'hi':''}" data-h="${v/mx*78}"></i><small>${lab[i]}</small></div>`).join('')}</div></div>
+  <div class="st"><h3>Needs your OK</h3><span class="cnt">${APPROVALS.length}</span></div>
+  <div>${APPROVALS.slice(0,2).map(aprCard).join('')||emptyC('Nothing waiting. Nice.')}</div>
+  <div class="st"><h3>Live from your agents</h3><span class="lp"><i></i>Live</span></div>
+  <div class="c" id="feed">${SUPLOG.slice(0,5).map(feedRow).join('')}</div>
+  <div class="st"><h3>On site today</h3><button class="lnk" onclick="push('team')">Site team</button></div>
+  <div class="c">${ONSITE.map(o=>`<div class="jr"><span class="jp" style="background-image:url(${PX(o.img)})"></span><div><b>${o.j}</b><small>${o.c}</small><div class="pg"><i data-w="${o.p}%"></i></div></div><span class="pc">${o.p}%</span></div>`).join('')}</div>
+ </main>`};
+
+/* ---------- AGENTS (supervisor) ---------- */
+const STL={work:['g','Working'],wait:['w','Needs you'],idle:['n','Idle'],pause:['n','Paused']};
+function agRow(a){const s=M.mode==='pause'?STL.pause:STL[a.st];const p=a.st==='pause'||M.mode==='pause'?0:a.p;
+ return `<div class="agr press" id="ag-${a.id}" style="--c:${a.c}" onclick="agentSheet('${a.id}')"><span class="agi">${ic(a.i,24)}</span><div class="agb">
+  <div class="agt1"><b>${a.n}</b>${chip(s[0],s[1],1)}</div><p>${a.tasks[a.ti]}</p><div class="pg"><i style="width:${p}%"></i></div>
+  <div class="agm"><span>${a.q} in queue</span><span>${a.done} done today</span></div></div></div>`}
+const setMode=v=>{M.mode=v;rr();const m={auto:['Autopilot on','Agents act on their own and follow your rules'],ask:['Ask before sending','Every message waits for your OK'],pause:['All agents paused','Nothing sends until you switch back on']}[v];island(v==='pause'?'pause':'brain-circuit',v==='pause'?'#4a4766':'#8a5cf6',m[0],m[1])};
+V.agents=()=>{const work=AGENTS.filter(a=>a.st==='work').length;
+ return hero({eyebrow:'AI team',title:'Agents',sub:'One supervisor hands out the work to your agents'})+`<main class="body"><div class="supHero"><div class="orb" id="orb"><svg class="ring" viewBox="0 0 120 120" shape-rendering="crispEdges"><rect x="6" y="6" width="108" height="108" fill="none" stroke="#121212" stroke-width="3" stroke-dasharray="3 6"/><rect x="56" y="2" width="8" height="8" fill="var(--duo)" class="blinkpx"/></svg><span class="oc">${ic('brain-circuit',50)}</span></div>
+  <h2>Supervisor</h2><p class="hsub">${M.mode==='pause'?'All agents paused':`${work} of ${AGENTS.length} agents working · <b id="sInf">${M.inflight}</b> tasks in flight`}</p>
+  <div class="think"><span class="tl">${ic('sparkles',11)} ${M.mode==='pause'?'Paused':'Thinking'}</span><p id="supThought">${M.mode==='pause'?'Waiting for you to switch me back on.':SUPLOG[0].t+'. '+SUPLOG[0].p+'.'}</p></div>
+  <div class="hstats"><div><b id="sHand">${M.hand}</b><small>Hand-offs</small></div><div><b>${APPROVALS.length}</b><small>Need your OK</small></div><div><b>99%</b><small>On time</small></div></div>
+  ${seg([['auto','Autopilot'],['ask','Ask first'],['pause','Pause all']],M.mode,'setMode')}</div>
+  <div class="st"><h3>Your agents</h3><button class="lnk" onclick="agentSheet('new')">+ New agent</button></div>
+  <div class="spw" id="spw"><svg id="spine"></svg>${AGENTS.map(agRow).join('')}</div>
+  ${APPROVALS.length?`<div class="st"><h3>Needs your OK</h3><span class="cnt">${APPROVALS.length}</span></div>${APPROVALS.map(aprCard).join('')}`:''}
+  <div class="st"><h3>Supervisor decisions</h3><span class="lp"><i></i>Live</span></div>
+  <div class="c" id="supLog">${SUPLOG.slice(0,6).map(feedRow).join('')}</div>
+  <div class="st"><h3>Rules it follows</h3></div>
+  <div class="c">${RULES.map((r,i)=>`<div class="srow"><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tg ${r[2]?'on':''}" onclick="RULES[${i}][2]=!RULES[${i}][2];this.classList.toggle('on');island('shield-check','#4a4766','Rule updated',RULES[${i}][0],2000)"></span></div>`).join('')}</div>
+ </main>`};
+function drawSpine(){const w=$('#spw'),svg=$('#spine');if(!w||!svg)return;const r=w.getBoundingClientRect();let h=`<path class="trunk" d="M18 -40 V${r.height-40}"/>`;
+ AGENTS.forEach(a=>{const el=$('#ag-'+a.id);if(!el)return;const e=el.getBoundingClientRect();const y=e.top-r.top+37;
+  h+=`<path class="sp" id="sp-${a.id}" data-full="M18 -40 L18 ${y-14} Q18 ${y} 32 ${y} L40 ${y}" d="M18 ${y-14} Q18 ${y} 32 ${y} L40 ${y}"/><rect x="14" y="${y-4}" width="8" height="8" fill="#fff" stroke="#121212" stroke-width="1.5"/>`});svg.innerHTML=h}
+function pulse(id,c){const p=$('#sp-'+id),svg=$('#spine');if(!p||!svg)return;const ns='http://www.w3.org/2000/svg';const cir=document.createElementNS(ns,'circle');cir.setAttribute('r','5');cir.setAttribute('fill','#2b59ff');
+ const am=document.createElementNS(ns,'animateMotion');am.setAttribute('dur','1s');am.setAttribute('fill','freeze');am.setAttribute('path',p.dataset.full);am.setAttribute('begin','indefinite');cir.appendChild(am);svg.appendChild(cir);try{am.beginElement()}catch(e){}
+ p.classList.add('hot');setTimeout(()=>{cir.remove();p.classList.remove('hot')},1050)}
+function typeInto(el,txt){if(!el)return;clearInterval(el._t);let n=0;el.textContent='';el._t=setInterval(()=>{n+=2;el.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(el._t)},18)}
+function agentSheet(id){const isNew=id==='new';const a=isNew?{n:'New agent',r:'',i:'bot',c:'#6d6af8',wf:[],done:0,st:'work'}:ag(id);
+ sheet(`<div style="display:flex;gap:14px;align-items:center;padding-right:40px"><span class="agi big" style="--c:${a.c}">${ic(a.i,32)}</span><div><h3>${a.n}</h3><div class="mut" style="font-size:13px;margin-top:2px">${isNew?'Reports to the Supervisor':a.done+' tasks done today'}</div></div></div>
+ ${isNew?'':`<div class="c" style="margin-top:16px;padding:14px"><span class="chip ${STL[a.st][0]}"><i class="sd"></i>${STL[a.st][1]}</span><p style="font-size:14px;font-weight:600;margin-top:8px">${a.tasks[a.ti]}</p></div>`}
+ <div class="sec">Identity</div>
+ <div class="fld"><label>Name</label><input id="agn" value="${esc(a.n)}"></div>
+ <div class="fld"><label>What it does</label><textarea id="agr" style="height:76px">${esc(a.r)}</textarea></div>
+ <div class="fld"><label>Instructions</label><textarea style="height:120px">${esc(AGI[id]||'Speak like a friendly local builder. Keep messages short. Never give a fixed price before a survey. Hand anything about money to James.')}</textarea></div>
+ <div class="fld"><label>Tone</label><select><option>Friendly & local</option><option>Professional</option><option>Short & direct</option></select></div>
+ <div class="fld"><label>Model</label><select><option>Claude Opus (best)</option><option>Claude Sonnet (fast)</option><option>Claude Haiku (cheapest)</option></select></div>
+ <div class="sec">Channels</div><div class="c">${[['WhatsApp',1],['SMS',1],['Email',1],['AI phone calls',0]].map(c=>`<div class="srow"><div><b>${c[0]}</b></div><span class="tg ${c[1]?'on':''}" onclick="this.classList.toggle('on')"></span></div>`).join('')}</div>
+ ${(a.wf||[]).length?`<div class="sec">Workflows it runs</div>${a.wf.map(w=>`<button class="lib" onclick="closeSheet();openFlow('${w}')">${fic('workflow',a.c)}<div><b>${WF[w].n}</b><small>${WF[w].nodes.length} steps · tap to edit</small></div>${ic('chevron-right',18)}</button>`).join('')}`:''}
+ <div class="sec">Hand-off rules</div>
+ <div class="fld"><label>Hand to a person when</label><select><option>Price is negotiated or a complaint comes in</option><option>Anything mentions money</option><option>Never</option></select></div>
+ <div class="fld"><label>Max messages without a reply</label><input type="number" value="3"></div>
+ <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:8px">${isNew?`<button class="btn lt" onclick="closeSheet()">Cancel</button>`:`<button class="btn lt" onclick="pauseAgent('${id}')">${ic(a.st==='pause'?'play':'pause',15)}${a.st==='pause'?'Resume':'Pause'}</button>`}<button class="btn dk" onclick="saveAgent('${id}')">${ic('check',15,2.4)}${isNew?'Create agent':'Save'}</button></div>`)}
+function pauseAgent(id){const a=ag(id);a.st=a.st==='pause'?'work':'pause';closeSheet();rr();island(a.st==='pause'?'pause':'play',a.c,a.n+(a.st==='pause'?' paused':' back on'),a.st==='pause'?'Its queue is on hold':'Picking up where it left off')}
+function saveAgent(id){const n=$('#agn').value.trim()||'New agent',r=$('#agr').value.trim();
+ if(id==='new'){const cols=['#6d6af8','#d46ab0','#8b7bff','#ee6a4c','#16a36b'];AGENTS.push({id:'x'+Date.now(),n,r:r||'Custom agent',i:'bot',c:cols[AGENTS.length%5],st:'work',q:0,done:0,p:5,ti:0,wf:[],tasks:['Getting set up · reading your instructions','Waiting for its first task']})}else{const a=ag(id);a.n=n;a.r=r}
+ closeSheet();rr();island('check','#16a36b',id==='new'?'Agent created':'Agent saved',n)}
+
+/* ---------- FLOWS ---------- */
+const KL={trigger:'Trigger',action:'Action',ai:'AI Agent',if:'Condition',wait:'Wait',sub:'AI tool'};
+const cwf=()=>WF[M.wf];const fnode=id=>cwf().nodes.find(n=>n.id===id);const agentOf=n=>(n.f.find(f=>f.l==='Agent')||{}).v||'';
+function strip(w){const ns=w.nodes.filter(n=>n.k!=='sub');const sh=ns.slice(0,6);return `<div class="strip">${sh.map((n,i)=>(i?'<em></em>':'')+`<span>${ic(n.i,18)}</span>`).join('')}${ns.length>6?`<em></em><span class="more">+${ns.length-6}</span>`:''}</div>`}
+V.flows=()=>{const keys=Object.keys(WF);return hero({eyebrow:'Automations',title:'Workflows',sub:`${keys.filter(k=>WF[k].active).length} live · each one run by an agent, watched by the Supervisor`})+
+ `<main class="body"><button class="buildai press" onclick="buildSheet()"><span class="bi">${ic('sparkles',20)}</span><div style="flex:1"><b>Build with AI</b><small>Say what should happen. It becomes a flow.</small></div>${ic('chevron-right',18,2.2)}</button>
+ ${keys.map(k2=>{const w=WF[k2];const a=ag(w.agent);return `<button class="wfc" onclick="openFlow('${k2}')"><div class="wfh"><div><b>${esc(w.n)}</b><small><i style="background:${a.c}"></i>${a.n}</small></div>${chip(w.active?'g':'n',w.active?'Live':'Off',1)}</div>${strip(w)}<div class="wff"><span>${w.nodes.filter(n=>n.k!=='sub').length} steps</span><span>Last run ${['2 min','6 min','11 min','25 min','1 h','2 h'][k2.length%6]} ago</span></div></button>`}).join('')}
+ <button class="btn lt wide" style="margin-top:14px" onclick="push('autos')">${ic('zap',16)}All ${AUTOS.length} automations</button></main>`};
+function openFlow(k2){if(!WF[k2])return;M.wf=k2;RS={};CS={};push('flow',k2)}
+/* build vertical layout from the graph */
+function outsOf(id){return cwf().edges.filter(e=>e[0]===id&&e[2]!=='s')}
+function reach(id){const s=new Set(),q=[id];while(q.length){const x=q.shift();if(!x||s.has(x))continue;s.add(x);outsOf(x).forEach(e=>q.push(e[1]))}return s}
+function mergeOf(a,b){if(!a||!b)return null;const ra=reach(a);const q=[b],seen=new Set();while(q.length){const x=q.shift();if(!x||seen.has(x))continue;seen.add(x);if(ra.has(x))return x;outsOf(x).forEach(e=>q.push(e[1]))}return null}
+function chain(id,stop,seen){const out=[];let cur=id;while(cur&&!stop.has(cur)&&!seen.has(cur)){seen.add(cur);const n=fnode(cur);if(!n)break;const os=outsOf(cur);
+ if(n.k==='if'){const t=(os.find(e=>e[2]===0)||[])[1],f=(os.find(e=>e[2]===1)||[])[1];const m=mergeOf(t,f);const st2=new Set([...stop,...(m?[m]:[])]);
+  out.push({n,br:{t:t?chain(t,st2,seen):[],f:f?chain(f,st2,seen):[]},merge:m});cur=m}
+ else{out.push({n});cur=os[0]?os[0][1]:null}}return out}
+function subsOf(id){const w=cwf();return w.edges.filter(e=>e[0]===id&&e[2]==='s').map(e=>w.nodes.find(x=>x.id===e[1])).filter(Boolean)}
+let RS={},CS={};
+function fcard(n){const st=RS[n.id]||'';const sb=n.k==='ai'?subsOf(n.id):[];
+ return `<div class="fn k-${n.k} ${st}" data-id="${n.id}" onclick="nodeSheet('${n.id}')">${n.k==='trigger'?`<span class="bolt">${ic('zap',10,2.6)}</span>`:''}
+  <span class="fi">${ic(n.i,24)}</span>
+  <div class="fb"><span class="fk">${KL[n.k]}</span><b>${esc(n.k==='ai'?n.s:n.t)}</b><span class="fsub">${esc(n.k==='ai'?agentOf(n):n.s)}</span>
+  ${sb.length?`<div class="subs">${sb.map(s=>`<span class="${RS[s.id]==='ok'?'on':''}" data-sub="${s.id}"><i>${ic(s.i,12)}</i>${esc(s.t)}</span>`).join('')}</div>`:''}</div>
+  <span class="fs">${ic(st==='run'?'refresh-cw':'check',11,3)}</span></div>`}
+const conn=(a,b,o,lbl)=>`<div class="cn ${CS[(a||'')+'>'+(b||'')]?'on':''}" data-k="${(a||'')+'>'+(b||'')}"><i></i>${a?`<button class="cadd" onclick="event.stopPropagation();libSheet('${a}','${b||''}',${o||0})">${ic('plus',13,2.6)}</button>`:''}${lbl?`<span class="lbl">${lbl}</span>`:''}</div>`;
+function renderChain(blocks,from,o){let h='';let prev=from,po=o;
+ blocks.forEach((b,i)=>{if(prev!==undefined&&prev!==null)h+=conn(prev,b.n.id,po);else if(i>0)h+=conn(null,b.n.id);
+  h+=fcard(b.n);
+  if(b.br){h+=`<div class="split"></div><div class="lanes"><div class="lane"><div class="bl t"><span>true</span></div>${renderChain(b.br.t,b.n.id,0)}</div><div class="lane"><div class="bl f"><span>false</span></div>${renderChain(b.br.f,b.n.id,1)}</div></div>`;
+   if(b.merge){h+='<div class="merge"></div>';prev=null;po=0;}else{prev=undefined}}
+  else{prev=b.n.id;po=0}});
+ return h}
+V.flow=k2=>{M.wf=k2;const w=cwf();const a=ag(w.agent);const t=w.nodes.find(n=>n.k==='trigger');const blocks=t?chain(t.id,new Set(),new Set()):[];
+ const last=(function lastId(bl){const b=bl[bl.length-1];return b?b.n.id:null})(blocks);
+ return hero({title:esc(w.n),sub:`Run by ${a.n} · ${w.nodes.filter(n=>n.k!=='sub').length} steps`,back:1,sm:1,right:`<span class="tg ${w.active?'on':''}" onclick="toggleFlow(this)"></span>`})+
+ `<main class="canvas">${renderChain(blocks,undefined,0)}${blocks.length&&!blocks[blocks.length-1].br?conn(last,null,0):''}<button class="addend" onclick="libSheet('${blocks.length&&!blocks[blocks.length-1].br?last:''}','',0)">${ic('plus',16,2.4)}Add a step</button></main>
+ <div class="dock" data-float><button class="btn sq" onclick="execSheet()">${ic('history',19)}</button><button class="btn ac" id="runBtn" onclick="runFlow()">${ic('play',16,2.2)}Test workflow</button><button class="btn sq" onclick="libSheet('${last||''}','',0)">${ic('plus',20,2.4)}</button></div>`};
+function toggleFlow(el){const w=cwf();w.active=!w.active;el.classList.toggle('on');island('power',w.active?'#16a36b':'#8a87a3',w.active?'Workflow is live':'Workflow switched off',w.n,2200)}
+function setRS(id,s){RS[id]=s;const el=topEl().querySelector(`.fn[data-id="${id}"]`);if(el){el.classList.remove('run','ok');el.classList.add(s);el.querySelector('.fs').innerHTML=ic(s==='run'?'refresh-cw':'check',11,3)}
+ const sub=topEl().querySelector(`[data-sub="${id}"]`);if(sub)sub.classList.toggle('on',s==='ok')}
+function setCS(a,b){CS[a+'>'+b]=1;const el=topEl().querySelector(`.cn[data-k="${a}>${b}"]`);el&&el.classList.add('on')}
+let RUNNING=false;
+function scrollToNode(id){const sc=topEl(),el=sc.querySelector(`.fn[data-id="${id}"]`);if(!el)return;const r=el.getBoundingClientRect(),sr=sc.getBoundingClientRect();sc.scrollTo({top:sc.scrollTop+r.top-sr.top-sr.height/2+r.height/2,behavior:'smooth'})}
+async function runFlow(){if(RUNNING)return;const w=cwf();const t=w.nodes.find(n=>n.k==='trigger');if(!t)return island('triangle-alert','#f2a42b','No trigger','Add a trigger first');
+ RUNNING=true;RS={};CS={};rr();const btn=()=>$('#runBtn');btn()&&(btn().innerHTML=ic('refresh-cw',16,2.2)+'Running…');const seen=new Set();
+ const visit=async(id,from)=>{if(!id||seen.has(id))return;seen.add(id);const n=fnode(id);if(!n)return;if(from)setCS(from,id);await sleep(from?320:0);
+  scrollToNode(id);
+  setRS(id,'run');const sb=n.k==='ai'?subsOf(id):[];await sleep(n.k==='ai'?1200:n.k==='wait'?450:620);sb.forEach(s=>setRS(s.id,'ok'));setRS(id,'ok');
+  const os=outsOf(id).filter(e=>n.k!=='if'||e[2]===0);for(const e of os)await visit(e[1],id)};
+ await visit(t.id);RUNNING=false;btn()&&(btn().innerHTML=ic('play',16,2.2)+'Test workflow');island('circle-check','#16a36b','Workflow ran fine',seen.size+' steps · every one passed')}
+const SAMPLE={trigger:{first_name:'Grace',source:'Meta Ads',job_type:'Loft conversion',area:'Hatch End'},ai:{reply:'Hi Grace! A dormer loft in Hatch End is a great idea. When are you hoping to start?',budget:55000,qualified:true},
+ if:{result:true},wait:{resumed_at:'Tue 09:00'},sub:{ok:true},action:{status:'sent',delivered:true}};
+let LASTTA=null;
+function fieldHTML(n,f,j){const h=`setF('${n.id}',${j},this.value)`;let c;
+ if(f.ty==='select')c=`<select onchange="${h}">${(f.o||[]).map(o=>`<option ${o==f.v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.ty==='area')c=`<textarea oninput="${h}" onfocus="LASTTA=this">${esc(f.v)}</textarea>`;
+ else c=`<input type="${f.ty==='number'?'number':'text'}" value="${esc(f.v)}" oninput="${h}" ${f.ty==='number'?'':'onfocus="LASTTA=this"'}>`;
+ return `<div class="fld"><label>${f.l}</label>${c}</div>`}
+function nodeSheet(id){const n=fnode(id);if(!n)return;LASTTA=null;const sb=n.k==='ai'?subsOf(id):[];
+ sheet(`<div style="display:flex;gap:13px;align-items:center;padding-right:40px">${fic(n.i,n.c)}<div style="flex:1;min-width:0"><span class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em">${KL[n.k]}</span><input value="${esc(n.k==='ai'?n.s:n.t)}" oninput="renameNode('${id}',this.value)" style="display:block;width:100%;border:0;background:none;outline:none;font-size:19px;font-weight:750;letter-spacing:-.03em;margin-top:1px"></div></div>
+ <div class="sec">Settings</div>${n.f.map((f,j)=>fieldHTML(n,f,j)).join('')}
+ ${sb.length?`<div class="sec">Connected to this agent</div>${sb.map(s=>`<div class="lib">${fic(s.i,s.c)}<div><b>${esc(s.t)}</b><small>${esc(s.s)} · ${esc(s.f[0].v)}</small></div></div>`).join('')}`:''}
+ ${['action','ai','if'].includes(n.k)?`<div class="sec">Tap to insert a variable</div><div class="vars">${VARS.map(v=>`<button onclick="insVar('${v}')">${v}</button>`).join('')}</div>`:''}
+ <div class="sec">If it fails</div><div class="fld"><select><option>Retry 3 times, then tell the Supervisor</option><option>Stop the workflow</option><option>Skip and carry on</option></select></div>
+ <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:6px">${n.k==='trigger'?'<span></span>':`<button class="btn lt" style="color:var(--bad)" onclick="delNode('${id}')">${ic('trash-2',15)}Delete</button>`}<button class="btn dk" onclick="runStep('${id}')">${ic('play',15,2.2)}Run this step</button></div>
+ <div id="sout" style="margin-top:14px"></div>`)}
+function setF(id,j,v){const n=fnode(id);n.f[j].v=v;if(n.f[j].l==='Agent'){const el=topEl().querySelector(`.fn[data-id="${id}"] .fsub`);el&&(el.textContent=v)}}
+function renameNode(id,v){const n=fnode(id);if(n.k==='ai')n.s=v;else n.t=v;const el=topEl().querySelector(`.fn[data-id="${id}"] b`);el&&(el.textContent=v)}
+function insVar(v){const t=LASTTA;if(!t)return island('mouse-pointer-click','#6d6af8','Tap a text box first','Then pick a variable',2000);const s=t.selectionStart??t.value.length,e=t.selectionEnd??t.value.length;t.value=t.value.slice(0,s)+v+t.value.slice(e);t.focus();t.selectionStart=t.selectionEnd=s+v.length;t.dispatchEvent(new Event('input'))}
+async function runStep(id){const n=fnode(id);setRS(id,'run');const o=$('#sout');o.innerHTML=`<div class="mut" style="font-size:13px">Running…</div>`;await sleep(700);setRS(id,'ok');o.innerHTML=`<div class="sec" style="margin-top:4px">Output · 1 item</div><pre class="out">${esc(JSON.stringify(SAMPLE[n.k],null,2))}</pre>`;const bs=$('#bs');bs.scrollTo({top:bs.scrollHeight,behavior:'smooth'})}
+function delNode(id){const w=cwf();const ins=w.edges.filter(e=>e[1]===id&&e[2]!=='s'),outs=w.edges.filter(e=>e[0]===id&&e[2]!=='s');const subs=subsOf(id).map(s=>s.id);
+ w.nodes=w.nodes.filter(n=>n.id!==id&&!subs.includes(n.id));w.edges=w.edges.filter(e=>e[0]!==id&&e[1]!==id&&!subs.includes(e[1]));
+ if(ins.length===1&&outs.length===1)w.edges.push([ins[0][0],outs[0][1],ins[0][2]]);closeSheet();rr();island('trash-2','#e0533d','Step deleted','The flow was joined back up',1800)}
+function libSheet(a,b,o){M.ins={a:a||null,b:b||null,o:o||0};sheet(`<h3>Add a step</h3><p class="mut" style="font-size:13px;margin-top:4px">${a?'It goes after '+esc((fnode(a)||{}).t||''):'Pick what happens'}</p>
+ <label class="search" style="margin-top:14px">${ic('search',16)}<input placeholder="Search steps…" oninput="drawLib(this.value)"></label><div id="libl"></div>`);drawLib('')}
+function drawLib(q){q=(q||'').toLowerCase();$('#libl').innerHTML=LIB.map(([cat,items],ci)=>{const l=items.map((x,ii)=>[x,ii]).filter(([x])=>x[0]!=='sub'&&(!q||(x[1]+' '+x[2]).toLowerCase().includes(q)));
+ return l.length?`<div class="sec">${cat}</div>`+l.map(([x,ii])=>`<button class="lib" onclick="addStep(${ci},${ii})">${fic(x[3],x[4])}<div><b>${x[1]}</b><small>${x[2]}</small></div></button>`).join(''):''}).join('')||'<div class="empty">Nothing matches</div>'}
+function addStep(ci,ii){const [kk,t,s,i,c]=LIB[ci][1][ii];const w=cwf();const id='x'+Date.now().toString(36);const {a,b,o}=M.ins;let n;
+ if(kk==='trigger')n=T(id,t,s,i,c,0,0,s);else if(kk==='ai')n=AI(id,'New AI task',0,0,ag(w.agent).n,'Describe what the agent should do here.');else if(kk==='if')n=I(id,'New condition','true / false',0,0,fIf('{{field}} is ...'));
+ else if(kk==='wait')n=W(id,1,'Days',0,0);else n=A(id,t,s,i,c,0,0,/Send/.test(t)?fMsg(/SMS/.test(t)?'SMS':/email/.test(t)?'Email':'WhatsApp','Hi {{first_name}}, '):undefined);
+ w.nodes.push(n);if(kk==='ai'){const m=CL(id+'m',0,0);w.nodes.push(m);w.edges.push(SB(id,m.id))}
+ if(a){if(b){const ix=w.edges.findIndex(e=>e[0]===a&&e[1]===b&&e[2]!=='s');if(ix>-1)w.edges.splice(ix,1);w.edges.push([a,id,o]);w.edges.push([id,b,0])}else w.edges.push([a,id,o])}
+ closeSheet();rr();island(i,c,t+' added','Tap it to set it up',1800);setTimeout(()=>scrollToNode(id),200)}
+function execSheet(){const rows=['Grace Lee · Meta Ads','Tom Ward · Missed call','Imran Shah · Google Ads','Becky Moss · Website','Chloe Bennett · WhatsApp','Joel Price · Meta Ads'];
+ sheet(`<h3>Recent runs</h3><p class="mut" style="font-size:13px;margin-top:4px">${esc(cwf().n)}</p><div class="c" style="margin-top:14px">${rows.map((r,i)=>`<div class="row">${av2(r)}<div><b>${r.split(' · ')[0]}</b><small>${r.split(' · ')[1]} · ${i?i*14+' min ago':'4 min ago'}</small></div>${i===2?chip('w','Fixed'):i===1?chip('a','Waiting'):chip('g','Success')}</div>`).join('')}</div>`)}
+function buildSheet(){sheet(`<h3>Build with AI</h3><p class="mut" style="font-size:13px;margin-top:4px">Say what should happen in plain English</p>
+ <div class="fld" style="margin-top:14px"><textarea id="na" placeholder="e.g. When a missed call comes in, text them back and book a survey"></textarea></div>
+ <div style="display:flex;flex-direction:column;gap:6px">${['When a missed call comes in, text them back and book a survey','After the final payment, ask for a Google review','When a quote is not opened after 2 days, send an SMS'].map(x=>`<button class="lib" style="padding:11px 12px;font-size:13px;font-weight:550" onclick="$('#na').value=this.textContent">${x}</button>`).join('')}</div>
+ <div class="bld" id="bld" style="margin-top:12px"></div><button class="btn ac wide" id="bgo" style="margin-top:12px" onclick="buildFlow()">${ic('sparkles',16)}Build it</button>`)}
+async function buildFlow(){const t=($('#na').value||'').trim()||'When a new lead comes in, reply on WhatsApp and book a survey';const L=t.toLowerCase();
+ const trig=/miss/.test(L)?['trigger','Missed call','Twilio','phone-missed','#ee6a4c']:/review|final payment/.test(L)?['trigger','Final payment in','Xero','banknote','#16a36b']:/quote/.test(L)?['trigger','Quote sent','From Quote review','file-check','#14112b']:['trigger','Form submitted','Website','globe','#5b5bf6'];
+ const steps=[trig];if(/day|wait|after/.test(L))steps.push(['wait','2 days','']);steps.push(['ai',/review/.test(L)?'Ask how we did':'Reply + qualify','','']);
+ steps.push(/sms|text/.test(L)?['action','Send SMS','','message-circle','#5b5bf6']:['action','Send WhatsApp','','message-circle','#1fb57a']);if(/survey|book/.test(L))steps.push(['action','Book survey','Google Calendar','calendar','#16a36b']);if(/review/.test(L))steps.push(['action','Send review link','Google','star','#f5b82e']);steps.push(['action','Log in CRM','','users','#16a36b']);
+ $('#bgo').disabled=true;for(const s of ['Reading what you want','Trigger: '+trig[1],'Adding the AI agent and its memory','Connecting '+steps.length+' steps']){$('#bld').insertAdjacentHTML('beforeend',`<div>${ic('circle-check',15,2.2)}${s}</div>`);await sleep(380)}
+ const a={n:t[0].toUpperCase()+t.slice(1,46)+(t.length>46?'…':''),d:t,c:'#8a5cf6',i:'sparkles',cat:'leads',agent:/review/.test(L)?'rep':/quote/.test(L)?'seq':'lead',runs:0,on:false,steps};AUTOS.unshift(a);
+ const key='b'+Date.now();WF[key]=genWF(a,key);await sleep(250);closeSheet();openFlow(key);island('sparkles','#8a5cf6','Workflow built','Check the steps, then switch it on')}
+
+/* ---------- INBOX + CHAT ---------- */
+V.inbox=()=>hero({eyebrow:'Enquiries',title:'Inbox',sub:'Calls, WhatsApp, forms and email · AI replies first'})+
+ `<main class="body"><div class="st" style="margin-top:4px"><h3>Conversations</h3><span class="lp"><i></i>AI agent on</span></div><div class="c">${ENQ.map((e,i)=>{const [c2,i2]=SRC[e.src];
+ return `<button class="row" onclick="push('chat',${i})">${av2(e.n,`<span class="src">${ic(i2,12)}</span>`)}<div><b>${e.n}</b><small>${e.prev}</small></div><div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px"><small class="mut" style="font-size:11px">${e.t}</small>${chip(e.chip[0],e.chip[1])}</div></button>`}).join('')}</div></main>`;
+V.chat=i=>{const e=ENQ[i];const srcN={wa:'WhatsApp',call:'Missed call → SMS',web:'Website form',mail:'Email'}[e.src];
+ return hero({title:e.n,sub:srcN+' · '+e.chip[1],back:1,sm:1,right:`<button class="gbtn" onclick="island('phone','#16a36b','Calling ${e.n}','From your business line')">${ic('phone',17)}</button>`})+
+ `<main class="body notab" style="padding-bottom:calc(var(--sb) + 100px)"><div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn lt sm" style="flex:1" onclick="takeOver(${i})">${ic('headphones',15)}Take over</button><button class="btn dk sm" style="flex:1" onclick="bookSurvey(${i})">${ic('calendar',15)}Book survey</button></div>
+ <div class="msgs">${e.msgs.map(([w,t])=>w==='sys'?`<div class="m sys">${t}</div>`:w==='in'?`<div class="m in">${t}</div>`:`<div class="m out ${w==='ai'?'ai':''}"><div class="tag">${w==='ai'?ic('sparkles',10)+'Halden AI':'James'}</div>${t}</div>`).join('')}</div></main>
+ <div class="comp" data-float><button class="cbtn ai" onclick="aiSuggest(${i})">${ic('sparkles',18)}</button><input id="cin" placeholder="Write a reply…" onkeydown="if(event.key==='Enter')sendMsg(${i})"><button class="cbtn go" onclick="sendMsg(${i})">${ic('send',17)}</button></div>`};
+function sendMsg(i){const v=($('#cin')||{value:''}).value.trim();if(!v)return;ENQ[i].msgs.push(['me',v]);rr()}
+const SUG=['Great, thanks Chloe. For a 5m rear extension on a semi in Pinner, £70k is realistic. Dan can survey Thursday at 10am or Friday at 2pm, which suits?','Thursday 10am works, I\'ll book that now. You\'ll get a text with Dan\'s photo.','Thanks for bearing with us, I\'ll check with James and come back today.'];
+function aiSuggest(i){const el=$('#cin');const s=SUG[i%3];let n=0;clearInterval(el._t);el._t=setInterval(()=>{el.value=s.slice(0,n+=3);if(n>=s.length)clearInterval(el._t)},14)}
+function takeOver(i){ENQ[i].msgs.push(['sys','James took over · AI paused for this chat']);ENQ[i].chip=['w','You\'re handling'];rr()}
+function bookSurvey(i){const e=ENQ[i];e.msgs.push(['ai','You\'re booked in for a free survey on Thursday 17 Dec at 10am with Dan Webb. You\'ll get a reminder the day before.']);e.msgs.push(['sys','Survey booked · in Dan\'s calendar']);e.chip=['g','Survey booked'];rr();island('calendar','#16a36b','Survey booked','Thu 10:00 · '+e.n)}
+
+/* ---------- MORE + pages ---------- */
+V.more=()=>hero({eyebrow:'Halden Build',title:'Everything else',sub:'Quotes, money, people and settings'})+
+ `<main class="body"><div class="tiles">${[['quotes','Quote review','file-check','#14112b',QUOTES.filter(q=>q.st==='review').length+' waiting',QUOTES.filter(q=>q.st==='review').length],['autos','Automations','zap','#8a5cf6',AUTOS.filter(a=>a.on).length+' running'],
+ ['finance','Finance','pound-sterling','#16a36b','£74K owed to you'],['clients','Clients','briefcase','#5b5bf6',CLIENTS.length+' clients'],['team','Site team','hard-hat','#4a4766','9 on site now'],['ann','Announcements','megaphone','#ee6a4c',ANN.length+' posts']]
+ .map(([k2,l,i,c,s,n],x)=>`<button class="tile" style="animation-delay:${x*.04}s" onclick="push('${k2}')">${fic(i,c,20)}${n?`<span class="cnt">${n}</span>`:''}<b>${l}</b><small>${s}</small></button>`).join('')}</div>
+ <div class="st"><h3>Settings</h3></div><div class="c">${[['AI replies out of hours','Evenings and weekends',1],['Send price talk to James','AI pauses and alerts you',1],['Rain check for outside work','Roofing and groundworks',1],['Text clients when crews leave','"On our way" with ETA',0]].map(r=>`<div class="srow"><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="tg ${r[2]?'on':''}" onclick="this.classList.toggle('on')"></span></div>`).join('')}</div><p class="credit">Pixel icons by <a href="https://www.streamlinehq.com" target="_blank" rel="noopener">Streamline</a> · CC BY 4.0</p></main>`;
+
+V.quotes=()=>{const l=QUOTES.filter(q=>q.st===M.qTab);return hero({title:'Quote review',sub:'Nothing goes out until you approve it',back:1,sm:1,right:''})+
+ `<main class="body">${seg([['review','In review'],['approved','Approved'],['rejected','Rejected']],M.qTab,'setQTab')}
+ ${l.map(q=>{const d=DIVS.find(x=>x.id===q.div);return `<div class="qcard" id="q-${q.id}"><div class="qimg" style="background-image:url(${PX(q.img)})"><span class="tl">${d.name}</span><span class="tr">${ic('images',12)}${q.pics}</span></div>
+ <div class="qb"><div class="pr">${gbp(q.price)}</div><div class="tt">${q.title}</div><div class="lc">${ic('map-pin',13)}${q.loc}</div>
+ <div class="row" style="padding:10px 0 0;border:0">${av2(q.est)}<div><b style="font-size:13px">${q.est}</b><small>${q.id} · ${q.ago}</small></div></div>
+ <div class="chks">${q.checks.map(([c,t])=>chip(c,(c==='g'?ic('circle-check',11,2.4):ic('triangle-alert',11,2.4))+t)).join('')}</div>
+ <div class="ab"><button class="btn lt sm" onclick="qSheet('${q.id}')">${ic('eye',15)}Review</button>${q.st==='review'?`<button class="btn dk sm" onclick="approveQ('${q.id}')">${ic('check',15,2.4)}Approve & send</button>`:`<button class="btn lt sm" onclick="qSheet('${q.id}')">Details</button>`}</div></div></div>`}).join('')||emptyC('All caught up.')}</main>`};
+const setQTab=v=>{M.qTab=v;rr()};
+function approveQ(id){const q=QUOTES.find(x=>x.id===id);closeSheet();const el=$('#q-'+id);el&&el.classList.add('gone');setTimeout(()=>{q.st='approved';q.checks=[['g','Sent to client']];rr()},480);
+ island('send','#5b5bf6','Quote approved · '+gbp(q.price),'Sequence Agent sent it to '+q.client)}
+function qSheet(id){const q=QUOTES.find(x=>x.id===id);sheet(`<div class="qimg" style="background-image:url(${PX(q.img)});margin-top:30px"></div><div class="mut" style="font-size:12.5px;margin-top:14px">${q.id} · ${q.client}</div><h3 style="margin-top:2px">${q.title}</h3><div style="font-size:28px;font-weight:750;letter-spacing:-.04em;margin-top:6px">${gbp(q.price)}</div>
+ <div class="sec">Cost breakdown</div><div class="c">${[['Materials',q.mat,'#5b5bf6'],['Labour',q.lab,'#a06bff'],['Subcontract',q.sub,'#f2a42b'],['Margin',q.margin,'#16a36b']].map(r=>`<div class="srow"><div><b><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r[2]};margin-right:7px"></i>${r[0]}</b></div><span class="num">${gbp(q.price*r[1]/100)}</span><span class="mut" style="width:34px;text-align:right;font-size:12px">${r[1]}%</span></div>`).join('')}</div>
+ <div class="sec">AI pre-check</div><div class="c">${[['Drawings attached',!q.checks.some(c=>c[1].includes('drawings'))],['6+ site photos',q.pics>=6],['Margin 18% or more',q.margin>=18],['Soil and survey reports',!q.checks.some(c=>c[1].includes('soil'))]].map(([t,ok])=>`<div class="srow"><div><b>${t}</b></div>${ok?chip('g','Pass'):chip('b','Check')}</div>`).join('')}</div>
+ ${q.st==='review'?`<div class="ab" style="margin-top:16px"><button class="btn lt" onclick="q2('${id}')">Send back</button><button class="btn dk" onclick="approveQ('${id}')">${ic('check',15,2.4)}Approve & send</button></div>`:''}`)}
+function q2(id){const q=QUOTES.find(x=>x.id===id);q.st='rejected';q.checks=[['b','Sent back to estimator']];closeSheet();rr();island('refresh-cw','#f2a42b','Sent back to '+q.est,'With your notes')}
+
+V.autos=()=>{const l=AUTOS.map((a,ix)=>({...a,ix})).filter(a=>M.acat==='all'||a.cat===M.acat);return hero({title:'Automations',sub:`${AUTOS.filter(a=>a.on).length} of ${AUTOS.length} running`,back:1,sm:1,right:''})+
+ `<main class="body"><div class="kgrid">${kpi('zap','2,196','Runs this month')}${kpi('hourglass','128h','Hours saved','31%')}</div>
+ ${seg([['all','All'],['leads','Leads'],['nurture','Nurture'],['money','Money']],M.acat,'setACat')}
+ ${l.map(a=>{const g=ag(a.agent);return `<div class="wfc" style="cursor:default"><div class="wfh">${fic(a.i,a.c,18)}<div><b>${a.n}</b><small><i style="background:${g.c}"></i>${g.n} · ${a.runs} runs</small></div><span class="tg ${a.on?'on':''}" onclick="AUTOS[${a.ix}].on=!AUTOS[${a.ix}].on;this.classList.toggle('on');island('${a.i}','${a.c}',AUTOS[${a.ix}].n,AUTOS[${a.ix}].on?'Switched on':'Paused',1800)"></span></div>
+ <p style="font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.45">${a.d}</p><button class="btn lt sm wide" style="margin-top:12px" onclick="openAuto(${a.ix})">${ic('workflow',15)}Open workflow</button></div>`}).join('')}</main>`};
+const setACat=v=>{M.acat=v;rr()};
+function openAuto(i){const a=AUTOS[i];const key=a.wf||('g'+i);if(!WF[key])WF[key]=genWF(a,key);openFlow(key)}
+
+V.finance=()=>hero({title:'Finance',sub:'December · revenue, margin and payouts',back:1,sm:1,right:''})+
+ `<main class="body"><div class="kgrid">${kpi('pound-sterling','£287K','Invoiced this month')}${kpi('clock','£74K','Owed by clients')}${kpi('trending-up','23%','Margin kept')}${kpi('banknote','£78K','Average job')}</div>
+ <div class="st"><h3>Subcontractor payouts</h3><button class="lnk" onclick="payAll()">Pay all due</button></div>
+ <div class="c">${PAYS.map(p=>`<div class="row">${av2(p.n)}<div><b>${p.n}</b><small>${p.tr} · ${p.due}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><span class="num">${gbp(p.amt)}</span>${p.st==='paid'?chip('g','Paid'):`<button class="btn dk sm" style="height:30px;padding:0 12px;font-size:12px" onclick="payOne('${p.n}')">Pay</button>`}</div></div>`).join('')}</div>
+ <div class="st"><h3>Stage invoices</h3></div><div class="c">${INV.map(v=>`<div class="row">${av2(v.c)}<div><b>${v.c}</b><small>${v.stg}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><span class="num">${gbp(v.amt)}</span>${chip({paid:'g',sent:'a',over:'b',draft:'n'}[v.st],{paid:'Paid',sent:'Sent',over:'Overdue',draft:'Draft'}[v.st])}</div></div>`).join('')}</div></main>`;
+function payOne(n){const p=PAYS.find(x=>x.n===n);p.st='paid';p.due='Paid just now';rr();island('banknote','#16a36b','Paid '+p.n,gbp(p.amt)+' · Xero updated')}
+function payAll(){const l=PAYS.filter(p=>p.st!=='paid'&&p.tab==='due');if(!l.length)return island('check','#16a36b','Nothing due','Everyone is paid');l.forEach(p=>{p.st='paid';p.due='Paid just now'});rr();island('banknote','#16a36b','Paid '+l.length+' subbies',gbp(l.reduce((a,p)=>a+p.amt,0))+' · Xero updated')}
+
+V.clients=()=>{const q=M.cq.toLowerCase();const l=CLIENTS.filter(c=>!q||(c.n+c.p).toLowerCase().includes(q));
+ return hero({title:'Clients',sub:CLIENTS.length+' clients · '+gbp(CLIENTS.filter(c=>['enq','survey','quote'].includes(c.s)).reduce((a,c)=>a+c.v,0))+' in the pipeline',back:1,sm:1,right:''})+
+ `<main class="body"><label class="search" style="margin-bottom:12px">${ic('search',16)}<input id="cq" value="${esc(M.cq)}" placeholder="Search clients…" oninput="M.cq=this.value;rr();const i=$('#cq');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></label>
+ <div class="c">${l.map(c=>{const sg=STAGES.find(s=>s[0]===c.s);return `<div class="row">${av2(c.n)}<div><b>${c.n}</b><small>${c.p} · ${c.lt}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><span class="num" style="font-size:13px">${gbp(c.v)}</span>${chip(sg[2]==='t'?'v':sg[2],sg[1])}</div></div>`}).join('')||'<div class="empty">No clients match</div>'}</div></main>`};
+V.team=()=>hero({title:'Site team',sub:TEAM.filter(t=>t.st[1].startsWith('On site')).length+' people on site right now',back:1,sm:1,right:''})+
+ `<main class="body"><div class="c">${TEAM.map(t=>`<div class="row">${av2(t.n)}<div><b>${t.n}</b><small>${t.r}</small><div class="pg" style="margin-top:7px;max-width:160px"><i data-w="${Math.min(t.h/45*100,100)}%"></i></div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">${chip(t.st[0],t.st[1].replace('On site · ',''),t.st[0]==='g')}<small class="mut" style="font-size:11px">${t.h}h this week</small></div></div>`).join('')}</div></main>`;
+V.ann=()=>hero({title:'Announcements',sub:'Message the team and see who read it',back:1,sm:1,right:''})+
+ `<main class="body">${ANN.map(a=>`<div class="c"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><b style="font-size:15px;font-weight:700;letter-spacing:-.02em">${a.pin?'📌 ':''}${a.t}</b>${chip({sent:'g',scheduled:'w',draft:'n'}[a.st],a.st[0].toUpperCase()+a.st.slice(1))}</div><p style="font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5">${a.b}</p>
+ <div style="display:flex;align-items:center;gap:10px;margin-top:12px">${chip('n',a.to)}${a.rd?`<div class="pg" style="flex:1;margin:0"><i data-w="${a.rd[0]/a.rd[1]*100}%"></i></div><small class="mut" style="font-size:11.5px">${a.rd[0]}/${a.rd[1]} read</small>`:`<small class="mut" style="font-size:11.5px">${a.at}</small>`}</div></div>`).join('')}</main>`;
+
+/* ---------- live engine ---------- */
+function tick(){if(M.mode==='pause')return;const pool=AGENTS.filter(a=>a.st!=='pause');const a=pool[Math.random()*pool.length|0];if(!a)return;
+ a.ti=(a.ti+1)%a.tasks.length;a.p=15+Math.random()*80|0;a.done++;if(a.st==='idle')a.st='work';M.hand++;M.inflight=40+Math.random()*14|0;
+ const msgs=SUPMSG[a.id]||[['Gave '+a.n+' a new task','From the Supervisor']];const m=msgs[Math.random()*msgs.length|0];const e={a:a.id,t:m[0],p:m[1],tm:'Just now'};
+ SUPLOG.slice(0,3).forEach(x=>{if(x.tm==='Just now')x.tm='1m ago'});SUPLOG.unshift(e);if(SUPLOG.length>40)SUPLOG.pop();
+ const key=topKey();
+ if(key==='agents'){const el=$('#ag-'+a.id);if(el){const t=document.createElement('div');t.innerHTML=agRow(a);const n=t.firstElementChild;el.replaceWith(n);n.classList.add('flash');n.querySelector('p').classList.add('typing')}
+  pulse(a.id,a.c);const o=$('#orb');if(o){o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump')}typeInto($('#supThought'),e.t+'. '+e.p+'.');
+  const lg=$('#supLog');if(lg){const d=document.createElement('div');d.innerHTML=feedRow(e);const f=d.firstElementChild;f.classList.add('new');lg.prepend(f);while(lg.children.length>6)lg.lastChild.remove()}
+  $('#sHand')&&($('#sHand').textContent=M.hand);$('#sInf')&&($('#sInf').textContent=M.inflight)}
+ if(key==='home'){const h=$('#hpTask');h&&typeInto(h,e.t);const f=$('#feed');if(f){const d=document.createElement('div');d.innerHTML=feedRow(e);const r=d.firstElementChild;r.classList.add('new');f.prepend(r);while(f.children.length>5)f.lastChild.remove()}}
+ const b=$('#bdot');b&&(b.style.display='block');
+ if(M.tick%3===1&&key!=='agents'&&!sheetOpen()&&!RUNNING)island(a.i,a.c,e.t,e.p);M.tick++}
+setTimeout(()=>{tick();setInterval(tick,4800)},2200);
+window.addEventListener('resize',()=>{if(topKey()==='agents')drawSpine()});
+document.fonts&&document.fonts.ready.then(()=>{if(topKey()==='agents')drawSpine()});
+setTab('home');
+</script>
+</body>
+</html>
