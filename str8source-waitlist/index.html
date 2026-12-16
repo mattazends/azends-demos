@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Source · Join the waiting list</title>
+<meta name="description" content="The Source is the reselling mentorship by STR8 SOURCE. Join the waiting list for first access.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f7f6f3;--ink:#0b0b0b;--ink2:#3b3b3b;--t2:#5c5c5c;--t3:#9b9b9b;--line:#ecebe7;--gold:#b48a45;--gold-l:#d9b977;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.w{width:min(1000px,100%);margin:0 auto;padding:0 22px}
+.n{width:min(620px,100%)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.03em;font-size:18px}
+.mark img{height:26px;display:block}
+.mark i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.top a.ig{font-size:14px;color:var(--t2)}
+.top a.ig:hover{color:var(--ink)}
+
+.hero{text-align:center;padding-top:clamp(36px,8vh,80px)}
+.chip{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--t2);padding:7px 14px;border:1px solid var(--line);border-radius:99px}
+.chip i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.chip i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:pu 2.2s var(--ease) infinite}
+@keyframes pu{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+h1{font-size:clamp(50px,13vw,104px);font-weight:600;letter-spacing:-.055em;line-height:.95;margin-top:22px}
+h1 span{color:var(--gold)}
+.sub{font-size:clamp(17px,4.4vw,20px);color:var(--t2);font-weight:350;max-width:520px;margin:20px auto 0;letter-spacing:-.01em}
+.sub b{color:var(--ink);font-weight:550}
+
+/* form */
+.card{margin:34px auto 0;max-width:520px;border:1px solid var(--line);border-radius:26px;padding:22px;background:#fff;box-shadow:0 30px 70px -40px rgba(0,0,0,.22);text-align:left}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.inp{width:100%;font-size:16.5px;border:1px solid var(--line);border-radius:14px;padding:15px 16px;outline:none;background:#fff;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(184,146,79,.16)}
+.inp::placeholder{color:#b4ada3}
+.ql{font-size:13.5px;color:var(--t2);margin:16px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:9px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;transition:all .25s var(--ease)}
+.pill:hover{border-color:#cfc9bd}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:16px 24px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:550;transition:transform .3s var(--ease),opacity .3s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6}
+.btn .ar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold-l);margin-right:-10px}
+.btn .ar svg{width:13px;height:13px;stroke:var(--ink);stroke-width:2.2;fill:none}
+.err{color:#b2402d;font-size:14px;margin-top:10px;min-height:0}
+.fine{font-size:12.5px;color:var(--t3);margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:10px 4px}
+.card.sent form{display:none}.card.sent .done{display:block;animation:in .6s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ring{width:64px;height:64px;margin:4px auto 14px;display:block}
+.ring circle{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1s var(--ease) forwards}
+.ring path{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:dr .6s var(--ease) .5s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.done h3{font-size:28px;font-weight:600;letter-spacing:-.035em}
+.done p{color:var(--t2);margin-top:6px}
+.done .acts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.done .btn{margin-top:0}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:70px}
+.proof div{padding:26px 8px;text-align:center;border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font-size:clamp(26px,6vw,40px);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.proof b em{font-style:normal;color:var(--gold)}
+.proof span{display:block;font-size:13px;color:var(--t2);margin-top:2px;line-height:1.35}
+
+/* what you get */
+section.w{padding-top:100px}
+[hidden]{display:none!important}
+.lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold);text-align:center}
+.h2{font-size:clamp(34px,8vw,54px);font-weight:600;letter-spacing:-.045em;line-height:1.02;text-align:center;margin-top:12px}
+.h2 span{color:var(--gold)}
+.list{margin-top:36px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.it .no{width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--gold-l);display:grid;place-items:center;font-size:14px;font-weight:600}
+.it h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.it p{font-size:15.5px;color:var(--t2);margin-top:3px;font-weight:350}
+
+/* founder */
+.fd{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;margin-top:36px;padding:26px;border-radius:26px;background:var(--soft)}
+@media(max-width:600px){.fd{grid-template-columns:1fr;gap:20px;padding:20px}}
+.fph{aspect-ratio:4/5;border-radius:18px;border:1px dashed #ddd6c8;background:repeating-linear-gradient(135deg,#f7f6f3 0 14px,#f0eee8 14px 28px);display:grid;place-items:center;font-size:13px;color:var(--t3);text-align:center;padding:12px;position:relative;overflow:hidden}
+@media(max-width:600px){.fph{aspect-ratio:16/11}}
+.fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fd h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
+.fd p{font-size:16px;color:var(--t2);margin-top:8px;font-weight:350}
+.fd p b{color:var(--ink);font-weight:550}
+
+.final{text-align:center;padding:110px 0 30px}
+.final .btn{width:auto;display:inline-flex;margin-top:26px}
+footer{text-align:center;padding:50px 22px 60px;border-top:1px solid var(--line);margin-top:70px;font-size:12.5px;color:var(--t3)}
+</style>
+</head>
+<body>
+
+<div class="w"><header class="top">
+  <a class="mark" href="#" id="mark"><span>The Source</span><i></i></a>
+  <a class="ig" href="https://www.instagram.com/str8s0urce/" target="_blank" rel="noopener">@str8s0urce</a>
+</header></div>
+
+<main>
+<div class="w hero">
+  <span class="chip rv"><i></i>Doors open soon</span>
+  <h1 class="rv d1">Source. Store.<br><span>Sell.</span></h1>
+  <p class="sub rv d2">The Source is my reselling mentorship. Join the waiting list and get <b class="js-sname">my starter guide</b> straight away, plus first access when doors open.</p>
+
+  <div class="card rv d3" id="card">
+    <form id="wf" novalidate>
+      <div class="row2">
+        <input class="inp" id="w-name" autocomplete="given-name" placeholder="First name" aria-label="First name">
+        <input class="inp" id="w-email" type="email" autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email">
+      </div>
+      <p class="ql">What do you want to sell?</p>
+      <div class="pills" id="pills">
+        <button class="pill" type="button">Trainers</button><button class="pill" type="button">Streetwear</button><button class="pill" type="button">Designer</button><button class="pill" type="button">Not sure yet</button>
+      </div>
+      <p class="err" id="err"></p>
+      <button class="btn" id="wbtn" type="submit"><span id="wbt">Join the waiting list</span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <p class="fine">One email with the guide, then updates on The Source. Unsubscribe any time.</p>
+    </form>
+    <div class="done">
+      <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M31 52l13 13 26-28"/></svg>
+      <h3>You're on the list<span id="dn"></span>.</h3>
+      <p>Check your inbox for <span class="js-sname">my starter guide</span>. You'll hear from me first when doors open.</p>
+      <div class="acts">
+        <a class="btn" id="gbtn" href="#" target="_blank" rel="noopener" hidden>Open the guide now<span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-line" href="https://www.instagram.com/str8s0urce/" target="_blank" rel="noopener">Follow @str8s0urce</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="w">
+  <div class="proof rv">
+    <div><b>£<em data-n="500">0</em>k</b><span>in sales</span></div>
+    <div><b data-n="784">0</b><span>orders shipped</span></div>
+    <div><b data-n="35">0</b><span>suppliers</span></div>
+  </div>
+</div>
+
+<section class="w n">
+  <p class="lab rv">Why join</p>
+  <h2 class="h2 rv d1">On the list, <span>you're first.</span></h2>
+  <div class="list">
+    <div class="it rv"><span class="no">01</span><div><h3>The guide, now</h3><p>How to pick your niche, spot a good supplier and know your profit before you buy.</p></div></div>
+    <div class="it rv d1"><span class="no">02</span><div><h3>First access</h3><p>The list hears when doors open before anyone else. Spots on The Source are limited because I work with you 1-on-1.</p></div></div>
+    <div class="it rv d2"><span class="no">03</span><div><h3>A founding price</h3><p>The first members get a price that's only offered to the list.</p></div></div>
+  </div>
+</section>
+
+<section class="w n">
+  <p class="lab rv">Founder</p>
+  <h2 class="h2 rv d1">Built by Vin.<br><span>Not a sales team.</span></h2>
+  <div class="fd rv d2">
+    <div class="fph" id="fph">Vin's photo</div>
+    <div>
+      <h3>Hey, I'm Vin.</h3>
+      <p>I started STR8 SOURCE in February 2024 with no savings and no contacts. Since then I've done <b>£500k in sales from 784 orders</b>, all while at college full time.</p>
+      <p>The Source is everything I wish I'd had when I started: my suppliers, your own store, and me in your corner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="w final">
+  <h2 class="h2 rv">Your first flip<br><span>starts here.</span></h2>
+  <a class="btn rv d1" href="#card" id="up">Join the waiting list<span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</section>
+</main>
+
+<footer>Figures shown are my own results. Everyone's results are different and depend on the work you put in. © 2026 The Source</footer>
+
+<script>
+  // SETTINGS: paste the real details here
+  var STARTER_NAME  = "my starter guide"; // swap once Vin picks the guide's name
+  var FORM_ENDPOINT = "";  // where sign-ups go (GHL / Kit / Formspree webhook). Sent as JSON: name, email, sells, source
+  var GUIDE_URL     = "";  // optional: link to the guide so they can open it straight away
+  var LOGO_URL      = "";  // The Source logo (SVG/PNG). Empty = text mark
+  var FOUNDER_PHOTO = "";  // Vin's photo URL
+</script>
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('.js-sname'),function(e){e.textContent=STARTER_NAME});
+  if(LOGO_URL){document.getElementById('mark').innerHTML='<img src="'+LOGO_URL+'" alt="The Source">';}
+  if(FOUNDER_PHOTO){var f=document.getElementById('fph');f.textContent='';var im=new Image();im.src=FOUNDER_PHOTO;im.alt='Vin';f.appendChild(im);}
+  if(GUIDE_URL){var g=document.getElementById('gbtn');g.href=GUIDE_URL;g.hidden=false;}
+
+  var sells=[];
+  [].forEach.call(document.querySelectorAll('.pill'),function(p){p.onclick=function(){p.classList.toggle('on');sells=[].map.call(document.querySelectorAll('.pill.on'),function(x){return x.textContent});}});
+
+  var form=document.getElementById('wf'),err=document.getElementById('err'),btn=document.getElementById('wbtn'),bt=document.getElementById('wbt'),card=document.getElementById('card');
+  form.onsubmit=function(e){
+    e.preventDefault();
+    var name=document.getElementById('w-name').value.trim(),email=document.getElementById('w-email').value.trim();
+    if(!name){err.textContent='Add your first name.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Add a real email so the guide reaches you.';return;}
+    err.textContent='';btn.disabled=true;bt.textContent='Joining...';
+    function ok(){document.getElementById('dn').textContent=', '+name;card.classList.add('sent');}
+    if(!FORM_ENDPOINT){ok();return;}
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,sells:sells.join(', '),source:'waiting-list'})})
+      .then(function(r){if(!r.ok)throw 0;ok();})
+      .catch(function(){btn.disabled=false;bt.textContent='Join the waiting list';err.textContent='That didn’t go through. Try again in a second.';});
+  };
+
+  function count(el,to){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);
+    [].forEach.call(e.target.querySelectorAll('[data-n]'),function(n){count(n,+n.dataset.n)});});},{threshold:.12});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+  document.getElementById('up').onclick=function(e){e.preventDefault();card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){var n=document.getElementById('w-name');if(n&&!card.classList.contains('sent'))n.focus({preventScroll:true});},600);};
+})();
+</script>
+</body>
+</html>
