@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESG OS | Experts Smart Glass</title>
 <meta name="theme-color" content="#07184E">
-<link rel="icon" href="../img/mark-navy.png">
-<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/experts-smart-glass/img/mark-navy.png">
+<link rel="preload" href="/experts-smart-glass/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/experts-smart-glass/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--navy:#07184E;--navy2:#132f86;--sky:#8EC9F5;--bg:#f3f5f9;--card:#fff;--ink:#07184E;--mute:#6b7493;--line:rgba(7,24,78,.08);
 --grad:linear-gradient(135deg,#1a3a9c 0%,#0b2266 45%,#07184E 100%);
 --c1:#3b82f6;--c2:#10b981;--c3:#f59e0b;--c4:#8b5cf6;--c5:#ef4444;--c6:#06b6d4;--c7:#ec4899;
@@ -71,7 +71,7 @@ main{min-width:0;padding:22px 28px 60px}
 .kpi.hero{background:var(--grad);color:#fff;box-shadow:0 20px 40px -24px rgba(7,24,78,.8);position:relative;overflow:hidden}
 .kpi.hero small{color:rgba(255,255,255,.7)}
 .kpi.hero span{color:var(--sky)}
-.kpi.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;background:url(../img/mark-white.png) center/contain no-repeat;opacity:.08}
+.kpi.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;background:url(/experts-smart-glass/img/mark-white.png) center/contain no-repeat;opacity:.08}
 .spark{display:block;width:100%;height:30px;margin-top:8px}
 .row2{grid-template-columns:1.25fr 1fr}
 .row3{grid-template-columns:1fr 1fr 1fr}
@@ -307,10 +307,10 @@ main{min-width:0;padding:22px 28px 60px}
 </style>
 </head>
 <body>
-<div class="mtop"><img src="../img/logo-navy.png" alt="Experts Smart Glass"><button class="ib" onclick="toast('3 new leads since 8am')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><i></i></button></div>
+<div class="mtop"><img src="/experts-smart-glass/img/logo-navy.png" alt="Experts Smart Glass"><button class="ib" onclick="toast('3 new leads since 8am')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><i></i></button></div>
 <div class="app">
 <aside class="side">
-  <div class="brand"><img src="../img/mark-navy.png" alt=""><div><b>ESG OS</b><small>Experts Smart Glass</small></div></div>
+  <div class="brand"><img src="/experts-smart-glass/img/mark-navy.png" alt=""><div><b>ESG OS</b><small>Experts Smart Glass</small></div></div>
   <div class="grp">Sales</div>
   <button class="nv on" data-v="today"><span class="dot" style="background:#e8f0ff;color:var(--c1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 12 4l9 8M5 10v10h14V10"/></svg></span>Today</button>
   <button class="nv" data-v="leads"><span class="dot" style="background:#e6f7f0;color:var(--c2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg></span>Leads pipeline<span class="ct" id="ctLeads">0</span></button>
@@ -372,7 +372,7 @@ main{min-width:0;padding:22px 28px 60px}
     </div>
     <div class="sum">
       <div class="paper">
-        <img src="../img/logo-white.png" alt="">
+        <img src="/experts-smart-glass/img/logo-white.png" alt="">
         <div class="r"><span>Client</span><b id="sClient">-</b></div>
         <div class="r"><span>Total glass</span><b id="sArea">0 m²</b></div>
         <div class="r"><span>Film &amp; install</span><b id="sFilm">AED 0</b></div>
@@ -560,10 +560,10 @@ renderDays();
 /* INSTALLS */
 const JS=['Measured','Film ordered','Cut','Install','QC','Handover'];
 const jobs=[['Government entity, Sharjah','Smart PDLC film · 120 m² · Crew A','gov-office3',3,'Phase 1 of 2'],['Northbridge School','Safety & security · 160 m² · Crew C','inst-ext2',5,'QC today 14:00'],['Al Habtoor villa, Emirates Hills','Solar control (XPEL) · 92 m² · Crew A','villa-ext1',1,'Film arrives Sat'],['Pulse Gym, Al Barsha','Solar + decorative · 74 m² · Crew C','gym-1',2,'Cutting at workshop'],['Saba Holdings HQ','Frosted / decorative · 46 m² · Crew B','gov-office1',4,'Install Sun 09:00']];
-function renderJobs(){$('#jobs').innerHTML=jobs.map((j,k)=>`<div class="card job" data-k="${k}" style="cursor:pointer"><div class="ph" style="background-image:url(../img/${j[2]}.jpg)"></div><div><b style="font-weight:600;font-size:15px">${j[0]}</b><div style="color:var(--mute);font-weight:500;font-size:13px">${j[1]}</div><div class="stages">${JS.map((s,i)=>`<span class="${i<j[3]?'on':i===j[3]?'cur':''}"><i></i><small>${s}</small></span>`).join('')}</div></div><div style="text-align:right"><span class="pill" style="background:var(--bg)">${j[4]}</span></div></div>`).join('');
+function renderJobs(){$('#jobs').innerHTML=jobs.map((j,k)=>`<div class="card job" data-k="${k}" style="cursor:pointer"><div class="ph" style="background-image:url(/experts-smart-glass/img/${j[2]}.jpg)"></div><div><b style="font-weight:600;font-size:15px">${j[0]}</b><div style="color:var(--mute);font-weight:500;font-size:13px">${j[1]}</div><div class="stages">${JS.map((s,i)=>`<span class="${i<j[3]?'on':i===j[3]?'cur':''}"><i></i><small>${s}</small></span>`).join('')}</div></div><div style="text-align:right"><span class="pill" style="background:var(--bg)">${j[4]}</span></div></div>`).join('');
  $$('.job').forEach(c=>c.onclick=()=>openJob(+c.dataset.k))}
 function openJob(k){const j=jobs[k];dr.innerHTML=`<div class="dh"><div><h2>${j[0]}</h2><p>${j[1]}</p></div><button class="x" onclick="closeD()">×</button></div><div class="db">
- <div style="height:180px;border-radius:14px;background:url(../img/${j[2]}.jpg) center/cover"></div>
+ <div style="height:180px;border-radius:14px;background:url(/experts-smart-glass/img/${j[2]}.jpg) center/cover"></div>
  <div><h3 style="font-size:15px;font-weight:600;margin-bottom:10px">Quality inspection</h3><div class="qc">${['Glass cleaned and degreased','No bubbles or contamination','Edges sealed, no lifting','Switching tested on every zone','Client walkthrough done','Before & after photos uploaded'].map((q,i)=>`<label><input type="checkbox" ${i<j[3]?'checked':''}><span class="ck"></span>${q}</label>`).join('')}</div></div></div>
  <div class="df"><button class="btn sec" onclick="toast('Progress photos shared with client')">Share progress</button><button class="btn" onclick="jobs[${k}][3]=Math.min(5,jobs[${k}][3]+1);renderJobs();closeD();toast('Job moved to '+JS[jobs[${k}][3]])">Next stage</button></div>`;dr.classList.add('on');sc.classList.add('on')}
 renderJobs();
