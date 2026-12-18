@@ -1,0 +1,37 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/services-8",
+   "destination": "/#services",
+   "permanent": true
+  },
+  {
+   "source": "/services-8-1",
+   "destination": "/#services",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio-1",
+   "destination": "/#work",
+   "permanent": true
+  },
+  {
+   "source": "/contact",
+   "destination": "/#quote",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/img/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  }
+ ]
+}
