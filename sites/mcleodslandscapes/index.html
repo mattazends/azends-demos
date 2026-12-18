@@ -1273,16 +1273,23 @@ back.onclick=()=>go(Math.max(0,step-1));
 $('#fPhotos').onchange=e=>{const n=e.target.files.length;$('#upTxt').textContent=n?`${n} photo${n>1?'s':''} added`:'Add photos of your garden (optional)'};
 
 /* Set ENDPOINT to the CRM / webhook URL at go-live */
-const ENDPOINT='https://formsubmit.co/sam@mcleodslandscapes.com';
+const ENDPOINT='/api/enquiry/';
+async function shrink(file){try{const b=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));return bl?new File([bl],(file.name||'photo').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):null}catch(e){return null}}
 $('#qForm').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target, name=f.name.value.trim(), phone=f.phone.value.trim();
   if(!name){f.name.focus();return} if(!phone){f.phone.focus();return}
-  const payload={...data,name,phone,email:f.email.value.trim(),postcode:f.postcode.value.trim(),note:f.note.value.trim(),source:'website',ts:new Date().toISOString()};
-  if(ENDPOINT){try{const fd=new FormData();fd.append('_subject','New website enquiry: '+name);fd.append('_template','table');fd.append('_captcha','false');Object.entries(payload).forEach(([k,v])=>fd.append(k,v));if(payload.email)fd.append('_replyto',payload.email);[...$('#fPhotos').files].slice(0,3).forEach(p=>fd.append('attachment',p));await fetch(ENDPOINT,{method:'POST',body:fd,mode:'no-cors'})}catch(err){}}
-  qs.forEach(q=>q.classList.remove('on'));$('.q-head').style.visibility='hidden';
+  const btn=f.querySelector('[type=submit]');if(btn){if(btn.disabled)return;btn.disabled=true;btn.dataset.t=btn.innerHTML;btn.innerHTML='Sending...'}
+  const payload={...data,name,phone,email:f.email.value.trim(),postcode:f.postcode.value.trim(),note:f.note.value.trim()};
+  const fd=new FormData();Object.entries(payload).forEach(([k,v])=>fd.append(k,v));
+  let total=0;for(const p of [...$('#fPhotos').files].slice(0,4)){const s=await shrink(p);if(s&&total+s.size<3.5e6){fd.append('photos',s);total+=s.size}}
+  let ok=false;for(let i=0;i<2&&!ok;i++){try{const r=await fetch(ENDPOINT,{method:'POST',body:fd});ok=r.ok}catch(err){}}
+  if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.t}
+  if(!ok){alertBox();return}
+qs.forEach(q=>q.classList.remove('on'));$('.q-head').style.visibility='hidden';
   $('#doneName').textContent=name.split(' ')[0];$('#qDone').classList.add('on');
 };
+function alertBox(){let m=document.getElementById('qErr');if(!m){m=document.createElement('p');m.id='qErr';m.style.cssText='margin-top:14px;color:#b3261e;font-size:15px';m.innerHTML='Sorry, that didn\'t send. Please call Sam on <a href="tel:07807744082" style="text-decoration:underline">07807 744082</a> or email <a href="mailto:sam@mcleodslandscapes.com" style="text-decoration:underline">sam@mcleodslandscapes.com</a>.';$('#qForm').appendChild(m)}}
 })();
 </script>
 </body>
