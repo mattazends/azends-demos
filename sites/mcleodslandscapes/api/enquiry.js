@@ -9,6 +9,7 @@ export async function POST(request) {
       name: get('name'), phone: get('phone'), email: get('email'), postcode: get('postcode'),
       project: get('project'), size: get('size'), when: get('when'), note: get('note'), photos: []
     };
+    if (process.env.RELAY_KEY && get('_qa') === process.env.RELAY_KEY) body.preview = true;
     if (!body.name || !body.phone) return Response.json({ ok: false, error: 'missing' }, { status: 400 });
     for (const p of fd.getAll('photos').slice(0, 4)) {
       if (p && typeof p.arrayBuffer === 'function' && p.size > 0 && p.size < 4.5e6) {
