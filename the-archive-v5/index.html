@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>The Archive | Curated Cars, Storage and Detailing in Cape Town</title>
+<meta name="description" content="Curated supercar sales, secure storage, detailing, PPF and wrapping, and venue hire. 5 Clare St, Gardens, Cape Town.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f1ec;--card:#fbfaf7;--ink:#121212;--sub:#5d5a54;--line:rgba(18,18,18,.12);--acc:#ff5b2e;--dark:#0b0b0b;--pad:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.16,1,.3,1);--ov:4vh}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:"Geist",system-ui,sans-serif;font-weight:350;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;-webkit-user-drag:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+b,strong{font-weight:600}
+.mono{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{padding:0 var(--pad)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sub)}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.h2{font-size:clamp(36px,5vw,84px);font-weight:250;letter-spacing:-.045em;line-height:.96}
+.h2 b{font-weight:650}
+.lead{color:var(--sub);font-size:clamp(15px,1.15vw,18px);max-width:40ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.acc{background:var(--acc);color:#111}
+.stamp{display:inline-block;font-family:"Geist Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1.5px solid var(--acc);border-radius:4px;padding:4px 7px;transform:rotate(-4deg)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* top nav */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad)}
+.top img{height:26px;width:auto}
+.top .txt{display:none;color:#fff;letter-spacing:.3em;font-size:12px}
+.top .btn{height:42px;padding:0 18px;font-size:13.5px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+/* floating nav */
+.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(18,18,18,.88);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 20px 40px -12px rgba(0,0,0,.45);transition:transform .7s var(--ease);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock.on{transform:translate(-50%,0)}
+.dock a{color:rgba(255,255,255,.7);font-size:13px;padding:10px 14px;border-radius:999px;white-space:nowrap;transition:color .3s,background .3s}
+.dock a:hover,.dock a.cur{color:#fff;background:rgba(255,255,255,.1)}
+.dock a.go{background:var(--acc);color:#111;font-weight:600}
+.dock .lg{color:#fff;font-weight:650;letter-spacing:.2em;font-size:11px;padding:0 12px 0 14px}
+
+/* HERO (kept) */
+#hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000;color:#f3f0ea}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+.hs.on{opacity:1}
+.hs img{width:100%;height:100%;object-fit:cover}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+#gl.ready{opacity:1}
+.hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.82) 100%)}
+.hero-top{position:absolute;left:var(--pad);right:var(--pad);top:19vh;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;pointer-events:none}
+.hero-top h1{font-size:clamp(30px,3.6vw,60px);font-weight:200;line-height:1.04;letter-spacing:-.03em;max-width:13ch}
+.hero-top h1 b{font-weight:600}
+.hero-top p{max-width:32ch;color:rgba(243,240,234,.8);font-size:15px}
+.hero-title{position:absolute;left:0;right:0;bottom:calc(var(--ov) + 3vh);text-align:center;font-size:14vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;user-select:none;pointer-events:none;font-weight:200}
+.hero-title span{display:inline-block}
+.hero-ui{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--ov) + 3vh + 12.6vw);display:flex;justify-content:space-between;align-items:center;gap:24px;pointer-events:none}
+.bars{display:flex;gap:6px;width:220px}
+.bars span{flex:1;height:2px;background:rgba(255,255,255,.25);overflow:hidden;border-radius:2px}
+.bars span i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.bars span.done i{transform:scaleX(1)}
+.bars span.on i{animation:bar 6s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.hcap{color:rgba(243,240,234,.85);display:flex;gap:18px}
+.hcap b{font-weight:500;color:var(--acc)}
+
+/* SHEET */
+.sheet{position:relative;z-index:5;background:var(--paper);margin-top:calc(-1*var(--ov));border-radius:32px 32px 0 0}
+.sheet{padding-bottom:8px}
+.sheet>section{padding:12vh var(--pad) 0}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:5vh}
+.h2{font-size:clamp(38px,5vw,80px)}
+.sub{color:var(--sub)}
+#intro{padding-top:11vh}
+.statement{font-size:clamp(28px,3.4vw,54px);font-weight:300;letter-spacing:-.035em;line-height:1.12;max-width:24ch}
+.statement span{color:#a39e93}
+/* cars */
+.feature{margin-bottom:16px}
+.w-frame{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#e4e0d7;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.w-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.w-frame img.on{opacity:1}
+.w-hint{position:absolute;left:18px;bottom:18px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.9);color:#111;transition:opacity .5s;pointer-events:none}
+.w-meta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4px 0;flex-wrap:wrap}
+.w-meta h3{font-size:clamp(22px,2vw,30px);font-weight:450;letter-spacing:-.03em;margin-bottom:4px}
+.w-btns{display:flex;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6vh}
+.card .ph{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#e4e0d7}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px 0}
+.card h3{font-size:17px;font-weight:500;letter-spacing:-.01em}
+/* bid */
+.bid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.b-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#e4e0d7}
+.b-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.b-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.65))}
+.b-cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;color:#fff;display:flex;flex-direction:column;gap:4px}
+.b-cap .mono{color:rgba(255,255,255,.7)}
+.b-cap strong{font-size:20px;font-weight:450}
+.b-cap em{font-style:normal;font-size:clamp(32px,3vw,48px);font-weight:250;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.b-form{display:flex;flex-direction:column;gap:14px;max-width:460px}
+.b-form .h2{margin:2px 0}
+.b-form .lead{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:background .3s,color .3s,box-shadow .3s}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.fi,.amt{width:100%;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:0 16px;font-size:15px;outline:none;transition:border-color .3s}
+.fi:focus,.amt:focus-within{border-color:var(--ink)}
+.amt{display:flex;align-items:center;gap:8px;height:64px}
+.amt span{font-size:22px;color:var(--sub)}
+.amt input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:24px;font-weight:350;letter-spacing:-.02em}
+.amt.bad{border-color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two .fi{min-width:0}
+.full{width:100%;height:54px}
+.note{font-size:13px;color:var(--sub)}
+/* services */
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:60px 1fr 1.2fr 140px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.item .n{color:var(--sub)}
+.item h3{font-size:clamp(22px,2vw,32px);font-weight:350;letter-spacing:-.03em}
+.item p{color:var(--sub);font-size:15px;max-width:40ch}
+.item img{width:140px;height:92px;object-fit:cover;border-radius:12px;opacity:.9;transition:opacity .4s,transform .6s var(--ease)}
+.item:hover img{opacity:1;transform:scale(1.04)}
+/* visit */
+.vc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vcard{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vcard:hover img{transform:scale(1.04)}
+.vcard:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.7))}
+.vcard div{position:relative;z-index:2;padding:26px}
+.vcard .mono{color:rgba(255,255,255,.75)}
+.vcard h3{font-size:clamp(24px,2.4vw,38px);font-weight:350;letter-spacing:-.03em;margin:8px 0 4px}
+.vcard p{color:rgba(255,255,255,.8);font-size:15px}
+/* contact */
+#contact{padding-bottom:10vh}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:6vh 0 4vh;border-top:1px solid var(--line);padding-top:24px}
+.c-grid .mono{display:block;color:var(--sub);margin-bottom:8px}
+.c-grid a{font-size:clamp(17px,1.4vw,21px);line-height:1.4}
+.c-grid a:hover{color:var(--acc)}
+.c-btns{display:flex;gap:10px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:22px var(--pad) 100px;border-top:1px solid var(--line);color:var(--sub);font-size:13px;margin:0 var(--pad);padding-left:0;padding-right:0}
+footer nav{display:flex;gap:18px}
+@media (max-width:899px){
+  .sheet>section{padding-top:9vh}
+  .statement{font-size:8vw}
+  .h2{font-size:11.5vw}
+  .w-frame{aspect-ratio:4/3;border-radius:18px}
+  .w-btns{width:100%}.w-btns .btn{flex:1}
+  .cards{grid-template-columns:1fr;gap:28px}
+  .bid{grid-template-columns:minmax(0,1fr)}
+  .b-form .h2{font-size:10.5vw}
+  .b-photo{aspect-ratio:4/3}
+  .b-form{max-width:none}
+  .item{grid-template-columns:36px 1fr;gap:6px 12px;padding:20px 0}
+  .item p{grid-column:2}
+  .item img{display:none}
+  .vc{grid-template-columns:1fr}
+  .c-grid{grid-template-columns:1fr;gap:18px}
+  .c-btns .btn{flex:1}
+  .dock a:not(.go){padding:10px 11px}
+}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.sp-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#e4e0d7}
+.sp-img img{width:100%;height:100%;object-fit:cover}
+.sp-txt{display:flex;flex-direction:column;gap:18px;align-items:flex-start;max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.facts b{display:block;font-size:clamp(20px,1.8vw,28px);font-weight:450;letter-spacing:-.03em}
+.facts span{font-size:13px;color:var(--sub)}
+.ticks{list-style:none;display:grid;gap:10px;margin:4px 0 6px}
+.ticks li{display:flex;gap:12px;align-items:center;font-size:16px}
+.ticks li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:0 0 auto}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:280px 280px;gap:16px}
+.gal figure{position:relative;border-radius:20px;overflow:hidden;background:#e4e0d7}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.9);color:#111}
+.g1{grid-row:span 2}
+.g4{grid-row:span 2;grid-column:3;grid-row-start:1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{border-top:1px solid var(--ink);padding-top:18px}
+.st .mono{color:var(--acc)}
+.st h3{font-size:22px;font-weight:450;letter-spacing:-.02em;margin:22px 0 8px}
+.st p{color:var(--sub);font-size:15px}
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;text-align:left;font-size:clamp(16px,1.3vw,19px);font-weight:450}
+.qa button i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative;flex:0 0 auto;transition:transform .5s var(--ease)}
+.qa button i:before,.qa button i:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.qa button i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa.open button i{transform:rotate(45deg)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a p{overflow:hidden;color:var(--sub);max-width:60ch}
+.qa.open .a p{padding-bottom:20px}
+@media (max-width:899px){
+  .split{grid-template-columns:1fr;gap:28px}
+  .split.rev .sp-img{order:-1}
+  .sp-img{aspect-ratio:4/3}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:180px;gap:10px}
+  .g1,.g4{grid-row:auto;grid-column:auto}
+  .g1{grid-column:span 2;grid-row:span 1}
+  .steps{grid-template-columns:1fr 1fr;gap:24px 14px}
+  .st h3{font-size:18px;margin:14px 0 6px}
+  .faq-grid{grid-template-columns:1fr;gap:3vh}
+}
+
+@media (max-width:899px){:root{--ov:3svh}.hero-top{top:13svh;flex-direction:column;gap:16px}.hero-top h1{font-size:10.4vw;max-width:11ch}.hero-top p{font-size:14.5px;max-width:30ch}.hero-title{font-size:14vw;bottom:calc(var(--ov) + 2svh)}.hero-ui{bottom:calc(var(--ov) + 3svh + 14vw);flex-direction:column;align-items:stretch;gap:12px}.bars{width:auto}.hcap{justify-content:space-between;font-size:10px}.hide-m{display:none}.sheet{border-radius:26px 26px 0 0}.dock{bottom:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="top">
+    <img src="https://thearchive.co.za/wp-content/uploads/2020/02/TA-Logowhite-full.png" alt="The Archive" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="txt">THE ARCHIVE</span>
+    <a class="btn" href="#bid">Place a bid</a>
+  </div>
+  <div class="hs on" data-cap="Out on the road" data-pos="62% 50%"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/The-Archive-Hero-Slider-1.jpg" data-gl="2023/03/The-Archive-Hero-Slider-1.jpg" alt="Ferrari on a mountain road outside Cape Town"></div>
+  <div class="hs" data-cap="The showroom floor" data-pos="45% 50%"><img src="https://thearchive.co.za/wp-content/uploads/2024/02/The-Archive-Hero-Slider-1-scaled.jpg" data-gl="2024/02/The-Archive-Hero-Slider-1-scaled.jpg" alt="Red Ferraris in The Archive showroom"></div>
+  <div class="hs" data-cap="Curated sales" data-pos="50% 50%"><img src="https://thearchive.co.za/wp-content/uploads/2022/02/Bentley-Continental-GT-hero.jpg" data-gl="2022/02/Bentley-Continental-GT-hero.jpg" alt="Bentley Continental GT in the showroom"></div>
+  <div class="hs" data-cap="Golden hour, Cape Town" data-pos="40% 50%"><img src="https://thearchive.co.za/wp-content/uploads/2023/02/The-Archive-Hero-Slider-8.jpg" data-gl="2023/02/The-Archive-Hero-Slider-8.jpg" alt="Grey Ferrari at sunset"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hshade"></div>
+  <div class="hero-top">
+    <h1>Passion meets <b>expertise.</b></h1>
+    <p>Curated sales, secure storage, detailing and customisation for people who love cars. All under one roof in Gardens, Cape Town.</p>
+  </div>
+  <div class="hero-ui">
+    <div class="bars"><span class="on"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <div class="hcap mono"><span><b id="hnum">01</b> / 04</span><span id="hcap">Out on the road</span><span class="hide-m">Move to ripple · tap for next</span></div>
+  </div>
+  <div class="hero-title kin" aria-label="The Archive">THE ARCHIVE</div>
+</section>
+
+<div class="sheet">
+
+<section id="intro">
+  <p class="statement rv">A one-stop home for people who love cars. <span>Curated sales, storage, detailing and protection, all under one roof in Gardens, Cape Town.</span></p>
+</section>
+
+<section id="about">
+  <div class="split">
+    <div class="sp-img rv"><img src="https://thearchive.co.za/wp-content/uploads/2019/04/DSCF2491-e1554367735895.jpg" alt="The Archive on Clare Street" loading="lazy"></div>
+    <div class="sp-txt rv">
+      <span class="eyebrow mono">About</span>
+      <h2 class="h2">Built by people who <b>love cars.</b></h2>
+      <p class="lead">The Archive opened in 2018 as a home for everything high end and automotive. Buy, sell, store, protect and look after your car in one place, with honest information and no pressure.</p>
+      <div class="facts"><div><b>2018</b><span>Opened on Clare Street</span></div><div><b>6</b><span>Services, one roof</span></div><div><b>Nationwide</b><span>Buyers trust us by phone</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="head rv"><span class="eyebrow mono">On the floor</span><h2 class="h2">The <b>collection.</b></h2></div>
+  <div class="feature rv">
+    <div class="w-frame" id="wframe"><span class="w-hint mono" id="wdrag">Drag to look around</span></div>
+    <div class="w-meta">
+      <div><h3>Ferrari 599 GTB</h3><span class="mono sub"><span id="wlabel">Front three quarter</span> · <span id="wnum">01</span> / 15</span></div>
+      <div class="w-btns"><a class="btn" href="#bid" data-lot="599">Place a bid</a><a class="btn ghost" href="mailto:info@thearchive.co.za?subject=Ferrari%20599%20GTB">Ask about it</a></div>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card rv" href="#bid" data-lot="bentley"><div class="ph"><img src="https://thearchive.co.za/wp-content/uploads/2022/02/Bentley-Continental-GT-hero.jpg" alt="Bentley Continental GT" loading="lazy"></div><div class="row"><h3>Bentley Continental GT</h3><span class="mono sub">Bid →</span></div></a>
+    <a class="card rv" href="#bid" data-lot="clio"><div class="ph"><img src="https://thearchive.co.za/wp-content/uploads/2024/03/The-Archive-Sales-Clio.jpg" alt="Renault Clio V6" loading="lazy"></div><div class="row"><h3>Renault Clio V6</h3><span class="mono sub">Bid →</span></div></a>
+    <a class="card rv" href="mailto:info@thearchive.co.za?subject=Finding%20a%20car"><div class="ph"><img src="https://thearchive.co.za/wp-content/uploads/2024/06/Archive-Simon-2024-1-1024x683.jpg" alt="The Archive showroom floor" loading="lazy"></div><div class="row"><h3>Looking for something else?</h3><span class="mono sub">We'll find it →</span></div></a>
+  </div>
+</section>
+
+<section id="bid">
+  <div class="bid rv">
+    <div class="b-photo"><img id="bimg" src="https://thearchive.co.za/wp-content/uploads/2026/12/Ferrari-599-GTB-4-1024x683.jpg" alt=""><div class="b-cap"><span class="mono">Your bid on</span><strong id="blot">Ferrari 599 GTB</strong><em id="bshow">R –</em></div></div>
+    <form class="b-form" id="bidform">
+      <span class="eyebrow mono">Bidding</span>
+      <h2 class="h2">Name your <b>number.</b></h2>
+      <p class="lead">Pick a car and send your offer. If it isn't officially for sale, we'll put it to the owner.</p>
+      <div class="chips" id="blots"><button type="button" class="chip on" data-k="599">599 GTB</button><button type="button" class="chip" data-k="bentley">Continental GT</button><button type="button" class="chip" data-k="clio">Clio V6</button><button type="button" class="chip" data-k="other">Other</button></div>
+      <input class="fi" id="bother" placeholder="Which car?" aria-label="Which car" style="display:none">
+      <label class="amt"><span>R</span><input id="bamt" inputmode="numeric" autocomplete="off" placeholder="Your offer" aria-label="Your offer in rand"></label>
+      <div class="two"><input class="fi" id="bname" required autocomplete="name" placeholder="Name" aria-label="Name"><input class="fi" id="bphone" type="tel" required autocomplete="tel" placeholder="Phone" aria-label="Phone"></div>
+      <button class="btn acc full" type="submit" id="bgo">Send my bid</button>
+      <p class="note">Nothing is binding until both sides agree.</p>
+    </form>
+  </div>
+</section>
+
+<section id="services">
+  <div class="head rv"><span class="eyebrow mono">What we do</span><h2 class="h2">Everything, <b>one address.</b></h2></div>
+  <div class="list">
+    <a class="item rv" href="mailto:info@thearchive.co.za?subject=Curated%20sales"><span class="n mono">01</span><h3>Curated sales</h3><p>Browse the floor, or tell us the car you want and we'll find it.</p><img src="https://thearchive.co.za/wp-content/uploads/2024/02/The-Archive-Hero-Slider-5-scaled.jpg" alt="" loading="lazy"></a>
+    <a class="item rv" href="mailto:info@thearchive.co.za?subject=Storage"><span class="n mono">02</span><h3>Storage</h3><p>Secure, specialised and climate controlled, in the centre of Cape Town.</p><img src="https://thearchive.co.za/wp-content/uploads/2025/03/Vehicle-storage-stacked.jpg" alt="" loading="lazy"></a>
+    <a class="item rv" href="mailto:info@thearchive.co.za?subject=Detailing"><span class="n mono">03</span><h3>Detailing &amp; ceramics</h3><p>Detailing, ceramic coatings and leather reconditioning.</p><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Detailing-2.jpg" alt="" loading="lazy"></a>
+    <a class="item rv" href="mailto:info@thearchive.co.za?subject=PPF%20and%20wrapping"><span class="n mono">04</span><h3>PPF &amp; wrapping</h3><p>Paint protection film and vinyl wraps, fitted by hand.</p><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Stek-vehicle-wrap-TheArchive-1.jpg" alt="" loading="lazy"></a>
+    <a class="item rv" href="mailto:info@thearchive.co.za?subject=Venue%20hire"><span class="n mono">05</span><h3>Venue hire</h3><p>Corporate meetings, dinner parties and film shoots among the cars.</p><img src="https://thearchive.co.za/wp-content/uploads/2024/06/Archive-Simon-2023-6-1024x683.jpg" alt="" loading="lazy"></a>
+    <a class="item rv" href="#visit"><span class="n mono">06</span><h3>Coffee shop</h3><p>A coffee on the platform overlooking the showroom floor.</p><img src="https://thearchive.co.za/wp-content/uploads/2026/02/The-Archive-Coffee-Shop-bio.jpg" alt="" loading="lazy"></a>
+  </div>
+</section>
+
+<section id="storage">
+  <div class="split rev">
+    <div class="sp-txt rv">
+      <span class="eyebrow mono">Storage</span>
+      <h2 class="h2">Somewhere safe <b>to keep it.</b></h2>
+      <p class="lead">A secure, specialised storage facility right in the centre of Cape Town, with detailing and maintenance on hand.</p>
+      <ul class="ticks"><li>Secure, specialised facility</li><li>Climate controlled spaces</li><li>Detailing and maintenance on site</li><li>5 Clare St, Gardens</li></ul>
+      <a class="btn" href="mailto:info@thearchive.co.za?subject=Storage%20enquiry">Ask about storage</a>
+    </div>
+    <div class="sp-img tall rv"><img src="https://thearchive.co.za/wp-content/uploads/2025/03/Vehicle-storage-stacked.jpg" alt="Cars stacked in The Archive storage" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="head rv"><span class="eyebrow mono">Inside The Archive</span><h2 class="h2">A look <b>around.</b></h2></div>
+  <div class="gal">
+    <figure class="g1 rv"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Detailing-3.jpg" alt="Bugatti being detailed" loading="lazy"><figcaption class="mono">Detailing</figcaption></figure>
+    <figure class="g2 rv"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Stek-vehicle-wrap-TheArchive-4.jpg" alt="Livery wrap on a Porsche Cayenne" loading="lazy"><figcaption class="mono">Wrapping</figcaption></figure>
+    <figure class="g3 rv"><img src="https://thearchive.co.za/wp-content/uploads/2024/02/The-Archive-Storage.jpg" alt="Covered cars in storage" loading="lazy"><figcaption class="mono">Storage</figcaption></figure>
+    <figure class="g4 rv"><img src="https://thearchive.co.za/wp-content/uploads/2019/05/Detailing-9.jpeg" alt="McLaren under studio light" loading="lazy"><figcaption class="mono">The reveal</figcaption></figure>
+    <figure class="g5 rv"><img src="https://thearchive.co.za/wp-content/uploads/2023/03/Detailing-6.jpg" alt="Liveried Porsche" loading="lazy"><figcaption class="mono">Livery</figcaption></figure>
+  </div>
+</section>
+
+<section id="how">
+  <div class="head rv"><span class="eyebrow mono">Buying with us</span><h2 class="h2">No pressure. <b>No surprises.</b></h2></div>
+  <div class="steps">
+    <div class="st rv"><span class="mono">01</span><h3>Tell us</h3><p>The car you're after, or just come and browse the floor.</p></div>
+    <div class="st rv"><span class="mono">02</span><h3>We find it</h3><p>We source and check it, or show you what's already here.</p></div>
+    <div class="st rv"><span class="mono">03</span><h3>See everything</h3><p>Clear information and full photos on every car.</p></div>
+    <div class="st rv"><span class="mono">04</span><h3>Buy or bid</h3><p>In person, over the phone, or send a bid online.</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="vc">
+    <a class="vcard rv" href="mailto:info@thearchive.co.za?subject=Venue%20hire"><img src="https://thearchive.co.za/wp-content/uploads/2024/06/Archive-Simon-2023-6-scaled.jpg" alt="The Archive showroom" loading="lazy"><div><span class="mono">Venue hire</span><h3>Host it among the cars.</h3><p>Meetings, dinners and film shoots.</p></div></a>
+    <a class="vcard rv" href="https://maps.google.com/?q=5+Clare+St,+Gardens,+Cape+Town+8001" target="_blank" rel="noopener"><img src="https://thearchive.co.za/wp-content/uploads/2026/02/The-Archive-Coffee-Shop-bio.jpg" alt="The Archive coffee shop" loading="lazy"><div><span class="mono">Coffee shop</span><h3>Coffee with a view.</h3><p>Overlooking the showroom floor.</p></div></a>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-grid">
+    <div class="rv"><span class="eyebrow mono">Questions</span><h2 class="h2" style="margin-top:14px">Fair <b>questions.</b></h2></div>
+    <div class="rv">
+      <div class="qa open"><button>Can I buy a car without visiting?<i></i></button><div class="a"><p>Yes. Buyers across South Africa buy from us over the phone, with clear information and full photos on every car.</p></div></div>
+      <div class="qa"><button>How does bidding work?<i></i></button><div class="a"><p>Pick the car, enter your offer and send it. It reaches the team by email and they come back to you. If the car isn't officially for sale, we'll put your offer to the owner. Nothing is binding until both sides agree.</p></div></div>
+      <div class="qa"><button>Can you find a car that isn't on the floor?<i></i></button><div class="a"><p>That's a big part of what we do. Tell us what you want and we'll go and find it.</p></div></div>
+      <div class="qa"><button>Where is the storage facility?<i></i></button><div class="a"><p>Right here at 5 Clare St, Gardens, in the centre of Cape Town.</p></div></div>
+      <div class="qa"><button>Can I just come in for a coffee?<i></i></button><div class="a"><p>Of course. The coffee shop looks out over the showroom floor.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="h2 rv">Come and <b>see us.</b></h2>
+  <div class="c-grid rv">
+    <div><span class="mono">Address</span><a href="https://maps.google.com/?q=5+Clare+St,+Gardens,+Cape+Town+8001" target="_blank" rel="noopener">5 Clare St, Gardens<br>Cape Town 8001</a></div>
+    <div><span class="mono">Phone</span><a href="tel:+27874700208">087 470 0208</a></div>
+    <div><span class="mono">Email</span><a href="mailto:info@thearchive.co.za">info@thearchive.co.za</a></div>
+  </div>
+  <div class="c-btns rv"><a class="btn acc" href="tel:+27874700208">Call us</a><a class="btn ghost" href="mailto:info@thearchive.co.za">Email us</a></div>
+</section>
+
+<footer>
+  <span>© 2026 The Archive</span>
+  <nav><a href="https://www.instagram.com/thearchive_cpt/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/TheArchiveCPT/" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/channel/UCei9nc6WxcIoWbcDBtF4QTw/" target="_blank" rel="noopener">YouTube</a></nav>
+</footer>
+</div>
+
+<nav class="dock" id="dock"><a href="#cars">Cars</a><a href="#bid">Bid</a><a href="#services">Services</a><a href="#storage">Storage</a><a href="#visit">Visit</a><a class="go" href="tel:+27874700208">Call</a></nav>
+
+<script>
+(function(){
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const mob=matchMedia('(max-width:899px)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const raf=fn=>{const l=()=>{fn();requestAnimationFrame(l)};requestAnimationFrame(l)};
+const vis={};const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting),{rootMargin:'100px'});
+['hero'].forEach(id=>io.observe(document.getElementById(id)));
+
+/* kinetic type */
+let PX=-9999,PY=-9999,lastP=0;
+addEventListener('pointermove',e=>{PX=e.clientX;PY=e.clientY;lastP=performance.now()},{passive:true});
+addEventListener('pointerdown',e=>{PX=e.clientX;PY=e.clientY;lastP=performance.now()},{passive:true});
+$$('.kin').forEach(el=>{
+  el.innerHTML=el.textContent.split('').map(c=>c===' '?'<span style="width:.22em"></span>':'<span>'+c+'</span>').join('');
+  const cs=[...el.children].filter(c=>c.textContent),st=cs.map(()=>200),host=el.closest('section');
+  raf(()=>{if(vis[host.id]===false)return;const t=performance.now()/1000,act=performance.now()-lastP<2200;
+    cs.forEach((c,i)=>{let tg;if(act){const r=c.getBoundingClientRect();const d=Math.hypot(r.left+r.width/2-PX,(r.top+r.height/2-PY)*.7);tg=110+640*Math.max(0,1-d/(innerWidth*(mob?.35:.2)))}else tg=160+260*(.5+.5*Math.sin(t*1.8-i*.55));
+      st[i]+=(tg-st[i])*.12;c.style.fontWeight=Math.round(st[i])})});
+});
+
+/* hero slideshow + WebGL */
+const slides=$$('.hs'),bars=$$('.bars span'),N=slides.length;let cur=0,timer,glGo=null;
+if(mob)slides.forEach(s=>s.querySelector('img').style.objectPosition=s.dataset.pos);
+function go(n){const prev=cur;n=(n+N)%N;cur=n;
+  bars.forEach((b,i)=>{b.classList.remove('on');b.classList.toggle('done',i<n)});void bars[n].offsetWidth;bars[n].classList.add('on');
+  $('#hnum').textContent='0'+(n+1);$('#hcap').textContent=slides[n].dataset.cap;
+  if(glGo)glGo(prev,n);else{slides[prev].classList.remove('on');slides[n].classList.add('on')}
+  clearTimeout(timer);timer=setTimeout(()=>go(cur+1),6000)}
+timer=setTimeout(()=>go(1),6000);
+let downX=0;$('#hero').addEventListener('pointerdown',e=>downX=e.clientX);
+$('#hero').addEventListener('click',e=>{if(Math.abs(e.clientX-downX)<8&&!e.target.closest('a'))go(e.clientX<innerWidth*.3?cur-1:cur+1)});
+(function(){
+  const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl||reduce)return;
+  const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D t0,t1;uniform vec2 r0,r1,res,m;uniform float prog,time,vel;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.;a*=.5;}return s;}
+  vec2 cov(vec2 uv,vec2 ir){float sr=res.x/res.y,ia=ir.x/ir.y;vec2 s=sr>ia?vec2(1.,ia/sr):vec2(sr/ia,1.);return (uv-.5)*s+.5;}
+  vec3 samp(sampler2D t,vec2 uv,vec2 ir,float sh){vec2 c=cov(uv,ir);return vec3(texture2D(t,c+vec2(sh,0.)).r,texture2D(t,c).g,texture2D(t,c-vec2(sh,0.)).b);}
+  void main(){vec2 uv=v;float asp=res.x/res.y;uv=(uv-.5)*(1.-.035*sin(time*.25))+.5;
+    vec2 d=(uv-m)*vec2(asp,1.);float dist=length(d);float rip=sin(dist*34.-time*7.)*exp(-dist*5.)*(.006+vel*.05);
+    uv+=normalize(d+1e-5)/vec2(asp,1.)*rip;uv+=(fbm(uv*3.+time*.06)-.5)*.006;
+    float nn=fbm(uv*3.5+vec2(time*.05));float t=smoothstep(0.,1.,clamp(prog*1.7-nn*.7,0.,1.));float edge=1.-abs(t*2.-1.);
+    vec2 w=vec2((nn-.5)*.25,(fbm(uv*2.1)-.5)*.25);float sh=.0015+vel*.02+edge*.012;
+    vec3 a=samp(t0,uv+w*t,r0,sh),b=samp(t1,uv-w*(1.-t),r1,sh);
+    gl_FragColor=vec4(mix(a,b,t)+edge*vec3(1.,.36,.18)*.18*step(.001,prog)*step(prog,.999),1.);}`;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k);const u={t0:U('t0'),t1:U('t1'),r0:U('r0'),r1:U('r1'),res:U('res'),m:U('m'),prog:U('prog'),time:U('time'),vel:U('vel')};
+  gl.uniform1i(u.t0,0);gl.uniform1i(u.t1,1);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  const tex=[],dims=[];let loaded=0,failed=false;
+  slides.forEach((s,i)=>{const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)}catch(e){failed=true;return}tex[i]=t;dims[i]=[im.naturalWidth,im.naturalHeight];if(++loaded===N)start()};
+    im.onerror=()=>failed=true;im.src='/the-archive/img/'+s.querySelector('img').dataset.gl});
+  let a=0,b=0,prog=0,mx=.5,my=.5,tx=.5,ty=.5,vel=0,lx=0,ly=0;
+  function start(){if(failed)return;cv.classList.add('ready');
+    glGo=(p,n)=>{a=p;b=n;prog=0;const t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/1600);prog=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(k<1)requestAnimationFrame(st);else{a=n;prog=0}};st()};
+    const hero=$('#hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height},{passive:true});
+    const rs=()=>{const dpr=Math.min(devicePixelRatio,mob?1.5:1.75);cv.width=hero.clientWidth*dpr;cv.height=hero.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
+    const T0=performance.now();
+    raf(()=>{if(vis.hero===false)return;const time=(performance.now()-T0)/1000;
+      if(performance.now()-lastP>2500){tx=.5+.25*Math.sin(time*.4);ty=.5+.2*Math.cos(time*.53)}
+      mx+=(tx-mx)*.08;my+=(ty-my)*.08;vel+=(Math.min(Math.hypot(mx-lx,my-ly)*12,1)-vel)*.1;lx=mx;ly=my;
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[a]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[b]);
+      gl.uniform2f(u.r0,dims[a][0],dims[a][1]);gl.uniform2f(u.r1,dims[b][0],dims[b][1]);gl.uniform2f(u.res,cv.width,cv.height);gl.uniform2f(u.m,mx,my);gl.uniform1f(u.prog,prog);gl.uniform1f(u.time,time);gl.uniform1f(u.vel,vel);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})}
+})();
+
+/* 599 look-around */
+const LB=['Front three quarter','Face on','Profile','Rear three quarter','Wheels','Exhaust','Luggage','V12','Door card','Cabin','Seats','Rear shelf','Instruments','Controls','Cockpit'];
+const U='https://thearchive.co.za/wp-content/uploads/';const WU=U+'2026/12/Ferrari-599-GTB-';
+const wf=$('#wframe');let wi=0,wTouched=0;
+LB.forEach((l,i)=>{const im=new Image();im.alt='Ferrari 599 GTB, '+l.toLowerCase();im.srcset=WU+(i+1)+'-1024x683.jpg 1024w, '+WU+(i+1)+'-scaled.jpg 2560w';im.sizes='(max-width:899px) 92vw, 90vw';im.src=WU+(i+1)+'-1024x683.jpg';if(i)im.loading='lazy';else im.className='on';wf.insertBefore(im,$('#wdrag'))});
+function setW(i){i=(i+15)%15;if(i===wi)return;const ims=$$('img',wf);ims[wi].classList.remove('on');ims[i].classList.add('on');wi=i;$('#wnum').textContent=String(i+1).padStart(2,'0');$('#wlabel').textContent=LB[i]}
+let wDown=false,wsx=0,wsi=0;
+wf.addEventListener('pointerdown',e=>{wDown=true;wsx=e.clientX;wsi=wi;wTouched=performance.now();$('#wdrag').style.opacity=0});
+addEventListener('pointermove',e=>{if(!wDown)return;setW(wsi-Math.round((e.clientX-wsx)/(wf.clientWidth/15)*1.5));wTouched=performance.now()},{passive:true});
+addEventListener('pointerup',()=>wDown=false);
+const wio=new IntersectionObserver(es=>vis.walk=es[0].isIntersecting);wio.observe(wf);
+setInterval(()=>{if(vis.walk&&performance.now()-wTouched>4000)setW(wi+1)},1600);
+
+/* bidding */
+const LOTS={'599':['Ferrari 599 GTB',WU+'4-1024x683.jpg'],bentley:['Bentley Continental GT',U+'2022/02/Bentley-Continental-GT-hero.jpg'],clio:['Renault Clio V6',U+'2024/03/The-Archive-Sales-Clio.jpg'],other:['Another car',U+'2024/06/Archive-Simon-2024-1-1024x683.jpg']};
+let lot='599',amt=0;const bin=$('#bamt'),bo=$('#bother');
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const lotName=()=>lot==='other'?(bo.value.trim()||'Another car'):LOTS[lot][0];
+const draw=()=>{$('#blot').textContent=lotName();$('#bshow').textContent=amt?'R '+sp(amt):'R –';$('#bgo').textContent='Send my bid'};
+function setLot(k){lot=LOTS[k]?k:'other';$$('#blots .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===lot));$('#bimg').src=LOTS[lot][1];bo.style.display=lot==='other'?'block':'none';draw()}
+$('#blots').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)setLot(c.dataset.k)});
+bo.addEventListener('input',draw);
+bin.addEventListener('input',()=>{amt=+bin.value.replace(/\D/g,'').slice(0,10)||0;bin.value=amt?sp(amt):'';$('.amt').classList.remove('bad');draw()});
+$$('[data-lot]').forEach(a=>a.addEventListener('click',()=>setLot(a.dataset.lot)));
+$('#bidform').addEventListener('submit',e=>{e.preventDefault();
+  if(!amt){$('.amt').classList.add('bad');bin.focus();return}
+  const car=lotName(),money='R '+sp(amt);$('#bgo').textContent='Bid ready. Check your email app.';
+  const body=`Car: ${car}\nOffer: ${money}\n\nName: ${$('#bname').value}\nPhone: ${$('#bphone').value}`;
+  location.href='mailto:info@thearchive.co.za?subject='+encodeURIComponent('Bid: '+money+' on '+car)+'&body='+encodeURIComponent(body)});
+
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+/* reveal + dock */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>rio.observe(el));
+const dock=$('#dock'),secs=['cars','bid','services','storage','visit'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{dock.classList.toggle('on',scrollY>innerHeight*.6);let c='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.5)c=s.id});$$('.dock a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+c))},{passive:true});
+})();
+</script>
+</body>
+</html>
