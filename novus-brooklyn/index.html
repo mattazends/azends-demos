@@ -7,273 +7,251 @@
 <meta name="description" content="Commercial snow removal in Brooklyn, NY. Storefronts, warehouses and multi-unit buildings pre-treated, cleared and re-treated by a Novus crew based on St. Marks Ave. Call 24/7 on 1-833-766-9688.">
 <link rel="canonical" href="https://snowremovalbrooklynny.com/">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F4F6F9">
+<meta name="theme-color" content="#0A0F1C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230A0F1C%27/%3E%3Cpath d=%27M16 7v18M8.2 11.5l15.6 9M8.2 20.5l15.6-9%27 stroke=%27%23fff%27 stroke-width=%272.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="/novus/photos/novus-plowing.jpg" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-:root{--paper:#F4F6F9;--white:#fff;--ink:#0A0F1C;--ink2:#1B2436;--mute:#5E6878;--mute2:#8A93A3;--line:#E1E6EE;--ice:#1F5EFF;--ice-soft:#EAF0FF;--hi:#E3F23A;--r:22px}
+:root{--paper:#F5F7FA;--white:#fff;--ink:#0A0F1C;--ink2:#121A2B;--mute:#5E6878;--mute2:#8A93A3;--line:#E2E7EF;--ice:#1F5EFF;--ice2:#4C82FF;--ice-soft:#EAF0FF;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
+body{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--white);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
-h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,54px)}
-h2 em,h1 em{font-style:normal;color:var(--mute2)}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--mute)}
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ice)}
-.lead{color:var(--mute);font-size:18px;max-width:54ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;transition:transform .25s ease,background .25s ease,box-shadow .25s ease;white-space:nowrap}
+.wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1 b,h2 b{font-weight:600}
+h2{font-size:clamp(34px,4.6vw,60px)}
+.tag{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.tag i{font-style:normal;color:var(--ice)}
+.tag::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead{color:var(--mute);font-size:18px;max-width:50ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15.5px;transition:transform .25s,background .25s,border-color .25s;white-space:nowrap}
 .btn:active{transform:scale(.98)}
-.btn-hi{background:var(--hi);color:var(--ink)}
-.btn-hi:hover{background:#EDF96A}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ink:hover{background:var(--ink2)}
-.btn-ghost{border:1px solid rgba(255,255,255,.38);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--ice-soft)}
+.btn-ice{background:var(--ice);color:#fff}.btn-ice:hover{background:var(--ice2)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--ink2)}
+.btn-ghost{border:1px solid rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.06)}.btn-ghost:hover{background:rgba(255,255,255,.14)}
 .btn-line{border:1px solid var(--line);background:#fff}
-.btn-line:hover{border-color:var(--ink)}
-.btn svg{width:18px;height:18px}
+.btn svg{width:17px;height:17px}
 
-/* nav */
-.nav{position:absolute;inset:0 0 auto;z-index:20;color:#fff}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:84px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:-.02em}
-.logo small{display:block;font-weight:400;font-size:11.5px;letter-spacing:.01em;opacity:.72;margin-top:1px}
-.logo svg{width:28px;height:28px}
-.nav-r{display:flex;align-items:center;gap:22px;font-size:15px}
-.nav-r .tel{font-weight:500}
-.nav-r .btn{height:44px;padding:0 20px;font-size:15px}
+/* nav: pill bar, as on the main Novus site */
+.nav{position:absolute;inset:14px 0 auto;z-index:20;color:#fff}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 10px 0 22px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(10,15,28,.5)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em;line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:11px;opacity:.7;letter-spacing:0;margin-top:2px}
+.logo svg{width:24px;height:24px}
+.nav-r{display:flex;align-items:center;gap:20px;font-size:14.5px;font-weight:500}
+.nav-r .tel{display:flex;align-items:center;gap:8px}
+.nav-r .tel::before{content:"";width:7px;height:7px;border-radius:50%;background:#2BD67B;box-shadow:0 0 0 4px rgba(43,214,123,.18)}
+.nav-r .btn{height:40px;padding:0 18px;font-size:14.5px}
 
 /* hero */
-.hero{position:relative;min-height:min(880px,100svh);color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:#0A0F1C}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.9) 0%,rgba(10,15,28,.66) 44%,rgba(10,15,28,.3) 100%),linear-gradient(0deg,rgba(10,15,28,.55),rgba(10,15,28,0) 45%)}
-.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:end;padding:130px 0 96px}
-.hero .eyebrow{color:rgba(255,255,255,.78)}
-.hero .eyebrow::before{background:var(--hi)}
-h1{font-size:clamp(42px,6.1vw,84px);margin:20px 0 22px}
-h1 em{color:rgba(255,255,255,.6)}
-.hero p.lead{color:rgba(255,255,255,.8);font-size:19px;max-width:47ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:14.5px;color:rgba(255,255,255,.78)}
-.ticks span{display:inline-flex;align-items:center;gap:8px}
-.ticks svg{width:16px;height:16px;color:var(--hi)}
+.hero{position:relative;color:#fff;background:var(--ink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;opacity:.42}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.96) 0%,rgba(10,15,28,.78) 46%,rgba(10,15,28,.42) 100%),linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,0) 40%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center;padding:150px 0 76px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.kicker i{font-style:normal;color:var(--ice2)}
+h1{font-size:clamp(44px,6.4vw,92px);margin:22px 0 24px}
+.only{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px}
+.only::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.only b{font-weight:600}
+.hero p.lead{color:rgba(255,255,255,.74);margin-top:22px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12)}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip span{padding:20px 0 54px;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.strip span+span{padding-left:22px;border-left:1px solid rgba(255,255,255,.12)}
 
 /* quote card */
-.q{background:#fff;color:var(--ink);border-radius:26px;padding:30px;box-shadow:0 40px 80px -30px rgba(5,10,25,.55)}
-.q-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:16px}
-.q-bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:24px}
-.q-bar i{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
-.q h3{font-size:27px;margin-bottom:6px}
-.q .sub{color:var(--mute);font-size:15px;margin-bottom:20px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.opt{display:flex;align-items:center;min-height:54px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;font-weight:500;text-align:left;line-height:1.25;transition:border-color .2s,background .2s}
-.opt:hover{border-color:var(--ink)}
-.opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.q{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 40px 90px -30px rgba(0,5,20,.7)}
+.q-title{font-size:22px;font-weight:300;letter-spacing:-.03em;margin-bottom:16px}.q-title b{font-weight:600}
+.q-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.q-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:22px}
+.q-bar i{height:3px;border-radius:3px;background:var(--line);transition:background .4s}.q-bar i.on{background:var(--ice)}
+.q h3{font-size:19px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-bottom:3px}
+.q .sub{color:var(--mute);font-size:14.5px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;font-weight:500;text-align:left;line-height:1.25;transition:border-color .2s,background .2s,color .2s}
+.opt:hover{border-color:var(--ice);background:var(--ice-soft)}
+.opt.on{border-color:var(--ice);background:var(--ice);color:#fff}
 .opts.one{grid-template-columns:1fr}
-.opt small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:3px}
-.opt.on small{color:rgba(255,255,255,.7)}
-.opt.col{flex-direction:column;align-items:flex-start;justify-content:center;padding:14px 16px}
-.chk{display:flex;align-items:center;gap:11px;margin-top:12px;font-size:15px;cursor:pointer}
-.chk input{width:19px;height:19px;accent-color:var(--ink)}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fld{display:flex;flex-direction:column;gap:6px}
-.fld.full{grid-column:1/-1}
-.fld label{font-size:13px;color:var(--mute);font-weight:500}
-.fld input,.fld textarea{font:inherit;font-size:16px;height:50px;padding:0 15px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s;width:100%}
-.fld textarea{height:auto;padding:12px 15px;resize:vertical}
-.fld input:focus,.fld textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(10,15,28,.07)}
+.opt small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:3px}.opt.on small{color:rgba(255,255,255,.8)}
+.opt.col{flex-direction:column;align-items:flex-start;justify-content:center;padding:14px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--ice)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fld{display:flex;flex-direction:column;gap:5px}.fld.full{grid-column:1/-1}
+.fld label{font-size:12.5px;color:var(--mute);font-weight:500}
+.fld input,.fld textarea{font:inherit;font-size:16px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s;width:100%}
+.fld textarea{height:auto;padding:11px 14px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(31,94,255,.12)}
 .fld.err input{border-color:#D92D20}
-.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
-.q-back{font-size:15px;color:var(--mute);padding:10px 4px;visibility:hidden}
-.q-back.show{visibility:visible}
-.q-note{font-size:13px;color:var(--mute2);margin-top:14px;text-align:center}
-.q-done{text-align:center;padding:34px 6px}
-.q-done .ok{width:60px;height:60px;border-radius:50%;background:var(--hi);display:grid;place-items:center;margin:0 auto 20px}
-.q-done .ok svg{width:28px;height:28px}
-.q-done p{color:var(--mute);margin-top:10px}
-.step{animation:in .4s cubic-bezier(.2,.7,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.q-back{font-size:14.5px;color:var(--mute);padding:10px 4px;visibility:hidden}.q-back.show{visibility:visible}
+.q-note{font-size:12.5px;color:var(--mute2);margin-top:12px;text-align:center}
+.q-done{text-align:center;padding:30px 6px}
+.q-done .ok{width:56px;height:56px;border-radius:50%;background:var(--ice);color:#fff;display:grid;place-items:center;margin:0 auto 18px}.q-done .ok svg{width:26px;height:26px}
+.q-done h3{font-size:26px}.q-done p{color:var(--mute);margin-top:10px}
+.step{animation:in .4s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* sheet */
-.sheet{position:relative;z-index:3;background:var(--paper);border-radius:34px 34px 0 0;margin-top:-34px}
-section{padding:112px 0}
-.sec-h{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
-.sec-h h2{margin-top:16px}
+.sheet{position:relative;z-index:3;background:#fff;border-radius:28px 28px 0 0;margin-top:-28px}
+section{padding:120px 0}
+.sec-h{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end;margin:36px 0 60px}
 
 /* logos */
-.logos{padding:54px 0 0}
-.logos p{font-size:14px;color:var(--mute);text-align:center;margin-bottom:30px}
-.logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 54px}
-.logo-row img{height:24px;width:auto;filter:grayscale(1);opacity:.62;transition:opacity .3s,filter .3s}
-.logo-row img:hover{filter:none;opacity:1}
-.logo-row img.tall{height:54px}
+.logos{padding:46px 0 0}
+.logos p{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute2);text-align:center;margin-bottom:28px}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:26px 52px;padding-bottom:46px;border-bottom:1px solid var(--line)}
+.logo-row img{height:22px;width:auto;filter:grayscale(1);opacity:.55;transition:opacity .3s,filter .3s}
+.logo-row img:hover{filter:none;opacity:1}.logo-row img.tall{height:48px}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
-.stat{padding:38px 28px 36px 0}
-.stat+.stat{padding-left:28px;border-left:1px solid var(--line)}
-.stat b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1}
-.stat span{display:block;color:var(--mute);font-size:15px;margin-top:12px;max-width:22ch}
+/* statement */
+.say{font-size:clamp(30px,4.3vw,58px);font-weight:300;letter-spacing:-.035em;line-height:1.08;max-width:19ch;text-wrap:balance}
+.say b{font-weight:600}
+.say-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end;margin-top:36px}
+.nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.num{padding:22px 0 20px;border-bottom:1px solid var(--line)}
+.num:nth-child(odd){padding-right:20px}.num:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.num b{display:block;font-size:44px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.num span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-top:10px}
 
-/* needs */
-.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.need{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.need figure{aspect-ratio:4/3;overflow:hidden}
-.need img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.need:hover img{transform:scale(1.045)}
-.need div{padding:26px 26px 30px}
-.need i{font-style:normal;font-size:13px;color:var(--mute2);font-weight:500}
-.need h3{font-size:24px;margin:10px 0 9px}
-.need p{color:var(--mute);font-size:16px}
+/* sites */
+.alt{background:var(--paper)}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.site{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.site figure{aspect-ratio:4/3;overflow:hidden;position:relative}
+.site img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.site:hover img{transform:scale(1.04)}
+.site figure span{position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.site figure span i{font-style:normal;color:var(--ice)}
+.site div{padding:24px 24px 28px}
+.site h3{font-size:25px;font-weight:500;letter-spacing:-.025em;margin-bottom:9px}
+.site p{color:var(--mute);font-size:16px}
 
-/* storm */
-.storm{background:var(--ink);color:#fff;border-radius:34px;margin-inline:12px}
-.storm .eyebrow{color:rgba(255,255,255,.7)}
-.storm .eyebrow::before{background:var(--hi)}
-.storm h2 em{color:rgba(255,255,255,.5)}
-.storm .lead{color:rgba(255,255,255,.7)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(255,255,255,.2)}
-.st{padding-right:28px;position:relative}
-.st::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:var(--ink);border:1px solid rgba(255,255,255,.45);margin-bottom:28px;position:relative}
-.st:first-child::before{background:var(--hi);border-color:var(--hi)}
-.st small{font-size:13px;color:rgba(255,255,255,.55)}
-.st h3{font-size:26px;margin:8px 0 10px}
-.st p{color:rgba(255,255,255,.68);font-size:16px;max-width:24ch}
+/* storm: big thin blue words, as on the main site */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.ph{padding:26px 26px 6px 0}
+.ph+.ph{padding-left:26px;border-left:1px solid var(--line)}
+.ph small{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ph h3{font-size:clamp(30px,3.1vw,45px);white-space:nowrap;color:var(--ice);margin:14px 0 14px;font-weight:300}
+.ph p{color:var(--mute);font-size:16px;max-width:24ch}
 
 /* coverage */
-.cov{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
-.chips span{padding:10px 17px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:#fff}
-.bases{display:grid;gap:14px}
-.base{background:#fff;border-radius:var(--r);padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:transform .3s}
-.base:hover{transform:translateY(-3px)}
-.base small{font-size:13px;color:var(--mute2);font-weight:500}
-.base h3{font-size:23px;margin:6px 0 5px}
-.base p{color:var(--mute);font-size:15.5px}
-.base .go{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
-.base .go svg{width:18px;height:18px}
-.quote-card{background:var(--ice-soft);border-radius:var(--r);padding:30px 28px}
-.quote-card p{font-size:22px;letter-spacing:-.02em;line-height:1.3;font-weight:500}
-.quote-card span{display:block;margin-top:14px;font-size:14.5px;color:var(--mute)}
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:36px}
+.hoods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 18px;margin-top:34px;border-top:1px solid var(--line)}
+.hoods span{padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px;display:flex;align-items:center;gap:10px}
+.hoods span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ice)}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:120px 1fr 44px;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+a.row:hover{padding-left:10px}
+.row small{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.row h3{font-size:23px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.row p{color:var(--mute);font-size:15px;margin-top:3px}
+.row .go{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}.row .go svg{width:16px;height:16px}
+.said{margin-top:30px;padding:28px;background:var(--ink);color:#fff;border-radius:18px}
+.said p{font-size:24px;font-weight:300;letter-spacing:-.025em;line-height:1.25}
+.said span{display:block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 
 /* faq */
-.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start;margin-top:36px}
 .faq .lead{margin-top:18px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:20px;font-weight:500;letter-spacing:-.02em;cursor:pointer}
+details{border-top:1px solid var(--line)}details:first-child{border-top-color:var(--ink)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:44px 1fr 20px;align-items:center;padding:24px 0;font-size:20px;font-weight:500;letter-spacing:-.02em;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:13px;height:13px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s}
-details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
-details p{color:var(--mute);padding:0 40px 28px 0;max-width:60ch}
+summary i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ice);letter-spacing:.05em}
+summary::after{content:"+";font-weight:300;font-size:26px;line-height:1;color:var(--mute);transition:transform .3s;justify-self:end}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 44px 26px 44px;max-width:62ch}
 
 /* cta */
-.cta{padding:0 0 12px}
-.cta-box{position:relative;border-radius:34px;overflow:hidden;color:#fff;padding:96px 64px;margin-inline:12px;background:#0A0F1C}
-.cta-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cta-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.9),rgba(10,15,28,.45))}
-.cta-in{position:relative;z-index:2;max-width:640px}
-.cta-in h2 em{color:rgba(255,255,255,.6)}
-.cta-in p{color:rgba(255,255,255,.78);font-size:18px;margin:18px 0 30px}
+.cta{padding:0 0 16px}
+.cta-box{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:104px 72px;margin-inline:16px;background:var(--ink)}
+.cta-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.cta-box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.94),rgba(10,15,28,.4))}
+.cta-in{position:relative;z-index:2;max-width:700px}
+.cta-in h2{font-size:clamp(38px,5.4vw,76px);margin-top:20px}
+.cta-in p{color:rgba(255,255,255,.74);font-size:18px;margin:20px 0 30px;max-width:44ch}
 
-footer{padding:44px 0 54px;font-size:14px;color:var(--mute)}
+footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
-.foot .logo{color:var(--ink)}
-.foot a:hover{color:var(--ink)}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.foot .logo{color:var(--ink)}.foot a:hover{color:var(--ink)}.foot nav{display:flex;flex-wrap:wrap;gap:8px 26px}
 
-.mbar{display:none}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.step{animation:none}}
+.mbar,.m-quote{display:none}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.step{animation:none}#snow{display:none}}
 
 @media (max-width:980px){
-  .hero-in{grid-template-columns:1fr;gap:40px;padding:120px 0 84px}
-  .sec-h,.cov,.faq{grid-template-columns:1fr;gap:28px}
-  .needs{grid-template-columns:1fr}
-  .need{flex-direction:row}.need figure{flex:0 0 38%;aspect-ratio:auto}
-  .steps{grid-template-columns:1fr 1fr;gap:44px 0}.steps::before{display:none}
-  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
-  section{padding:84px 0}
+  .hero-in{grid-template-columns:1fr;gap:40px;padding:130px 0 60px}
+  .sec-h,.say-grid,.cov,.faq{grid-template-columns:1fr;gap:30px}
+  .sites{grid-template-columns:1fr}
+  .phases{grid-template-columns:1fr 1fr}.ph:nth-child(3){padding-left:0;border-left:0}.ph:nth-child(n+3){border-top:1px solid var(--line)}.ph{padding-bottom:26px}
+  .strip-in{grid-template-columns:1fr 1fr}.strip span{padding:16px 0}.strip span:nth-child(3){padding-left:0;border-left:0}.strip span:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12);padding-bottom:50px}
+  section{padding:88px 0}
 }
 @media (max-width:640px){
   body{font-size:16px;padding-bottom:76px}
   .wrap{width:calc(100% - 36px)}
-  .nav-in{height:68px}.nav-r .tel{display:none}
-  .hero{min-height:0;display:block}
-  .hero::after{background:linear-gradient(180deg,rgba(10,15,28,.7) 0%,rgba(10,15,28,.74) 45%,rgba(10,15,28,.92) 100%)}
-  .hero-in{padding:104px 0 64px;display:block}
-  h1{font-size:clamp(38px,11vw,48px)}
-  .hero p.lead{font-size:17px}
+  .nav{inset:10px 0 auto}.nav-in{height:54px;padding:0 7px 0 16px}.nav-r .tel{display:none}.nav-r .btn{height:40px}
+  .hero-bg{opacity:.5;object-position:62% 50%}
+  .hero::after{background:linear-gradient(180deg,rgba(10,15,28,.82) 0%,rgba(10,15,28,.7) 50%,rgba(10,15,28,.96) 100%)}
+  .hero-in{padding:104px 0 40px;display:block}
+  h1{font-size:clamp(40px,12vw,52px)}
+  .only{font-size:13px}
+  .hero p.lead{font-size:16.5px}
   .hero-cta .btn{flex:1 1 100%}
   .hero .q{display:none}
-  .sheet{border-radius:26px 26px 0 0;margin-top:-26px}
-  .m-quote{display:block!important;padding:18px 0 0}
-  .m-quote .q{box-shadow:0 20px 50px -28px rgba(5,10,25,.35);padding:24px 20px;border-radius:22px}
-  .logos{padding-top:44px}.logo-row{gap:22px 34px}.logo-row img{height:19px}.logo-row img.tall{height:42px}
-  .stats{margin-top:44px}.stat{padding:26px 14px 26px 0}.stat+.stat{padding-left:16px}.stat:nth-child(3){padding-left:0}
+  .strip span{font-size:10.5px}.strip span+span{padding-left:14px}.strip span:nth-child(3){padding-left:0}
+  .sheet{border-radius:24px 24px 0 0;margin-top:-24px}
+  .m-quote{display:block;padding:16px 0 0}
+  .m-quote .q{box-shadow:none;border:1px solid var(--line);padding:22px 18px;border-radius:20px}
+  .logos{padding-top:40px}.logo-row{gap:20px 32px;padding-bottom:40px}.logo-row img{height:18px}.logo-row img.tall{height:38px}
   section{padding:68px 0}
-  .sec-h{margin-bottom:34px}
-  .need{flex-direction:column}.need figure{flex:none;aspect-ratio:16/10}
-  .storm,.cta-box{margin-inline:8px;border-radius:26px}
-  .steps{grid-template-columns:1fr;gap:34px}
-  .st{padding-left:38px}.st::before{position:absolute;left:0;top:3px;margin:0}
-  .st p{max-width:none}
+  .sec-h{margin:28px 0 34px}.say-grid,.cov,.faq{margin-top:28px}
+  .site figure{aspect-ratio:16/10}
+  .phases{grid-template-columns:1fr}.ph,.ph+.ph{padding:22px 0;border-left:0;border-top:1px solid var(--line)}.ph:first-child{border-top:0}.ph p{max-width:none}
+  .hoods{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 40px}.row small{grid-column:1/-1;margin-bottom:-8px}
+  .said p{font-size:21px}
+  summary{font-size:17.5px;grid-template-columns:36px 1fr 20px;padding:20px 0}details p{padding:0 0 22px 36px}
+  .cta-box{padding:64px 24px;margin-inline:8px;border-radius:24px}
   .opts{grid-template-columns:1fr}.fg{grid-template-columns:1fr}
-  .cta-box{padding:64px 26px}
-  summary{font-size:18px;padding:22px 0}
   .foot{flex-direction:column;align-items:flex-start}
-  .mbar{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;padding:8px;background:#fff;border-radius:999px;box-shadow:0 14px 40px -12px rgba(5,10,25,.35);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-  .mbar.show{transform:none}
-  .mbar .btn{height:48px;font-size:15px;padding:0 12px}
+  .mbar{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;padding:7px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 40px -12px rgba(5,10,25,.35);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .mbar.show{transform:none}.mbar .btn{height:46px;font-size:15px;padding:0 12px}
 }
-.m-quote{display:none}
 </style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#top" aria-label="Novus Snow & Ice Management">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/></svg>
-      <span>Novus<small>Snow &amp; Ice Management</small></span>
-    </a>
-    <div class="nav-r">
-      <a class="tel" href="tel:+18337669688">1-833-SNOWOUT</a>
-      <a class="btn btn-hi" href="#quote">Get a quote</a>
-    </div>
-  </div>
-</header>
+<header class="nav"><div class="wrap"><div class="nav-in">
+  <a class="logo" href="#top" aria-label="Novus Snow & Ice Management"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/></svg><span>Novus<small>Snow &amp; Ice Management</small></span></a>
+  <div class="nav-r"><a class="tel" href="tel:+18337669688">1-833-SNOWOUT</a><a class="btn btn-ice" href="#quote">Get a quote</a></div>
+</div></div></header>
 
 <main id="top">
 <section class="hero" style="padding:0">
   <img class="hero-bg" src="/novus/photos/novus-plowing.jpg" alt="Novus plow truck clearing a commercial lot during a snowstorm">
+  <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div>
-      <span class="eyebrow">Brooklyn, NY · Commercial properties only</span>
-      <h1>Snow removal for Brooklyn businesses. <em>Sorted before it falls.</em></h1>
-      <p class="lead">One Novus crew treats your site ahead of the storm, clears it while the snow comes down and comes back before the refreeze. Based on St. Marks Avenue, on call 24/7.</p>
+      <p class="kicker"><i>●</i>&nbsp; Commercial snow removal · Brooklyn, NY</p>
+      <h1>Brooklyn, cleared <b>before it opens.</b></h1>
+      <span class="only"><span><b>Commercial properties only.</b> No private homes or driveways.</span></span>
+      <p class="lead">One Novus crew treats your site ahead of the storm, clears it while the snow falls and returns before the refreeze. Based on St. Marks Avenue, on call 24/7.</p>
       <div class="hero-cta">
-        <a class="btn btn-hi" href="#quote">Get my season price
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="tel:+18337669688">Call 1-833-766-9688</a>
-      </div>
-      <div class="ticks">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Treated before the storm</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>24/7 dispatch</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No private homes or driveways</span>
+        <a class="btn btn-white" href="#quote">Get your snow plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="tel:+18337669688">Call 24/7 · 1-833-SNOWOUT</a>
       </div>
     </div>
     <div class="q" data-quote></div>
   </div>
+  <div class="strip"><div class="wrap strip-in">
+    <span>Licensed, registered &amp; insured</span><span>24/7, every day of the season</span><span>6 offices &amp; yards, NYC and NJ</span><span>SIMA · CSP · ASCA</span>
+  </div></div>
 </section>
 
 <div class="sheet">
@@ -282,98 +260,88 @@ footer{padding:44px 0 54px;font-size:14px;color:var(--mute)}
   <div class="wrap logos rv">
     <p>Trusted through New York winters by teams at</p>
     <div class="logo-row">
-      <img src="/novus/logos/abercrombie.png" alt="Abercrombie & Fitch" loading="lazy">
-      <img src="/novus/logos/amtrak.png" alt="Amtrak" loading="lazy">
-      <img src="/novus/logos/burberry.png" alt="Burberry" loading="lazy">
-      <img src="/novus/logos/cbre.png" alt="CBRE" loading="lazy">
-      <img src="/novus/logos/cushman.png" alt="Cushman & Wakefield" loading="lazy">
-      <img src="/novus/logos/dolce-gabbana.png" alt="Dolce & Gabbana" loading="lazy">
-      <img src="/novus/logos/dominick.png" alt="The Dominick" loading="lazy">
-      <img class="tall" src="/novus/logos/northwell.png" alt="Northwell Health" loading="lazy">
-    </div>
-    <div class="stats">
-      <div class="stat"><b>250+</b><span>Commercial sites serviced</span></div>
-      <div class="stat"><b>24/7</b><span>Weather watch and automatic dispatch</span></div>
-      <div class="stat"><b>6</b><span>Offices and yards across NYC and NJ</span></div>
-      <div class="stat"><b>100%</b><span>Commercial. No residential work</span></div>
+      <img src="/novus/logos/abercrombie.png" alt="Abercrombie & Fitch" loading="lazy"><img src="/novus/logos/amtrak.png" alt="Amtrak" loading="lazy"><img src="/novus/logos/burberry.png" alt="Burberry" loading="lazy"><img src="/novus/logos/cbre.png" alt="CBRE" loading="lazy"><img src="/novus/logos/cushman.png" alt="Cushman & Wakefield" loading="lazy"><img src="/novus/logos/dolce-gabbana.png" alt="Dolce & Gabbana" loading="lazy"><img src="/novus/logos/dominick.png" alt="The Dominick" loading="lazy"><img class="tall" src="/novus/logos/northwell.png" alt="Northwell Health" loading="lazy">
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="sec-h rv">
-        <div><span class="eyebrow">Built for this borough</span><h2>Three kinds of Brooklyn site. <em>One standard.</em></h2></div>
-        <p class="lead">An avenue of storefronts, a dock in Red Hook and a set of front steps in Park Slope all need different tools. We plan each one before the season starts.</p>
-      </div>
-      <div class="needs">
-        <article class="need rv">
-          <figure><img src="/novus/photos/novus-sidewalk-clearing.jpg" alt="Novus sidewalk machine brushing a storefront sidewalk" loading="lazy"></figure>
-          <div><i>01</i><h3>Storefronts and avenues</h3><p>Sidewalk machines keep whole frontages, corners and curb cuts clear, so every tenant on the block gets the same result.</p></div>
-        </article>
-        <article class="need rv">
-          <figure><img src="/novus/photos/novus-hauling.jpg" alt="Loader lifting snow into a Novus haul truck" loading="lazy"></figure>
-          <div><i>02</i><h3>Warehouses and docks</h3><p>Lots, lanes and loading bays plowed through the storm. When the piles run out of room, we haul them off site.</p></div>
-        </article>
-        <article class="need rv">
-          <figure><img src="/novus/photos/novus-sidewalk-equipment.jpg" alt="Novus hand crew clearing building steps and entrance" loading="lazy"></figure>
-          <div><i>03</i><h3>Steps and entrances</h3><p>Stairs and doorways are where people slip. Hand crews clear and salt them, because a plow can't.</p></div>
-        </article>
+      <p class="tag rv"><i>01</i> Why Brooklyn is different</p>
+      <div class="say-grid">
+        <p class="say rv">Storefronts, loading docks and <b>front steps on the same block.</b> One crew covers all three.</p>
+        <div class="nums rv">
+          <div class="num"><b>250+</b><span>Commercial sites serviced</span></div>
+          <div class="num"><b>24/7</b><span>Weather watch &amp; dispatch</span></div>
+          <div class="num"><b>2</b><span>Bases close to Brooklyn</span></div>
+          <div class="num"><b>100%</b><span>Commercial work</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="storm">
+  <section class="alt">
     <div class="wrap">
+      <p class="tag rv"><i>02</i> What we clear</p>
       <div class="sec-h rv">
-        <div><span class="eyebrow">A storm day</span><h2>What happens when snow is on the way. <em>Without you calling.</em></h2></div>
-        <p class="lead">We watch the forecast around the clock and send your crew automatically. You don't sign anything off at 3 AM.</p>
+        <h2>Three kinds of site. <b>One standard.</b></h2>
+        <p class="lead">Each one needs different tools. We plan yours before the season starts, so nothing gets worked out mid-storm.</p>
       </div>
-      <div class="steps rv">
-        <div class="st"><small>24 to 48 hours out</small><h3>Staged</h3><p>Your Brooklyn crew, machines and material are lined up.</p></div>
-        <div class="st"><small>Before the first flake</small><h3>Pre-treated</h3><p>Entrances, sidewalks and lanes treated so ice can't bond.</p></div>
-        <div class="st"><small>During the storm</small><h3>Cleared</h3><p>Plowed and shoveled while it falls, not the morning after.</p></div>
-        <div class="st"><small>Before you open</small><h3>Re-treated</h3><p>Refreeze dealt with ahead of your first visitor.</p></div>
+      <div class="sites">
+        <article class="site rv"><figure><img src="/novus/photos/novus-sidewalk-clearing.jpg" alt="Novus sidewalk machine brushing a storefront sidewalk" loading="lazy"><span><i>01</i> Retail</span></figure><div><h3>Storefronts and avenues</h3><p>Sidewalk machines keep whole frontages, corners and curb cuts clear, so every tenant on the block gets the same result.</p></div></article>
+        <article class="site rv"><figure><img src="/novus/photos/novus-hauling.jpg" alt="Loader lifting snow into a haul truck" loading="lazy"><span><i>02</i> Industrial</span></figure><div><h3>Warehouses and docks</h3><p>Lots, lanes and loading bays plowed through the storm. When the piles run out of room, we haul them off site.</p></div></article>
+        <article class="site rv"><figure><img src="/novus/photos/novus-sidewalk-equipment.jpg" alt="Novus hand crew clearing building steps" loading="lazy"><span><i>03</i> Multi-unit</span></figure><div><h3>Steps and entrances</h3><p>Stairs and doorways are where people slip. Hand crews clear and salt them, because a plow can't.</p></div></article>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap cov">
-      <div class="rv">
-        <span class="eyebrow">Where we work</span>
-        <h2 style="margin-top:16px">Across Brooklyn, <em>from a base in Crown Heights.</em></h2>
-        <p class="lead" style="margin-top:20px">Short routes mean your crew is nearby before the forecast turns. We cover these neighborhoods and the ones in between.</p>
-        <div class="chips">
-          <span>Downtown Brooklyn</span><span>DUMBO</span><span>Williamsburg</span><span>Greenpoint</span><span>Bushwick</span><span>Crown Heights</span><span>Park Slope</span><span>Sunset Park</span><span>Red Hook</span><span>Bay Ridge</span><span>Flatbush</span><span>East New York</span>
-        </div>
+    <div class="wrap">
+      <p class="tag rv"><i>03</i> A storm day</p>
+      <div class="sec-h rv">
+        <h2>Snow on the way. <b>Nobody has to call.</b></h2>
+        <p class="lead">We watch the forecast around the clock and send your crew automatically. You don't sign anything off at 3 AM.</p>
       </div>
-      <div class="bases rv">
-        <a class="base" href="https://www.google.com/maps/search/?api=1&query=869+St.+Marks+Ave+Brooklyn+NY+11213" target="_blank" rel="noopener">
-          <div><small>Brooklyn office</small><h3>869 St. Marks Ave</h3><p>Brooklyn, NY 11213</p></div>
-          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <a class="base" href="https://www.google.com/maps/search/?api=1&query=52-10+35th+Street+Long+Island+City+NY+11101" target="_blank" rel="noopener">
-          <div><small>Equipment warehouse</small><h3>52-10 35th Street</h3><p>Long Island City, NY 11101</p></div>
-          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
-        <div class="quote-card"><p>“Always on time and available during every snow storm.”</p><span>Cristina M., Novus client</span></div>
+      <div class="phases rv">
+        <div class="ph"><small>24 to 48 hours out</small><h3>Staged</h3><p>Your Brooklyn crew, machines and material are lined up.</p></div>
+        <div class="ph"><small>Before the first flake</small><h3>Pre-treated</h3><p>Entrances, sidewalks and lanes treated so ice can't bond.</p></div>
+        <div class="ph"><small>During the storm</small><h3>Cleared</h3><p>Plowed and shoveled while it falls, not the morning after.</p></div>
+        <div class="ph"><small>Before you open</small><h3>Re-treated</h3><p>Refreeze dealt with ahead of your first visitor.</p></div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap faq">
-      <div class="rv">
-        <span class="eyebrow">Questions</span>
-        <h2 style="margin-top:16px">Before you ask.</h2>
-        <p class="lead">Anything else, call <a href="tel:+18337669688" style="color:var(--ink);font-weight:500">1-833-SNOWOUT</a>. Someone picks up day or night.</p>
+  <section class="alt">
+    <div class="wrap">
+      <p class="tag rv"><i>04</i> Coverage</p>
+      <div class="cov">
+        <div class="rv">
+          <h2>Across Brooklyn, <b>from Crown Heights.</b></h2>
+          <p class="lead" style="margin-top:20px">Short routes mean your crew is nearby before the forecast turns. These neighborhoods and the ones in between.</p>
+          <div class="hoods"><span>Downtown Brooklyn</span><span>DUMBO</span><span>Williamsburg</span><span>Greenpoint</span><span>Bushwick</span><span>Crown Heights</span><span>Park Slope</span><span>Sunset Park</span><span>Red Hook</span><span>Bay Ridge</span><span>Flatbush</span><span>East New York</span></div>
+        </div>
+        <div class="rv">
+          <div class="rows">
+            <a class="row" href="https://www.google.com/maps/search/?api=1&query=869+St.+Marks+Ave+Brooklyn+NY+11213" target="_blank" rel="noopener"><small>Office</small><div><h3>869 St. Marks Ave</h3><p>Brooklyn, NY 11213</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+            <a class="row" href="https://www.google.com/maps/search/?api=1&query=52-10+35th+Street+Long+Island+City+NY+11101" target="_blank" rel="noopener"><small>Warehouse</small><div><h3>52-10 35th Street</h3><p>Long Island City, NY 11101</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+          </div>
+          <div class="said"><p>“Always on time and available during every snow storm.”</p><span>Cristina M. · Novus client</span></div>
+        </div>
       </div>
-      <div class="rv">
-        <details open><summary>Do you take residential jobs?</summary><p>No. Novus works on commercial and multi-unit properties only, so no private homes or driveways.</p></details>
-        <details><summary>Where is your Brooklyn crew based?</summary><p>Our office is at 869 St. Marks Ave, Brooklyn, NY 11213. Equipment and material come from our Long Island City warehouse close by.</p></details>
-        <details><summary>Can you handle warehouses and industrial lots?</summary><p>Yes. We plow and treat lots, docks and access roads so trucks keep moving through the storm.</p></details>
-        <details><summary>We have several storefronts. Can one plan cover them?</summary><p>Yes. A multi-site plan puts every location on the same standard, with one person to call.</p></details>
-        <details><summary>How is it priced?</summary><p>You can take one fixed price for the season, split into six equal monthly payments, or pay per visit by snow depth. Tell us about the site and a Novus manager sends a written plan and price.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="tag rv"><i>05</i> Questions</p>
+      <div class="faq">
+        <div class="rv"><h2>Before <b>you ask.</b></h2><p class="lead">Anything else, call <a href="tel:+18337669688" style="color:var(--ink);font-weight:500">1-833-SNOWOUT</a>. Someone picks up day or night.</p></div>
+        <div class="rv">
+          <details open><summary><i>01</i>Do you take residential jobs?</summary><p>No. Novus works on commercial and multi-unit properties only, so no private homes or driveways.</p></details>
+          <details><summary><i>02</i>Where is your Brooklyn crew based?</summary><p>Our office is at 869 St. Marks Ave, Brooklyn, NY 11213. Equipment and material come from our Long Island City warehouse close by.</p></details>
+          <details><summary><i>03</i>Can you handle warehouses and industrial lots?</summary><p>Yes. We plow and treat lots, docks and access roads so trucks keep moving through the storm.</p></details>
+          <details><summary><i>04</i>Can one plan cover several storefronts?</summary><p>Yes. A multi-site plan puts every location on the same standard, with one person to call.</p></details>
+          <details><summary><i>05</i>How is it priced?</summary><p>You can take one fixed price for the season, split into six equal monthly payments, or pay per visit by snow depth. Tell us about the site and a Novus manager sends a written plan and price.</p></details>
+        </div>
       </div>
     </div>
   </section>
@@ -382,30 +350,19 @@ footer{padding:44px 0 54px;font-size:14px;color:var(--mute)}
     <div class="cta-box rv">
       <img src="/novus/photos/novus-anti-icing.jpg" alt="" loading="lazy">
       <div class="cta-in">
-        <h2>Get your Brooklyn site planned <em>before the next storm.</em></h2>
+        <p class="kicker"><i>●</i>&nbsp; Before the next storm</p>
+        <h2>Ready before <b>it snows in Brooklyn.</b></h2>
         <p>It takes about a minute. A Novus manager comes back with a written plan and a price for the season.</p>
-        <div class="hero-cta" style="margin-top:0">
-          <a class="btn btn-hi" href="#quote">Get my season price</a>
-          <a class="btn btn-ghost" href="tel:+18337669688">Call 24/7 · 1-833-766-9688</a>
-        </div>
+        <div class="hero-cta" style="margin-top:0"><a class="btn btn-white" href="#quote">Get your snow plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="tel:+18337669688">Call 24/7 · 1-833-766-9688</a></div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap foot">
-      <a class="logo" href="#top">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/></svg>
-        <span>Novus<small>Snow &amp; Ice Management</small></span>
-      </a>
-      <nav>
-        <a href="tel:+18337669688">1-833-766-9688</a>
-        <a href="mailto:sales@novusmaintenance.com">sales@novusmaintenance.com</a>
-        <a href="https://www.novusmaintenance.com/">novusmaintenance.com</a>
-      </nav>
-      <span>© 2026 Novus Snow &amp; Ice Management. Operated by Novus Maintenance Corp.</span>
-    </div>
-  </footer>
+  <footer><div class="wrap foot">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/></svg><span>Novus<small>Snow &amp; Ice Management</small></span></a>
+    <nav><a href="tel:+18337669688">1-833-766-9688</a><a href="mailto:sales@novusmaintenance.com">sales@novusmaintenance.com</a><a href="https://www.novusmaintenance.com/">novusmaintenance.com</a></nav>
+    <span>© 2026 Novus Snow &amp; Ice Management. Operated by Novus Maintenance Corp.</span>
+  </div></footer>
 </div>
 </main>
 
@@ -426,12 +383,12 @@ footer{padding:44px 0 54px;font-size:14px;color:var(--mute)}
   function fld(k,label,type,ph,full,ac){return '<div class="fld'+(full?' full':'')+(st.err[k]?' err':'')+'"><label>'+label+'</label><input type="'+type+'" data-f="'+k+'" value="'+esc(st.f[k])+'" placeholder="'+ph+'" autocomplete="'+ac+'"></div>'}
   function html(){
     if(st.done) return '<div class="q-done step"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3>Thanks, '+esc(st.f.name.trim().split(' ')[0])+'.</h3><p>A Novus manager will come back with your Brooklyn plan and price. Need it faster? Call <a href="tel:+18337669688" style="color:var(--ink);font-weight:500">1-833-766-9688</a>.</p></div>';
-    var h='<div class="q-top"><span>Step '+(st.i+1)+' of 4</span><span>About a minute</span></div><div class="q-bar"><i style="width:'+((st.i+1)*25)+'%"></i></div><div class="step"><h3>'+TITLES[st.i][0]+'</h3><p class="sub">'+TITLES[st.i][1]+'</p>';
+    var h='<p class="q-title">Price your site in <b>60 seconds</b></p><div class="q-top"><span>Step '+(st.i+1)+' of 4</span><span>Commercial only</span></div><div class="q-bar">'+[0,1,2,3].map(function(k){return '<i'+(k<=st.i?' class="on"':'')+'></i>'}).join('')+'</div><div class="step"><h3>'+TITLES[st.i][0]+'</h3><p class="sub">'+TITLES[st.i][1]+'</p>';
     if(st.i===0) h+='<div class="opts">'+TYPES.map(function(t){return '<button type="button" class="opt'+(st.type===t?' on':'')+'" data-type="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>';
     if(st.i===1) h+='<div class="opts">'+LOCS.map(function(t){return '<button type="button" class="opt'+(st.locs===t?' on':'')+'" data-locs="'+t+'">'+t+'</button>'}).join('')+'</div>';
     if(st.i===2) h+='<div class="opts one">'+PLANS.map(function(p){return '<button type="button" class="opt col'+(st.plan===p[0]?' on':'')+'" data-plan="'+p[0]+'">'+p[0]+'<small>'+p[1]+'</small></button>'}).join('')+'</div><label class="chk"><input type="checkbox" data-haul'+(st.haul?' checked':'')+'>Add snow hauling when piles run out of room</label>';
     if(st.i===3) h+='<div class="fg">'+fld('name','Your name','text','Jane Smith',false,'name')+fld('company','Company','text','Company name',false,'organization')+fld('email','Work email','email','you@company.com',false,'email')+fld('phone','Phone','tel','(718) 555 0100',false,'tel')+fld('address','Site address','text','Street and number, Brooklyn',true,'street-address')+'<div class="fld full"><label>Anything we should know? (optional)</label><textarea data-f="notes" rows="2" placeholder="e.g. loading bay at the back, opens at 6 AM">'+esc(st.f.notes)+'</textarea></div></div>';
-    h+='</div><div class="q-nav"'+(st.i===0?' style="display:none"':'')+'><button type="button" class="q-back'+(st.i>0?' show':'')+'" data-back>← Back</button>'+(st.i>=2?'<button type="button" class="btn btn-ink" data-next>'+(st.i===3?(st.busy?'Sending…':'Get my quote'):'Continue')+'</button>':'')+'</div>';
+    h+='</div><div class="q-nav"'+(st.i===0?' style="display:none"':'')+'><button type="button" class="q-back'+(st.i>0?' show':'')+'" data-back>← Back</button>'+(st.i>=2?'<button type="button" class="btn btn-ice" data-next>'+(st.i===3?(st.busy?'Sending…':'Get my quote'):'Continue')+'</button>':'')+'</div>';
     if(st.i===3) h+='<p class="q-note">Commercial properties only. No private homes or driveways.</p>';
     return h;
   }
@@ -468,9 +425,18 @@ footer{padding:44px 0 54px;font-size:14px;color:var(--mute)}
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href="#quote"]');if(!a||mq.matches)return;
     e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});
-    var q=document.querySelector('.hero .q');if(q&&q.animate)q.animate([{boxShadow:'0 0 0 0 rgba(227,242,58,.9)'},{boxShadow:'0 0 0 14px rgba(227,242,58,0)'}],{duration:900,delay:350});
+    var q=document.querySelector('.hero .q');if(q&&q.animate)q.animate([{boxShadow:'0 0 0 0 rgba(76,130,255,.9)'},{boxShadow:'0 0 0 16px rgba(76,130,255,0)'}],{duration:900,delay:350});
   });
 
+
+  /* falling snow, as on the main Novus site */
+  (function(){var c=document.getElementById('snow');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var x=c.getContext('2d'),W,H,d=Math.min(devicePixelRatio||1,2),P=[],on=true;
+    function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+    size();addEventListener('resize',size);
+    var n=innerWidth<640?34:70;for(var i=0;i<n;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,v:.00035+Math.random()*.0009,s:Math.random()*6.28,a:.25+Math.random()*.55});
+    new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(c);
+    function tick(t){if(!on)return;x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y+=p.v;if(p.y>1.02){p.y=-.02;p.x=Math.random()}var px=(p.x+Math.sin(t/2400+p.s)*.012)*W;x.globalAlpha=p.a;x.fillStyle='#fff';x.beginPath();x.arc(px,p.y*H,p.r,0,6.283);x.fill()}requestAnimationFrame(tick)}
+    requestAnimationFrame(tick)})();
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
