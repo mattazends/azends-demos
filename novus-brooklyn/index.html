@@ -50,8 +50,8 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 
 /* hero */
 .hero{position:relative;color:#fff;background:var(--ink);overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;opacity:.42}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.96) 0%,rgba(10,15,28,.78) 46%,rgba(10,15,28,.42) 100%),linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,0) 40%)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;opacity:.8}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.95) 0%,rgba(10,15,28,.72) 42%,rgba(10,15,28,.18) 100%),linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,0) 38%)}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center;padding:150px 0 76px}
 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -224,6 +224,56 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
   .mbar{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;padding:7px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 40px -12px rgba(5,10,25,.35);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
   .mbar.show{transform:none}.mbar .btn{height:46px;font-size:15px;padding:0 12px}
 }
+
+/* visuals */
+.opt svg{flex:none;width:22px;height:22px;color:var(--ice);margin-right:11px}.opt.on svg{color:#fff}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:36px}
+.shot{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:5/4}
+.shot img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -18px rgba(5,10,25,.5);display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.25}
+.chip b{font-size:26px;font-weight:500;letter-spacing:-.03em}
+.chip.a{left:18px;bottom:18px}.chip.b{right:18px;top:18px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:#2BD67B;box-shadow:0 0 0 5px rgba(43,214,123,.2)}
+.nums{grid-template-columns:repeat(4,1fr);margin-top:64px}
+.num,.num:nth-child(odd),.num:nth-child(even){padding:24px 20px 22px 0;border-left:0}
+.num+.num{padding-left:22px!important;border-left:1px solid var(--line)!important}
+.chart{position:relative;margin-bottom:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .area{fill:url(#sg);opacity:0;transition:opacity 1.2s .5s}
+.chart .curve{fill:none;stroke:var(--ice);stroke-width:2.5;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1)}
+.chart .pin{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:.35}
+.chart circle{fill:#fff;stroke:var(--ice);stroke-width:2.5;opacity:0;transition:opacity .5s}
+.chart text{font-family:var(--mono);font-size:11px;letter-spacing:.07em;fill:var(--mute);text-transform:uppercase}
+.rv.in .curve{stroke-dashoffset:0}.rv.in .area{opacity:1}
+.rv.in circle{opacity:1}.rv.in circle:nth-of-type(1){transition-delay:.3s}.rv.in circle:nth-of-type(2){transition-delay:.8s}.rv.in circle:nth-of-type(3){transition-delay:1.3s}.rv.in circle:nth-of-type(4){transition-delay:1.9s}
+.phases{border-top:0}
+.law{background:var(--ink);color:#fff;border-radius:28px;margin-inline:16px}
+.law .tag{color:rgba(255,255,255,.6)}.law .tag::after{background:rgba(255,255,255,.14)}.law .tag i{color:var(--ice2)}
+.law-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:36px}
+.law .lead{color:rgba(255,255,255,.7);margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:38px;border-top:1px solid rgba(255,255,255,.14)}
+.facts div{padding:20px 16px 0 0}.facts div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
+.facts b{display:block;font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.facts span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:8px}
+.calc{background:#fff;color:var(--ink);border-radius:22px;padding:30px}
+.calc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.calc-top em{font-style:normal;background:var(--ice-soft);color:var(--ice);padding:5px 10px;border-radius:999px}
+.calc label{display:block;font-size:14.5px;font-weight:500;margin-top:24px}
+.calc .t{font-size:clamp(46px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin-top:4px}.calc .t span{font-weight:300}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,#BFD0FF,var(--ice));margin:22px 0 8px;outline:0}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--ice);box-shadow:0 4px 12px rgba(31,94,255,.35);cursor:grab}
+.calc input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ice);cursor:grab}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--mute2)}
+.out{background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px;margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end}
+.out small{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.out b{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}.out b span{font-weight:300;color:rgba(255,255,255,.75)}
+.out .w{text-align:right;color:var(--ice2)}
+.out .bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:10px;overflow:hidden}.out .bar i{display:block;height:100%;background:var(--ice2);border-radius:4px;transition:width .35s}
+.calc p.fine{font-size:12.5px;color:var(--mute2);margin-top:14px}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#E9EDF3;margin-bottom:8px}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) brightness(1.03)}
+@media (max-width:980px){.why,.law-grid{grid-template-columns:1fr;gap:34px}.nums{grid-template-columns:1fr 1fr;margin-top:40px}.num:nth-child(3){padding-left:0!important;border-left:0!important}}
+@media (max-width:640px){.law{margin-inline:8px;border-radius:24px}.calc{padding:22px 18px}.chip b{font-size:22px}.chart text{font-size:17px}.chart .lbl2{display:none}.facts b{font-size:26px}.out b{font-size:25px}.why,.law-grid{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -267,14 +317,18 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
   <section>
     <div class="wrap">
       <p class="tag rv"><i>01</i> Why Brooklyn is different</p>
-      <div class="say-grid">
+      <div class="why">
         <p class="say rv">Storefronts, loading docks and <b>front steps on the same block.</b> One crew covers all three.</p>
-        <div class="nums rv">
-          <div class="num"><b>250+</b><span>Commercial sites serviced</span></div>
-          <div class="num"><b>24/7</b><span>Weather watch &amp; dispatch</span></div>
-          <div class="num"><b>2</b><span>Bases close to Brooklyn</span></div>
-          <div class="num"><b>100%</b><span>Commercial work</span></div>
-        </div>
+        <figure class="shot rv"><img src="/novus/photos/novus-de-icing.jpg" alt="Novus crew member salting a commercial entrance" loading="lazy">
+          <div class="chip b"><span class="dot"></span>Crew on site, treating the entrance</div>
+          <div class="chip a"><b>24/7</b>weather watch<br>and dispatch</div>
+        </figure>
+      </div>
+      <div class="nums rv">
+        <div class="num"><b>250+</b><span>Commercial sites serviced</span></div>
+        <div class="num"><b>24/7</b><span>Weather watch &amp; dispatch</span></div>
+        <div class="num"><b>2</b><span>Bases close to Brooklyn</span></div>
+        <div class="num"><b>100%</b><span>Commercial work</span></div>
       </div>
     </div>
   </section>
@@ -301,6 +355,14 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
         <h2>Snow on the way. <b>Nobody has to call.</b></h2>
         <p class="lead">We watch the forecast around the clock and send your crew automatically. You don't sign anything off at 3 AM.</p>
       </div>
+      <div class="chart rv"><svg viewBox="0 0 1000 250" role="img" aria-label="Snowfall over a storm, with the four points where the Novus crew acts">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5EFF" stop-opacity=".22"/><stop offset="1" stop-color="#1F5EFF" stop-opacity="0"/></linearGradient></defs>
+        <text x="0" y="14">Snowfall</text><text class="lbl2" x="1000" y="14" text-anchor="end">Storm timeline</text>
+        <path class="area" d="M0 215 C200 215 250 212 330 190 C430 160 470 50 580 50 C690 50 720 170 820 198 C900 214 950 215 1000 215 L1000 215 L0 215Z"/>
+        <path class="curve" d="M0 215 C200 215 250 212 330 190 C430 160 470 50 580 50 C690 50 720 170 820 198 C900 214 950 215 1000 215"/>
+        <line class="pin" x1="1" y1="215" x2="1" y2="250"/><line class="pin" x1="251" y1="212" x2="251" y2="250"/><line class="pin" x1="501" y1="92" x2="501" y2="250"/><line class="pin" x1="751" y1="143" x2="751" y2="250"/>
+        <circle cx="6" cy="215" r="6"/><circle cx="251" cy="211" r="6"/><circle cx="501" cy="90" r="6"/><circle cx="751" cy="141" r="6"/>
+      </svg></div>
       <div class="phases rv">
         <div class="ph"><small>24 to 48 hours out</small><h3>Staged</h3><p>Your Brooklyn crew, machines and material are lined up.</p></div>
         <div class="ph"><small>Before the first flake</small><h3>Pre-treated</h3><p>Entrances, sidewalks and lanes treated so ice can't bond.</p></div>
@@ -310,9 +372,31 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
     </div>
   </section>
 
-  <section class="alt">
+  <section class="law">
     <div class="wrap">
-      <p class="tag rv"><i>04</i> Coverage</p>
+      <p class="tag rv"><i>04</i> The NYC sidewalk rule</p>
+      <div class="law-grid">
+        <div class="rv">
+          <h2>The clock starts <b>when the snow stops.</b></h2>
+          <p class="lead">City law gives every business a set window to clear the sidewalk outside its door. Drag the slider to see your deadline.</p>
+          <div class="facts"><div><b>4 hrs</b><span>If snow stops in the daytime</span></div><div><b>14 hrs</b><span>If it stops in the evening</span></div><div><b>11 AM</b><span>If it stops overnight</span></div></div>
+        </div>
+        <div class="calc rv">
+          <div class="calc-top"><span>Sidewalk deadline calculator</span><em>NYC Admin Code §16-123</em></div>
+          <label for="stop">When did the snow stop?</label>
+          <div class="t" id="cT">2:00 <span>PM</span></div>
+          <input type="range" id="stop" min="0" max="23.5" step="0.5" value="14" aria-label="Time the snow stopped">
+          <div class="ticks"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+          <div class="out"><small>Your sidewalk must be clear by</small><small class="w">Window</small><b id="cBy">6:00 PM <span>today</span></b><b class="w" id="cW">4 hrs</b><div class="bar"><i id="cBar" style="width:25%"></i></div></div>
+          <p class="fine">Based on DSNY guidance. Novus crews work during the storm, so you're not racing the clock after it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" style="background:#fff">
+    <div class="wrap">
+      <p class="tag rv"><i>05</i> Coverage</p>
       <div class="cov">
         <div class="rv">
           <h2>Across Brooklyn, <b>from Crown Heights.</b></h2>
@@ -320,6 +404,7 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
           <div class="hoods"><span>Downtown Brooklyn</span><span>DUMBO</span><span>Williamsburg</span><span>Greenpoint</span><span>Bushwick</span><span>Crown Heights</span><span>Park Slope</span><span>Sunset Park</span><span>Red Hook</span><span>Bay Ridge</span><span>Flatbush</span><span>East New York</span></div>
         </div>
         <div class="rv">
+          <div class="map"><iframe title="Map of the Novus Brooklyn office" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-74.045%2C40.570%2C-73.855%2C40.740&amp;layer=mapnik&amp;marker=40.6745%2C-73.9417"></iframe></div>
           <div class="rows">
             <a class="row" href="https://www.google.com/maps/search/?api=1&query=869+St.+Marks+Ave+Brooklyn+NY+11213" target="_blank" rel="noopener"><small>Office</small><div><h3>869 St. Marks Ave</h3><p>Brooklyn, NY 11213</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
             <a class="row" href="https://www.google.com/maps/search/?api=1&query=52-10+35th+Street+Long+Island+City+NY+11101" target="_blank" rel="noopener"><small>Warehouse</small><div><h3>52-10 35th Street</h3><p>Long Island City, NY 11101</p></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
@@ -332,7 +417,7 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
 
   <section>
     <div class="wrap">
-      <p class="tag rv"><i>05</i> Questions</p>
+      <p class="tag rv"><i>06</i> Questions</p>
       <div class="faq">
         <div class="rv"><h2>Before <b>you ask.</b></h2><p class="lead">Anything else, call <a href="tel:+18337669688" style="color:var(--ink);font-weight:500">1-833-SNOWOUT</a>. Someone picks up day or night.</p></div>
         <div class="rv">
@@ -374,6 +459,7 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
      On the live domain this posts the same fields the main Novus quote form sends. */
   var ENDPOINT = '';
   var TYPES = ['Offices & retail','Warehouses & industrial sites','Apartments, condos & co-ops','Hotels & hospitality','Hospitals & healthcare','Parking lots & garages','Schools & campuses','Other commercial property'];
+  var IC = ['<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 10.5z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>','<path d="M2 20V9l10-5 10 5v11"/><path d="M6 20v-8h12v8M6 15h12"/>','<rect x="5" y="3" width="14" height="17" rx="1"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M10 20v-4h4v4M3 20h18"/>','<path d="M4 20V4h11v16M15 9h5v11M2 20h20"/><path d="M7.5 8h.01M11.5 8h.01M7.5 12h.01M11.5 12h.01M8 20v-4h3v4"/>','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>','<path d="M3 21h18M5 21V10l7-4 7 4v11"/><path d="M12 6V2.5l3 1.2-3 1.2M10 21v-4h4v4M8 12h.01M16 12h.01"/>','<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'];
   var LOCS = ['1 location','2–5 locations','6–20 locations','20+ locations'];
   var PLANS = [['Seasonal pricing','One fixed price for the season, in six equal monthly payments.'],['Per-visit pricing','Pay for each visit, billed by snow depth.']];
   var TITLES = [['What are we clearing?','Commercial and multi-unit properties only.'],['How many locations?','One site or a whole portfolio.'],['How would you like to pay?','You can change this later.'],['Where should we send the plan?','A Novus manager replies with a plan and a price.']];
@@ -384,7 +470,7 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
   function html(){
     if(st.done) return '<div class="q-done step"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3>Thanks, '+esc(st.f.name.trim().split(' ')[0])+'.</h3><p>A Novus manager will come back with your Brooklyn plan and price. Need it faster? Call <a href="tel:+18337669688" style="color:var(--ink);font-weight:500">1-833-766-9688</a>.</p></div>';
     var h='<p class="q-title">Price your site in <b>60 seconds</b></p><div class="q-top"><span>Step '+(st.i+1)+' of 4</span><span>Commercial only</span></div><div class="q-bar">'+[0,1,2,3].map(function(k){return '<i'+(k<=st.i?' class="on"':'')+'></i>'}).join('')+'</div><div class="step"><h3>'+TITLES[st.i][0]+'</h3><p class="sub">'+TITLES[st.i][1]+'</p>';
-    if(st.i===0) h+='<div class="opts">'+TYPES.map(function(t){return '<button type="button" class="opt'+(st.type===t?' on':'')+'" data-type="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>';
+    if(st.i===0) h+='<div class="opts">'+TYPES.map(function(t,k){return '<button type="button" class="opt'+(st.type===t?' on':'')+'" data-type="'+esc(t)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'+esc(t)+'</button>'}).join('')+'</div>';
     if(st.i===1) h+='<div class="opts">'+LOCS.map(function(t){return '<button type="button" class="opt'+(st.locs===t?' on':'')+'" data-locs="'+t+'">'+t+'</button>'}).join('')+'</div>';
     if(st.i===2) h+='<div class="opts one">'+PLANS.map(function(p){return '<button type="button" class="opt col'+(st.plan===p[0]?' on':'')+'" data-plan="'+p[0]+'">'+p[0]+'<small>'+p[1]+'</small></button>'}).join('')+'</div><label class="chk"><input type="checkbox" data-haul'+(st.haul?' checked':'')+'>Add snow hauling when piles run out of room</label>';
     if(st.i===3) h+='<div class="fg">'+fld('name','Your name','text','Jane Smith',false,'name')+fld('company','Company','text','Company name',false,'organization')+fld('email','Work email','email','you@company.com',false,'email')+fld('phone','Phone','tel','(718) 555 0100',false,'tel')+fld('address','Site address','text','Street and number, Brooklyn',true,'street-address')+'<div class="fld full"><label>Anything we should know? (optional)</label><textarea data-f="notes" rows="2" placeholder="e.g. loading bay at the back, opens at 6 AM">'+esc(st.f.notes)+'</textarea></div></div>';
@@ -437,6 +523,16 @@ footer{padding:40px 0 50px;font-size:13.5px;color:var(--mute)}
     new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(c);
     function tick(t){if(!on)return;x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y+=p.v;if(p.y>1.02){p.y=-.02;p.x=Math.random()}var px=(p.x+Math.sin(t/2400+p.s)*.012)*W;x.globalAlpha=p.a;x.fillStyle='#fff';x.beginPath();x.arc(px,p.y*H,p.r,0,6.283);x.fill()}requestAnimationFrame(tick)}
     requestAnimationFrame(tick)})();
+
+  /* sidewalk deadline calculator (NYC Admin Code 16-123) */
+  (function(){var s=document.getElementById('stop');if(!s)return;var T=document.getElementById('cT'),B=document.getElementById('cBy'),Wn=document.getElementById('cW'),Br=document.getElementById('cBar');
+    function f(x){x=((x%24)+24)%24;var hh=Math.floor(x),m=x%1?'30':'00',ap=hh<12?'AM':'PM',h12=hh%12||12;return [h12+':'+m,ap]}
+    function go(){var v=+s.value,by,w,day;
+      if(v>=7&&v<17){w=4;by=v+4;day='today'}
+      else if(v>=17&&v<21){w=14;by=v+14;day='tomorrow'}
+      else{by=11;w=v>=21?35-v:11-v;day=v>=21?'tomorrow':'today'}
+      var a=f(v),b=f(by);T.innerHTML=a[0]+' <span>'+a[1]+'</span>';B.innerHTML=b[0]+' '+b[1]+' <span>'+day+'</span>';Wn.textContent=(w%1?w.toFixed(1):w)+' hrs';Br.style.width=Math.min(100,w/14*100)+'%'}
+    s.addEventListener('input',go);go()})();
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
